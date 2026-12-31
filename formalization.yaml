@@ -1,0 +1,512 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Realizable distance orders for balanced complete bipartite graphs: R(K_{n,n}) = n − 1"
+  description: >-
+    We prove that for every integer n ≥ 2, every total order on the n² pairs (i, j) is
+    the order of the Euclidean distances ‖p_i − q_j‖ between two groups of n points p_1,
+    …, p_n and q_1, …, q_n in R^(n−1). Combined with the known lower bound, this gives
+    R(K_{n,n}) = n − 1, where R(G) denotes the least dimension d in which every total
+    order on the edges of a graph G is realized by the edge lengths of an injective
+    placement of its vertices in R^d. The points realizing each order can be chosen so
+    that all 2n together are in general position, with no n of them on one hyperplane,
+    and so that all pairwise distances among them are distinct. As surveyed in
+    arXiv:2608.15853, the question of which orders of pairwise distances can be realized
+    in a given Euclidean dimension has arisen independently in several settings. Shepard
+    (1962) studied it in the context of nonmetric multidimensional scaling, motivated by
+    psychometrics. Bilu and Linial (2005) revisited it for monotone embeddings of finite
+    metric spaces, and their parameter d(n, ℓ₂) is exactly R(K_n). In ordinal embedding,
+    distance comparisons are used to recover the geometry of a point configuration.
+    According to the same survey, the value of R(K_n) for the complete graph is still
+    open for n ≥ 7. Almendra-Hernández and Martínez-Sandoval introduced the bipartite
+    version in 2021 (Computational Geometry 107 (2022)). They proved n − 1 ≤ R(K_{n,m})
+    ≤ n for 2 ≤ n ≤ m and asked which of the two values is correct (Problem 1 of
+    arXiv:2111.08895v2). They explained that their argument for the complete graph could
+    not be adapted directly to show that dimension n − 1 suffices in the bipartite case:
+    'The problem is that the naïve construction does not offer a way to compare the
+    minimal distances obtained for constructions corresponding to different q_i's.' In
+    2023 Maldonado, Raggi and Roldán-Pensado proved R(K_{n,m}) = n for 2 ≤ n < m and
+    left the balanced case open: 'An exhaustive computer analysis shows this to be true
+    when n ≤ 3, but we have not been able to prove it for larger values of n.' After
+    realizing each of 10,000 random orders for n = 4 numerically, they conjectured in a
+    revision of May 2024 that every order on the (d + 1) × (d + 1) pairs is realizable
+    in R^d. The paper appeared in Discrete Applied Mathematics 378 (2026). In 2026
+    Maldonado, Martínez-Sandoval, Raggi and Roldán-Pensado began a systematic study of
+    R(G), noted that the two earlier papers 'settle every case except the balanced one'
+    for complete bipartite graphs, and listed the question again as Problem 6.4 of
+    arXiv:2608.15853v3. Other authors took up neighbouring problems of that paper on
+    orders realizable on the line in December 2026. The present result settles this last
+    open case for complete bipartite graphs, so that together with the published
+    theorems R(K_{n,m}) is known for all n, m ≥ 2. The proof starts from a degenerate
+    configuration in which all distances between the two groups are equal, and moves the
+    points slightly so that the first-order changes of the squared distances follow the
+    prescribed order. This method is not new in itself. Almendra-Hernández and
+    Martínez-Sandoval obtain their upper bound n from distances that differ only
+    slightly from those of a regular simplex, and in a preprint of 1 December 2026 Wu
+    and Peng realized at least 98.878% of the orders for n = 4 in R^3 by a similar
+    first-order perturbation of points on a circle and at two poles, describing the
+    balanced case as still open. Their criterion tests whether four planar points
+    obtained from differences of a thresholded matrix are in strictly convex position,
+    which corresponds to one of the sign tests used here for n = 4, and they likewise
+    obtain points in general position with distinct distances. They also point out that
+    first-order expansions about equal-distance configurations occur in de Leeuw's 1983
+    analysis of nonmetric unfolding. To our knowledge the following are new here: the
+    upper bound R(K_{n,n}) ≤ n − 1 for all orders and every n ≥ 4, the induction that
+    extends the construction to every n, and the case analysis that covers every order
+    for n = 4. For n ≥ 4 the points of one group lie on a sphere and those of the other
+    group at two antipodal poles on the axis orthogonal to it. Such a configuration can
+    be perturbed to realize an order whenever some matrix in that order, or its
+    transpose, admits a vector of nonzero weights with zero sum, at least two of each
+    sign, under which the weighted column sums take at most two values, one for each
+    pole. Every 4 × 4 order admits such a matrix. This is shown by reducing each order
+    to a small integer matrix determined by its largest or smallest entries and testing
+    the signs of the 3 × 3 minors of its column differences; up to symmetry 13 such
+    matrices suffice. An induction carries the property from n to n + 1: the row and
+    column of the smallest entry are removed, the remaining order is treated by
+    induction, and one small explicit adjustment restores the removed row and column.
+    The case n = 2 is settled by three explicit configurations on the line, and n = 3 by
+    a finite search over initial segments of the order in which one of two planar
+    constructions always applies. The finite checks for n = 3 and n = 4 are evaluated
+    inside Lean's kernel. A further small perturbation towards the moment curve gives
+    general position and distinct distances. The lower bound R(K_{n,n}) ≥ n − 1 is due
+    to Almendra-Hernández and Martínez-Sandoval. We use their cyclic order and replace
+    their argument with Helly's theorem by an affine relation among the points and a sum
+    of signs. The cases n ≤ 3 of the upper bound were known from the exhaustive computer
+    analysis mentioned above. The result concerns strict orders and groups of equal size
+    only.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "06A05"]
+
+sources:
+  - title: "Every ranking of distances, in one dimension less"
+    contributors:
+      - name: "Brandon Barker"
+        role: "organizer of the proof search and responsible maintainer"
+    id: "https://github.com/ProjectBarks/proofs/tree/f84bfabdf99b46712a1ece534757f9043ac29ee8/proofs/geometry/ranked-distances"
+    type: "other"
+    location: "ProjectBarks/proofs, proofs/geometry/ranked-distances at commit f84bfabdf99b46712a1ece534757f9043ac29ee8, published 31 December 2026"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      This is the earlier public presentation of the same work by the same project. The
+      proof and its Lean formalization were found and written by AI agents on 29
+      December 2026, as described under automation. The public page names no author;
+      Brandon Barker, who set up the proof search, is responsible for it. To our
+      knowledge the upper bound R(K_{n,n}) ≤ n − 1 for all orders and every n ≥ 4 was
+      new there. Literature searches on 29 and 31 December 2026, covering arXiv, Zenodo,
+      Hexagon, the Palomar registry, indexes of AI-produced proofs, citing works, the
+      homepages of the authors of the source papers, GitHub and the web, found no
+      earlier proof or disproof for all n. Unpublished work cannot be excluded. Coverage
+      and limits are described in README.md. The cases n ≤ 3 of the upper bound and the
+      lower bound were known before. This repository formalizes the same three theorems
+      and merges their proofs.
+
+  - title: "On prescribing total orders and preorders to pairwise distances of points in Euclidean space"
+    authors:
+      - "Víctor Hugo Almendra-Hernández"
+      - "Leonardo Martínez-Sandoval"
+    contributors:
+      - name: "Víctor Hugo Almendra-Hernández"
+        role: "problem-proposer"
+      - name: "Leonardo Martínez-Sandoval"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2111.08895v2"
+    type: "paper"
+    location: "arXiv:2111.08895v2 (titled 'On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space'), Theorem 2 (p. 2), Proposition 10 (p. 10), Problem 1 (Section 6, p. 14). Published in Computational Geometry 107 (2022), 101898, doi:10.1016/j.comgeo.2022.101898"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      The lower bound R(K_{n,n}) ≥ n − 1, which is the lower half of
+      isLeast_realizesAll, is due to Almendra-Hernández and Martínez-Sandoval. We use
+      their cyclic order (Proposition 10, given there for n ≥ 3) and replace their
+      argument with Helly's theorem by an affine relation among the points and a sum of
+      signs, which also covers n = 2. The same paper gives the upper bound n
+      (Proposition 13 and Corollary 14) and first posed the question of which of the two
+      values is correct (Problem 1). First posted on arXiv on 17 November 2021.
+      Numbering and pages refer to arXiv:2111.08895v2. The correction added in v2
+      concerns the complete graph and leaves the bipartite results unchanged.
+
+  - title: "Total orders realizable as the distances between two sets of points"
+    authors:
+      - "Gerardo L. Maldonado"
+      - "Miguel Raggi"
+      - "Edgardo Roldán-Pensado"
+    contributors:
+      - name: "Gerardo L. Maldonado"
+        role: "problem-proposer"
+      - name: "Miguel Raggi"
+        role: "problem-proposer"
+      - name: "Edgardo Roldán-Pensado"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2304.05535v4"
+    type: "paper"
+    location: "arXiv:2304.05535v4, Section 1 (p. 2) and last sentence of Section 5 (p. 10). Published in Discrete Applied Mathematics 378 (2026), 755–761, doi:10.1016/j.dam.2025.10.002"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture proved here and supplies the definitions. Proves R(K_{n,m})
+      = n for 2 ≤ n < m (Section 1 and Theorem 2) and leaves n = m open. Reports that an
+      exhaustive computer analysis settles n ≤ 3, with an explicit point set for each of
+      the 9! orders for n = 3, and that each of 10,000 random orders for n = 4 was
+      realized numerically. The question appears in v1 (11 April 2023) and the
+      conjecture first in v3 (6 May 2024). Numbering and pages refer to
+      arXiv:2304.05535v4.
+
+  - title: "Disconnected graphs and extremal bounds for realizable distance orders"
+    authors:
+      - "Gerardo L. Maldonado"
+      - "Leonardo Martínez-Sandoval"
+      - "Miguel Raggi"
+      - "Edgardo Roldán-Pensado"
+    contributors:
+      - name: "Gerardo L. Maldonado"
+        role: "problem-proposer"
+      - name: "Leonardo Martínez-Sandoval"
+        role: "problem-proposer"
+      - name: "Miguel Raggi"
+        role: "problem-proposer"
+      - name: "Edgardo Roldán-Pensado"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2608.15853v3"
+    type: "paper"
+    location: "arXiv:2608.15853v3, Section 1.1 (pp. 2–3) and Problem 6.4 (Section 6, p. 20)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Defines the parameter R(G) used in isLeast_realizesAll, surveys the history of the
+      problem and asks for R(K_{n,n}) for n ≥ 4. Remark 4.2 (p. 13) derives R(G) ≤
+      4a(G), with a(G) the arboricity, from a construction of Avdiukhin, Chatziafratis,
+      Fischer and Yaroslavtsev.
+
+  - title: "A convexity criterion for distance orders of K₄,₄ in three dimensions"
+    authors:
+      - "Peiwei Wu"
+      - "Qian Peng"
+    id: "https://doi.org/10.5281/zenodo.24710694"
+    type: "paper"
+    location: "Zenodo preprint, version v1, 1 December 2026, Theorem 1 and Proposition 3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives a sufficient condition for an order on the edges of K_{4,4} to be realizable
+      in R^3, satisfied by at least 98.878% of all orders (20,688,070,311,936 of 16!),
+      with points in general position and distinct distances, and states that the
+      balanced case remains open. The method is similar to the one used here for n = 4:
+      a first-order perturbation of a configuration with two poles and four points on a
+      circle, a binary threshold matrix perturbed by the ranks, and a convexity test on
+      four planar points obtained from differences, which corresponds to the type II
+      test with disjoint pairs in RankedDistances.Four. The present proof covers all
+      orders for n = 4 and extends to every n, and adds the induction from n to n + 1
+      and a case analysis covering every order for n = 4. The notes of the agents that
+      found and formalized the present proof do not mention this preprint. A separate
+      literature search in the same project found it after the first complete draft had
+      been written.
+
+  - title: "On degenerate nonmetric unfolding solutions"
+    authors:
+      - "J. de Leeuw"
+    id: "https://escholarship.org/uc/item/1p18b5dn"
+    type: "paper"
+    location: "Department of Data Theory, University of Leiden, technical report (1983, reissued 2007), Section 3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related method. Analyzes first-order perturbations of equal-distance
+      configurations in multidimensional unfolding, for rankings that are separate
+      within each row.
+
+  - title: "Geometric realizations of dichotomous ordinal graphs"
+    authors:
+      - "P. Angelini"
+      - "S. Cornelsen"
+      - "C. Haase"
+      - "M. Hoffmann"
+      - "E. Katsanou"
+      - "F. Montecchiani"
+      - "R. Steiner"
+      - "A. Symvonis"
+    id: "https://doi.org/10.4230/LIPIcs.SoCG.2025.9"
+    type: "paper"
+    location: "41st International Symposium on Computational Geometry (SoCG 2025), LIPIcs 332 (2025), 9:1–9:16"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies orders that only divide the edges into short and long ones. As reported by
+      Wu and Peng, Theorem 3 realizes every such division of the edges of K_{4,4} in the
+      plane.
+
+  - title: "The analysis of proximities: Multidimensional scaling with an unknown distance function. I"
+    authors:
+      - "R. N. Shepard"
+    id: "https://doi.org/10.1007/BF02289630"
+    type: "paper"
+    location: "Psychometrika 27 (2) (1962), 125–140"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Early study of realizable distance orders in nonmetric multidimensional scaling.
+      Cited through Section 1.1 of arXiv:2608.15853v3, which reports Shepard's
+      observation that every prescribed order on the distances among n points, including
+      ties, can be realized in R^(n−1).
+
+  - title: "A general nonmetric technique for finding the smallest coordinate space for a configuration of points"
+    authors:
+      - "L. Guttman"
+    id: "https://doi.org/10.1007/BF02290164"
+    type: "paper"
+    location: "Psychometrika 33 (4) (1968), 469–506"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited through Section 1.1 of arXiv:2608.15853v3 for Guttman's theorem that every
+      strict order on the distances among n ≥ 3 points can be realized in R^(n−2). J. C.
+      Lingoes gave a spectral proof (Psychometrika 36 (2) (1971), 195–203,
+      doi:10.1007/BF02291398). Applied to 2n points this gives only dimension 2n − 2.
+
+  - title: "Monotone maps, sphericity and bounded second eigenvalue"
+    authors:
+      - "Y. Bilu"
+      - "N. Linial"
+    id: "https://doi.org/10.1016/j.jctb.2005.04.005"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 95 (2) (2005), 283–299"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies the dimension needed to preserve the order of all pairwise distances.
+      Cited through Section 1.1 of arXiv:2608.15853v3, according to which their
+      parameter d(n, ℓ₂) is R(K_n) and they proved ⌊n/2⌋ ≤ R(K_n) ≤ n.
+
+  - title: "Some theory for ordinal embedding"
+    authors:
+      - "E. Arias-Castro"
+    id: "https://doi.org/10.3150/15-BEJ792"
+    type: "paper"
+    location: "Bernoulli 23 (3) (2017), 1663–1693"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Context: ordinal embedding recovers the geometry of a point configuration from
+      distance comparisons. Cited as such in Section 1.1 of arXiv:2608.15853v3.
+
+  - title: "Embedding dimension of contrastive learning and k-nearest neighbors"
+    authors:
+      - "D. Avdiukhin"
+      - "V. Chatziafratis"
+      - "O. Fischer"
+      - "G. Yaroslavtsev"
+    id: "https://doi.org/10.52202/079017-1309"
+    type: "paper"
+    location: "Advances in Neural Information Processing Systems 37 (NeurIPS 2024)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related method. According to Remark 4.2 of arXiv:2608.15853v3, through which we
+      cite it, their Theorem 9 realizes any consistent set of comparisons between
+      distances whose pairs form a graph of arboricity r in R^(4r), by fixing all
+      squared norms and setting the inner products along the edges according to their
+      ranks.
+
+  - title: "A polynomial surplus for realizable distance orders on the line"
+    authors:
+      - "Alexander Tolmachev"
+    id: "https://opencombgeo.github.io/preprints/realizable-distance-orders-line-surplus.pdf"
+    type: "paper"
+    location: "OpenCombGeo preprint, 27 December 2026"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Recent work on a neighbouring question, Problem 6.1 of arXiv:2608.15853v3. Shows
+      that graphs on n vertices realizable on the real line can have n + Ω(n^(1/3))
+      edges. It does not treat K_{n,n}.
+
+  - title: "All distance orders on the line: adaptive rank balancing and near-square-root extremal gain"
+    id: "https://github.com/blakestone-x/math/tree/5a269bcdce2b78e66f9a46bdcee51fbb87b1f2bb/Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228"
+    type: "other"
+    location: "GitHub repository blakestone-x/math, 28 December 2026"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Recent work on the neighbouring Problems 6.1 and 6.2 of arXiv:2608.15853v3. Gives
+      a lower bound n + Ω(√(n/log n)) for the number of edges of a graph on n vertices
+      realizable on the real line. It does not treat K_{n,n}.
+
+related_formalizations:
+  - id: "https://github.com/ProjectBarks/proofs/tree/f84bfabdf99b46712a1ece534757f9043ac29ee8/proofs/geometry/ranked-distances/lean"
+    relationship: "builds-on"
+    note: >-
+      The three Lean proofs of the earlier public presentation, written for Lean
+      v4.36.0. This package ports them to Lean v4.37.1 and merges the three solution
+      files into one development in which the shared part appears once. The statements
+      and definitions are unchanged apart from their names.
+
+  - id: "https://doi.org/10.5281/zenodo.24710694"
+    relationship: "independent"
+    note: >-
+      The Lean 4.19.0 project in the supplementary archive of Wu and Peng's preprint
+      proves their sufficient condition for K_{4,4} in R^3 and, in
+      DistanceOrders.certifiedOrderCount, the number of orders it covers (the count uses
+      native_decide). The notes of the agents that found and formalized the present
+      proofs do not mention it; a separate literature search in the same project found
+      the preprint after the first complete draft had been written.
+
+  - id: "https://github.com/blakestone-x/math/tree/49468b88bdf8c69735388bfe4b14ee55af7f760b/Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228/Lean-Adaptive-Ranks"
+    relationship: "other"
+    note: >-
+      A partial Lean formalization on a neighbouring subject: distance orders on the
+      real line, Problems 6.1 and 6.2 of arXiv:2608.15853v3. It does not treat K_{n,n}.
+
+status:
+  scope: >-
+    Three theorems are selected, all checked with comparator.json.
+    realizable_generalPosition: for every d ≥ 1, every strict total order on the (d + 1)
+    × (d + 1) pairs is realized by distances in R^d with all 2d + 2 points together in
+    general position. realizable_uniqueDistances: the same, with all pairwise distances
+    among the 2d + 2 points distinct. isLeast_realizesAll: for every n ≥ 2, R(K_{n,n}) =
+    n − 1. Both halves of the equality are proved in full, and no result is assumed from
+    the literature. The finite case checks for n = 3 and n = 4 run inside Lean's kernel
+    (decide +kernel); the Python scripts in code/ are for the reader and the proof does
+    not depend on them. The theorems concern two groups of equal size. The case of
+    unequal sizes was settled by others and is not formalized here. The unselected
+    module RankedDistances.Sanity holds checks on the meaning of the definitions, and
+    the unselected theorem RankedDistances.Proof.ExactDimension.isLeast_generalPosition
+    gives the same value when general position is required.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RankedDistances.realizable_generalPosition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RankedDistances.realizable_uniqueDistances"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RankedDistances.isLeast_realizesAll"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Claude Opus 5.6", "Claude Fable 5.2"]
+      tool_setup: >-
+        On 29 December 2026, in a multi-agent proof search set up by Brandon Barker, one
+        AI agent on Claude Opus 5.6 found the proof and wrote a first draft, which a
+        second agent on the same model read twice. Later that day a team of five agents,
+        a coordinating agent and four solvers, wrote the Lean formalization and the
+        present written proof. The coordinator (Claude Opus 5.6) planned the Lean
+        version and contributed the explicit construction, the induction step and the
+        signed minors for n = 4. Each solver wrote part of the Lean proof. Three solvers
+        ran on Claude Opus 5.6 and one on Claude Fable 5.2, which wrote the first-order
+        lemma, the construction and the geometric part of the lower bound. The agents
+        worked in Lean 4 with Mathlib.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository on 31 December 2026. It ported the
+        three audited proofs from Lean v4.36.0 to Lean v4.37.1, merged them so that
+        their shared part appears once, split the result into modules, combined the
+        three statements in one file, renamed namespaces and theorems, replaced a few
+        deprecated lemma names, edited comments, assembled the sanity checks from checks
+        written during the search and the audit, adapted the two Python scripts, and
+        wrote the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer.
+    No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) General position. Section 1 of arXiv:2304.05535v4 asks that "P and Q are in general position" and explains the term for one set only. The first two theorems require it jointly for all 2d + 2 points. This implies general position of each group separately (RankedDistances.Sanity.gp_separate), so it covers both readings. GeneralPosition agrees with Mathlib's affine independence of every d + 1 points (RankedDistances.Sanity.gp_iff_affineIndependent).
+    (2) Distinct distances. Section 1 of arXiv:2304.05535v4 requires that every pair in P × Q determines a unique distance. This is not a separate clause in Lean; it follows because the order is strict and total (RankedDistances.Sanity.distances_differ).
+    (3) The abstract of arXiv:2304.05535v4 asks more broadly that every pair of points in X ∪ Y defines a unique distance. realizable_generalPosition follows the definition in Section 1, and realizable_uniqueDistances adds the wider condition.
+    (4) Distinct points. Only isLeast_realizesAll states explicitly that the 2n points are distinct, as the definition of R(G) in arXiv:2608.15853v3 requires. In the other two theorems distinctness follows from joint general position (RankedDistances.Sanity.gp_injective).
+    (5) Range. Problem 6.4 of arXiv:2608.15853v3 asks for n ≥ 4, since smaller n were known. isLeast_realizesAll covers every n ≥ 2, the range of Theorem 2 and Problem 1 of arXiv:2111.08895v2. The hypothesis 1 ≤ d matches the positive d of arXiv:2304.05535v4.
+    (6) arXiv:2111.08895v2 allows repeated points within each group. isLeast_realizesAll follows arXiv:2608.15853v3 and requires all points to be distinct. The value is the same under both conventions: the upper bound gives distinct points and the lower bound (RankedDistances.Proof.LowerBound.no_cyclic) does not assume them.
+    (7) RealizesAll indexes the edges of K_{n,n} by pairs. It agrees with a formulation on the edges of Mathlib's complete bipartite graph (RankedDistances.Sanity.realizableIn_iff, RankedDistances.Sanity.R_eq). The conjecture speaks of permutations; Lean quantifies over strict total orders on the same zero-based index set Fin (d + 1).
+    (8) Compared with the earlier public Lean files, the namespaces are renamed RankedDistances and the three theorems, each called target there, are renamed realizable_generalPosition, realizable_uniqueDistances and isLeast_realizesAll. The bodies of the definitions and statements are unchanged.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "AI reviewer for citations, provenance and metadata"
+  notes: >-
+    Separate AI reviewers, running on Claude Opus 5.6 and Claude Fable 5.2, checked
+    fidelity to the sources and novelty. Five further AI auditors, independent of the
+    agents that wrote the proofs (two on Claude Opus 5.6 and one each on Claude Fable
+    5.2, Gemini 4 Neon and Grok), each examined one aspect: fidelity, vacuity,
+    soundness, generality and style. All five accepted all three proofs on 29 December
+    2026. That audit covered the proofs in their original form on Lean v4.36.0; the
+    changes made afterwards are listed under automation. On 31 December 2026 one further
+    AI agent on Grok checked this repository's citations, provenance and metadata
+    against the sources. No human expert has reviewed this work.
+
+alignment:
+  namespace: "RankedDistances"
+  statements:
+    - source: "arXiv:2304.05535v4, Section 5, last sentence"
+      lean: "RankedDistances.realizable_generalPosition"
+      module: "Solution"
+      status: "proved"
+      note: "The conjecture that all permutations of [d+1] × [d+1] can be realized in R^d, for every d ≥ 1."
+    - source: "arXiv:2304.05535v4, Section 5, last sentence, with the condition in the abstract"
+      lean: "RankedDistances.realizable_uniqueDistances"
+      module: "Solution"
+      status: "proved"
+      note: "The conjecture under the wider reading in which all distances in X ∪ Y are distinct."
+    - source: "arXiv:2608.15853v3, Problem 6.4"
+      lean: "RankedDistances.isLeast_realizesAll"
+      module: "Solution"
+      status: "proved"
+      note: "Answers the problem with R(K_{n,n}) = n − 1 for every n ≥ 2."
+    - source: "arXiv:2111.08895v2, Problem 1"
+      lean: "RankedDistances.isLeast_realizesAll"
+      module: "Solution"
+      status: "proved"
+      note: "Answers the balanced case n = m with n − 1."
+    - source: "arXiv:2111.08895v2, Theorem 2 (lower bound) and Proposition 10"
+      lean: "RankedDistances.Proof.LowerBound.lower_bound"
+      module: "RankedDistances.LowerBound"
+      status: "proved"
+      note: "The published lower bound for n = m, reproved with the same cyclic order and a different argument."
+    - source: "arXiv:2304.05535v4, Section 1, definition of general position"
+      lean: "RankedDistances.GeneralPosition"
+      module: "Challenge"
+      status: "defined"
+      note: "No d + 1 of the points lie on the same hyperplane."
+    - source: "arXiv:2304.05535v4, abstract"
+      lean: "RankedDistances.UniqueDistances"
+      module: "Challenge"
+      status: "defined"
+      note: "Every pair of points defines a unique distance."
+    - source: "arXiv:2608.15853v3, Section 1.1, realizability of a graph"
+      lean: "RankedDistances.RealizesAll"
+      module: "Challenge"
+      status: "defined"
+      note: "Realizability of K_{n,n} in R^m. Agreement with the graph formulation is proved in RankedDistances.Sanity.realizableIn_iff."
+
+acknowledgements: >-
+  We thank Víctor Hugo Almendra-Hernández, Leonardo Martínez-Sandoval, Gerardo L.
+  Maldonado, Miguel Raggi and Edgardo Roldán-Pensado for posing and studying the
+  problem, and the Lean and Mathlib communities for the proof assistant and library on
+  which this work rests.
