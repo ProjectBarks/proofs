@@ -1,6 +1,6 @@
 # Every ranking of distances, in one dimension less
 
-Lean proof · Statement proved · Likely new · Geometry · [Open in the gallery](https://projectbarks.github.io/proofs/ranked-distances/) · [All proofs](../../../README.md)
+Lean proof · Statement proved · Likely new · Geometry · [Open in the gallery](https://brandonbarker.me/proofs/ranked-distances/) · [All proofs](../../../README.md)
 
 ## Question
 

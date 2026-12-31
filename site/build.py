@@ -19,7 +19,7 @@ TOPIC = {"graph-theory": "Networks", "combinatorics": "Networks", "computer-scie
          "analysis": "Analysis", "dynamical-systems": "Analysis", "probability": "Analysis",
          "mathematical-physics": "Analysis"}
 LEAD = "Open questions in mathematics that we settled, each with a proof checked independently in Lean."
-SITE = "https://projectbarks.github.io/proofs/"
+SITE = "https://brandonbarker.me/proofs/"
 APP = {"index.html", "package.json", "package-lock.json", "vite.config.js", "scripts", "src", "manim"}
 REPO = "https://github.com/ProjectBarks/proofs/tree/main/"
 

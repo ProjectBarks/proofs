@@ -1,12 +1,12 @@
 # Proofs
 
-Proofs of open questions in mathematics. **[Browse the gallery](https://projectbarks.github.io/proofs/)**
+Proofs of open questions in mathematics. **[Browse the gallery](https://brandonbarker.me/proofs/)**
 
 ## Geometry
 
 | Proof | Kind | Status | Gallery |
 |---|---|---|---|
-| [Every ranking of distances, in one dimension less](proofs/geometry/ranked-distances/) | Lean proof | Likely new | [View](https://projectbarks.github.io/proofs/ranked-distances/) |
+| [Every ranking of distances, in one dimension less](proofs/geometry/ranked-distances/) | Lean proof | Likely new | [View](https://brandonbarker.me/proofs/ranked-distances/) |
 ## About this repository
 
 Each proof has a folder `proofs/<field>/<proof>/` with a README, the written proof (`proof.md`), the Lean proof (`lean/`), the gallery entry (`gallery/`) and any scripts the proof cites (`code/`).
