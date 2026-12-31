@@ -339,3 +339,10 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .entry.wait { height: 2700px; }
 .logged.wait { height: 420px; }
 #app.going { visibility: hidden; }
+.entry > h2 a { color: inherit; text-decoration: none; }
+.entry > h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(88, 196, 221, .6); text-underline-offset: 6px; }
+.alone .top { padding-top: 40px; }
+.alone .tabs { justify-content: space-between; margin-top: 0; font-size: var(--small); }
+.alone .entry { margin-top: 48px; padding-top: 0; border-top: 0; }
+.alone .logged h2 { font-size: var(--head); }
+@media (max-width: 640px) { #app.alone { padding-inline: 24px; } .alone .top { padding-top: 24px; } .alone .entry { margin-top: 32px; } }

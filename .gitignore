@@ -1,5 +1,5 @@
-/.lean-cache/
-/.site/
-/gallery/node_modules/
-/gallery/dist/
+/site/.work/
+/site/.lean-cache/
+/site/node_modules/
+/site/dist/
 __pycache__/

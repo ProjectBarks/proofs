@@ -4,9 +4,9 @@ name: Gallery
 on:
   push:
     branches: [main]
-    paths: [proofs/**, collections/**, gallery/**, tools/gallery*, tools/tree.py, .github/workflows/gallery.yml]
+    paths: [proofs/**, site/**, .github/workflows/gallery.yml]
   pull_request:
-    paths: [proofs/**, collections/**, gallery/**, tools/gallery*, tools/tree.py, .github/workflows/gallery.yml]
+    paths: [proofs/**, site/**, .github/workflows/gallery.yml]
   workflow_dispatch:
 
 permissions:
@@ -28,12 +28,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: gallery/package-lock.json
-      - run: python3 tools/gallery.py
+          cache-dependency-path: site/package-lock.json
+      - run: python3 site/build.py
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         if: github.event_name != 'pull_request'
         with:
-          path: .site/dist
+          path: site/dist
 
   deploy:
     needs: build

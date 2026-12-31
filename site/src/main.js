@@ -4,7 +4,7 @@ import { createRail } from './rail.js';
 const PACE = 0.75; // scene seconds per real second at normal speed
 
 const app = document.getElementById('app');
-const { words, novel, entries } = JSON.parse(document.getElementById('index').textContent);
+const { words, novel, entries, alone } = JSON.parse(document.getElementById('index').textContent);
 const header = app.querySelector('.top');
 const views = Object.fromEntries([...app.querySelectorAll('main')].map((m) => [m.dataset.view, m]));
 const lists = { novel: entries.slice(0, novel), rediscovered: entries.slice(novel) };
@@ -23,7 +23,7 @@ for (const [v, list] of Object.entries(lists)) {
 const cache = new Map();
 function get(file) {
   if (!cache.has(file)) {
-    const job = fetch(`./assets/${file}.json`).then((r) => {
+    const job = fetch(`${alone ? '..' : '.'}/assets/${file}.json`).then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     });
@@ -169,7 +169,7 @@ app.addEventListener('click', (e) => {
     return jump(100);
   }
   const link = e.target.closest?.('.entry a[href^="#"]');
-  if (link && link.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return route(false); }
+  if (link && !alone && link.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return route(false); }
   const o = owner(e);
   if (!o) return;
   const [b, p] = o, body = b.nextElementSibling, on = body.hidden;
@@ -262,9 +262,14 @@ function route(first) {
 // Start on the other section as soon as the reader reaches for its tab.
 header.addEventListener('pointerover', (e) => { const v = e.target.closest('a')?.dataset.view; if (v) load(lists[v][0]); });
 
-reserve();
 for (const p of entries) p.ready ? wire(p) : scout.observe(p.el);
-let width = innerWidth;
-addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; steady(reserve); } });
-addEventListener('hashchange', () => route(false));
-route(true);
+if (alone) {
+  view = entries[0].view;
+  rail(view, entries);
+} else {
+  reserve();
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; steady(reserve); } });
+  addEventListener('hashchange', () => route(false));
+  route(true);
+}

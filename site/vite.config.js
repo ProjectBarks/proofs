@@ -4,6 +4,7 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import { textFaces } from './scripts/fonts.mjs';
 import { buildPage } from './scripts/page.mjs';
+import { esc } from './src/markup.js';
 
 const dir = path.resolve('proofs');
 const scenes = path.resolve('animations');
@@ -32,16 +33,25 @@ async function site() {
     .replace(/,url\([^)]+\) format\("(?:woff|truetype)"\)/g, '')
     .replace(/url\((fonts\/[^)]+)\)/g, (_, u) => `url(${add(path.basename(u, '.woff2'), fs.readFileSync(`${tex}/${u}`))})`);
   const css = (faces + katex + fs.readFileSync(style, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').replace(/\s*([{};])\s*/g, '$1');
+  const sheet = `page.${crypto.createHash('sha256').update(css).digest('base64url').slice(0, 10)}.css`;
+  if (page.pages.length) page.files.set(sheet, css.replace(/url\(\.\/assets\//g, 'url(./'));
   return {
     files: page.files,
+    pages: page.pages,
+    shared: `<link rel="preload" href="${first}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./assets/${sheet}">`,
     font: `<link rel="preload" href="${first}" as="font" type="font/woff2" crossorigin>`,
     head: `<style>${css}</style>`,
     body: `${page.html}<script>${early(page.inside)}</script>`,
   };
 }
 
+// One proof's page, a folder below the front page.
+const alone = (html, s, p) => html.replace(/"\.\/assets\//g, '"../assets/')
+  .replace('<title>Proofs</title>', () => `<title>${esc(p.title)}</title><link rel="canonical" href="${p.url}"><meta name="description" content="${esc(p.about)}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.about)}"><meta property="og:url" content="${p.url}">${s.shared.replace(/\.\/assets\//g, '../assets/')}`)
+  .replace('<div id="app"></div>', () => p.html);
+
 function proofs() {
-  let built;
+  let built, shell;
   const get = () => (built ||= site());
   return {
     name: 'proofs',
@@ -50,7 +60,14 @@ function proofs() {
       for (const [name, source] of (await get()).files) this.emitFile({ type: 'asset', fileName: `assets/${name}`, source });
     },
     // After Vite has read the page, so it leaves these links and the inline style alone.
-    transformIndexHtml: { order: 'post', handler: async (html) => { const s = await get(); return html.replace('</title>', () => `</title>${s.font}`).replace('</head>', () => `${s.head}</head>`).replace('<div id="app"></div>', () => s.body); } },
+    transformIndexHtml: { order: 'post', handler: async (html) => { const s = await get(); shell = html; return html.replace('</title>', () => `</title>${s.font}`).replace('</head>', () => `${s.head}</head>`).replace('<div id="app"></div>', () => s.body); } },
+    writeBundle: { order: 'post', async handler({ dir: out }) {
+      const s = await get();
+      for (const p of s.pages) {
+        fs.mkdirSync(path.join(out, p.id), { recursive: true });
+        fs.writeFileSync(path.join(out, p.id, 'index.html'), alone(shell, s, p));
+      }
+    } },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const name = req.url.match(/\/assets\/([^/?]+)/)?.[1];
