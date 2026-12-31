@@ -374,6 +374,8 @@ class AnyRanking(ProofScene):
 
 ## Proof
 
+<!-- scene: Two groups -->
+
 ### Part | The claim
 
 ### Definition | Tables
@@ -386,9 +388,13 @@ Renaming rows or columns does not matter. Transposing $M$ exchanges the $\blue{p
 
 Every order is realizable in $\mathbb R^{\gold{n-1}}$, by $2n$ points such that no $n$ of them lie on one hyperplane and all distances between any two of the $2n$ points are different. If $m\le n-2$, some order is not realizable in $\mathbb R^m$.
 
+<!-- scene: Equal start -->
+
 ### Part | From a balanced matrix to points
 
 For $n\ge4$ we start from points whose distances are all equal and move them slightly. Whether this works depends on a linear condition on a matrix, which we call being balanced. We check that condition for $n=4$ and pass it on to larger $n$. The cases $n=2$ and $n=3$ are done directly.
+
+<!-- scene: Nudge -->
 
 ### Lemma | Small moves
 
@@ -401,6 +407,8 @@ For $\varepsilon>0$ take $\blue{p_i}=P_i+\varepsilon P_i'$ and $\gold{q_j}=Q_j+\
 $$|\blue{p_i}-\gold{q_j}|^2=c+2\varepsilon M_{ij}+\varepsilon^2|P_i'-Q_j'|^2.$$
 For small $\varepsilon$ the middle term decides every comparison.
 
+<!-- scene: Which rankings .. Only two results -->
+
 ### Definition | Balanced
 
 A matrix $M$ is *balanced* if there are weights $\ell_1,\dots,\ell_n$ for the rows, a sign $w_j=\pm1$ for each column and two numbers $c_+,c_-$ such that
@@ -409,6 +417,8 @@ A matrix $M$ is *balanced* if there are weights $\ell_1,\dots,\ell_n$ for the ro
 - (ii) $\sum_i\ell_iM_{ij}$ is $\teal{c_+}$ for every column with $w_j=1$ and $\red{c_-}$ for every column with $w_j=-1$.
 
 An order is *good* if a matrix that has it, or the transpose of such a matrix, is balanced. If an order is good, so is the reversed order, because $-M$ is balanced when $M$ is.
+
+<!-- scene: Equal start -->
 
 ### Lemma | Sphere and poles
 
@@ -429,6 +439,8 @@ For $i\in K$ we get $2\langle a_i,z\rangle=\frac1{t_i}-k$, so $|u_i|^2-2\langle 
 $$P_i=u_i-z,\qquad Q_j=w_jf.$$
 Then $|P_i-Q_j|^2=r^2+1$ for all $i,j$: the $P_i$ lie on a sphere and the $Q_j$ at two poles.
 
+<!-- scene: Nudge -->
+
 *The moves.* Choose vectors $\rho,\xi\in\mathbb R^n$ such that $\sum_i\ell_i(\rho_i-w\,\xi_i)$ is $\teal{c_+}$ for $w=1$ and $\red{c_-}$ for $w=-1$. This is possible because no $\ell_i$ is $0$. For a column $j$ let $y_i=\rho_i-w_j\xi_i-M_{ij}$. By (ii), $\sum_i\ell_iy_i=0$, so $\sum_Kt_iy_i=\sum_{K'}t_iy_i$. Call this number $g_j$ and let
 $$H_j=\sum_Kt_iy_ia_i+\tfrac1h\sum_{K'}t_iy_ia_i.$$
 The products above give $\langle u_i,H_j\rangle=y_i-g_j$ for every $i$. Now put
@@ -436,6 +448,8 @@ $$P_i'=\tfrac{\rho_i}{r^2}P_i+\xi_if,\qquad Q_j'=H_j-w_j\bigl(g_j+\langle z,H_j\
 Since $f$ is orthogonal to $P_i$ and $H_j$,
 $$\begin{aligned}\langle P_i-Q_j,P_i'-Q_j'\rangle&=\rho_i-\langle u_i-z,H_j\rangle-w_j\xi_i-g_j-\langle z,H_j\rangle\\&=\rho_i-w_j\xi_i-y_i=M_{ij}.\end{aligned}$$
 Lemma 1 finishes the proof. For the transpose of $M$, exchange the two groups.
+
+<!-- scene: For five and five -->
 
 ### Part | All sizes from four on
 
@@ -446,6 +460,8 @@ If all orders of size $n$ are good, so are all orders of size $n+1$.
 #### Proof
 Take an order of size $n+1$. Rename so that its smallest pair is $(n+1,n+1)$. The rest, without the last row and column, is good. So some balanced matrix $N$, with weights $\ell$, signs $w$ and sums $c_+,c_-$, has its order or the transposed one. In the second case transpose the whole order. Choose a matrix with the full order and stretch its entries by an increasing map so that they agree with $N$ in the old cells. Let $A_j$ be the new entries in the last row and $B_i$ those in the last column, for $i,j\le n$.
 
+<!-- scene: The last column .. Such a tiny weight -->
+
 Fix two rows with positive weight, say rows $1$ and $2$. Let $v=c_+-\sum_i\ell_iB_i$. If $v=0$, change $B_1$ by a tiny amount, so that $v\ne0$. For $x>0$ let $\red{e}=-vx$ and make these changes:
 
 - The last row gets the weight $\red{e}$, and row $2$ gets $\ell_2-\red{e}$.
@@ -455,6 +471,8 @@ Fix two rows with positive weight, say rows $1$ and $2$. Let $v=c_+-\sum_i\ell_i
 The weights still have sum $0$. In an old column the sum changes by $-\red{e}(A_j-N_{2j})-\red{e}N_{2j}+\red{e}A_j=0$. In the last column it is
 $$\sum_i\ell_iB_i-\red{e}B_2+\red{e}\Bigl(-\frac1x+B_2\Bigr)=\sum_i\ell_iB_i+v=c_+.$$
 The weight $\red{e}$ is not $0$, so the new matrix is balanced if $x$ is small enough for the old weights to keep their signs. For small $x$ the entries outside the corner change so little that their order stays, and the corner is smaller than all of them. So the new matrix has the given order.
+
+<!-- scene: Here four different .. So stretch -->
 
 ### Part | Four and four
 
@@ -479,6 +497,8 @@ Let $N_{ij}=2^{r}$, where $r$ is the rank of $(i,j)$ in the order. For every $\v
 In case (i) the signs stay for small $\varepsilon$. In case (ii) let $y'_i=N_{ic}-N_{id}$, so $\ell=\varepsilon L(x',y')$ with $x'\to x$. If for example $x_1=x_2$, $x_3=x_4$ and $g=x_3-x_1$, then
 $$L(x,y')=\bigl(g(y_4'-y_3'),\,-g(y_4'-y_3'),\,g(y_1'-y_2'),\,-g(y_1'-y_2')\bigr).$$
 The numbers $y_i'$ are different, because different pairs of different powers of $2$ have different sums. So there are two entries of each sign, also for small $\varepsilon$.
+
+<!-- scene: For four and four -->
 
 ### Lemma | Four and four
 
@@ -516,6 +536,8 @@ $$\begin{array}{c|c|c|c}
 44&0&\text{columns }(1,2),(3,4)&-1,1,-1,1
 \end{array}$$
 These thirteen cases cover all orders of size $4$.
+
+<!-- scene: So every size -->
 
 ### Part | The two smallest sizes
 
@@ -583,6 +605,8 @@ Let $x_1,\dots,x_{2n}$ be the points $\blue{p_i},\gold{q_j}$ in any sequence. Le
 
 So all but finitely many $t$ satisfy both conditions. For small $t>0$ the order of the distances $|\blue{p_i}-\gold{q_j}|$ is unchanged.
 
+<!-- scene: Too few -->
+
 ### Lemma | No fewer dimensions
 
 Count rows and columns in a circle, so $n+1$ means $1$. Take an order with $(i,j)\prec(i+1,j)$ whenever $i+1\ne j$. It is not realizable in $\mathbb R^m$ if $m\le n-2$.
@@ -595,6 +619,8 @@ Suppose points in $\mathbb R^m$ realize it. Let $D_{ij}=|\blue{p_i}-\gold{q_j}|^
 As $n>m+1$, there are numbers $\mu_j$, not all $0$, with $\sum_j\mu_j=0$ and $\sum_j\mu_j\gold{q_j}=0$. Then $\sum_j\mu_jD_{ij}=\sum_j\mu_j|\gold{q_j}|^2$ is the same for all $i$, so $\sum_j\mu_jA_{ij}=0$ for every $i$. Let $s_j=1$ if $\mu_j>0$ and $s_j=-1$ otherwise. By the two zero sums,
 $$T=\sum_{i,j}\mu_j\,(s_{i+1}-s_j)\,A_{ij}=0.$$
 But no term is positive. For $i+1=j$ it is $0$. Otherwise $A_{ij}>0$, and $\mu_j(s_{i+1}-s_j)\le0$ by the choice of $s_j$. And one term is negative: take $j$ with $\mu_j>0$ and $i$ with $\mu_{i+1}<0$. So $T<0$, a contradiction.
+
+<!-- scene: Any ranking of -->
 
 ### Conclusion
 
