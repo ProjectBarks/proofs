@@ -58,9 +58,15 @@ const full = (s, i, all) => {
     + disclose({ ...m, open: false }, 'Formal proof', '<section class="paper"></section>', i) + '</section>';
 };
 
-function entry(p) {
+// Plain text of some markup, for link previews.
+const brief = (h) => {
+  const t = h.replace(MATHML, '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  return t.length > 200 ? `${t.slice(0, 200).replace(/\s+\S*$/, '')}…` : t;
+};
+
+function entry(p, alone = false) {
   const intro = part('Background', p.background) + part('The question', p.question);
-  const head = `<h2>${esc(p.title)}</h2>${checksMarkup(p.checks)}`;
+  const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${checksMarkup(p.checks)}`;
   const body = p.open ? p.body : '';
   const answer = p.statement + sections(p);
   if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + facts([status(p), ['Source', p.source], ['Check', p.checked], related(p)]) + p.sections.map(full).join('');
@@ -98,7 +104,9 @@ function size(p) {
 }
 
 export function buildPage(dir, scenes) {
-  const all = compileAll(dir, !process.env.SHOW_HELD).map((a) => a.entry);
+  const hold = !process.env.SHOW_HELD;
+  const all = compileAll(dir, hold).map((a) => a.entry);
+  const where = fs.existsSync('pages.json') ? JSON.parse(fs.readFileSync('pages.json', 'utf8')) : { site: '', files: {} };
   const novel = all.filter((p) => !p.rediscovered), known = all.filter((p) => p.rediscovered);
   const files = new Map();
   // Files are named by their content; the index keeps only the hash.
@@ -109,6 +117,17 @@ export function buildPage(dir, scenes) {
     return f;
   };
 
+  const attach = (q, to, fix = (h) => h) => {
+    if (q.body && !q.open) to.proof = add(fix(slim(q.body)));
+    if (q.animation) {
+      if (q.animation.scene) to.scene = add(q.animation.scene);
+      else {
+        const { hash: _, ...scene } = JSON.parse(fs.readFileSync(path.join(scenes, `${q.animation.of || q.id}.json`), 'utf8'));
+        to.scene = add({ ...scene, marks: q.animation.marks });
+      }
+    }
+    return to;
+  };
   const index = [];
   let text = '';
   const view = (list) => {
@@ -125,19 +144,8 @@ export function buildPage(dir, scenes) {
       text += `${p.short} ${p.topic} ${html} ${p.body} ${members.map((m) => m.body).join(' ')} ${[p, ...members].flatMap((q) => q.animation?.chapters.map((c) => c.title) || []).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
       const meta = { id: p.id, title: p.title, importance: p.importance, topic: p.topic };
       if (p.short !== p.title) meta.short = p.short;
-      const files = (q, to) => {
-        if (q.body && !q.open) to.proof = add(slim(q.body));
-        if (q.animation) {
-          if (q.animation.scene) to.scene = add(q.animation.scene);
-          else {
-            const { hash: _, ...scene } = JSON.parse(fs.readFileSync(path.join(scenes, `${q.animation.of || q.id}.json`), 'utf8'));
-            to.scene = add({ ...scene, marks: q.animation.marks });
-          }
-        }
-        return to;
-      };
-      files(p, meta);
-      if (members.length) meta.parts = members.map((m) => files({ ...m, open: false, animation: null }, { id: m.id }));
+      attach(p, meta);
+      if (members.length) meta.parts = members.map((m) => attach({ ...m, open: false, animation: null }, { id: m.id }));
       if (p.aliases) meta.also = p.aliases;
       // The first novel entry can show on the first screen, so it ships inside the page.
       const inline = !p.rediscovered && i === 0;
@@ -163,8 +171,38 @@ export function buildPage(dir, scenes) {
   </nav></header>${railMarkup(novel.length)}`
     + `<main class="view" data-view="novel"><div class="lead"><p>Open questions in mathematics that we settled, each with a proof checked independently in Lean.</p></div>${novel.length ? `<nav class="topics" aria-label="Proofs by topic">${topics}</nav>` : '<p class="lead">No novel proofs yet.</p>'}${view(novel)}</main>`
     + `<main class="view" data-view="rediscovered" hidden><div class="lead"><p>Results we proved and then learned someone else had already settled. The credit goes to the earlier work linked in each entry.</p></div>${known.length ? '' : '<p class="lead">Nothing here yet.</p>'}${view(known)}</main>`;
+  // Each proof's own page. A proof combined into another gets a page too.
+  const pages = [];
+  const ids = new Set(all.flatMap((p) => [p.id, ...p.sections.filter((s) => s.member).map((s) => s.member.id)]));
+  const single = (p) => {
+    const members = p.sections.map((s) => s.member).filter(Boolean);
+    const here = new Set([p.id, ...members.map((m) => m.id)]);
+    // Links to other proofs lead to their own pages.
+    const fix = (h) => h.replace(/href="#([\w-]+)"/g, (m, id) => (here.has(id) || !ids.has(id) ? m : `href="../${id}/"`));
+    const html = fix(slim(entry(p, true)));
+    const meta = attach(p, { id: p.id, title: p.title, importance: p.importance, topic: p.topic }, fix);
+    if (members.length) meta.parts = members.map((m) => attach({ ...m, open: false, animation: null }, { id: m.id }, fix));
+    const view = p.rediscovered ? 'rediscovered' : 'novel';
+    const main = (v) => `<main class="view" data-view="${v}"${v === view ? '' : ' hidden'}>${v === view ? `<article class="entry ${p.rediscovered ? 'logged' : `s-${p.status}`}" id="${p.id}">${html}</article>` : ''}</main>`;
+    const source = where.files[p.id] ? `<a href="${esc(where.files[p.id])}" target="_blank" rel="noopener noreferrer">Source files</a>` : '';
+    const data = JSON.stringify({ alone: true, novel: p.rediscovered ? 0 : 1, entries: [meta] }).replace(/</g, '\\u003c');
+    pages.push({
+      id: p.id, title: p.title, url: `${where.site}${p.id}/`,
+      about: brief(p.statement || p.sections.map((s) => s.gist || s.html).join(' ') || p.question || ''),
+      html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">← All proofs</a>${source}</nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
+    });
+  };
+  all.forEach(single);
+  for (const g of all) {
+    for (const { member: m } of g.sections) {
+      if (!m) continue;
+      text += `${m.title} ${m.background} ${m.question} ${m.statement} ${m.caption} ${m.checked} ${m.sections.map((s) => s.label + s.html).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
+      single({ ...m, links: [{ id: g.id, title: g.title }] });
+    }
+  }
+
   const words = add(Object.fromEntries(all.map((p) => [p.id, p.words])));
   const data = JSON.stringify({ words, novel: novel.length, entries: index }).replace(/</g, '\\u003c');
   const inside = Object.fromEntries(index.flatMap((m) => (m.parts || []).map((s) => [s.id, m.id])));
-  return { files, text, inside, html: `<div id="app">${body}</div><script type="application/json" id="index">${data}</script>` };
+  return { files, text, inside, pages, html: `<div id="app">${body}</div><script type="application/json" id="index">${data}</script>` };
 }

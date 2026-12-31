@@ -1,9 +1,9 @@
 // Writes gallery entries for proofs that have none of their own, using the gallery's own compiler to keep
-// only what it can draw. Run inside the staged gallery: node fallback.mjs fallback.json
+// only what it can draw. Run inside the staged gallery: node scripts/fallback.mjs fallback.json
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { compileEntry } from './scripts/compile.mjs';
+import { compileEntry } from './compile.mjs';
 
 const katex = createRequire(path.resolve('package.json'))('katex');
 const draws = (m, displayMode) => {

@@ -4,10 +4,10 @@ toolchain is skipped, so only new or changed proofs are built.
 
   lean_check.py plan [ID...]     list the proofs that need building
   lean_check.py run [ID...]      build and check them; exit 1 if one fails
-  lean_check.py record           copy passes from the local cache into lean-cache/validated.json
+  lean_check.py record           copy passes from the local cache into site/lean/validated.json
 
-Options: --root DIR (repository), --cache DIR (local passes, default .lean-cache), --force (ignore every pass).
-LEAN_HOME names the workspace that tools/lean/setup.sh prepares (default /tmp/leanprobe)."""
+Options: --root DIR (repository), --cache DIR (local passes, default site/.lean-cache), --force (ignore every pass).
+LEAN_HOME names the workspace that site/lean/setup.sh prepares (default /tmp/leanprobe)."""
 import argparse, json, os, re, shutil, subprocess, sys, uuid
 
 sys.dont_write_bytecode = True
@@ -19,7 +19,7 @@ PINS = tree.read(os.path.join(HERE, "lean", "toolchain.json"))
 HOME = os.environ.get("LEAN_HOME", "/tmp/leanprobe")
 FC = os.path.join(HOME, "fc")
 ENV = dict(os.environ, ELAN_HOME=f"{HOME}/elan", PATH=f"{HOME}/elan/bin:" + os.environ.get("PATH", ""))
-RECORDS = "lean-cache/validated.json"
+RECORDS = "site/lean/validated.json"
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 HEAVY = 5_000_000  # bytes of source beyond which a build needs far more memory than a hosted runner has
 LIBS = r"(Mathlib|FormalConjectures|FormalConjecturesUtil|FormalConjecturesForMathlib|Batteries|Std|Init|Aesop|Qq|Plausible|TauCeti)(\.|$)"
@@ -200,7 +200,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--heavy", action="store_true", help="also build proofs over 5 MB")
     a = ap.parse_args()
-    root = os.path.abspath(a.root); cache = a.cache or f"{root}/.lean-cache"
+    root = os.path.abspath(a.root); cache = a.cache or f"{root}/site/.lean-cache"
     R = records(root, cache)
     if a.cmd == "record": print(f"{save(root, R)} passes recorded in {RECORDS}"); return 0
     P = tree.proofs(root)
