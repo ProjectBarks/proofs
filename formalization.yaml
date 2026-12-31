@@ -1,0 +1,629 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Every bi-Perron number has a power that is a pseudo-Anosov stretch factor (Fried's conjecture)"
+  description: >-
+    We prove that every bi-Perron number has a positive power that is the stretch factor
+    of a pseudo-Anosov homeomorphism of a closed surface. This answers affirmatively
+    Problem 2 of David Fried, Growth rate of surface homeomorphisms and flow equivalence
+    (Ergodic Theory and Dynamical Systems 5 (1985), 539–563, pp. 543–544). Fried showed
+    that every stretch factor, which he called an expansion constant, is an algebraic
+    unit β > 1 whose Galois conjugates lie in the closed annulus 1/β ≤ |z| ≤ β, with at
+    most one on each boundary circle, and asked whether every such β has a power that is
+    a stretch factor. Following Liechti and Pankau, these numbers are called bi-Perron:
+    every conjugate of λ other than λ itself and possibly one of ±1/λ has modulus
+    strictly between 1/λ and λ. The two descriptions are proved equivalent here. An
+    affirmative answer became known as Fried's conjecture. The question is restated by
+    Margalit (Question 10.3 of arXiv:1806.08773), called a major challenge by Lanneau
+    and Liechti (2024), and described as open by Rafiqi (2025) and by Hillen, Loving and
+    Wu (arXiv:2603.20491, December 2026). More precisely, for every bi-Perron number λ
+    we realize λ itself, or λ² when −1/λ is conjugate to λ, as the stretch factor of an
+    orientation-preserving pseudo-Anosov homeomorphism with orientable invariant
+    foliations of a closed connected orientable surface of genus at least 2. The surface
+    depends on λ. As a corollary, first obtained in earlier work from the same proof
+    search, every real number field is the trace field ℚ(α + 1/α) of some such stretch
+    factor α. Earlier general results cover subclasses. Pankau
+    (Geom. Topol. 24 (2020)) realized a power of every Salem number and showed that
+    every totally real field is a trace field. Liechti and Pankau (Int. Math. Res. Not.
+    2022) realized a power of every bi-Perron number whose conjugates all lie in ℝ ∪ S¹.
+    Both use Thurston's construction, which yields only totally real trace fields, while
+    Penner's construction yields no conjugate on the unit circle (Shin and Strenner,
+    2015). Earlier work from the same proof search realized, with the same exponent 1
+    or 2, every bi-Perron number without a conjugate on S¹ through Penner's
+    construction. Other results treat special families (Baik, Rafiqi and Wu, 2016; Rafiqi,
+    2025), isolated examples (Verberne; Dehornoy and Liechti), or realization as some
+    eigenvalue on homology (Do and Schmidt, 2016). To our knowledge the theorem for
+    all bi-Perron numbers is new. To our knowledge it is also the first general result
+    for numbers with both a conjugate on S¹ and a conjugate outside ℝ ∪ S¹, which
+    neither classical construction reaches. One construction treats all cases. The surface is glued from parallelograms arranged in a
+    cyclic pattern of rows and columns, each closing up into a cylinder. The numbers of
+    crossings between cylinders are recorded in a 2 × 2 matrix M of Laurent polynomials
+    with nonnegative integer coefficients, and it suffices to solve M(x)p = M(1/x)ᵀp =
+    (x^m + x^(−m))p with a positive vector p. The sides of the parallelograms are read
+    off the left and right eigenvectors, and the homeomorphism re-cuts a few cylinders,
+    as Dehn twists would, and then shifts the pattern by one step. This construction is
+    motivated by Fried's theory of cross sections in a fibred cone but is carried out
+    directly. For fixed p the equation is linear in the crossing counts. Large exponents
+    of both signs decouple each root from its inverse, an eigenvector whose entries
+    cancel at the secondary roots admits positive real coefficients uniformly over the
+    phases of roots on the unit circle, and the rounding error is removed down a ladder
+    of scales and closed in a bounded piece of a lattice. Prescribing the eigenvector
+    goes back to Lind (1984), and rounding with a reserve to Thurston (2014). The
+    cancelling eigenvector, the ladder of scales and the lattice closure come from the
+    earlier work from the same proof search. The off-diagonal equation, exponents of
+    both signs and uniform control over phases are new here.
+    Pseudo-Anosov maps are defined as affine automorphisms of flat surfaces. The genus
+    of the surfaces is enormous and uncontrolled, and nothing is claimed about a fixed
+    surface, about orientation-reversing maps, or about realizing λ itself when −1/λ is
+    a conjugate.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.GT", "math.DS"]
+  msc2020: ["37E30", "57K20", "11R06"]
+
+sources:
+  - title: "Proof that every bi-Perron number has a power that is a pseudo-Anosov stretch factor"
+    type: "original-proof"
+    location: "Fried/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the general theorem for all bi-Perron numbers, with the
+      explicit exponent 1, or 2 when −1/λ is a conjugate. To our knowledge this
+      formalization is the first presentation of that theorem. In particular it gives
+      the first general realization, to our knowledge, of bi-Perron numbers with both
+      a conjugate on S¹ and a conjugate outside ℝ ∪ S¹, a class that neither
+      Thurston's nor Penner's construction reaches, and it gives one self-contained
+      construction for all cases, based on a new reduction to an off-diagonal
+      eigenvalue equation. Literature
+      searches on 30 and 31 December 2026, covering arXiv, Zenodo, Hexagon, rStation,
+      World Research State, the Palomar registry, indexes and repositories of
+      AI-produced proofs, HAL, zbMATH, MathOverflow, citing works, GitHub and authors'
+      homepages, found no live earlier proof or disproof. A 2019 claim by Kenyon for
+      degree 3 (arXiv:1912.09385) was withdrawn in 2020. Unpublished work cannot be
+      excluded. Coverage and limits are described in README.md. The cases in which all
+      conjugates lie in ℝ ∪ S¹, up to some power, and the cases without a conjugate on
+      S¹ were known before and are credited below. The corollary on trace fields,
+      Fried.exists_realizes_traceField, was also known before; it is included as a
+      consequence and credited below, and no novelty is claimed for it. The proof was found by AI agents, as
+      described under automation, so no bibliographic author is listed.
+
+  - title: "Growth rate of surface homeomorphisms and flow equivalence"
+    authors:
+      - "David Fried"
+    contributors:
+      - name: "David Fried"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1017/S0143385700003151"
+    type: "paper"
+    location: "Ergodic Theory and Dynamical Systems 5 (4) (1985), 539–563. Problem 2, pp. 543–544"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question answered here. Fried's Theorem 1 gives the necessary condition
+      on stretch factors, and his Lemma 2 reduces the determination of growth rates of
+      surface homeomorphisms to this question; neither is formalized. For maps with
+      oriented foliations Fried already obtained the stretch factors of other cross
+      sections from twisted homology on an abelian cover (Theorem 2, Propositions 2–4)
+      and used this to produce examples (Sections 5–6). That theory motivated the
+      present construction.
+
+  - title: "The geometry of bi-Perron numbers with real or unimodular Galois conjugates"
+    authors:
+      - "Livio Liechti"
+      - "Joshua Pankau"
+    id: "https://arxiv.org/abs/2009.03647v2"
+    type: "paper"
+    location: "arXiv:2009.03647v2, Section 1 and Theorem 1. Published in International Mathematics Research Notices 2022, no. 23, 18526–18540, doi:10.1093/imrn/rnab235"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      A known part of the theorem: Liechti and Pankau proved that every bi-Perron number
+      whose conjugates all lie in ℝ ∪ S¹ has some power that is a stretch factor arising
+      from Thurston's construction (Theorem 1). The present proof covers this case by
+      its own uniform construction. The definition of bi-Perron number is taken from
+      Section 1. Lemma 4 on powers of Perron numbers is reproved in
+      Fried/Core/Conjugates.lean, and the use of the reciprocal closure and of the
+      dominance of a large power appears in the proof of Proposition 7.
+
+  - title: "Salem number stretch factors and totally real fields arising from Thurston's construction"
+    authors:
+      - "Joshua Pankau"
+    id: "https://arxiv.org/abs/1711.06374v1"
+    type: "paper"
+    location: "arXiv:1711.06374v1, Theorems A and B. Published in Geometry & Topology 24 (2020), 1695–1716, doi:10.2140/gt.2020.24.1695"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      A known part of the results: every Salem number has a power that is a stretch
+      factor (Theorem A), and every totally real number field is of the form ℚ(λ + 1/λ)
+      for a stretch factor λ (Theorem B). Pankau's 2018 thesis extends Theorem A to
+      every λ for which λ + 1/λ is totally real. The flat-surface form of Thurston's
+      construction in Sections 2–3 is background for the method. The present proof
+      covers these cases by its own construction.
+
+  - title: "Problems, questions, and conjectures about mapping class groups"
+    authors:
+      - "Dan Margalit"
+    id: "https://arxiv.org/abs/1806.08773v1"
+    type: "paper"
+    location: "arXiv:1806.08773v1, Question 10.3. Published in Proceedings of Symposia in Pure Mathematics 102 (2019), 157–186"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Restates Fried's question for the narrower class in which only +1/λ is excepted.
+      For algebraic units in that class the present theorem realizes λ itself.
+
+  - title: "Trace field degrees of Abelian differentials"
+    authors:
+      - "Erwan Lanneau"
+      - "Livio Liechti"
+    id: "https://arxiv.org/abs/2202.05547v2"
+    type: "paper"
+    location: "arXiv:2202.05547v2, Section 1. Published in Commentarii Mathematici Helvetici 99 (2024), 81–110, doi:10.4171/CMH/565"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes Fried's question as a major challenge in the theory and uses the term
+      trace field for ℚ(λ + 1/λ).
+
+  - title: "Every weak Perron number is an end-periodic stretch factor"
+    authors:
+      - "Paige Hillen"
+      - "Marissa Loving"
+      - "Chenxi Wu"
+    id: "https://arxiv.org/abs/2603.20491v2"
+    type: "paper"
+    location: "arXiv:2603.20491v2 (3 December 2026), Section 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes Fried's conjecture as remaining open. Proves an analogue for
+      end-periodic maps of infinite-type surfaces.
+
+  - title: "Thurston's legacy at the interface of surface dynamics, train tracks, and arithmetic"
+    authors:
+      - "Ahmad Rafiqi"
+      - "Ayberk Zeytin"
+    id: "https://arxiv.org/abs/2610.13347v1"
+    type: "paper"
+    location: "arXiv:2610.13347v1 (October 2026), Section 4.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey describing the determination of which bi-Perron units are realized by
+      pseudo-Anosov homeomorphisms as still a deep problem.
+
+  - title: "On the geometry and dynamics of diffeomorphisms of surfaces"
+    authors:
+      - "William P. Thurston"
+    id: "https://doi.org/10.1090/S0273-0979-1988-15685-6"
+    type: "paper"
+    location: "Bulletin of the American Mathematical Society 19 (2) (1988), 417–431"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background. Introduces pseudo-Anosov homeomorphisms and the multitwist
+      construction (Theorem 7), and relates affine maps of flat surfaces to
+      pseudo-Anosov maps (p. 430).
+
+  - title: "On groups generated by two positive multi-twists: Teichmüller curves and Lehmer's number"
+    authors:
+      - "Christopher J. Leininger"
+    id: "https://doi.org/10.2140/gt.2004.8.1301"
+    type: "paper"
+    location: "Geometry & Topology 8 (2004), 1301–1359"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method and the definitions. Gives the flat-surface form of
+      Thurston's construction (Section 5.1) and the fact that an affine map with
+      hyperbolic derivative is pseudo-Anosov (Theorem 3.1).
+
+  - title: "Pseudo-Anosov mapping classes not arising from Penner's construction"
+    authors:
+      - "Hyunshik Shin"
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1410.6974v3"
+    type: "paper"
+    location: "arXiv:1410.6974v3, Proposition 2.3. Published in Geometry & Topology 19 (2015), 3645–3656, doi:10.2140/gt.2015.19.3645"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that stretch factors from Penner's construction have no conjugate on the
+      unit circle. The algebraic content of Lemma 2.4 is reproved in
+      Fried/Core/Conjugates.lean.
+
+  - title: "A construction of pseudo-Anosov homeomorphisms using positive twists"
+    authors:
+      - "Yvon Verberne"
+    id: "https://arxiv.org/abs/1907.05467v1"
+    type: "paper"
+    location: "arXiv:1907.05467v1, Section 1. Published in Algebraic & Geometric Topology 23 (2023), 1601–1639, doi:10.2140/agt.2023.23.1601"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives examples of stretch factors having both a conjugate on the unit circle and a
+      conjugate outside ℝ ∪ S¹.
+
+  - title: "Divide monodromies and antitwists on surfaces"
+    authors:
+      - "Pierre Dehornoy"
+      - "Livio Liechti"
+    id: "https://arxiv.org/abs/1910.00851v1"
+    type: "paper"
+    location: "arXiv:1910.00851v1, Theorem 6.6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives further examples of stretch factors having both a conjugate on the unit
+      circle and a conjugate outside ℝ ∪ S¹.
+
+  - title: "Constructing pseudo-Anosov maps with given dilatations"
+    authors:
+      - "Hyungryul Baik"
+      - "Ahmad Rafiqi"
+      - "Chenxi Wu"
+    id: "https://arxiv.org/abs/1411.1385v2"
+    type: "paper"
+    location: "arXiv:1411.1385v2, Theorem 4. Published in Geometriae Dedicata 180 (2016), 39–48"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes the leading eigenvalues of certain matrices as stretch factors.
+
+  - title: "New infinite families of pseudo-Anosov maps with vanishing Sah–Arnoux–Fathi invariant"
+    authors:
+      - "Hieu Trung Do"
+      - "Thomas A. Schmidt"
+    id: "https://arxiv.org/abs/1603.01665v1"
+    type: "paper"
+    location: "arXiv:1603.01665v1, Theorem 4 and Remark 5. Published in Journal of Modern Dynamics 10 (2016), 541–561"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Places the minimal polynomial of every bi-Perron unit inside the characteristic
+      polynomial on homology of a pseudo-Anosov map, without controlling the stretch
+      factor.
+
+  - title: "A simple computation of Teichmüller polynomials from integer permutations"
+    authors:
+      - "Ahmad Rafiqi"
+    id: "https://arxiv.org/abs/2505.06930v1"
+    type: "paper"
+    location: "arXiv:2505.06930v1, Proposition 1 and Sections 2.1 and 4.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes the largest roots of one family of reciprocal polynomials by specializing
+      Teichmüller polynomials in a fibred cone, and describes the general problem as
+      open. Section 4.5 announces further work, for which no public text was found.
+
+  - title: "Polynomial invariants for fibered 3-manifolds and Teichmüller geodesics for foliations"
+    authors:
+      - "Curtis T. McMullen"
+    id: "https://doi.org/10.1016/S0012-9593(00)00121-X"
+    type: "paper"
+    location: "Annales Scientifiques de l'École Normale Supérieure (4) 33 (2000), 519–560"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Introduces Teichmüller polynomials and analyzes their
+      dominant root.
+
+  - title: "A transcendental invariant of pseudo-Anosov maps"
+    authors:
+      - "Hongbin Sun"
+    id: "https://arxiv.org/abs/1209.2613v4"
+    type: "paper"
+    location: "arXiv:1209.2613v4, Section 6. Published in Journal of Topology 8 (2015), 711–743, doi:10.1112/jtopol/jtv010"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Computes stretch factors across a fibred cone from
+      multitwist data using Laurent polynomial intersection matrices.
+
+  - title: "Quotient families of mapping classes"
+    authors:
+      - "Eriko Hironaka"
+    id: "https://arxiv.org/abs/1212.3197v4"
+    type: "paper"
+    location: "arXiv:1212.3197v4, Sections 1.3, 1.7 and 3.2–3.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Studies families that compose a map of bounded support
+      with a shift on cyclic quotients of an infinite cyclic cover.
+
+  - title: "Teichmüller polynomials of fibered alternating links"
+    authors:
+      - "Raphaël Billet"
+      - "Livio Liechti"
+    id: "https://arxiv.org/abs/1611.05685v2"
+    type: "paper"
+    location: "arXiv:1611.05685v2. Published in Osaka Journal of Mathematics 56 (2019), 787–806"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Computes stretch factors across a fibred cone from
+      multitwist data.
+
+  - title: "The entropies of topological Markov shifts and a related class of algebraic integers"
+    authors:
+      - "D. A. Lind"
+    id: "https://doi.org/10.1017/S0143385700002443"
+    type: "paper"
+    location: "Ergodic Theory and Dynamical Systems 4 (1984), 283–300"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Introduces the strategy of prescribing an eigenvector
+      to realize a given algebraic integer.
+
+  - title: "Small polynomial matrix presentations of non-negative matrices"
+    authors:
+      - "Mike Boyle"
+      - "Douglas Lind"
+    type: "paper"
+    location: "Linear Algebra and its Applications 355 (2002), 49–70"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. The proofs of Theorems 5.1 and 7.2 (numbering of the
+      2001 preprint) express a vector shifted by a large power as a nonnegative integral
+      combination of fixed generators and absorb a bounded remainder.
+
+  - title: "Entropy in dimension one"
+    authors:
+      - "William P. Thurston"
+    id: "https://arxiv.org/abs/1402.2008v1"
+    type: "paper"
+    location: "arXiv:1402.2008v1, Theorems 11.4 and 11.9 and Lemma 11.6. Published in Frontiers in Complex Dynamics, Princeton Mathematical Series 51 (2014), 339–384"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Characterizes the expansion constants of bipositive integral matrices. Lemma 11.6
+      rounds a real combination and absorbs the remainder in a reserve, as the present
+      proof does.
+
+  - title: "Achievable spectral radii of symplectic Perron–Frobenius matrices"
+    authors:
+      - "Robert Ackermann"
+    id: "https://arxiv.org/abs/1104.2642v1"
+    type: "paper"
+    location: "arXiv:1104.2642v1, Theorem 11. Published in New York Journal of Mathematics 17 (2011), 683–697"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes a power of every Perron unit by an integral symplectic matrix, without a
+      surface.
+
+  - title: "Every bi-Perron number without unimodular conjugates is, up to a power, a stretch factor from Penner's construction"
+    id: "https://github.com/ProjectBarks/proofs/tree/c05634489e0ab9433d3d0b0082480a26e466ea83"
+    type: "other"
+    location: "Lean formalization with an account of the proof in its PROOF.md. Theorem A and Corollaries B and C; Sections 3 and 8 of that PROOF.md"
+    relationship: "other"
+    author_endorsement: "n/a"
+    note: >-
+      A known part of the results, from earlier work by other AI agents in the same
+      proof search. For every bi-Perron number λ without a conjugate on S¹, that work
+      realizes λ, or λ² when −1/λ is a conjugate, by a map having a power that arises
+      from Penner's construction (its Theorem A), and with the theorem of Liechti and
+      Pankau it covers every class except numbers with both a conjugate on S¹ and a
+      conjugate outside ℝ ∪ S¹ (its Corollary B). Its Corollary C is the corollary on
+      trace fields, Fried.exists_realizes_traceField, and the algebraic argument
+      behind it (Lemmas 10.1 and 10.2 of PROOF.md) is taken from there. The algebraic
+      scheme of Sections 7–9 of PROOF.md follows its Section 3: decoupling a root from
+      its inverse by large exponents, the model eigenvector whose entries cancel at
+      the secondary roots, the descent over scales and the lattice closure. The
+      present proof is self-contained and assumes none of its results. It replaces
+      Penner's construction by a different one, modelled on twists of the same sign,
+      in which each crossing enters the eigenvalue equation without a diagonal term.
+      That equation admits roots on S¹, and solving it requires exponents of both
+      signs and control uniform over all phases of the roots on S¹. The proof was
+      found by AI agents, so no bibliographic author is listed.
+
+related_formalizations:
+  - id: "https://github.com/ProjectBarks/proofs/tree/c05634489e0ab9433d3d0b0082480a26e466ea83"
+    relationship: "builds-on"
+    note: >-
+      "Every bi-Perron number without unimodular conjugates is, up to a power, a
+      stretch factor from Penner's construction", earlier work from the same
+      multi-agent proof search, also cited under sources. The definitions shared by
+      the two Challenge files, including IsBiPerron, mu, traceField, Surface,
+      FlatStructure, IsPseudoAnosovOrientable and GenusAtLeastTwo, are identical. Most
+      of the supporting library outside Fried/Full/ is reused from that development,
+      in part trimmed: Galois conjugates in Fried/Core/, the algebra of trace fields
+      in Fried/Fields/, and surfaces glued from cells, flat structures and re-cutting
+      in Fried/Surface/, Fried/Thurston/, Fried/Anosov/, Fried/Growth/ and
+      Fried/Final/. The modules in Fried/Full/, which contain the geometric and
+      algebraic halves of the present proof, were written for this work. Their direct
+      construction of the surface and the map follows the same pattern of shaping
+      cells from two eigenvectors and re-cutting cylinders before a cyclic shift. The
+      code is copied, so this development does not depend on the other one. That work
+      also determines exactly which bi-Perron numbers arise, up to powers, from
+      Penner's construction, which the present work does not address.
+
+status:
+  scope: >-
+    Four theorems are selected. Fried.fried_problem_two: every real number satisfying
+    the hypothesis of Fried's Problem 2 has a positive power that is realized.
+    Fried.realizes_mu: for every bi-Perron number λ, the number λ, or λ² when −1/λ is
+    conjugate to λ, is realized. Fried.exists_pow_realizes: every bi-Perron number has a
+    positive power that is realized. Fried.exists_realizes_traceField: every real number
+    field is the trace field of a realized number. Here a number is realized if it is
+    the stretch factor of an orientation-preserving pseudo-Anosov homeomorphism, with
+    orientable invariant foliations, of some closed connected orientable surface of
+    genus at least 2. Every algebraic and geometric step is proved, with no result
+    assumed from the literature and no external computation. The surface depends on the
+    number, and its genus is enormous and uncontrolled. Nothing is claimed about a fixed
+    surface or fixed genus, about orientation-reversing maps, or about realizing λ
+    itself when −1/λ is a conjugate. Fried's necessary condition and his reduction from
+    growth rates are not formalized. The unselected modules Fried.Sanity and
+    Fried.Full.Variants test the definitions and compare them with later variants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Fried.fried_problem_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-fried-conjecture.json"
+      literature_dependencies: []
+    - declaration: "Fried.realizes_mu"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-fried-conjecture.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_pow_realizes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-fried-conjecture.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_realizes_traceField"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-fried-conjecture.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        The proof was found and formalized on 30 and 31 December 2026 (UTC) in a
+        multi-agent proof search set up by Brandon Barker. On 30 December one AI agent,
+        working in a group of four agents that explored different approaches to the
+        problem, found an informal proof. It built on earlier work in the same search
+        on bi-Perron numbers without conjugates on the unit circle, listed under
+        sources and related_formalizations, from which come the
+        cancelling model eigenvector, the descent over scales, the lattice closure and
+        the corollary on trace fields. On 31 December a team of ten AI agents wrote the
+        Lean formalization in Lean 4 with Mathlib. A coordinating agent fixed the shared
+        definitions and the statements between parts and assembled the final theorems,
+        and the other agents each proved one algebraic or geometric part. The team
+        replaced the general theory of fibred cones used in the informal proof by a
+        direct construction of the surface and the map. The supporting library outside
+        Fried/Full/ reuses Lean code written by another team of agents in the same
+        search while formalizing that earlier work. Afterwards further AI agents in
+        the same search stated orientation preservation explicitly, restated the two
+        corollaries with the same notion of realization as the main theorem, added the
+        statement in Fried's literal wording together with its equivalence to the
+        bi-Perron definition, added sanity checks and comparisons with later variants of
+        the definition, and wrote the informal account of the proof.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository: it moved the definitions into
+        Challenge.lean, renamed the main theorems and some modules, removed unused code,
+        aligned the numbering in comments with PROOF.md, and wrote the README and the
+        metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer.
+    No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) FriedCondition follows Fried's wording clause by clause. An algebraic unit is a number β such that β and 1/β are integral over ℤ, as Fried defines it on p. 543. Conjugates are the complex roots of the minimal polynomial over ℚ, including β itself. IsBiPerron uses the later definition of Liechti and Pankau, which is proved equivalent (Fried.isBiPerron_iff_fried).
+    (2) Fried defines a pseudo-Anosov homeomorphism through two transverse measured foliations whose measures scale by reciprocal factors. Here it is an affine automorphism of a flat structure with derivative ±diag(x, 1/x), whose horizontal and vertical lines are the two foliations. That such a map is pseudo-Anosov is classical (Thurston 1988, p. 430; Leininger 2004, Theorem 3.1). The passage between the two definitions is not formalized.
+    (3) Cone points may have k = 2 prongs, where Fried asks for k ≥ 3. A point with k = 2 is a regular point of both foliations.
+    (4) The conclusion is stronger than Fried asks. He allows any compact surface, possibly with boundary, and imposes no condition on orientation. Here the surface is closed, connected and orientable of genus at least 2, the map preserves orientation, and both foliations are orientable. As in Fried's question, the surface may depend on the number.
+    (5) Genus at least 2 is expressed by four maps to the circle and four loops whose matrix of winding numbers has nonzero determinant, so that the first Betti number is at least 4. Orientation is recorded by an atlas on the complement of finitely many points, and preservation of orientation is tested at one point through the winding of a small circle.
+    (6) Fried.realizes_mu specifies the exponent, 1 or 2, where Fried asks only for some positive exponent.
+    (7) Some later authors state the question without powers. The present result gives that form except when −1/λ is conjugate to λ.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewers for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Five further independent AI auditors of the revised statements and documentation"
+    - "One AI agent checking this repository"
+  notes: >-
+    Separate AI reviewers checked the fidelity and novelty of the informal proof, and
+    two further AI reviewers checked the geometric and algebraic statements of the
+    formalization. Five AI auditors, independent of the agents that wrote the proof,
+    each examined one aspect: fidelity, vacuity, soundness, generality and style. All
+    five accepted the proof on 31 December 2026 (UTC). That audit covered the original
+    form of Fried.realizes_mu, Fried.exists_pow_realizes and
+    Fried.exists_realizes_traceField, in which orientation preservation was implicit and
+    the two corollaries asked only for some pseudo-Anosov homeomorphism of a closed
+    orientable surface. A second group of five independent AI auditors then checked
+    Fried.fried_problem_two against Fried's wording, confirmed in Lean that the present
+    statements imply the audited ones, and checked the informal account, its citations
+    and its references to Lean. On 31 December 2026 one further AI agent checked this
+    repository. No human expert has reviewed this work.
+
+alignment:
+  namespace: "Fried"
+  statements:
+    - source: "Fried (1985), Problem 2, pp. 543–544"
+      lean: "Fried.fried_problem_two"
+      module: "Solution"
+      status: "proved"
+      note: "Answers the question affirmatively, with the hypothesis in Fried's wording."
+    - source: "arXiv:2009.03647v2, Section 1"
+      lean: "Fried.exists_pow_realizes"
+      module: "Solution"
+      status: "proved"
+      note: "Answers affirmatively the question as restated by Liechti and Pankau: does every bi-Perron number have a power that arises as the stretch factor of a pseudo-Anosov homeomorphism?"
+    - source: "Fried (1985), Problem 2, pp. 543–544; footnote 1 of arXiv:2009.03647v2"
+      lean: "Fried.realizes_mu"
+      module: "Solution"
+      status: "proved"
+      note: "Strengthens the answer by giving the exponent 1, or 2 when −1/λ is
+      conjugate to λ. For numbers without a conjugate on S¹ this exponent was already
+      obtained in the earlier work from the same proof search."
+    - source: "arXiv:1711.06374v1, Theorem B"
+      lean: "Fried.exists_realizes_traceField"
+      module: "Solution"
+      status: "proved"
+      note: "Extends Pankau's theorem from totally real fields to all real number
+      fields. The extension and its algebraic argument come from the earlier work from
+      the same proof search (Corollary C there)."
+    - source: "Fried (1985), Problem 2, pp. 543–544, hypothesis"
+      lean: "Fried.FriedCondition"
+      module: "Challenge"
+      status: "defined"
+      note: "Fried's condition on β."
+    - source: "arXiv:2009.03647v2, Section 1, definition of bi-Perron number"
+      lean: "Fried.IsBiPerron"
+      module: "Challenge"
+      status: "defined"
+      note: "Proved equivalent to Fried's condition in Fried.isBiPerron_iff_fried (Fried.Core.FriedCondition)."
+    - source: "Fried (1985), p. 542, definition of pseudo-Anosov homeomorphism"
+      lean: "Fried.IsPseudoAnosovOrientable"
+      module: "Challenge"
+      status: "defined"
+      note: "Stated through an affine automorphism of a translation structure; see fidelity.divergences."
+    - source: "arXiv:2202.05547v2, Section 1, definition of trace field"
+      lean: "Fried.traceField"
+      module: "Challenge"
+      status: "defined"
+      note: "The field ℚ(λ + 1/λ)."
+    - source: "arXiv:1806.08773v1, Question 10.3"
+      lean: "Fried.Full.Variants.realizes_of_narrowHyp"
+      module: "Fried.Full.Variants"
+      status: "proved"
+      note: "On the narrower class of units, given Fried.realizes_mu, the number itself is realized. Outside the compared targets."
+    - source: "arXiv:2009.03647v2, Lemma 4"
+      lean: "Fried.Core.IsPerron.adjoin_pow"
+      module: "Fried.Core.Conjugates"
+      status: "proved"
+      note: "ℚ(x^k) = ℚ(x) for a Perron number x. Outside the compared targets."
+
+acknowledgements: >-
+  We thank David Fried for posing the problem, Joshua Pankau and Livio Liechti for their
+  work on it, and the Lean and Mathlib communities for the proof assistant and library
+  on which this work rests.

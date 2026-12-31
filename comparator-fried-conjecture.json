@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Fried.fried_problem_two",
+    "Fried.realizes_mu",
+    "Fried.exists_pow_realizes",
+    "Fried.exists_realizes_traceField"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
