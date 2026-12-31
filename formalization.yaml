@@ -1,0 +1,773 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Every bi-Perron number without unimodular conjugates is, up to a power, a stretch factor from Penner's construction"
+  description: >-
+    In 1985 David Fried (Growth rate of surface homeomorphisms and flow equivalence,
+    Ergodic Theory Dynam. Systems 5 (1985), 539–563) proved that the stretch factor λ >
+    1 of a pseudo-Anosov homeomorphism of a surface is an algebraic unit whose Galois
+    conjugates lie in the closed annulus between 1/λ and λ, with at most one conjugate
+    on either boundary. Such numbers are now called bi-Perron numbers. In Problem 2 of
+    the same paper (pp. 543–544) Fried asked whether, conversely, every such number has
+    a power that is a stretch factor. An affirmative answer became a folklore conjecture
+    (Strenner, arXiv:1702.05424v2). Dan Margalit lists it as Question 10.3 of his survey
+    of problems on mapping class groups (arXiv:1806.08773v1; Proc. Sympos. Pure Math.
+    102 (2019)). Lanneau and Liechti (Comment. Math. Helv. 99 (2024)) call the
+    characterization of stretch factors 'a major challenge in the theory', Rafiqi and
+    Zeytin (arXiv:2610.13347v1) call it 'still a deep problem', and in December 2026
+    Hillen, Loving and Wu (arXiv:2603.20491v2) wrote that it 'remains an open question
+    despite some notable progress'. The cases settled by a condition on the conjugates
+    alone were those in which every conjugate is real or lies on the unit circle S¹:
+    Salem numbers, by Pankau (Geom. Topol. 24 (2020)), and then all such numbers, by
+    Liechti and Pankau (Int. Math. Res. Not. 2022). Both use Thurston's construction,
+    which produces only stretch factors λ whose trace field ℚ(λ + 1/λ) is totally real.
+    Other results realize the leading eigenvalues of matrices of a special form (Baik,
+    Rafiqi and Wu, Geom. Dedicata 180 (2016)) or the roots of one explicit family of
+    reciprocal polynomials (Rafiqi, arXiv:2505.06930v1). Penner's construction (Trans.
+    Amer. Math. Soc. 310 (1988)) has the complementary restriction. Given two
+    multicurves A and B that intersect minimally and fill a surface, every product of
+    positive Dehn twists about the curves of A and negative Dehn twists about the curves
+    of B that uses every curve is pseudo-Anosov, and its stretch factor is the largest
+    eigenvalue of a product of integer matrices (Fathi, Bull. Soc. Math. France 120
+    (1992)). Shin and Strenner (Geom. Topol. 19 (2015)) proved that such a stretch
+    factor has no conjugate on S¹, and wrote: 'We do not know whether there are other
+    obstructions.' In Section 3 of arXiv:1410.6974v3 they added: 'It would be
+    interesting to know precise constraints on the location of Galois conjugates of
+    pseudo-Anosov stretch factors arising from Penner's construction.' Strenner
+    (arXiv:1702.05424v2) later showed that such conjugates are dense in ℂ. We prove that
+    for stretch factors, up to taking powers and with the surface free to vary, there
+    are no other obstructions. For every bi-Perron number λ, some power λ^k with k ≥ 1
+    is the stretch factor of a map arising from Penner's construction on a
+    closed orientable surface if and only if no conjugate of λ lies on S¹. The direction
+    from realization to the absence of such conjugates is the obstruction of Shin and
+    Strenner, proved again here. The existence direction is, to our knowledge, new. More
+    precisely, when no conjugate lies on S¹, λ itself (or λ² if −1/λ is a conjugate) is
+    the stretch factor of a pseudo-Anosov map f on a surface of genus at least 2 such
+    that some power of f arises from Penner's construction. This includes all bi-Perron
+    numbers of odd degree. Three consequences follow. Combined with the theorem of
+    Liechti and Pankau, whose existence direction is also proved again here, the result
+    answers Fried's question affirmatively for every bi-Perron number except those with
+    both a conjugate on S¹ and a conjugate outside ℝ ∪ S¹, and so for every bi-Perron
+    number of odd degree or of degree at most 6. Every number field contained in ℝ is
+    the trace field ℚ(λ + 1/λ) of some stretch factor. Calta and Smillie (J. Mod. Dyn. 2
+    (2008)) had noted that it was not known which fields occur as trace fields of
+    surfaces with pseudo-Anosov automorphisms, and Pankau had realized all totally real
+    fields. Finally, there are stretch factors of algebraic degree 6 with arbitrarily
+    large Perron–Frobenius degree, which answers the first part of a question of Yazdi
+    (Question 4.2(1) of arXiv:1711.06885v3; Ergodic Theory Dynam. Systems 41 (2021)). A
+    refinement gives,
+    for every such field of degree at least 3, a map with orientable foliations and ℚ(λ)
+    = ℚ(λ + 1/λ) equal to that field, whose invariant foliations have vanishing
+    Sah–Arnoux–Fathi invariant, as in the criterion of Calta and Schmidt. The proof
+    applies Penner's construction on a surface with a cyclic symmetry of order m. The
+    curves come in m copies of a pattern with two types of curves in A, and the twists
+    run once around the cycle. Writing the crossings in terms of a Laurent polynomial
+    matrix reduces the problem to a 2 × 2 eigenvector equation: for prescribed x > 1 and
+    a prescribed positive vector p, find nonnegative integer twist counts n_c with Σ n_c
+    c(1/x) (c(x)·p) = (x^m + x^(−m) − 2) p, where c(x) records the curves of A crossed
+    by one curve of B. We solve this equation exactly in the algebra spanned by the
+    conjugates of x and their inverses. For large delays between crossings the terms
+    have a limit, and for a fixed model eigenvector equal positive weights cancel at
+    every conjugate other than x. The rounding error of the coefficients is removed by
+    rounding again at successively smaller scales, down to a fixed finite table.
+    Composing one block of twists with the symmetry gives a map with stretch factor x.
+    Several ingredients are known separately: twists composed with a rotation (Penner;
+    Liechti and Strenner), Laurent polynomial intersection matrices (Sun), the one-row
+    case of the equation (Rafiqi), and prescribed eigenvectors with rounding into a
+    reserve (Lind; Boyle and Lind; Thurston). The construction gives no useful bound on
+    the genus of the surface, and the results concern numbers only, not individual
+    mapping classes. Bi-Perron numbers with both a conjugate on S¹ and a conjugate
+    outside ℝ ∪ S¹ are not covered by these results.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.GT"]
+  msc2020: ["37E30", "57K20", "15A18", "11R32"]
+
+sources:
+  - title: "Realization of every bi-Perron number without unimodular conjugates, up to a power, as a stretch factor from Penner's construction"
+    type: "original-proof"
+    location: "Fried/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the new results: the existence direction of Theorem A, the
+      affirmative answer to Fried's question for bi-Perron numbers with a conjugate
+      outside ℝ ∪ S¹ and none on S¹ (and so for all of odd degree or degree at most 6),
+      Corollary C for fields that are not totally real, Remark 6.2, and Corollary D. The
+      known parts folded into the same theorems are credited in the entries below with
+      relationship other. To our knowledge this formalization is the first presentation
+      of the new results. Literature searches on 30 and 31 December 2026, covering
+      arXiv, citing works, zbMATH, Zenodo, Hexagon, the Palomar registry, indexes of
+      AI-produced proofs, GitHub and author homepages, found no live earlier proof. Two
+      earlier claims on parts of these questions were withdrawn by their authors
+      (arXiv:1912.09385 and arXiv:1711.06885v1). Unpublished work cannot be excluded.
+      Coverage and limits are described in README.md. The labels Theorem A, Corollaries
+      B, C and D and Remark 6.2 are internal to this development. The proof was found by
+      AI agents, as described under automation, so no bibliographic author is listed.
+
+  - title: "Growth rate of surface homeomorphisms and flow equivalence"
+    authors:
+      - "David Fried"
+    contributors:
+      - name: "David Fried"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1017/S0143385700003151"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 5 (1985), 539–563; Theorem 1 (p. 543) and Problem 2 (pp. 543–544)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that every stretch factor is bi-Perron (Theorem 1) and asks whether every
+      bi-Perron number has a power that is a stretch factor (Problem 2). Corollary B
+      answers this affirmatively for every bi-Perron number except those with both a
+      conjugate on S¹ and a conjugate outside ℝ ∪ S¹.
+
+  - title: "Pseudo-Anosov mapping classes not arising from Penner's construction"
+    authors:
+      - "Hyunshik Shin"
+      - "Balázs Strenner"
+    contributors:
+      - name: "Hyunshik Shin"
+        role: "problem-proposer"
+      - name: "Balázs Strenner"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/1410.6974v3"
+    type: "paper"
+    location: "Geom. Topol. 19 (2015), 3645–3656, doi:10.2140/gt.2015.19.3645; Section 1 (p. 3647), Proposition 2.3 and Corollary 2.5; Section 3 of arXiv:1410.6974v3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known half of Theorem A. Proves that stretch factors from Penner's construction
+      have no conjugate on S¹, which gives the implication from realization to the
+      absence of such conjugates. This obstruction is proved again in Lean. The authors
+      also wrote that they did not know whether there are other obstructions and, in
+      Section 3, that it would be interesting to know precise constraints on the
+      location of the conjugates; the new existence direction answers this for stretch
+      factors, up to powers and with the surface free.
+
+  - title: "The geometry of bi-Perron numbers with real or unimodular Galois conjugates"
+    authors:
+      - "Livio Liechti"
+      - "Joshua Pankau"
+    id: "https://arxiv.org/abs/2009.03647v2"
+    type: "paper"
+    location: "arXiv:2009.03647v2, Section 1, Theorem 1, Proposition 7 and Lemma 9. Published in Int. Math. Res. Not. 2022, no. 23, 18526–18540, doi:10.1093/imrn/rnab235"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known part of Corollary B. Theorem 1 shows that a bi-Perron number has a power
+      that is a stretch factor from Thurston's construction if and only if all its
+      conjugates lie in ℝ ∪ S¹. The existence direction is proved again in Lean and
+      supplies one branch of Corollary B. The definition of bi-Perron numbers follows
+      this paper. Numbering refers to arXiv:2009.03647v2.
+
+  - title: "Lower bound for the Perron–Frobenius degrees of Perron numbers"
+    authors:
+      - "Mehdi Yazdi"
+    contributors:
+      - name: "Mehdi Yazdi"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/1711.06885v3"
+    type: "paper"
+    location: "arXiv:1711.06885v3, Question 4.2(1) (p. 15), Theorem 1.1, Corollary 1.3 and Section 3. Published in Ergodic Theory Dynam. Systems 41 (2021), 1264–1280"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question whose first part Corollary D answers and supplies its known
+      ingredients. The
+      numbers used in the proof of Corollary D come from a subfamily of the construction
+      of Corollary 1.3, and their Perron–Frobenius degree is bounded below by a variant
+      of Theorem 1.1, proved in Lean. Numbering refers to arXiv:1711.06885v3.
+
+  - title: "Salem number stretch factors and totally real fields arising from Thurston's construction"
+    authors:
+      - "Joshua Pankau"
+    id: "https://arxiv.org/abs/1711.06374v1"
+    type: "paper"
+    location: "arXiv:1711.06374v1, Theorems A and B and Section 2. Published in Geom. Topol. 24 (2020), 1695–1716, doi:10.2140/gt.2020.24.1695"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known case of Corollary C. Theorem B realizes every totally real number field as
+      ℚ(λ + 1/λ) for a stretch factor λ. The present proof treats all fields contained
+      in ℝ uniformly through Theorem A. Theorem A of this paper realizes a power of
+      every Salem number, a case contained in the theorem of Liechti and Pankau.
+
+  - title: "A construction of pseudo-Anosov homeomorphisms"
+    authors:
+      - "Robert C. Penner"
+    id: "https://doi.org/10.1090/S0002-9947-1988-0930079-9"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 310 (1988), 179–197; Theorem 3.1 and Section 3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the construction of pseudo-Anosov maps from Dehn twists that Theorem A
+      uses. The proof establishes directly that the maps it builds are pseudo-Anosov.
+      Section 3 also gives an example of twists composed with a rotation, whose square
+      arises from the construction.
+
+  - title: "Démonstration d'un théorème de Penner sur la composition des twists de Dehn"
+    authors:
+      - "Albert Fathi"
+    id: "http://www.numdam.org/item/BSMF_1992__120_4_467_0/"
+    type: "paper"
+    location: "Bull. Soc. Math. France 120 (1992), 467–484; Théorème 5.4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known ingredient. Identifies the stretch factor of a map from Penner's
+      construction with the largest eigenvalue of a product of integer matrices. The
+      facts of this kind that the proof needs are proved in Lean.
+
+  - title: "On the geometry and dynamics of diffeomorphisms of surfaces"
+    authors:
+      - "William P. Thurston"
+    id: "https://doi.org/10.1090/S0273-0979-1988-15685-6"
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. 19 (1988), 417–431; pp. 429–430"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known ingredient. Thurston's construction of pseudo-Anosov maps from multitwists
+      about two filling multicurves, through flat structures. The part needed for
+      Corollary B is proved in Lean.
+
+  - title: "Infinitely many lattice surfaces with special pseudo-Anosov maps"
+    authors:
+      - "Kariane Calta"
+      - "Thomas A. Schmidt"
+    id: "https://arxiv.org/abs/1210.1293v1"
+    type: "paper"
+    location: "arXiv:1210.1293v1, Section 2.2. Published in J. Mod. Dyn. 7 (2013), 239–254"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known ingredient of Remark 6.2. Gives the criterion that a pseudo-Anosov map has
+      vanishing Sah–Arnoux–Fathi invariant if and only if ℚ(λ) = ℚ(λ + 1/λ), as stated
+      in Lemma 2.1 of arXiv:1604.05614v3, and examples of such maps. The direction from
+      equality of the fields to vanishing is proved in Lean for the maps built here. The
+      formal definition of the invariant follows Section 2.2.
+
+  - title: "Algebraically periodic translation surfaces"
+    authors:
+      - "Kariane Calta"
+      - "John Smillie"
+    contributors:
+      - name: "Kariane Calta"
+        role: "problem-proposer"
+      - name: "John Smillie"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/math/0703567v2"
+    type: "paper"
+    location: "arXiv:math/0703567v2, Sections 1 and 2. Published in J. Mod. Dyn. 2 (2008), 209–248"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Remarks that it was not known which fields occur as trace fields of surfaces whose
+      Veech groups contain pseudo-Anosov automorphisms. Corollary C answers this with
+      the surface free. Section 2 describes the Sah–Arnoux–Fathi invariant as a
+      projection of the J invariant.
+
+  - title: "Problems, questions, and conjectures about mapping class groups"
+    authors:
+      - "Dan Margalit"
+    id: "https://arxiv.org/abs/1806.08773v1"
+    type: "paper"
+    location: "arXiv:1806.08773v1, Section 10, Question 10.3. Published in Proc. Sympos. Pure Math. 102 (2019), 157–186"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lists Fried's question among the open problems on mapping class groups.
+
+  - title: "Lifts of pseudo-Anosov homeomorphisms of nonorientable surfaces have vanishing SAF invariant"
+    authors:
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1604.05614v3"
+    type: "paper"
+    location: "arXiv:1604.05614v3, Theorem 1.1 and Lemma 2.1. Published in Math. Res. Lett. 25 (2018), 677–685"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the criterion of Calta and Schmidt in the form used here and gives a large
+      class of maps with vanishing Sah–Arnoux–Fathi invariant.
+
+  - title: "Algebraic degrees of pseudo-Anosov stretch factors"
+    authors:
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1506.06412v6"
+    type: "paper"
+    location: "Geom. Funct. Anal. 27 (2017), 1497–1539, doi:10.1007/s00039-017-0429-4; Section 1 and Theorem 1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Determines the possible degrees of trace fields on a surface of given genus and
+      identifies the trace field with ℚ(λ + 1/λ).
+
+  - title: "Trace field degrees of Abelian differentials"
+    authors:
+      - "Erwan Lanneau"
+      - "Livio Liechti"
+    id: "https://arxiv.org/abs/2202.05547v2"
+    type: "paper"
+    location: "arXiv:2202.05547v2, Section 1 and Theorem 2. Published in Comment. Math. Helv. 99 (2024), 81–110, doi:10.4171/CMH/565"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Determines the possible degrees of trace fields in each component of each stratum
+      of abelian differentials and describes the characterization of stretch factors as
+      a major challenge.
+
+  - title: "Every weak Perron number is an end-periodic stretch factor"
+    authors:
+      - "Paige Hillen"
+      - "Marissa Loving"
+      - "Chenxi Wu"
+    id: "https://arxiv.org/abs/2603.20491v2"
+    type: "paper"
+    location: "arXiv:2603.20491v2 (December 2026), Section 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes every weak Perron number as the stretch factor of an end-periodic
+      homeomorphism of an infinite-type surface and records that Fried's question for
+      finite-type surfaces remained open.
+
+  - title: "Thurston's legacy at the interface of surface dynamics, train tracks, and arithmetic"
+    authors:
+      - "Ahmad Rafiqi"
+      - "Ayberk Zeytin"
+    id: "https://arxiv.org/abs/2610.13347v1"
+    type: "paper"
+    location: "arXiv:2610.13347v1, Section 4.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey that describes the realization problem for bi-Perron units as still open.
+
+  - title: "Galois conjugates of pseudo-Anosov stretch factors are dense in the complex plane"
+    authors:
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1702.05424v2"
+    type: "paper"
+    location: "arXiv:1702.05424v2, Section 1 and Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows with Penner's construction that conjugates of stretch factors are dense in ℂ
+      on each fixed surface of complexity at least 3, and calls the affirmative answer
+      to Fried's question a folklore conjecture.
+
+  - title: "A simple computation of Teichmüller polynomials from integer permutations"
+    authors:
+      - "Ahmad Rafiqi"
+    id: "https://arxiv.org/abs/2505.06930v1"
+    type: "paper"
+    location: "arXiv:2505.06930v1, Proposition 1 and Sections 4.4 and 4.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes the largest roots of one explicit family of reciprocal polynomials as
+      stretch factors. The underlying equation is the one-row case of the eigenvector
+      equation solved here.
+
+  - title: "Constructing pseudo-Anosov maps with given dilatations"
+    authors:
+      - "Hyungryul Baik"
+      - "Ahmad Rafiqi"
+      - "Chenxi Wu"
+    id: "https://arxiv.org/abs/1411.1385v2"
+    type: "paper"
+    location: "arXiv:1411.1385v2, Theorem 4. Published in Geom. Dedicata 180 (2016), 39–48, doi:10.1007/s10711-015-0089-1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes the leading eigenvalues of nonsingular aperiodic 0/1 matrices of a
+      special form as stretch factors, with controlled genus.
+
+  - title: "Is a typical bi-Perron algebraic unit a pseudo-Anosov dilatation?"
+    authors:
+      - "Hyungryul Baik"
+      - "Ahmad Rafiqi"
+      - "Chenxi Wu"
+    id: "https://arxiv.org/abs/1612.03084v3"
+    type: "paper"
+    location: "arXiv:1612.03084v3. Published in Ergodic Theory Dynam. Systems 39 (2019), 1745–1750"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that for fixed genus n ≥ 10 asymptotically almost no bi-Perron numbers of
+      degree at most 2n are stretch factors on that surface. Here the surface depends on
+      the number.
+
+  - title: "New infinite families of pseudo-Anosov maps with vanishing Sah–Arnoux–Fathi invariant"
+    authors:
+      - "Hieu Trung Do"
+      - "Thomas A. Schmidt"
+    id: "https://arxiv.org/abs/1603.01665v1"
+    type: "paper"
+    location: "arXiv:1603.01665v1, Theorems 1 and 4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs families of maps with vanishing Sah–Arnoux–Fathi invariant and shows
+      that every bi-Perron unit is an eigenvalue of the action on first homology of some
+      pseudo-Anosov map, which need not make it the stretch factor.
+
+  - title: "Entropy in dimension one"
+    authors:
+      - "William P. Thurston"
+    id: "https://arxiv.org/abs/1402.2008v1"
+    type: "paper"
+    location: "arXiv:1402.2008v1, Theorems 11.4 and 11.9 and Lemma 11.6. Published in Frontiers in Complex Dynamics, Princeton Math. Ser. 51 (2014), 339–384"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Characterizes the pairs of expansion constants of bipositive integral matrices and
+      their inverses, without building surfaces. Lemma 11.6 rounds a real nonnegative
+      combination and absorbs the bounded remainder in a reserve, a method related to
+      the rounding used here.
+
+  - title: "Achievable spectral radii of symplectic Perron–Frobenius matrices"
+    authors:
+      - "Robert Ackermann"
+    id: "https://arxiv.org/abs/1104.2642v1"
+    type: "paper"
+    location: "arXiv:1104.2642v1, Theorem 11. Published in New York J. Math. 17 (2011), 683–697"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Realizes a power of every Perron unit as the spectral radius of an integral
+      symplectic Perron–Frobenius matrix, without building a surface.
+
+  - title: "The Arnoux–Yoccoz mapping classes via Penner's construction"
+    authors:
+      - "Livio Liechti"
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1805.01248v2"
+    type: "paper"
+    location: "arXiv:1805.01248v2. Published in Bull. Soc. Math. France 148 (2020), 383–397"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Describes the Arnoux–Yoccoz maps as twists composed
+      with a rotation, with a power arising from Penner's construction.
+
+  - title: "Minimal Penner dilatations on nonorientable surfaces"
+    authors:
+      - "Livio Liechti"
+      - "Balázs Strenner"
+    id: "https://arxiv.org/abs/1807.08940v2"
+    type: "paper"
+    location: "arXiv:1807.08940v2. Published in J. Topol. Anal. 13 (2021), 187–218"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Computes dilatations of twists composed with a rotation
+      on cycles of curves.
+
+  - title: "A transcendental invariant of pseudo-Anosov maps"
+    authors:
+      - "Hongbin Sun"
+    id: "https://arxiv.org/abs/1209.2613v4"
+    type: "paper"
+    location: "arXiv:1209.2613v4, Section 6. Published in J. Topol. 8 (2015), 711–743, doi:10.1112/jtopol/jtv010"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Uses intersection matrices with Laurent polynomial
+      entries for Penner's construction on abelian covers, including a product of such a
+      matrix with its transpose at 1/t.
+
+  - title: "The entropies of topological Markov shifts and a related class of algebraic integers"
+    authors:
+      - "Douglas Lind"
+    id: "https://doi.org/10.1017/S0143385700002443"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 4 (1984), 283–300"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Characterizes the spectral radii of nonnegative
+      integral aperiodic matrices. Prescribing an eigenvector and seeking nonnegative
+      integer coefficients follows Lind's strategy, as recalled in Theorem 2.1 and
+      Remark 2.3 of arXiv:1711.06885v3.
+
+  - title: "Small polynomial matrix presentations of non-negative matrices"
+    authors:
+      - "Mike Boyle"
+      - "Douglas Lind"
+    type: "paper"
+    location: "Linear Algebra Appl. 355 (2002), 49–70"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background for the method. Relies on the dominance of the leading eigenvalue at
+      large shifts to obtain nonnegative integral combinations.
+
+  - title: "A construction of pseudo-Anosov homeomorphisms using positive twists"
+    authors:
+      - "Yvon Verberne"
+    id: "https://arxiv.org/abs/1907.05467v1"
+    type: "paper"
+    location: "arXiv:1907.05467v1, Section 1. Published in Algebr. Geom. Topol. 23 (2023), 1601–1639, doi:10.2140/agt.2023.23.1601"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives examples of stretch factors with a conjugate on S¹ and a trace field that is
+      not totally real, the class not covered here.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The TauCeti Lean library (Apache-2.0), used as a pinned dependency. The proof
+      imports its results on universal covers, the Schoenflies theorem and Jordan
+      curves, invariance of domain, local homology and collars.
+
+  - id: "https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000179-braid-conjugacy-polynomial-time/lean/BraidConjugacy/LowerBound/Penner.lean"
+    relationship: "other"
+    note: >-
+      A Lean file on a neighbouring subject, in a note on braid conjugacy. It formalizes
+      the additive growth of curve weights in Penner's construction for alternating
+      braids. It does not treat the realization of stretch factors.
+
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/dd582da0354c908da6bd1578390fad9f6008147d/proofs/mo-281750.lean"
+    relationship: "other"
+    note: >-
+      A Lean file on a neighbouring subject: extensions of Fried's theorem on fibered
+      faces and suspension flows. It does not treat the realization of bi-Perron
+      numbers.
+
+status:
+  scope: >-
+    Six theorems are selected, all checked with comparator-biperron-penner.json.
+    offCircle_iff_pennerPower (Theorem A): a bi-Perron number λ has no conjugate on S¹
+    if and only if some power of λ is the stretch factor of a map from Penner's
+    construction, and in that case λ itself (λ² when −1/λ is a conjugate) is the stretch
+    factor of a map on a surface of genus at least 2 having a power from that
+    construction. exists_stretchPower (Corollary B): every bi-Perron number with no
+    conjugate on S¹ or with all conjugates in ℝ ∪ S¹, and in particular every one of odd
+    degree or degree at most 6, has a power that is a stretch factor.
+    exists_traceField_eq (Corollary C): every number field contained in ℝ is a trace
+    field. exists_pfDegreeGt (Corollary D): stretch factors of degree 6 with arbitrarily
+    large Perron–Frobenius degree. exists_adjoin_eq_traceField and exists_safZero
+    (Remark 6.2): for every such field of degree at least 3, a map with orientable
+    foliations and ℚ(λ) = ℚ(λ + 1/λ) equal to the field, and with vanishing
+    Sah–Arnoux–Fathi invariant. Everything is proved in Lean, including the known
+    results used, with no result assumed from the literature and no external
+    computation. All statements concern closed orientable surfaces, and the surface
+    depends on λ. Bi-Perron numbers with both a conjugate on S¹ and a conjugate outside
+    ℝ ∪ S¹ are not covered. No useful bound on the genus is given, and nothing is
+    claimed about individual mapping classes. The unselected module Fried.Sanity holds
+    checks on the meaning of the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Fried.offCircle_iff_pennerPower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_stretchPower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_traceField_eq"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_pfDegreeGt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_adjoin_eq_traceField"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+    - declaration: "Fried.exists_safZero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-biperron-penner.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        On 30 December 2026, in a multi-agent proof search set up by Brandon Barker, one
+        AI agent found the proof and wrote an informal account, which another agent
+        refereed. The same day a further agent formalized the matrix algebra of the
+        existence direction of Theorem A in Lean. On 31 December 2026 (UTC) a team of
+        twelve AI agents, a coordinating agent and eleven others, wrote the full
+        formalization. The coordinating agent wrote the shared geometric definitions and
+        the statements connecting the parts, assembled the final theorems and
+        contributed geometry. Each of the other agents proved one part. The agents
+        worked in Lean 4 with Mathlib and the TauCeti library.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository on 31 December 2026, keeping Lean
+        v4.36.0. It adapted the modules to Lean's module system, renamed them, gathered
+        the definitions needed by the statements in Challenge.lean and Fried/Defs.lean,
+        stated each of the six main results as a theorem of its own under a new name,
+        edited comments, assembled the sanity checks from checks written during the
+        audit, and wrote the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer.
+    No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) Bi-Perron numbers. IsBiPerron follows the definition in Section 1 of arXiv:2009.03647v2. It expresses Fried's condition in Problem 2, since a nonreal conjugate on the inner boundary would come with its complex conjugate. The two signs ±1/λ cannot both occur (Fried.Core.IsBiPerron.not_both). Margalit and Yazdi except only 1/λ; their class is contained in this one, and on it mu λ = λ.
+    (2) Tori. IsPseudoAnosov admits Anosov maps of the torus, as Fried (p. 542) does. Only the second part of Theorem A requires genus at least 2 explicitly. The maps built for Corollaries C and D and Remark 6.2 come from the same construction and also satisfy it.
+    (3) Pseudo-Anosov maps. The sources use transverse measured foliations. IsPseudoAnosov uses the corresponding half-translation structure, in whose charts the map is affine with derivative ±diag(λ, 1/λ); compare Fathi (p. 469) and Thurston (p. 430). Cone points with two prongs, which are removable, are allowed.
+    (4) Parallel curves. FillingPair allows parallel curves in one multicurve, which Penner's Theorem 3.1 excludes. This only widens the known direction of Theorem A. The maps built in the proof avoid such curves (Fried.Core.canonDatum_crosses_inj and the fields distinctA and distinctB of Fried.CyclicModel).
+    (5) Homotopy. Maps and curves are compared up to homotopy. Fathi (p. 468) also speaks of homotopy classes, while other sources speak of isotopy. intersectionNumber is minimized over the class of one curve with the other held fixed. Authors differ on which twist direction is positive; exchanging the two multicurves covers the other convention.
+    (6) Genus. GenusAtLeastTwo is a sufficient certificate for genus at least 2: four maps to the circle and four loops with an invertible matrix of winding numbers.
+    (7) Powers. When −1/λ is a conjugate of λ, only λ² is realized, as in the proof of Proposition 7 of arXiv:2009.03647v2.
+    (8) Corollary B. The hypothesis is stated positively. It excludes exactly the numbers with both a conjugate on S¹ and a conjugate outside ℝ ∪ S¹ (Fried.Sanity.corollaryB_hyp). From Theorem 1 of arXiv:2009.03647v2 only the existence of some pseudo-Anosov map is used.
+    (9) Trace fields. traceField is ℚ(λ + 1/λ), following Section 1 of arXiv:1506.06412v6 and Theorem B of arXiv:1711.06374v1.
+    (10) Corollary D. PFDegreeGt asserts only that no suitable matrix of size at most N exists. When some larger matrix exists this says that the Perron–Frobenius degree exceeds N (Fried.Sanity.pfDegreeGt_iff). That existence is standard for stretch factors (Fried, p. 543; Section 4 of arXiv:1711.06885v3) and is not formalized. The formal statement asserts existence only. The proof takes its numbers from a subfamily of Yazdi's construction, with parameters divisible by 5 so that the degree is exactly 6, but membership in that family is not part of the statement. The lower bound used is a variant of Theorem 1.1 of arXiv:1711.06885v3.
+    (11) Sah–Arnoux–Fathi invariant. Fields.FlatSAFZero computes the invariant from one decomposition into parallelograms, following Section 2.2 of arXiv:1210.1293v1 and Section 2 of arXiv:math/0703567v2. That the value does not depend on the decomposition is not formalized. Remark 6.2 is an existence statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Two AI reviewers for the geometric definitions and the statements"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "AI reviewer for citations, provenance and metadata"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty for the informal
+    proof and the partial formalization, and two further AI reviewers checked the
+    geometric definitions and the statements of the full formalization. Five further AI
+    auditors, independent of the agents that wrote the proof, each examined one aspect:
+    fidelity, vacuity, soundness, generality and style. All five accepted the proof on
+    31 December 2026 (UTC). That audit covered the proof in its original form on Lean
+    v4.36.0; the changes made afterwards are listed under automation. On 31 December
+    2026 one further AI agent on Grok checked this repository's citations, provenance
+    and metadata against the sources. No human expert has reviewed this work.
+
+alignment:
+  namespace: "Fried"
+  statements:
+    - source: "Shin and Strenner (2015), Section 1, p. 3647, remark on other obstructions; arXiv:1410.6974v3, Section 3, remark on constraints on the location of conjugates"
+      lean: "Fried.offCircle_iff_pennerPower"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem A. For stretch factors, up to powers and with the surface free, there are no other obstructions."
+    - source: "Shin and Strenner (2015), Proposition 2.3 and Corollary 2.5"
+      lean: "Fried.Core.converse"
+      module: "Fried.Core.Converse"
+      status: "proved"
+      note: "The known obstruction at the level of matrices. It supplies one direction of Theorem A."
+    - source: "PROOF.md, Sections 2 and 3, algebra of the existence direction of Theorem A"
+      lean: "Fried.Core.forward"
+      module: "Fried.Core.Forward"
+      status: "proved"
+      note: "Produces the cyclic data realizing mu λ."
+    - source: "Fathi (1992), Théorème 5.4"
+      lean: "Fried.Growth.modelGrowth"
+      module: "Fried.Growth.Main"
+      status: "proved"
+      note: "Growth of intersection numbers at the rate given by the spectral radius of the matrix, on a model surface."
+    - source: "Fried (1985), Problem 2, pp. 543–544; arXiv:1806.08773v1, Question 10.3"
+      lean: "Fried.exists_stretchPower"
+      module: "Solution"
+      status: "proved"
+      note: "Corollary B. Affirmative answer for every bi-Perron number except those with both a conjugate on S¹ and a conjugate outside ℝ ∪ S¹."
+    - source: "arXiv:2009.03647v2, Theorem 1, existence direction"
+      lean: "Fried.Pankau.pankau"
+      module: "Fried.Pankau.Main"
+      status: "proved"
+      note: "The algebraic content of the known existence direction."
+    - source: "Thurston (1988), pp. 429–430; arXiv:2009.03647v2, Lemma 9"
+      lean: "Fried.Thurston.thurstonGeometry"
+      module: "Fried.Thurston.Main"
+      status: "proved"
+      note: "Turns the algebraic data of Thurston's construction into a pseudo-Anosov map."
+    - source: "arXiv:math/0703567v2, Section 1, remark on trace fields; arXiv:1711.06374v1, Theorem B"
+      lean: "Fried.exists_traceField_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Corollary C. Every number field contained in ℝ occurs, extending Pankau's theorem from totally real fields."
+    - source: "arXiv:1711.06885v3, Question 4.2(1), first sentence"
+      lean: "Fried.exists_pfDegreeGt"
+      module: "Solution"
+      status: "proved"
+      note: "Corollary D, with algebraic degree 6."
+    - source: "arXiv:1711.06885v3, Corollary 1.3"
+      lean: "Fried.Yazdi.yazdi"
+      module: "Fried.Yazdi.Main"
+      status: "proved"
+      note: "Numbers of degree exactly 6 from a subfamily of Yazdi's construction."
+    - source: "arXiv:1711.06885v3, Theorem 1.1"
+      lean: "Fried.Yazdi.pf_bound"
+      module: "Fried.Yazdi.Bound"
+      status: "proved"
+      note: "A variant of Yazdi's lower bound for the Perron–Frobenius degree."
+    - source: "arXiv:1210.1293v1; arXiv:1604.05614v3, Lemma 2.1"
+      lean: "Fried.Fields.saf_eq_zero_of_traceField"
+      module: "Fried.Fields.SAF"
+      status: "proved"
+      note: "One direction of the criterion of Calta and Schmidt, in algebraic form."
+    - source: "PROOF.md, Section 8, Remark 6.2"
+      lean: "Fried.exists_safZero"
+      module: "Solution"
+      status: "proved"
+      note: "Maps with vanishing Sah–Arnoux–Fathi invariant for every number field of degree at least 3 contained in ℝ."
+    - source: "arXiv:2009.03647v2, Section 1, definition of bi-Perron numbers"
+      lean: "Fried.IsBiPerron"
+      module: "Challenge"
+      status: "defined"
+      note: "Fried.Core.IsBiPerron.not_both shows that ±1/λ do not both occur."
+    - source: "Penner (1988), Theorem 3.1; Shin and Strenner (2015), Section 1"
+      lean: "Fried.ArisesFromPenner"
+      module: "Challenge"
+      status: "defined"
+      note: "See fidelity.divergences for parallel curves and homotopy."
+    - source: "Fried (1985), p. 542; Fathi (1992), p. 469; Thurston (1988), p. 430"
+      lean: "Fried.IsPseudoAnosov"
+      module: "Challenge"
+      status: "defined"
+      note: "Defined through a half-translation structure."
+    - source: "arXiv:1506.06412v6, Section 1"
+      lean: "Fried.traceField"
+      module: "Challenge"
+      status: "defined"
+      note: "The field ℚ(λ + 1/λ)."
+    - source: "arXiv:1711.06885v3, Section 1, definition of the Perron–Frobenius degree"
+      lean: "Fried.PFDegreeGt"
+      module: "Challenge"
+      status: "defined"
+      note: "Agreement when some matrix exists is proved in Fried.Sanity.pfDegreeGt_iff."
+    - source: "arXiv:1210.1293v1, Section 2.2; arXiv:math/0703567v2, Section 2"
+      lean: "Fried.Fields.shapeSAF"
+      module: "Challenge"
+      status: "defined"
+      note: "A coordinate projection of the J invariant of a decomposition into parallelograms."
+
+acknowledgements: >-
+  We thank David Fried for posing the problem, the authors cited above for the results
+  and methods on which this work builds, and the Lean, Mathlib and TauCeti communities
+  for the proof assistant and libraries on which it rests.

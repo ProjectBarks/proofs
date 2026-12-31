@@ -1,0 +1,17 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "Fried.offCircle_iff_pennerPower",
+  "Fried.exists_stretchPower",
+  "Fried.exists_traceField_eq",
+  "Fried.exists_pfDegreeGt",
+  "Fried.exists_adjoin_eq_traceField",
+  "Fried.exists_safZero"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
