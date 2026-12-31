@@ -162,7 +162,8 @@ export function buildPage(dir, scenes) {
     return out;
   };
 
-  const topics = byTopic(novel, TOPICS).map(([t, g]) => `<div><h4>${esc(t)}</h4>${g.map((p) => `<a href="#${p.id}">${esc(p.short)}</a>`).join('')}</div>`).join('');
+  // A short gallery needs no index; every proof is on the page and in the side navigator.
+  const topics = novel.length > 10 ? byTopic(novel, TOPICS).map(([t, g]) => `<div><h4>${esc(t)}</h4>${g.map((p) => `<a href="#${p.id}">${esc(p.short)}</a>`).join('')}</div>`).join('') : '';
   // The switch between sections appears only when there are rediscovered proofs to switch to.
   const tabs = known.length ? `
   <nav class="tabs" aria-label="Sections">
@@ -170,7 +171,7 @@ export function buildPage(dir, scenes) {
     <a href="#rediscovered" data-view="rediscovered">Rediscovered <span>${known.length}</span></a>
   </nav>` : '';
   const body = `<header class="top"><h1>Proofs</h1>${tabs}</header>${railMarkup(novel.length)}`
-    + `<main class="view" data-view="novel"><div class="lead"><p>Open questions in mathematics that we settled, each with a proof checked independently in Lean.</p></div>${novel.length ? `<nav class="topics" aria-label="Proofs by topic">${topics}</nav>` : '<p class="lead">No proofs yet.</p>'}${view(novel)}</main>`
+    + `<main class="view" data-view="novel"><div class="lead"><p>Open questions in mathematics that we settled, each with a proof checked independently in Lean.</p></div>${topics ? `<nav class="topics" aria-label="Proofs by topic">${topics}</nav>` : novel.length ? '' : '<p class="lead">No proofs yet.</p>'}${view(novel)}</main>`
     + (known.length ? `<main class="view" data-view="rediscovered" hidden><div class="lead"><p>Results we proved and then learned someone else had already settled. The credit goes to the earlier work linked in each entry.</p></div>${view(known)}</main>` : '');
   // Each proof's own page. A proof combined into another gets a page too.
   const pages = [];
