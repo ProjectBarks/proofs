@@ -1,0 +1,47 @@
+{
+ "label": "AI audit only",
+ "human": false,
+ "questions": [
+  {
+   "quote": "For $n\\geq 2$ an integer determine if the minimal dimension into which any linear order $B_{n,m}$ can be induced by the pairwise distances between two point collections in $\\mathbb{R}^d$ is $\\min(n,m)-1$ or $\\min(n,m)$.",
+   "where": "V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space](https://arxiv.org/abs/2111.08895v2), 2021, Problem 1 in Section 6, p. 14 of arXiv:2111.08895v2. $B_{n,m}$ is the set of $n\\times m$ pairs."
+  },
+  {
+   "quote": "The question that remains is whether or not every order on $[n]\\times [n]$ can be obtained by a pair of sets in $\\mathbb{R}^{n-1}$. [...] Given this evidence, we conjecture that all permutations of $[d+1]\\times[d+1]$ can be realized in $\\mathbb{R}^d$.",
+   "where": "G. L. Maldonado, M. Raggi and E. Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535v4), Section 1, p. 2 (asked in 2023), and last sentence of Section 5, p. 10 (conjecture added in 2024), of arXiv:2304.05535v4"
+  },
+  {
+   "quote": "For $n\\geq 4$, determine $R(K_{n,n})$.",
+   "where": "G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado, [Disconnected graphs and extremal bounds for realizable distance orders](https://arxiv.org/abs/2608.15853v3), 2026, Problem 6.4, p. 20 of arXiv:2608.15853v3. $R(K_{n,n})$ is the least dimension in which every order of the distances between two groups of $n$ points occurs."
+  }
+ ],
+ "statements": [
+  {
+   "statement": "(i) For every $n\\ge2$, every total order on the $n\\times n$ pairs is the order of the distances $|p_i-q_j|$ for some points $p_1,\\dots,p_n,q_1,\\dots,q_n$ in $\\mathbb R^{n-1}$, no $n$ of which lie on one hyperplane.",
+   "how": "Lean 4 proof, replayed by 5 independent checkers. For $n=3$ the Lean proof uses a longer case search than the one shown on this page.",
+   "lean": true
+  },
+  {
+   "statement": "(ii) The same holds with the further requirement that all distances among the $2n$ points are different, including those within each group.",
+   "how": "Separate Lean 4 proof, replayed by 5 independent checkers.",
+   "lean": true
+  },
+  {
+   "statement": "(iii) For every $n\\ge2$, $n-1$ is the least dimension in which every such order is realized by $2n$ distinct points, that is, $R(K_{n,n})=n-1$.",
+   "how": "Separate Lean 4 proof, replayed by 5 independent checkers. The lower bound, first proved by Almendra-Hernández and Martínez-Sandoval, is proved again in Lean. This statement asks only for distinct points, without the hyperplane condition.",
+   "lean": true
+  }
+ ],
+ "sources_read": [
+  "V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space](https://arxiv.org/abs/2111.08895v2), arXiv:2111.08895 (2021); published in Computational Geometry 107 (2022), 101898",
+  "G. L. Maldonado, M. Raggi and E. Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535v4), Discrete Applied Mathematics 378 (2026), 755–761; arXiv:2304.05535",
+  "G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado, [Disconnected graphs and extremal bounds for realizable distance orders](https://arxiv.org/abs/2608.15853v3), arXiv:2608.15853 (2026)"
+ ],
+ "minor_unread": [
+  {
+   "cite": "C. H. Coombs, A Theory of Data (1964), and I. Borg and P. J. F. Groenen, Modern Multidimensional Scaling (2005)",
+   "note": "Known through later accounts of multidimensional unfolding."
+  }
+ ],
+ "verdict": "pass"
+}

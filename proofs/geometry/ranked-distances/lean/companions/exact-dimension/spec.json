@@ -1,0 +1,6 @@
+{
+ "module": "PS.RankedDistances.ExactDimension",
+ "decl": "PSChallenge.target",
+ "sha256": "022dace26d51696be280c1cc6c585e43e2d91e76bc13c3207f48f507ecb1fd64",
+ "mode": "prove"
+}

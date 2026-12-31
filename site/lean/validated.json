@@ -1,1 +1,29 @@
-{}
+{
+ "5ffa16b20afd2832f5165c4a60ce53477942e2e27c6a6eeb12c55fc1399e422d": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "by": "published",
+  "verdict": "pass"
+ },
+ "c4b002c2dffadff96c31772d6711cca81dd4dc57b23bc74cd31ecc52792bf17a": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "by": "published",
+  "verdict": "pass"
+ },
+ "e2f51ccc4431a879d48b6cca66e85c4a81463a757da96ee8fa1a94d5b268deb1": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "by": "published",
+  "verdict": "pass"
+ }
+}
