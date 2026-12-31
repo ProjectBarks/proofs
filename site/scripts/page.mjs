@@ -45,7 +45,6 @@ const facts = (rows) => {
   return kept.length ? `<dl class="facts">${kept.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
 };
 const related = (p) => ['Related', p.links.map((l) => `<a href="#${l.id}">${esc(l.title)}</a>`).join('<br>')];
-const status = (p) => ['Status', p.priority && `<span class="status">${esc(p.statusLabel)}.</span> ${p.priority}`];
 
 // The sections of an answer, numbered. In a combined entry they open it as an overview that leads to each full section.
 const sections = (p) => (p.sections.length ? `<ol class="secs"${p.combines ? ' aria-label="Sections of this result"' : ''}>${p.sections.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>`
@@ -54,7 +53,7 @@ const sections = (p) => (p.sections.length ? `<ol class="secs"${p.combines ? ' a
 const full = (s, i, all) => {
   const m = s.member;
   return `<section class="sec" id="${m.id}"><div class="sec-head"><p class="of">Section ${i + 1} of ${all.length}</p><h3>${s.label}</h3>${s.html}</div>`
-    + facts([status(m), ['Source', m.source], ['Check', m.checked]])
+    + facts([['Source', m.source], ['Check', m.checked]])
     + disclose({ ...m, open: false }, 'Formal proof', '<section class="paper"></section>', i) + '</section>';
 };
 
@@ -69,10 +68,10 @@ function entry(p, alone = false) {
   const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${checksMarkup(p.checks)}`;
   const body = p.open ? p.body : '';
   const answer = p.statement + sections(p);
-  if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + facts([status(p), ['Source', p.source], ['Check', p.checked], related(p)]) + p.sections.map(full).join('');
+  if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + facts([['Source', p.source], ['Check', p.checked], related(p)]) + p.sections.map(full).join('');
   if (!p.rediscovered) {
     return head + intro + part('The answer', answer, 'answer') + figure(p)
-      + facts([status(p), ['Source', p.source], ['Check', p.checked], related(p)])
+      + facts([['Source', p.source], ['Check', p.checked], related(p)])
       + disclose(p, 'Formal proof', `<section class="paper">${body}</section>`);
   }
   const top = `${head}<div class="summary">${answer}</div>` + facts([['Earlier work', p.priority], ['Source', p.source], ['Our proof', p.checked], related(p)]);
@@ -156,7 +155,7 @@ export function buildPage(dir, scenes) {
         bytes += html.length;
       }
       index.push(meta);
-      out += `<article class="entry ${p.rediscovered ? 'logged' : `s-${p.status}`}${inline ? '' : ' wait'}" id="${p.id}">${inline ? html : ''}</article>`;
+      out += `<article class="entry${p.rediscovered ? ' logged' : ''}${inline ? '' : ' wait'}" id="${p.id}">${inline ? html : ''}</article>`;
     });
     flush();
     return out;
@@ -185,7 +184,7 @@ export function buildPage(dir, scenes) {
     const meta = attach(p, { id: p.id, title: p.title, importance: p.importance, topic: p.topic }, fix);
     if (members.length) meta.parts = members.map((m) => attach({ ...m, open: false, animation: null }, { id: m.id }, fix));
     const view = p.rediscovered ? 'rediscovered' : 'novel';
-    const main = (v) => `<main class="view" data-view="${v}"${v === view ? '' : ' hidden'}>${v === view ? `<article class="entry ${p.rediscovered ? 'logged' : `s-${p.status}`}" id="${p.id}">${html}</article>` : ''}</main>`;
+    const main = (v) => `<main class="view" data-view="${v}"${v === view ? '' : ' hidden'}>${v === view ? `<article class="entry${p.rediscovered ? ' logged' : ''}" id="${p.id}">${html}</article>` : ''}</main>`;
     const source = where.files[p.id] ? `<a href="${esc(where.files[p.id])}" target="_blank" rel="noopener noreferrer">Source files</a>` : '';
     const data = JSON.stringify({ alone: true, novel: p.rediscovered ? 0 : 1, entries: [meta] }).replace(/</g, '\\u003c');
     pages.push({

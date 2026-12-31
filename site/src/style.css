@@ -250,9 +250,6 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .checks + .secs { margin-top: 36px; border-bottom: 1px solid var(--line); font-size: 18px; }
 .checks + .secs > li { padding: 14px 0 0; }
 
-.status { color: #fff; }
-.s-new .status, .s-likely-new .status { color: var(--gold); }
-
 .disclose { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 32px; padding: 6px 0; color: var(--blue); }
 .disclose:hover { color: #fff; }
 .disclose svg { transition: transform .25s cubic-bezier(.16, 1, .3, 1); }

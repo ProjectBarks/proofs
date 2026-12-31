@@ -26,7 +26,8 @@ function tame(s) {
 const line = (s) => s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `$${m.trim()}$`).replace(/\s+/g, ' ').trim();
 
 function write(e, fix) {
-  const meta = { title: e.title, status: e.status, importance: e.importance, source: fix(line(e.source)), priority: fix(line(e.priority)), checked: fix(line(e.checked)) };
+  const meta = { title: e.title, status: e.status, importance: e.importance, source: fix(line(e.source)), checked: fix(line(e.checked)) };
+  if (e.priority) meta.priority = fix(line(e.priority));
   if (e.topic) meta.topic = e.topic;
   const body = [fix(e.summary)];
   if (e.background) body.push(`## Background\n\n${fix(e.background)}`);

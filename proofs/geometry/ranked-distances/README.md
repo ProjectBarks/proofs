@@ -1,6 +1,6 @@
 # Every ranking of distances, in one dimension less
 
-Lean proof · Statement proved · Likely new · Geometry · [Open in the gallery](https://brandonbarker.me/proofs/ranked-distances/) · [All proofs](../../../README.md)
+Lean proof · Statement proved · Geometry · [Open in the gallery](https://brandonbarker.me/proofs/ranked-distances/) · [All proofs](../../../README.md)
 
 ## Question
 
@@ -27,8 +27,6 @@ It settles the one case left open for complete bipartite graphs: together with p
 | (i) For every $n\ge2$, every total order on the $n\times n$ pairs is the order of the distances $\|p_i-q_j\|$ for some points $p_1,\dots,p_n,q_1,\dots,q_n$ in $\mathbb R^{n-1}$, no $n$ of which lie on one hyperplane. | Lean 4 proof, replayed by 5 independent checkers. For $n=3$ the Lean proof uses a longer case search than the one shown on this page. |
 | (ii) The same holds with the further requirement that all distances among the $2n$ points are different, including those within each group. | Separate Lean 4 proof, replayed by 5 independent checkers. |
 | (iii) For every $n\ge2$, $n-1$ is the least dimension in which every such order is realized by $2n$ distinct points, that is, $R(K_{n,n})=n-1$. | Separate Lean 4 proof, replayed by 5 independent checkers. The lower bound, first proved by Almendra-Hernández and Martínez-Sandoval, is proved again in Lean. This statement asks only for distinct points, without the hyperplane condition. |
-
-**Earlier work:** No earlier proof found as of December 29, 2026. [Almendra-Hernández and Martínez-Sandoval](https://arxiv.org/abs/2111.08895) proved that fewer than $n-1$ dimensions are not enough (posted 2021, published 2022). For $n=4$, [Wu and Peng](https://zenodo.org/records/24710694) realized at least 98.8% of all rankings on December 1, 2026, using a similar method of small moves from points on a circle and at two poles. They called the question still open.
 
 **Key sources read in full:**
 

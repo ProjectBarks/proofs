@@ -44,7 +44,7 @@ def fallback(i, rel, m):
         before = f"{before} [Source]({url or REPO + rel})".strip()
     return {"id": i, "title": title, "status": status, "topic": TOPIC.get(m.get("field")),
             "importance": max(0, min(100, m.get("importance") or 0)), "source": src or "Not recorded",
-            "priority": before or "No earlier proof is known.",
+            "priority": before,
             "checked": m.get("checked_by") or tree.KIND.get(m.get("kind"), "Proof"),
             "summary": summary, "background": flat(m.get("why_it_matters") or ""),
             "question": flat(m.get("question") or ""), "claim": claim}

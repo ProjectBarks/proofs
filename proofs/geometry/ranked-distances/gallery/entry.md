@@ -1,13 +1,10 @@
 ---
 title: Every ranking of distances, in one dimension less
 short: Ranked distances
-status: likely-new
 topic: Geometry
 importance: 60.5
 source: >-
   Maldonado, Raggi and Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535), last sentence of Section 5. Also Problem 6.4 of a [2026 paper](https://arxiv.org/abs/2608.15853) by these authors and Martínez-Sandoval
-priority: >-
-  No earlier proof found as of December 29, 2026. [Almendra-Hernández and Martínez-Sandoval](https://arxiv.org/abs/2111.08895) proved that fewer than $n-1$ dimensions are not enough (posted 2021, published 2022). For $n=4$, [Wu and Peng](https://zenodo.org/records/24710694) realized at least 98.8% of all rankings on December 1, 2026, using a similar method of small moves from points on a circle and at two poles. They called the question still open.
 checked: Three Lean 4 proofs, one for each row of the table, all passed an audit by five AI reviewers. For three points per group this page lists fewer cases than the Lean proof. A separate program checked that list
 sound:
   small:

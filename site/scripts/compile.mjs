@@ -149,7 +149,7 @@ export function compileEntry(file) {
   }
   if (combines && combines.length < 2) throw new Error(`${where}: "combines" needs at least two entries`);
   // A combined entry takes what it leaves out from the entries it combines.
-  for (const k of combines ? ['title'] : ['title', 'status', 'source', 'priority']) if (!meta[k]) throw new Error(`${where}: missing "${k}"`);
+  for (const k of combines ? ['title'] : ['title', 'source']) if (!meta[k]) throw new Error(`${where}: missing "${k}"`);
   if (meta.status && !STATUSES[meta.status]) throw new Error(`${where}: status must be one of ${Object.keys(STATUSES).join(', ')}`);
   if (!combines && meta.merge !== undefined) throw new Error(`${where}: "merge" belongs in the front matter of a combined entry`);
   if (combines && meta.status === 'previously-solved') throw new Error(`${where}: only novel entries can be combined`);
@@ -214,7 +214,7 @@ export function compileEntry(file) {
         const [gist, ...more] = s.of ? s.text.split(/\n\s*\n/) : [''];
         return { label: r.inline(s.label), name: s.of && plainText(s.label), of: s.of, html: r.block(more.length ? more.join('\n\n') : s.text), gist: gist && r.block(gist) };
       }),
-      priority: meta.priority ? r.inline(meta.priority) : '',
+      priority: rediscovered ? r.inline(meta.priority) : '',
       source: meta.source ? r.inline(meta.source) : '',
       checked: r.inline(meta.checked || 'Lean proof independently checked'),
       caption: parts.Figure ? r.inline(parts.Figure) : '',
