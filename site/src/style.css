@@ -209,9 +209,6 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .facts dd { margin: 0; }
 .checks { margin-top: 22px; font-size: var(--small); line-height: 1.45; }
 .logged .checks { margin: 14px auto 22px; }
-.checks .by { margin: 0 0 10px; color: var(--dim); }
-.checks .by b { margin-left: 6px; padding: 2px 12px; border: 1px solid #555; border-radius: 999px; font-weight: 500; color: #fff; white-space: nowrap; }
-.checks .human b { border-color: #83c167; color: #83c167; }
 .checks .note { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid #555; color: var(--soft); }
 .checks .note b { font-weight: 700; color: #fff; }
 .checks .hold { border-color: var(--gold); color: var(--gold); }
@@ -300,7 +297,6 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
   .checks td + td { padding-top: 0; padding-bottom: 12px; }
   .checks td.again { display: block; }
   .checks .asked td { padding-bottom: 12px; }
-  .checks .by b { white-space: normal; }
   .srcs { grid-template-columns: 1fr; gap: 2px; }
   .srcs dd { margin-bottom: 10px; }
   .checks + .secs { font-size: 17px; }

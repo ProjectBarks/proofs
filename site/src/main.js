@@ -13,7 +13,7 @@ const byId = new Map(entries.map((p) => [p.id, p]));
 const inside = new Map(entries.flatMap((p) => (p.parts || []).map((s) => [s.id, p])));
 const byEl = new Map();
 for (const [v, list] of Object.entries(lists)) {
-  [...views[v].querySelectorAll('.entry')].forEach((el, i) => {
+  [...(views[v]?.querySelectorAll('.entry') || [])].forEach((el, i) => {
     const p = list[i];
     Object.assign(p, { el, i, view: v, rediscovered: v === 'rediscovered', short: p.short || p.title, ready: !p.chunk });
     byEl.set(el, p);

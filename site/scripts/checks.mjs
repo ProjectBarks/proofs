@@ -19,7 +19,6 @@ export function loadChecks(file, id, r) {
   const t = (s) => { try { return r.inline(s); } catch (e) { errors.push(e.message); return esc(s); } };
   const cited = (l = []) => l.map((s) => ({ cite: t(s.cite), note: t(s.note) }));
   return {
-    label: esc(c.label), human: Boolean(c.human), reviewer: c.reviewer ? esc(c.reviewer) : '',
     questions: c.questions.map((q) => ({ quote: t(q.quote.replace(/^["“]|["”]$/g, '')), where: t(q.where) })),
     statements: c.statements.map((s) => ({ statement: t(s.statement), how: t(s.how), lean: Boolean(s.lean) })),
     read: (c.sources_read || []).map(t), missing: cited(c.key_unread), minor: cited(c.minor_unread),
@@ -36,11 +35,7 @@ export function joinChecks(sections) {
   const cs = sections.map((s) => s.member.checks);
   if (!cs.some(Boolean)) return null;
   const got = cs.filter(Boolean), all = (k) => got.flatMap((c) => c[k]);
-  const human = cs.every((c) => c?.human);
-  const labels = uniq(got.map((c) => c.label));
   return {
-    label: labels.length === 1 ? labels[0] : human ? labels.join('; ') : got.find((c) => !c.human).label,
-    human, reviewer: human ? uniq(got.map((c) => c.reviewer)).join('; ') : '',
     questions: uniq(all('questions'), (q) => q.quote),
     groups: sections.map((s, i) => ({ n: i + 1, id: s.of, label: s.label, statements: s.member.checks?.statements || [] })).filter((g) => g.statements.length),
     read: uniq(all('read')), missing: uniq(all('missing'), (s) => s.cite), minor: uniq(all('minor'), (s) => s.cite),
@@ -76,7 +71,6 @@ export function checksMarkup(c) {
   const hidden = groups.reduce((n, g) => n + Math.max(0, g.statements.length - keep), 0);
   const fold = (label, body, cls) => (label ? `<details class="rest ${cls}"><summary>${label}</summary><table>${COLS}${body}</table></details>` : '');
   return `<section class="checks" aria-label="What was proved and how it was checked">`
-    + `<p class="by${c.human ? ' human' : ''}"><span>Checked by</span> <b>${c.label}</b>${c.reviewer ? ` (${c.reviewer})` : ''}</p>`
     + (c.hold ? `<p class="note hold">${c.hold}</p>` : '')
     + (c.gaps.length ? `<div class="note gap"><b>Not yet meeting every requirement</b>${list(c.gaps)}</div>` : '')
     + `<table>${COLS}${asked(qs, c.questions.length)}</table>${fold(count(rest.length, 'question'), asked(rest, 0), 'mid')}`

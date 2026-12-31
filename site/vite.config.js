@@ -17,7 +17,7 @@ const TYPES = { json: 'application/json', woff2: 'font/woff2' };
 const early = (inside) => `(function(){try{var h=decodeURIComponent(location.hash.slice(1)),a=document.getElementById('app'),m=${JSON.stringify(inside)},t=h&&document.getElementById(m[h]&&m.hasOwnProperty(h)?m[h]:h),v=a.querySelectorAll('main');
 if(t&&t.classList.contains('sec'))t=t.closest('.entry');
 if(t&&!t.classList.contains('entry'))t=null;
-if(h==='rediscovered'||(t&&v[1].contains(t))){v[0].hidden=true;v[1].hidden=false;var l=a.querySelectorAll('.tabs a');l[0].removeAttribute('aria-current');l[1].setAttribute('aria-current','page');a.querySelector('.rail').style.visibility='hidden'}
+if(v[1]&&(h==='rediscovered'||(t&&v[1].contains(t)))){v[0].hidden=true;v[1].hidden=false;var l=a.querySelectorAll('.tabs a');l[0].removeAttribute('aria-current');l[1].setAttribute('aria-current','page');a.querySelector('.rail').style.visibility='hidden'}
 if(t){if(t.classList.contains('wait'))t.removeAttribute('id');a.classList.add('going');setTimeout(function(){a.classList.remove('going')},3000)}}catch(e){}})()`.replace(/\n/g, '');
 
 async function site() {

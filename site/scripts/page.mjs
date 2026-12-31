@@ -91,7 +91,7 @@ function size(p) {
   let fixed = 16 * paras.length + 12 * Math.ceil(p.title.length / 40) + 60 * p.sections.length;
   const c = p.checks, shown = checksMarkup(c).replace(/<details>[\s\S]*?<\/details>/g, '');
   const more = Math.round(1.3 * length(shown));
-  if (c) fixed += 150 + 22 * (shown.match(/<tr/g) || []).length + 20 * Math.min(c.read.length, 3);
+  if (c) fixed += 110 + 22 * (shown.match(/<tr/g) || []).length + 20 * Math.min(c.read.length, 3);
   if (p.rediscovered) return [fixed + 130 + (p.body || p.animation ? 56 : 0), text, facts + more];
   fixed += 74 * blocks.length + 380 + 40 * ((p.background + p.question).match(/class="sub"/g) || []).length;
   if (members.length) fixed += 420 * members.length - 200;
@@ -163,14 +163,15 @@ export function buildPage(dir, scenes) {
   };
 
   const topics = byTopic(novel, TOPICS).map(([t, g]) => `<div><h4>${esc(t)}</h4>${g.map((p) => `<a href="#${p.id}">${esc(p.short)}</a>`).join('')}</div>`).join('');
-  const body = `<header class="top">
-  <h1>Proofs</h1>
+  // The switch between sections appears only when there are rediscovered proofs to switch to.
+  const tabs = known.length ? `
   <nav class="tabs" aria-label="Sections">
     <a href="#novel" data-view="novel" aria-current="page">Novel <span>${novel.length}</span></a>
     <a href="#rediscovered" data-view="rediscovered">Rediscovered <span>${known.length}</span></a>
-  </nav></header>${railMarkup(novel.length)}`
-    + `<main class="view" data-view="novel"><div class="lead"><p>Open questions in mathematics that we settled, each with a proof checked independently in Lean.</p></div>${novel.length ? `<nav class="topics" aria-label="Proofs by topic">${topics}</nav>` : '<p class="lead">No novel proofs yet.</p>'}${view(novel)}</main>`
-    + `<main class="view" data-view="rediscovered" hidden><div class="lead"><p>Results we proved and then learned someone else had already settled. The credit goes to the earlier work linked in each entry.</p></div>${known.length ? '' : '<p class="lead">Nothing here yet.</p>'}${view(known)}</main>`;
+  </nav>` : '';
+  const body = `<header class="top"><h1>Proofs</h1>${tabs}</header>${railMarkup(novel.length)}`
+    + `<main class="view" data-view="novel"><div class="lead"><p>Open questions in mathematics that we settled, each with a proof checked independently in Lean.</p></div>${novel.length ? `<nav class="topics" aria-label="Proofs by topic">${topics}</nav>` : '<p class="lead">No proofs yet.</p>'}${view(novel)}</main>`
+    + (known.length ? `<main class="view" data-view="rediscovered" hidden><div class="lead"><p>Results we proved and then learned someone else had already settled. The credit goes to the earlier work linked in each entry.</p></div>${view(known)}</main>` : '');
   // Each proof's own page. A proof combined into another gets a page too.
   const pages = [];
   const ids = new Set(all.flatMap((p) => [p.id, ...p.sections.filter((s) => s.member).map((s) => s.member.id)]));
