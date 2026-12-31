@@ -1,0 +1,3 @@
+tex:
+  template: "basic"
+log_level: "ERROR"

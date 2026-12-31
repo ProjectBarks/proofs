@@ -1,0 +1,25 @@
+{
+  "name": "proof-gallery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "render": "node scripts/render.mjs",
+    "steps": "node scripts/steps.mjs",
+    "setup-manim": "bash manim/setup.sh"
+  },
+  "dependencies": {
+    "@fontsource/cmu-serif": "^6.0.0"
+  },
+  "devDependencies": {
+    "katex": "^0.19.4",
+    "markdown-it": "^15.2.2",
+    "subset-font": "^2.10.0",
+    "vite": "^8.4.6",
+    "yaml": "^2.9.1"
+  }
+}

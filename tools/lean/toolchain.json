@@ -1,0 +1,8 @@
+{
+ "lean": "leanprover/lean4:v4.36.0",
+ "elan": "v4.5.0",
+ "elan_sha256": "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4",
+ "repo": "google-deepmind/formal-conjectures",
+ "commit": "4bfb1f277a88f2baed87856e2c2ff8e56535b803",
+ "checker": 1
+}

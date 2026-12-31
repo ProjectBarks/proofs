@@ -1,0 +1,63 @@
+name: Lean
+
+# Builds only proofs that are new or changed. Passes are kept in lean-cache/validated.json and in the Actions cache.
+on:
+  push:
+    branches: [main]
+    paths: [proofs/**, lean-cache/**, tools/lean_check.py, tools/tree.py, tools/lean/**, .github/workflows/lean.yml]
+  pull_request:
+    paths: [proofs/**, lean-cache/**, tools/lean_check.py, tools/tree.py, tools/lean/**, .github/workflows/lean.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LEAN_HOME: /tmp/leanprobe
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Restore earlier passes
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lean-cache
+          key: lean-passes-${{ github.sha }}
+          restore-keys: lean-passes-
+      - name: Find new or changed proofs
+        id: plan
+        run: python3 tools/lean_check.py plan
+      - name: Restore Lean libraries
+        id: libs
+        if: steps.plan.outputs.count != '0'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/leanprobe/fc
+          key: lean-${{ runner.os }}-${{ hashFiles('tools/lean/toolchain.json') }}
+      - name: Set up Lean
+        if: steps.plan.outputs.count != '0'
+        run: bash tools/lean/setup.sh
+      - name: Save Lean libraries
+        if: steps.plan.outputs.count != '0' && steps.libs.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/leanprobe/fc
+          key: lean-${{ runner.os }}-${{ hashFiles('tools/lean/toolchain.json') }}
+      - name: Build and check
+        if: steps.plan.outputs.count != '0'
+        run: python3 tools/lean_check.py run
+      - name: Save passes
+        if: always() && steps.plan.outputs.count != '0' && steps.plan.outputs.count != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lean-cache
+          key: lean-passes-${{ github.sha }}
