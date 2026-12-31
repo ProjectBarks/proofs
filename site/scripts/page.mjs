@@ -2,7 +2,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checksMarkup } from './checks.mjs';
+import { DETAILS, detailsMarkup } from './checks.mjs';
 import { TOPICS, compileAll } from './compile.mjs';
 import { ICON, byTopic, esc, railMarkup, toggle } from '../src/markup.js';
 
@@ -37,14 +37,17 @@ function figure(p) {
     + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
-const disclose = (p, label, inner, k) => `<button type="button" class="disclose"${k === undefined ? '' : ` data-k="${k}"`} aria-controls="${p.id}-more" aria-expanded="${Boolean(p.open)}">${toggle(p.rediscovered, p.open)}</button>`
+// The front page keeps to the essentials. One link leads to the references and checks on the proof's own page.
+const onward = (p, alone) => (alone ? '' : `<a class="onward" href="./${p.id}/#${DETAILS}">${p.details.refs.length ? 'References and checks' : 'How it was checked'}</a>`);
+const row = (inner) => (inner ? `<div class="row">${inner}</div>` : '');
+const disclose = (p, label, inner, k, beside = '') => row(`<button type="button" class="disclose"${k === undefined ? '' : ` data-k="${k}"`} aria-controls="${p.id}-more" aria-expanded="${Boolean(p.open)}">${toggle(p.rediscovered, p.open)}</button>${beside}`)
   + `<div class="more" id="${p.id}-more" aria-label="${esc(label)}: ${esc(p.title)}"${p.open ? '' : ' hidden'}>${inner}</div>`;
 
 const facts = (rows) => {
   const kept = rows.filter(([, v]) => v);
   return kept.length ? `<dl class="facts">${kept.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
 };
-const related = (p) => ['Related', p.links.map((l) => `<a href="#${l.id}">${esc(l.title)}</a>`).join('<br>')];
+const related = (p) => part('Related proofs', p.links.length ? `<ul>${p.links.map((l) => `<li><a href="#${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>` : '');
 
 // The sections of an answer, numbered. In a combined entry they open it as an overview that leads to each full section.
 const sections = (p) => (p.sections.length ? `<ol class="secs"${p.combines ? ' aria-label="Sections of this result"' : ''}>${p.sections.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>`
@@ -53,7 +56,6 @@ const sections = (p) => (p.sections.length ? `<ol class="secs"${p.combines ? ' a
 const full = (s, i, all) => {
   const m = s.member;
   return `<section class="sec" id="${m.id}"><div class="sec-head"><p class="of">Section ${i + 1} of ${all.length}</p><h3>${s.label}</h3>${s.html}</div>`
-    + facts([['Source', m.source], ['Check', m.checked]])
     + disclose({ ...m, open: false }, 'Formal proof', '<section class="paper"></section>', i) + '</section>';
 };
 
@@ -65,18 +67,18 @@ const brief = (h) => {
 
 function entry(p, alone = false) {
   const intro = part('Background', p.background) + part('The question', p.question);
-  const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${checksMarkup(p.checks)}`;
+  const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>`;
+  const link = onward(p, alone), end = alone ? detailsMarkup(p.details, related(p)) : '';
   const body = p.open ? p.body : '';
   const answer = p.statement + sections(p);
-  if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + facts([['Source', p.source], ['Check', p.checked], related(p)]) + p.sections.map(full).join('');
+  if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + row(link) + p.sections.map(full).join('') + end;
   if (!p.rediscovered) {
     return head + intro + part('The answer', answer, 'answer') + figure(p)
-      + facts([['Source', p.source], ['Check', p.checked], related(p)])
-      + disclose(p, 'Formal proof', `<section class="paper">${body}</section>`);
+      + disclose(p, 'Formal proof', `<section class="paper">${body}</section>`, undefined, link) + end;
   }
-  const top = `${head}<div class="summary">${answer}</div>` + facts([['Earlier work', p.priority], ['Source', p.source], ['Our proof', p.checked], related(p)]);
-  if (!p.body && !p.animation) return top;
-  return top + disclose(p, 'Details', intro + figure(p) + (p.body ? part('Proof', `<div class="paper">${body}</div>`) : ''));
+  const top = `${head}<div class="summary">${answer}</div>` + facts([['Earlier work', p.priority]]);
+  if (!p.body && !p.animation) return top + row(link) + end;
+  return top + disclose(p, 'Details', intro + figure(p) + (p.body ? part('Proof', `<div class="paper">${body}</div>`) : ''), undefined, link) + end;
 }
 
 // What the browser needs to guess an entry's height before it loads: fixed pixels, then characters of text.
@@ -86,20 +88,17 @@ function size(p) {
   const blocks = (p.rediscovered ? [answer] : [p.background, p.question, answer]).filter(Boolean);
   const paras = blocks.flatMap((b) => b.split(/<\/p>|<\/div>/).map(length).filter(Boolean));
   const text = paras.reduce((a, n) => a + n, 0);
-  const facts = (members.length ? members : [p]).reduce((n, q) => n + length(q.priority + q.source + q.checked) + 36, 0) + p.links.reduce((n, l) => n + l.title.length + 10, 0);
+  const facts = length(p.priority);
   let fixed = 16 * paras.length + 12 * Math.ceil(p.title.length / 40) + 60 * p.sections.length;
-  const c = p.checks, shown = checksMarkup(c).replace(/<details>[\s\S]*?<\/details>/g, '');
-  const more = Math.round(1.3 * length(shown));
-  if (c) fixed += 110 + 22 * (shown.match(/<tr/g) || []).length + 20 * Math.min(c.read.length, 3);
-  if (p.rediscovered) return [fixed + 130 + (p.body || p.animation ? 56 : 0), text, facts + more];
-  fixed += 74 * blocks.length + 380 + 40 * ((p.background + p.question).match(/class="sub"/g) || []).length;
-  if (members.length) fixed += 420 * members.length - 200;
+  if (p.rediscovered) return [fixed + 150, text, facts];
+  fixed += 74 * blocks.length + 200 + 40 * ((p.background + p.question).match(/class="sub"/g) || []).length;
+  if (members.length) fixed += 300 * members.length - 100;
   if (p.animation) {
     const say = Math.max(0, ...p.animation.lines.map((l) => length(l.html)));
     const captions = p.caption ? [p.caption] : (p.animation.captions || []).map((c) => c.html);
     fixed += 159 + Math.max(50, Math.ceil(say / 80) * 32) + (captions.length ? 16 : 0) + captions.reduce((n, c) => n + Math.ceil(length(c) / 90) * 27, 0) + (p.animation.sections ? 40 : 0);
   }
-  return p.sections.length ? [fixed, text, facts + more, p.sections.length] : [fixed, text, facts + more];
+  return p.sections.length ? [fixed, text, facts, p.sections.length] : [fixed, text, facts];
 }
 
 export function buildPage(dir, scenes) {
@@ -140,7 +139,7 @@ export function buildPage(dir, scenes) {
     list.forEach((p, i) => {
       const html = slim(entry(p));
       const members = p.sections.map((s) => s.member).filter(Boolean);
-      text += `${p.short} ${p.topic} ${html} ${p.body} ${members.map((m) => m.body).join(' ')} ${[p, ...members].flatMap((q) => q.animation?.chapters.map((c) => c.title) || []).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
+      text += `${p.short} ${p.topic} ${html} ${detailsMarkup(p.details, related(p))} ${p.body} ${members.map((m) => m.body).join(' ')} ${[p, ...members].flatMap((q) => q.animation?.chapters.map((c) => c.title) || []).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
       const meta = { id: p.id, title: p.title, importance: p.importance, topic: p.topic };
       if (p.short !== p.title) meta.short = p.short;
       attach(p, meta);
@@ -197,7 +196,7 @@ export function buildPage(dir, scenes) {
   for (const g of all) {
     for (const { member: m } of g.sections) {
       if (!m) continue;
-      text += `${m.title} ${m.background} ${m.question} ${m.statement} ${m.caption} ${m.checked} ${m.sections.map((s) => s.label + s.html).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
+      text += `${m.title} ${m.background} ${m.question} ${m.statement} ${m.caption} ${detailsMarkup(m.details)} ${m.sections.map((s) => s.label + s.html).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
       single({ ...m, links: [{ id: g.id, title: g.title }] });
     }
   }

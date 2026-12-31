@@ -4,7 +4,7 @@ import path from 'node:path';
 import katex from 'katex';
 import MarkdownIt from 'markdown-it';
 import YAML from 'yaml';
-import { joinChecks, loadChecks, withheld } from './checks.mjs';
+import { details, joinChecks, loadChecks, withheld } from './checks.mjs';
 import { merge } from './merge.mjs';
 
 export const STATUSES = {
@@ -135,6 +135,10 @@ const plainText = (s) => s.replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\(?:blu
 const searchable = (src) => [...new Set(src.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ').replace(/\]\([^)]*\)/g, ' ')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]{3,}/g) || [])].join(' ');
 
+// Further works to cite, by entry id.
+let further;
+const cited = () => (further ||= (fs.existsSync('pages.json') && JSON.parse(fs.readFileSync('pages.json', 'utf8')).references) || {});
+
 export function compileEntry(file) {
   const id = path.basename(file, '.md');
   const where = `proofs/${id}.md`;
@@ -186,7 +190,10 @@ export function compileEntry(file) {
   }
   if (combines && (sections.length !== combines.length || new Set(sections.map((s) => s.of)).size !== combines.length)) throw new Error(`${where}: give each entry in "combines" one section`);
   const status = meta.status || 'likely-new';
+  const checks = combines ? null : loadChecks(file, id, r);
+  const about = { source: meta.source, checked: meta.checked || 'Lean proof independently checked', related: cited()[id] || [], checks };
   return {
+    about,
     scene,
     raw: anim,
     noTopic: !meta.topic && !combines,
@@ -215,12 +222,11 @@ export function compileEntry(file) {
         return { label: r.inline(s.label), name: s.of && plainText(s.label), of: s.of, html: r.block(more.length ? more.join('\n\n') : s.text), gist: gist && r.block(gist) };
       }),
       priority: rediscovered ? r.inline(meta.priority) : '',
-      source: meta.source ? r.inline(meta.source) : '',
-      checked: r.inline(meta.checked || 'Lean proof independently checked'),
+      details: combines ? null : details([about], checks, r),
       caption: parts.Figure ? r.inline(parts.Figure) : '',
       animation: anim && { marks: meta.sound, duration: anim.duration, chapters: anim.chapters, lines: (anim.lines || []).map((l) => ({ time: l.time, html: l.text ? line(l.text) : '' })) },
       body: parts.Proof ? compileBody(parts.Proof, r, where) : '',
-      checks: combines ? null : loadChecks(file, id, r),
+      checks,
     },
   };
 }
@@ -253,13 +259,13 @@ function combine(all, held) {
       status, statusLabel: STATUSES[status].label, rank: STATUSES[status].rank,
       topic: g.given.topic || top.topic,
       importance: g.given.importance ?? top.importance,
-      checked: g.given.checked ? g.checked : '',
       sections: kept.map((s, i) => ({ ...s, member: ms[i] })),
       related: [...g.related, ...ms.flatMap((m) => m.related)],
       words: [...new Set([g.words, ...ms.map((m) => m.words)].join(' ').split(' '))].join(' '),
       checks: joinChecks(kept.map((s, i) => ({ ...s, member: ms[i] }))),
       aliases: [...new Set(ms.flatMap((m) => `${m.short} ${m.title}`.toLowerCase().match(/[\p{L}\p{N}-]+/gu) || []))].join(' '),
     });
+    g.details = details(a.members.map((m) => m.about), g.checks, renderer(where), g.given.checked);
     const parts = a.members.flatMap((m, i) => (m.raw ? [{ id: m.entry.id, label: kept[i].name, n: i + 1, raw: m.raw, marks: m.entry.animation.marks, html: m.entry.animation.lines, caption: m.entry.caption }] : []));
     if (parts.length === 1) {
       g.animation = { ...ms[parts[0].n - 1].animation, of: parts[0].id };

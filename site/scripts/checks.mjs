@@ -1,6 +1,7 @@
 // The record of how an entry was checked: checks/<id>.json. checks/_earlier.json lists entries made before records were required.
 import fs from 'node:fs';
 import path from 'node:path';
+import { references } from './references.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const read = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
@@ -12,41 +13,63 @@ export const withheld = (dir, id) => {
   return Boolean(earlier) && !earlier.includes(id) && read(path.join(folder(dir), `${id}.json`))?.verdict !== 'pass';
 };
 
+const writer = (r, errors) => (s) => { try { return r.inline(s); } catch (e) { errors.push(e.message); return esc(s); } };
+
 export function loadChecks(file, id, r) {
   const c = read(path.join(folder(path.dirname(file)), `${id}.json`));
   if (!c) return null;
-  const errors = [];
-  const t = (s) => { try { return r.inline(s); } catch (e) { errors.push(e.message); return esc(s); } };
-  const cited = (l = []) => l.map((s) => ({ cite: t(s.cite), note: t(s.note) }));
+  const errors = [], t = writer(r, errors);
+  const cites = (l = []) => l.map((s) => s.cite);
   return {
-    questions: c.questions.map((q) => ({ quote: t(q.quote.replace(/^["“]|["”]$/g, '')), where: t(q.where) })),
+    cited: { questions: c.questions, read: [...(c.sources_read || []), ...cites(c.key_unread)], minor: cites(c.minor_unread) },
+    how: c.statements.map((s) => s.how).join(' '),
     statements: c.statements.map((s) => ({ statement: t(s.statement), how: t(s.how), lean: Boolean(s.lean) })),
-    read: (c.sources_read || []).map(t), missing: cited(c.key_unread), minor: cited(c.minor_unread),
-    repaired: c.repaired ? t(c.repaired) : '', hold: c.hold ? esc(c.hold) : '',
+    hold: c.hold ? esc(c.hold) : '',
     gaps: c.verdict === 'pass' ? [] : (c.gaps?.length ? c.gaps : ['Its checks are incomplete.']).map(t),
     errors,
   };
 }
 
-const uniq = (l, k = (x) => x) => [...new Map(l.map((x) => [k(x), x])).values()];
+const uniq = (l) => [...new Set(l)];
 
 // A combined entry shows the records of its parts together.
 export function joinChecks(sections) {
   const cs = sections.map((s) => s.member.checks);
   if (!cs.some(Boolean)) return null;
-  const got = cs.filter(Boolean), all = (k) => got.flatMap((c) => c[k]);
+  const got = cs.filter(Boolean);
   return {
-    questions: uniq(all('questions'), (q) => q.quote),
     groups: sections.map((s, i) => ({ n: i + 1, id: s.of, label: s.label, statements: s.member.checks?.statements || [] })).filter((g) => g.statements.length),
-    read: uniq(all('read')), missing: uniq(all('missing'), (s) => s.cite), minor: uniq(all('minor'), (s) => s.cite),
-    repaired: got.map((c) => c.repaired).filter(Boolean).join(' '), hold: got.find((c) => c.hold)?.hold || '',
-    gaps: uniq([...all('gaps'), ...(cs.every(Boolean) ? [] : ['The checks of one part are not recorded yet.'])]),
+    hold: got.find((c) => c.hold)?.hold || '',
+    gaps: uniq([...got.flatMap((c) => c.gaps), ...(cs.every(Boolean) ? [] : ['The checks of one part are not recorded yet.'])]),
     errors: [],
   };
 }
 
+// The line on how a proof was checked, without what the table below it already says.
+function summary(s, table) {
+  s = String(s || '').trim().replace(/each row of the table/, 'each statement below').replace(/\b(proof|argument) below\b/g, '$1 above');
+  if (table) s = s.replace(/^(?:The whole proof is checked in Lean 4 and independently verified|Lean(?: 4)? (?:dis)?proof,? independently checked)(?:\.|$)\s*/, '');
+  return !s || /[.?!]$/.test(s) ? s : `${s}.`;
+}
+
+// What only a proof's own page shows: the quoted questions, one list of references and how it was checked.
+// `parts` lists {source, checked, related, checks}.
+export function details(parts, checks, r, own = '') {
+  // A citation that cannot be drawn stays as plain text.
+  const t = (s) => { try { return r.inline(s); } catch { return esc(s.replace(/\$|MATHX/g, '')); } };
+  const { refs, quotes } = references(parts.map((p) => ({ source: p.source, related: p.related, ...p.checks?.cited, relied: `${p.checked || ''} ${p.checks?.how || ''}` })));
+  const groups = (checks?.groups || [{ statements: checks?.statements || [] }]).filter((g) => g.statements.length);
+  const notes = parts.map((p) => summary(p.checked, p.checks?.statements.length));
+  return {
+    refs: refs.map(t),
+    quotes: quotes.map((q) => ({ quote: t(q.quote), n: q.n, loc: q.loc && t(q.loc), gloss: q.gloss && t(q.gloss), where: q.where && t(q.where) })),
+    groups: groups.map((g) => ({ ...g, note: g.id ? t(notes[g.n - 1]) : '' })),
+    notes: (checks?.groups ? [summary(own, true), ...parts.map((p, i) => (p.checks?.statements.length ? '' : notes[i]))] : notes).filter(Boolean).map(t),
+    hold: checks?.hold || '', gaps: checks?.gaps || [],
+  };
+}
+
 const list = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
-const cited = (s) => `${s.cite}<span class="why">${s.note}</span>`;
 
 // Neighbouring statements checked the same way share one cell.
 const rows = (l) => l.map((s, i) => {
@@ -55,28 +78,20 @@ const rows = (l) => l.map((s, i) => {
   const again = i && l[i - 1].how === s.how;
   return `<tr><td>${s.statement}</td><td class="${s.lean ? 'in-lean' : 'off-lean'}${again ? ' again' : ''}"${!again && n > 1 ? ` rowspan="${n}"` : ''}>${s.how}</td></tr>`;
 }).join('');
-const COLS = '<colgroup><col class="wide"><col></colgroup>';
-const asked = (l, first) => (l.length ? `<tbody class="asked">${l.map((q, i) => `<tr><td colspan="2">${first && !i ? `<span class="cap">Original question${l.length > 1 || first > 1 ? 's' : ''}</span>` : ''}<q>${q.quote}</q><span class="why">${q.where}</span></td></tr>`).join('')}</tbody>` : '');
-const group = (g, l = g.statements) => (l.length ? `<tbody>${g.id ? `<tr class="of-part"><th colspan="2" scope="rowgroup"><b>${g.n}</b><a href="#${g.id}">${g.label}</a></th></tr>` : ''}${rows(l)}</tbody>` : '');
-const count = (n, one) => (n ? `${n} more ${one}${n === 1 ? '' : 's'}` : '');
+const group = (g) => `<tbody>${g.id ? `<tr class="of-part"><th colspan="2" scope="rowgroup"><b>${g.n}</b><a href="#${g.id}">${g.label}</a>${g.note ? `<span class="why">${g.note}</span>` : ''}</th></tr>` : ''}${rows(g.statements)}</tbody>`;
+const from = (q) => (q.n ? `[<a href="#ref-${q.n}">${q.n}</a>${q.loc ? `, ${q.loc}` : ''}]${q.gloss ? `. ${q.gloss}` : ''}` : q.where);
 
-export function checksMarkup(c) {
-  if (!c) return '';
-  const note = (k, v) => (v ? `<p class="note"><b>${k}</b> ${v}</p>` : '');
-  const groups = c.groups || [{ statements: c.statements }];
-  const total = groups.reduce((n, g) => n + g.statements.length, 0);
-  // A long table opens on its first rows; the rest unfolds below it.
-  const keep = total <= 4 ? total : c.groups ? 2 : 3;
-  const qs = c.questions.length > 2 ? c.questions.slice(0, 1) : c.questions, rest = c.questions.slice(qs.length);
-  const hidden = groups.reduce((n, g) => n + Math.max(0, g.statements.length - keep), 0);
-  const fold = (label, body, cls) => (label ? `<details class="rest ${cls}"><summary>${label}</summary><table>${COLS}${body}</table></details>` : '');
-  return `<section class="checks" aria-label="What was proved and how it was checked">`
-    + (c.hold ? `<p class="note hold">${c.hold}</p>` : '')
-    + (c.gaps.length ? `<div class="note gap"><b>Not yet meeting every requirement</b>${list(c.gaps)}</div>` : '')
-    + `<table>${COLS}${asked(qs, c.questions.length)}</table>${fold(count(rest.length, 'question'), asked(rest, 0), 'mid')}`
-    + `<table class="proved">${COLS}<tbody class="cols"><tr><th scope="col">Statement proved</th><th scope="col">How it was checked</th></tr></tbody>${groups.map((g) => group(g, g.statements.slice(0, keep))).join('')}</table>${fold(count(hidden, 'statement'), groups.map((g) => group(g, g.statements.slice(keep))).join(''), 'end')}`
-    + note('Revised.', c.repaired)
-    + `<dl class="srcs">${c.read.length ? `<dt>Key sources read in full</dt><dd>${c.read.length > 3 ? `<details><summary>${c.read.length} sources</summary>${list(c.read)}</details>` : list(c.read)}</dd>` : ''}`
-    + (c.missing.length ? `<dt class="gap">Key sources not read in full</dt><dd>${list(c.missing.map(cited))}</dd>` : '')
-    + `<dt>Minor sources not read in full</dt><dd>${c.minor.length ? `<details><summary>${c.minor.length} ${c.minor.length === 1 ? 'source' : 'sources'}</summary>${list(c.minor.map(cited))}</details>` : 'None'}</dd></dl></section>`;
+export const DETAILS = 'references';
+
+// `extra` is markup that closes the section.
+export function detailsMarkup(d, extra = '') {
+  const part = (name, html) => (html ? `<section class="part"><h3>${name}</h3>${html}</section>` : '');
+  const body = part(d.quotes.length > 1 ? 'Original questions' : 'Original question', d.quotes.map((q) => `<div class="asked"><q>${q.quote}</q><span class="why">${from(q)}</span></div>`).join(''))
+    + part('References', d.refs.length ? `<ol class="refs">${d.refs.map((x, i) => `<li id="ref-${i + 1}"><span>[${i + 1}]</span><div>${x}</div></li>`).join('')}</ol>` : '')
+    + part('How it was checked', (d.hold ? `<p class="note hold">${d.hold}</p>` : '')
+      + (d.gaps.length ? `<div class="note gap"><b>Not yet meeting every requirement</b>${list(d.gaps)}</div>` : '')
+      + d.notes.map((n) => `<p>${n}</p>`).join('')
+      + (d.groups.length ? `<table><colgroup><col class="wide"><col></colgroup><tbody class="cols"><tr><th scope="col">Statement proved</th><th scope="col">Check</th></tr></tbody>${d.groups.map(group).join('')}</table>` : ''))
+    + extra;
+  return body ? `<section class="checks" id="${DETAILS}" aria-label="References and checks">${body}</section>` : '';
 }

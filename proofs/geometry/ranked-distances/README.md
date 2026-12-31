@@ -8,8 +8,6 @@ Take two groups of $n$ points each and consider only the distances between the g
 
 In 2023 Gerardo Maldonado, Miguel Raggi and Edgardo Roldán-Pensado settled all cases in which the two groups have different sizes. They left equal sizes open and, in a May 2024 revision, conjectured that $n-1$ is always enough. A computer search had confirmed this for $n=3$. In 2026 the question was still listed as open for every $n\ge4$. Are $n-1$ dimensions always enough?
 
-**Source:** Maldonado, Raggi and Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535), last sentence of Section 5. Also Problem 6.4 of a [2026 paper](https://arxiv.org/abs/2608.15853) by these authors and Martínez-Sandoval
-
 ## Result
 
 Yes. Take two groups of $n\ge2$ points and rank all $n^2$ distances from one group to the other in any way you like. Some placement of the points in ${n-1}$ dimensions has exactly this ranking. It was already known that some rankings need at least $n-1$ dimensions, so this is the exact answer.
@@ -28,11 +26,12 @@ It settles the one case left open for complete bipartite graphs: together with p
 | (ii) The same holds with the further requirement that all distances among the $2n$ points are different, including those within each group. | Separate Lean 4 proof, replayed by 5 independent checkers. |
 | (iii) For every $n\ge2$, $n-1$ is the least dimension in which every such order is realized by $2n$ distinct points, that is, $R(K_{n,n})=n-1$. | Separate Lean 4 proof, replayed by 5 independent checkers. The lower bound, first proved by Almendra-Hernández and Martínez-Sandoval, is proved again in Lean. This statement asks only for distinct points, without the hyperplane condition. |
 
-**Key sources read in full:**
+## References
 
-- V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space](https://arxiv.org/abs/2111.08895v2), arXiv:2111.08895 (2021); published in Computational Geometry 107 (2022), 101898
-- G. L. Maldonado, M. Raggi and E. Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535v4), Discrete Applied Mathematics 378 (2026), 755–761; arXiv:2304.05535
-- G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado, [Disconnected graphs and extremal bounds for realizable distance orders](https://arxiv.org/abs/2608.15853v3), arXiv:2608.15853 (2026)
+1. V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total orders and preorders to pairwise distances of points in Euclidean space](https://doi.org/10.1016/j.comgeo.2022.101898), Computational Geometry 107 (2022), 101898, arXiv:2111.08895
+2. G. L. Maldonado, M. Raggi and E. Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535v4), Discrete Applied Mathematics 378 (2026), 755–761; arXiv:2304.05535
+3. G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado, [Disconnected graphs and extremal bounds for realizable distance orders](https://arxiv.org/abs/2608.15853v3), arXiv:2608.15853 (2026)
+4. P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)
 
 ## Files
 

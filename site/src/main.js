@@ -172,7 +172,7 @@ app.addEventListener('click', (e) => {
   if (link && !alone && link.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return route(false); }
   const o = owner(e);
   if (!o) return;
-  const [b, p] = o, body = b.nextElementSibling, on = body.hidden;
+  const [b, p] = o, body = document.getElementById(b.getAttribute('aria-controls')), on = body.hidden;
   held = null;
   body.hidden = !on;
   b.setAttribute('aria-expanded', on);
@@ -266,6 +266,9 @@ for (const p of entries) p.ready ? wire(p) : scout.observe(p.el);
 if (alone) {
   view = entries[0].view;
   rail(view, entries);
+  // A link to a place on this page stays there while fonts and the animation settle.
+  const at = location.hash.slice(1);
+  if (at && document.getElementById(at)?.closest('.entry')) { aim(entries[0], at); pin(); }
 } else {
   reserve();
   let width = innerWidth;

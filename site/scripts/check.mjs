@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { checksMarkup } from './checks.mjs';
+import { detailsMarkup } from './checks.mjs';
 import { compileAll } from './compile.mjs';
 import { decode } from '../src/player.js';
 import { compose, readMarks } from '../src/score.js';
@@ -21,8 +21,8 @@ try {
     if (!members.length) {
       if (!entry.checks && fs.existsSync('checks')) console.warn(`warning: ${entry.id} has no checks/${entry.id}.json`);
       for (const e of entry.checks?.errors || []) fail(`checks/${entry.id}.json: ${e}`);
-      if (entry.checks && /\$|MATHX\d/.test(checksMarkup(entry.checks).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ''))) fail(`checks/${entry.id}.json: unrendered math`);
     }
+    if (/\$|MATHX\d/.test(detailsMarkup(entry.details).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ''))) fail(`${entry.id}: unrendered math in its references or checks`);
     const what = members.length ? `, combines ${members.map((m) => m.entry.id).join(' and ')}${merged ? `, one animation of ${entry.animation.chapters.length} chapters` : ''}` : entry.animation ? `, ${entry.animation.chapters.length} chapters` : entry.rediscovered ? '' : ', no animation';
     console.log(`ok  ${entry.id}  (importance ${entry.importance}, ${entry.statusLabel}${what}${entry.sections.length && !members.length ? `, ${entry.sections.length} sections` : ''})`);
     if (merged) {
