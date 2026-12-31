@@ -11,8 +11,9 @@ const fail = (m) => { bad++; console.error(`error: ${m}`); };
 try {
   const marks = new Map();
   const all = compileAll('proofs').sort((a, b) => a.entry.rediscovered - b.entry.rediscovered);
-  for (const { entry, stale, noTopic, members = [], merged } of all.flatMap((a) => [a, ...(a.members || [])])) {
+  for (const { entry, stale, noTopic, lost = [], members = [], merged } of all.flatMap((a) => [a, ...(a.members || [])])) {
     marks.set(entry.id, entry.animation?.marks);
+    for (const l of lost) console.warn(`warning: ${entry.id} leaves out ${l}`);
     if (noTopic) console.warn(`warning: ${entry.id} needs a "topic" and is listed under Other`);
     if (stale) fail(`${entry.id}: animation is out of date. Run: npm run render -- ${entry.id}`);
     if (!entry.rediscovered && (!entry.background || !entry.question)) console.warn(`warning: ${entry.id} needs "## Background" and "## Question" sections`);

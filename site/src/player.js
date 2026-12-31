@@ -74,8 +74,8 @@ function paint(ctx, st, other, t, from = 0, to = 1) {
   if (doStroke && !st.behind) line();
 }
 
-export function createStage(canvas, raw, mini = null) {
-  const d = mini || decode(raw);
+export function createStage(canvas, raw, mini = null, scene = null) {
+  const d = mini || scene || decode(raw);
   const ctx = canvas.getContext('2d');
   let now = 0;
 

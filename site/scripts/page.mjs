@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DETAILS, detailsMarkup } from './checks.mjs';
 import { TOPICS, compileAll } from './compile.mjs';
-import { ICON, byTopic, esc, railMarkup, toggle } from '../src/markup.js';
+import { ICON, byTopic, esc, keep, railMarkup, toggle } from '../src/markup.js';
 
 const MATHML = /<span class="katex-mathml">[\s\S]*?<\/math><\/span>/g;
 // The MathML stays for screen readers; the TeX source inside it is never shown.
@@ -14,6 +14,8 @@ const part = (name, html, cls = '') => (html ? `<section class="part ${cls}"><h3
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const pct = (v) => `${+(v * 100).toFixed(2)}%`;
+
+const marked = (p) => p.body.includes(' data-scene="');
 
 function figure(p) {
   if (!p.animation) return '';
@@ -32,7 +34,8 @@ function figure(p) {
     + `<div class="audio"><button type="button" class="sound" aria-label="Sound" aria-pressed="false" title="Turn sound on">${ICON.off}</button>`
     + '<div class="level"><input class="volume" type="range" min="0" max="100" step="5" value="80" aria-label="Volume" aria-valuetext="80%" style="--done:80%"></div></div>'
     + `<span class="time">0:00 / ${clock(duration / 0.75)}</span>`
-    + `<div class="now">${chapters.length > 1 ? `<button type="button" class="now-name" aria-expanded="false" disabled><span>${esc(chapters[0].title)}</span>${ICON.chevron}</button><div class="now-list" role="group" aria-label="Chapters" hidden></div>` : ''}</div>`
+    + `<div class="now">${chapters.length > 1 ? `<button type="button" class="now-name" aria-expanded="false" disabled><span>${esc(chapters[0].title)}</span></button><div class="now-list" role="group" aria-label="Chapters" hidden></div>` : ''}</div>`
+    + (marked(p) || p.sections.some((s) => s.member && marked(s.member)) ? keep : '')
     + '<button type="button" class="speed" aria-label="Playback speed" disabled>1×</button></div>'
     + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
@@ -40,8 +43,8 @@ function figure(p) {
 // The front page keeps to the essentials. One link leads to the references and checks on the proof's own page.
 const onward = (p, alone) => (alone ? '' : `<a class="onward" href="./${p.id}/#${DETAILS}">${p.details.refs.length ? 'References and checks' : 'How it was checked'}</a>`);
 const row = (inner) => (inner ? `<div class="row">${inner}</div>` : '');
-const disclose = (p, label, inner, k, beside = '') => row(`<button type="button" class="disclose"${k === undefined ? '' : ` data-k="${k}"`} aria-controls="${p.id}-more" aria-expanded="${Boolean(p.open)}">${toggle(p.rediscovered, p.open)}</button>${beside}`)
-  + `<div class="more" id="${p.id}-more" aria-label="${esc(label)}: ${esc(p.title)}"${p.open ? '' : ' hidden'}>${inner}</div>`;
+const disclose = (p, label, inner, k, under = '') => row(`<button type="button" class="disclose"${k === undefined ? '' : ` data-k="${k}"`} ${marked(p) ? ' data-scenes' : ''} aria-controls="${p.id}-more" aria-expanded="${Boolean(p.open)}">${toggle(p.rediscovered, (p.body.match(/ data-part="/g) || []).length)}</button>`)
+  + `<div class="more" id="${p.id}-more" aria-label="${esc(label)}: ${esc(p.title)}"${p.open ? '' : ' hidden'}>${inner}</div>${under ? `<div class="under">${under}</div>` : ''}`;
 
 const facts = (rows) => {
   const kept = rows.filter(([, v]) => v);
@@ -90,9 +93,9 @@ function size(p) {
   const text = paras.reduce((a, n) => a + n, 0);
   const facts = length(p.priority);
   let fixed = 16 * paras.length + 12 * Math.ceil(p.title.length / 40) + 60 * p.sections.length;
-  if (p.rediscovered) return [fixed + 150, text, facts];
-  fixed += 74 * blocks.length + 200 + 40 * ((p.background + p.question).match(/class="sub"/g) || []).length;
-  if (members.length) fixed += 300 * members.length - 100;
+  if (p.rediscovered) return [fixed + (p.body || p.animation ? 220 : 150), text, facts];
+  fixed += 74 * blocks.length + 270 + 40 * ((p.background + p.question).match(/class="sub"/g) || []).length;
+  if (members.length) fixed += 320 * members.length - 140;
   if (p.animation) {
     const say = Math.max(0, ...p.animation.lines.map((l) => length(l.html)));
     const captions = p.caption ? [p.caption] : (p.animation.captions || []).map((c) => c.html);
@@ -197,7 +200,7 @@ export function buildPage(dir, scenes) {
     for (const { member: m } of g.sections) {
       if (!m) continue;
       text += `${m.title} ${m.background} ${m.question} ${m.statement} ${m.caption} ${detailsMarkup(m.details)} ${m.sections.map((s) => s.label + s.html).join(' ')}`.replace(MATHML, '').replace(/<[^>]+>/g, ' ');
-      single({ ...m, links: [{ id: g.id, title: g.title }] });
+      single({ ...m, body: m.own ?? m.body, links: [{ id: g.id, title: g.title }] });
     }
   }
 

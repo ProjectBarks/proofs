@@ -27,19 +27,19 @@ function opening(src) {
 }
 // Parallel chapters on different problems share many words, so only a clear repeat is dropped unasked.
 function repeats(sources) {
-  const seen = [], drop = new Set(), maybe = [];
+  const seen = [], drop = new Set(), twin = new Map(), maybe = [];
   for (const src of sources) {
     const mine = opening(src);
     for (const c of mine) {
       for (const o of seen) {
         const w = overlap(c.words, o.words), r = overlap(c.runs, o.runs);
-        if (r >= 0.6 || (w >= 0.5 && c.title.toLowerCase() === o.title.toLowerCase())) { drop.add(c); break; }
+        if (r >= 0.6 || (w >= 0.5 && c.title.toLowerCase() === o.title.toLowerCase())) { drop.add(c); twin.set(c, o); break; }
         if (w >= 0.5 || r >= 0.15) maybe.push(`"${name(c)}" may repeat "${name(o)}"`);
       }
     }
     seen.push(...mine.filter((c) => !drop.has(c)));
   }
-  return { drop, maybe };
+  return { drop, twin, maybe };
 }
 
 // ---------- Reading the choices in the front matter ----------
@@ -110,14 +110,14 @@ export function merge(parts, { top, plan, ids, where }) {
   const sources = parts.map((p) => source(p, where));
   const { unit, grid } = sources[0].raw;
   if (sources.some((s) => s.raw.unit !== unit || s.raw.grid !== grid)) throw new Error(`${where}: these scenes were recorded differently. Run: npm run render`);
-  let shared = [], drop, maybe = [];
+  let shared = [], drop, maybe = [], twin = new Map();
   if (plan !== undefined) {
     if (!plan || typeof plan !== 'object' || Object.keys(plan).some((k) => k !== 'shared' && k !== 'skip')) throw new Error(`${where}: "merge" takes "shared" and "skip"`);
     shared = named(plan.shared, 'shared', sources, ids, where);
     drop = new Set(named(plan.skip, 'skip', sources, ids, where));
     const both = shared.find((c, i) => drop.has(c) || shared.indexOf(c) !== i);
     if (both) throw new Error(`${where}: "merge" names "${name(both)}" twice`);
-  } else ({ drop, maybe } = repeats(sources));
+  } else ({ drop, twin, maybe } = repeats(sources));
 
   const groups = [{ label: SHARED, n: 0, chapters: shared }, ...sources.map((s) => ({ label: s.label, n: s.n, chapters: s.chapters.filter((c) => !drop.has(c) && !shared.includes(c)) }))];
   const empty = groups.slice(1).find((g) => !g.chapters.length);
@@ -145,7 +145,7 @@ export function merge(parts, { top, plan, ids, where }) {
   };
   const joined = (a, b) => a && b && a.src === b.src && b.i === a.i + 1;
 
-  const lines = [], marks = [], spans = [];
+  const lines = [], marks = [], spans = [], placed = new Map();
   let poster;
   order.forEach((c, k) => {
     const prev = order[k - 1], next = order[k + 1];
@@ -167,6 +167,7 @@ export function merge(parts, { top, plan, ids, where }) {
     const tail = segs.at(-1);
     if (c.last && next && tail && tail[1] >= 3000 && out.lists[tail[2]].every((id) => id >= 0)) { tail[1] -= TRIM; len -= TRIM; }
     for (const [s, d, l] of segs) out.segments.push([t + s, d, l]);
+    placed.set(c.src.chapters[c.i], { start, at: t, end: t + len, next: next && joined(c, next) });
     t += len;
     if (next && !joined(c, next) && tail) fade(frame(tail[2], true), false);
   });
@@ -182,5 +183,22 @@ export function merge(parts, { top, plan, ids, where }) {
     out.cues = marks.map((m) => [m.kind === 'finale' && m !== fin ? 'big' : m.kind, m.t, m.beat]);
   }
   const captions = sources.filter((s) => s.caption).map((s) => ({ n: s.n, html: s.caption }));
-  return { scene: out, animation: { duration: out.duration, chapters: out.chapters, lines, sections: out.sections, captions }, dropped: [...drop].map(name), maybe };
+  // Where a stretch of one source's animation plays in the merged one. A stretch that was cut short ends at the cut.
+  const move = (id, a, b) => {
+    const src = sources.find((s) => s.id === id), from = a * 1000, to = b * 1000;
+    if (!src) return null;
+    const c = src.chapters.findLast((c) => c.from <= from + 50) || src.chapters[0];
+    if (!placed.has(c)) {
+      // A chapter left out as a repeat is shown by the one it repeats.
+      const said = (o) => words(tokens(o.lines.map((l) => l.text).join(' ')));
+      const like = (o) => (o.title.toLowerCase() === c.title.toLowerCase() ? 2 : overlap(said(c), said(o)));
+      const o = twin.get(c) || [...placed.keys()].filter((o) => o.src !== src && like(o) >= 0.25).sort((x, y) => like(y) - like(x))[0];
+      return o ? [secs(placed.get(o).start), secs(placed.get(o).end)] : null;
+    }
+    let k = c.i, p = placed.get(c);
+    const start = from - c.from < 50 ? p.start : p.at + from - c.from;
+    while (p.next && src.chapters[k].to < to - 50) p = placed.get(src.chapters[++k]);
+    return [secs(start), secs(Math.min(p.end, p.at + to - src.chapters[k].from))];
+  };
+  return { scene: out, move, animation: { duration: out.duration, chapters: out.chapters, lines, sections: out.sections, captions }, dropped: [...drop].map(name), maybe };
 }

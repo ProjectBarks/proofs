@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import YAML from 'yaml';
 import { details, joinChecks, loadChecks, withheld } from './checks.mjs';
 import { merge } from './merge.mjs';
+import { moveScenes, takeScenes } from './scenes.mjs';
 
 export const STATUSES = {
   'new': { rank: 0, label: 'New result' },
@@ -70,20 +71,21 @@ function renderer(where) {
   };
 }
 
-function compileBody(body, r, where) {
+function compileBody(scenes, r, where) {
   const counts = {};
   const out = [], parts = [];
-  const chunks = body.split(/^### /m);
-  if (chunks[0].trim()) out.push(`<div class="prose">${r.block(chunks[0])}</div>`);
+  const chunks = scenes.text.split(/^### /m);
+  const block = (s) => scenes.place(r.block(s));
+  if (chunks[0].trim()) out.push(`<div class="prose">${block(chunks[0])}</div>`);
   for (const chunk of chunks.slice(1)) {
     const nl = chunk.includes('\n') ? chunk.indexOf('\n') : chunk.length;
     const head = chunk.slice(0, nl).trim();
-    const rest = chunk.slice(nl + 1);
+    const [at, rest] = scenes.lead(chunk.slice(nl + 1));
     const [kind, name] = head.split('|').map((s) => s.trim());
     if (kind === 'Part') {
       if (!name) throw new Error(`${where}: name each part of the proof, as "### Part | name"`);
       const n = parts.push(r.inline(name));
-      out.push(`<div class="blk stage-of" data-part="${n}"><h4><span>${n}</span><b>${parts[n - 1]}</b></h4>${rest.trim() ? `<div class="prose">${r.block(rest)}</div>` : ''}</div>`);
+      out.push(`<div class="blk stage-of" data-part="${n}"${at}><h4><span>${n}</span><b>${parts[n - 1]}</b></h4>${rest.trim() ? `<div class="prose">${block(rest)}</div>` : ''}</div>`);
       continue;
     }
     if (!KINDS.includes(kind)) throw new Error(`${where}: unknown block "### ${head}". Use one of ${KINDS.join(', ')}`);
@@ -91,19 +93,20 @@ function compileBody(body, r, where) {
     const numbered = ['Lemma', 'Definition'].includes(kind);
     const title = numbered ? `${kind} ${counts[kind]}` : kind;
     if (kind === 'Conclusion') {
-      const inner = r.block(rest).replace(/^<p>/, '<p class="runin">');
-      out.push(`<div class="blk blk-conclusion"><div class="pf"><span class="pf-title">${name ? r.inline(name) : 'Proof of the Theorem'}.</span> ${inner}</div></div>`);
+      const inner = scenes.runin(block(rest));
+      out.push(`<div class="blk blk-conclusion"${at}><div class="pf"><span class="pf-title">${name ? r.inline(name) : 'Proof of the Theorem'}.</span> ${inner}</div></div>`);
       continue;
     }
     const [stmt, ...proofs] = rest.split(/^#### /m);
-    let html = `<div class="blk blk-${kind.toLowerCase()}"><div class="stmt"><span class="blk-title">${title}</span>`;
+    let html = `<div class="blk blk-${kind.toLowerCase()}"${at}><div class="stmt"><span class="blk-title">${title}</span>`;
     if (name) html += ` <span class="blk-name">(${r.inline(name)})</span>`;
-    html += `<span class="blk-title">.</span> ${r.block(stmt).replace(/^<p>/, '<p class="runin">')}</div>`;
+    html += `<span class="blk-title">.</span> ${scenes.runin(block(stmt))}</div>`;
     for (const p of proofs) {
       const i = p.indexOf('\n');
       const label = p.slice(0, i).trim();
-      const inner = r.block(p.slice(i + 1)).replace(/^<p>/, '<p class="runin">');
-      html += `<div class="pf"><span class="pf-title">${esc(label)}.</span> ${inner}</div>`;
+      const [here, text] = scenes.lead(p.slice(i + 1));
+      const inner = scenes.runin(block(text));
+      html += `<div class="pf"${here}><span class="pf-title">${esc(label)}.</span> ${inner}</div>`;
     }
     out.push(html + '</div>');
   }
@@ -181,6 +184,7 @@ export function compileEntry(file) {
   if (combines && (scene || parts.Proof)) throw new Error(`${where}: a combined entry shows the merged animations and the proofs of its entries; leave out its own`);
   for (const k of Object.keys(parts)) if (!SECTIONS.includes(k)) throw new Error(`${where}: unknown section "## ${k}". Use ${SECTIONS.join(', ')}`);
   const r = renderer(where);
+  const scenes = takeScenes(parts.Proof || '', anim);
   // Manim-style text: \\ breaks a line and \quad is a space.
   const line = (t) => r.inline(t.replace(/\\\\/g, ' ').replace(/\$\\quad\$|\\quad/g, ' '));
   const { intro, sections } = splitSections(lead, where);
@@ -196,6 +200,7 @@ export function compileEntry(file) {
     about,
     scene,
     raw: anim,
+    lost: scenes.lost,
     noTopic: !meta.topic && !combines,
     stale: Boolean(anim && anim.hash !== sceneHash(scene)),
     entry: {
@@ -225,7 +230,7 @@ export function compileEntry(file) {
       details: combines ? null : details([about], checks, r),
       caption: parts.Figure ? r.inline(parts.Figure) : '',
       animation: anim && { marks: meta.sound, duration: anim.duration, chapters: anim.chapters, lines: (anim.lines || []).map((l) => ({ time: l.time, html: l.text ? line(l.text) : '' })) },
-      body: parts.Proof ? compileBody(parts.Proof, r, where) : '',
+      body: parts.Proof ? compileBody(scenes, r, where) : '',
       checks,
     },
   };
@@ -274,6 +279,8 @@ function combine(all, held) {
       a.merged = merge(parts, { top: parts.some((p) => p.id === top.id) ? top.id : parts[0].id, plan: g.given.merge, ids: g.combines, where });
       g.animation = { ...a.merged.animation, scene: a.merged.scene };
     }
+    // Each member's own page keeps its own animation; here its scenes move into the shared one.
+    if (a.merged || parts.length === 1) g.sections = g.sections.map((s) => ({ ...s, member: { ...s.member, own: s.member.body, body: moveScenes(s.member.body, (x, y) => (a.merged ? a.merged.move(s.of, x, y) : s.of === parts[0].id ? [x, y] : null)) } }));
     for (const m of ms) gone.add(m.id);
   }
   const shown = all.filter((a) => !gone.has(a.entry.id) && !held.has(a.entry.id));

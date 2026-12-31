@@ -1,4 +1,4 @@
-import { esc, toggle } from './markup.js';
+import { esc } from './markup.js';
 import { createRail } from './rail.js';
 
 const PACE = 0.75; // scene seconds per real second at normal speed
@@ -75,6 +75,7 @@ function steady(change) {
 // ---------- Entries ----------
 
 const near = new Set();
+let docking = null;
 const later = [];
 
 function fill(batch) {
@@ -118,8 +119,17 @@ const watch = new IntersectionObserver((seen) => {
     if (!e.isIntersecting) continue;
     const fig = e.target, p = byEl.get(fig.closest('.entry')), { scene } = p;
     watch.unobserve(fig);
-    Promise.all([import('./controls.js'), get(scene)])
-      .then(([{ player }, raw]) => { cache.delete(scene); player(fig, p.title, raw, PACE); })
+    Promise.all([import('./controls.js'), get(scene), fig.querySelector('.keep') && import('./dock.js')])
+      .then(([{ player }, raw, dock]) => {
+        cache.delete(scene);
+        const film = player(fig, p.title, raw, PACE);
+        if (!dock) return;
+        docking = dock;
+        dock.attach(fig, p.title, film, () => {
+          const all = [...p.el.querySelectorAll('.disclose[data-scenes]')];
+          if (!all.some((b) => b.getAttribute('aria-expanded') === 'true')) unfold(all[0], true);
+        });
+      })
       .catch(() => { fig.querySelector('.idle').textContent = 'The animation did not load. Reload the page to try again.'; });
   }
 }, { rootMargin: '600px' });
@@ -172,13 +182,16 @@ app.addEventListener('click', (e) => {
   if (link && !alone && link.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return route(false); }
   const o = owner(e);
   if (!o) return;
-  const [b, p] = o, body = document.getElementById(b.getAttribute('aria-controls')), on = body.hidden;
+  unfold(o[0], o[0].getAttribute('aria-expanded') !== 'true');
+});
+function unfold(b, on) {
+  const entry = b.closest('.entry'), body = document.getElementById(b.getAttribute('aria-controls'));
   held = null;
   body.hidden = !on;
   b.setAttribute('aria-expanded', on);
-  b.innerHTML = toggle(p.rediscovered, on);
-  if (on) reveal(p, body);
-});
+  if (on) reveal(piece(b, byEl.get(entry)), body);
+  else docking?.folded(entry);
+}
 
 // ---------- Moving around the page ----------
 
@@ -227,6 +240,7 @@ const rail = createRail(app.querySelector('.rail'), {
 });
 
 function show(v) {
+  if (v !== view) docking?.release();
   view = v;
   for (const [k, m] of Object.entries(views)) m.hidden = k !== v;
   for (const a of header.querySelectorAll('.tabs a')) {
