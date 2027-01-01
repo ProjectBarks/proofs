@@ -61,8 +61,8 @@ h3 + h4.sub { margin-top: .9em; }
 .secs h4 { margin: 0 0 4px; font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-transform: none; color: #fff; }
 .secs h4 a { color: inherit; text-decoration-color: rgba(88, 196, 221, .6); text-underline-offset: 5px; }
 .secs h4 a:hover { color: var(--blue); }
-h2 + .secs { margin-top: 28px; border-bottom: 1px solid var(--line); font-size: 18px; }
-h2 + .secs > li { padding: 14px 0 0; }
+:is(h2, .save) + .secs { margin-top: 28px; border-bottom: 1px solid var(--line); font-size: 18px; }
+:is(h2, .save) + .secs > li { padding: 14px 0 0; }
 .logged .secs h4 { font-size: var(--body); }
 
 .sec { margin-top: 72px; padding-top: 36px; border-top: 1px solid #555; scroll-margin-top: 0; }
@@ -251,6 +251,13 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .spin, .tilt { transform-box: fill-box; transform-origin: center; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
 .onward { padding: 6px 0; font-size: var(--small); color: var(--dim); text-decoration: none; }
 .onward:hover { color: var(--ink); text-decoration: underline; }
+.save { margin-top: 16px; line-height: 1; }
+.save + .part { margin-top: 28px; }
+.save + .summary { margin-top: 16px; }
+.pdf { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px 7px 10px; border: 1px solid #444; border-radius: 999px; font-size: 15px; line-height: 1.2; color: var(--soft); text-decoration: none; white-space: nowrap; transition: color .15s, border-color .15s; }
+.pdf svg { width: 16px; height: 16px; }
+.pdf:focus-visible { border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) { .pdf:hover { color: var(--gold); border-color: var(--gold); } }
 
 /* The animation kept in view beside a proof. */
 .tool { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 8px; color: var(--soft); white-space: nowrap; transition: color .15s, transform .16s cubic-bezier(.16, 1, .3, 1); }
@@ -325,7 +332,7 @@ body.split .eq { font-size: 17px; }
   .secs > li { grid-template-columns: 24px 1fr; gap: 0 8px; }
   .num { font-size: 22px; }
   .secs h4 { font-size: 20px; }
-  h2 + .secs { font-size: 17px; }
+  :is(h2, .save) + .secs { font-size: 17px; }
   .checks table, .checks tbody, .checks tr, .checks td, .checks th { display: block; }
   .checks .cols { display: none; }
   .checks .cols + tbody tr:first-child { border-top: 1px solid var(--line); }
