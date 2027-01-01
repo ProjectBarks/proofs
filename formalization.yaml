@@ -1,0 +1,546 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Global weak solutions, scaling laws and self-similar solutions with infinite mass for the wave
+    kinetic equation
+  description: The isotropic four-wave kinetic equation of the three-dimensional cubic nonlinear Schrödinger
+    equation describes the evolution of the mass density g(t,x) of weakly interacting waves over frequencies
+    x ≥ 0. Escobedo and Velázquez (Mem. Amer. Math. Soc. 238 (2015), no. 1124; arXiv:1305.5746v1) introduced
+    a weak formulation for measure-valued solutions in which an atom at x = 0, the condensate, takes part
+    in the interactions, and proved global existence for data of finite mass. For data decaying like x^(−ρ)
+    with 1/2 < ρ < 1, whose mass is infinite, they left global existence open, noting that the cubic nonlinearity
+    defeats a simple Gronwall argument (Section 2.5). In this range, which contains the Kolmogorov–Zakharov
+    exponent 2/3, they conjectured that the characteristic frequency R(t) grows like t^(1/(2ρ−1)) and
+    the mass M(t) accumulated at low frequencies like t^((1−ρ)/(2ρ−1)), with self-similar solutions describing
+    the transfer (Section 5.1.2). Both questions are listed as open problems in Section 5.2. Earlier dimensional
+    arguments are due to Pomeau (1992) and to Dyachenko, Newell, Pushkarev and Zakharov (1992). Kierkels
+    and Velázquez constructed self-similar solutions for a quadratic limit equation with finite mass (J.
+    Stat. Phys. 159 (2015) and 163 (2016)) and wrote that dimensional analysis alone cannot determine
+    the exponent for M; Kierkels's 2016 thesis derives the exponents formally. Known global solutions
+    with infinite mass are small perturbations of fixed equilibria (Escobedo and Menegaki, arXiv:2608.19483;
+    Wang, arXiv:2610.34359), and Escobedo and Menegaki describe the general global weak theory as covering
+    finite mass. Let W(t,r) be the integral of (r−x)₊ against g(t), and let X_ρ be the class of measures
+    with W(r) ≤ A r^(2−ρ) for r ≥ 1 and some A. For every 1/2 < ρ < 1 the Lean theorem proves three things.
+    (1) Every measure in X_ρ starts a global weak solution in X_ρ, and for every such solution the drift
+    of W beyond the scale Λ(t) = (A²t)^(1/(2ρ−1)) is controlled. (2) If W(0,r) is comparable to A r^(2−ρ),
+    then for every solution and large Λ the mass in [0,8] is comparable to A Λ^(1−ρ) and the front, defined
+    as the largest radius at which W has doubled, is comparable to Λ. (3) A self-similar profile with
+    this tail exists, and every nonzero profile is absolutely continuous on (0,∞) and has an atom at 0.
+    The proof writes the equation as an evolution of W driven by a nonnegative kernel, confines a bootstrap
+    to frequencies beyond Λ, sums budgets over geometric shells relative to a growing mass, and obtains
+    the profile as a limit of lattice fixed points inside barriers for W. To our knowledge these results
+    are new. The laws hold up to multiplicative constants; uniqueness and convergence of general solutions
+    to a profile remain open.
+  authors:
+  - Brandon Barker
+  license: Apache-2.0
+  responsible_maintainers:
+  - Brandon Barker
+classification:
+  arxiv:
+  - math-ph
+  - math.AP
+  msc2020:
+  - 45G05
+  - 35Q20
+  - 35B40
+  - 35D30
+  - 35C06
+sources:
+- title: Proof of global existence, scaling laws and self-similar solutions with infinite mass for the
+    wave kinetic equation
+  type: original-proof
+  location: WaveKinetic/ in this repository; informal account in PROOF.md
+  relationship: other
+  note: This entry covers, for the isotropic four-wave kinetic equation with interacting condensate and
+    1/2 < ρ < 1, global existence of weak solutions for all data in the class X_ρ with a quantitative
+    bound on the drift of the tail, two-sided proofs of the conjectured scaling laws for the accumulated
+    mass and the front, existence of a self-similar profile, and absolute continuity away from the origin
+    together with a condensate for every nonzero profile. To our knowledge this formalization is their
+    first presentation. Known ingredients are credited in the entries below. Literature searches on 31
+    December 2026 and 1 January 2027, covering arXiv, Semantic Scholar, zbMATH, Zenodo, Hexagon, the Palomar
+    registry, indexes of AI-produced proofs, GitHub and author homepages, found no earlier proof. Unpublished
+    work cannot be excluded. Coverage and limits are described in README.md. The proof was found by an
+    AI agent, as described under automation, so no bibliographic author is listed.
+- title: On the theory of weak turbulence for the nonlinear Schrödinger equation
+  authors:
+  - Miguel Escobedo
+  - Juan J. L. Velázquez
+  contributors:
+  - name: Miguel Escobedo
+    role: problem-proposer
+  - name: Juan J. L. Velázquez
+    role: problem-proposer
+  id: https://doi.org/10.1090/memo/1124
+  type: paper
+  location: Mem. Amer. Math. Soc. 238 (2015), no. 1124. Preprint arXiv:1305.5746v1, Sections 2.1, 2.5,
+    2.5.2, 2.7, 3.2, 5.1.2, 5.1.3 and 5.2, Definition 2.2, Remark 2.3, Lemmas 2.4, 2.23 and 2.25, Theorems
+    2.16, 2.18 and 2.39, Propositions 2.21 and 3.11, Corollary 2.34, equation (5.10)
+  relationship: other
+  author_endorsement: not-contacted
+  note: Section 5.2 poses global existence of weak solutions without finite mass and the rigorous proof
+    of the asymptotic transfer laws of Section 5.1 as open problems. Section 2.5 explains the obstacle
+    to global existence, and Section 5.1.2 conjectures the exponents and the form of the solutions. Supplies
+    the weak formulation with interacting condensate, the symmetrized kernel, the monotonicity formula,
+    the ramp test function, the flux representation and an upper bound on the speed of energy transfer.
+    The part KernelSpec of the theorem restates known facts from Proposition 2.21 and Lemmas 2.4 and 2.23,
+    and the class of initial data includes measures of finite mass, for which global existence was known
+    (Theorem 2.18). The relationship is recorded as other for that reason. Numbering refers to the preprint;
+    of the published memoir only the abstract and contents were read, and citing papers show that some
+    statements in Chapter 2 are numbered one higher.
+- title: Stability and cascades for the Kolmogorov–Zakharov spectrum of wave turbulence
+  authors:
+  - Charles Collot
+  - Helge Dietert
+  - Pierre Germain
+  id: https://doi.org/10.1007/s00205-023-01953-x
+  type: paper
+  location: Arch. Ration. Mech. Anal. 248 (2024), article 7. Preprint arXiv:2208.00947
+  relationship: background
+  author_endorsement: not-contacted
+  note: Nonlinear stability of the mass cascade in the stationary setting.
+- title: Stability of inverse cascade in NLS wave turbulence
+  authors:
+  - Guillaume Costa
+  - Giorgio Krstulovic
+  - Sergey Nazarenko
+  id: https://arxiv.org/abs/2610.19935v1
+  type: paper
+  location: Preprint arXiv:2610.19935v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Study of the inverse cascade with and without condensate by theoretical arguments supported by
+    numerical simulation.
+- title: On the convergence rates of discrete solutions to the wave kinetic equation
+  authors:
+  - Michele Dolce
+  - Ricardo Grande
+  id: https://doi.org/10.3934/mine.2024022
+  type: paper
+  location: Math. Eng. 6 (2024), 536–558. Preprint arXiv:2404.14400v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: A bound of order t^(−1/2) on the mass outside the lowest site for data supported on the positive
+    integers, and a quadratic toy model. Equation (1.13) restates the class of measures.
+- title: 'Optical turbulence: weak turbulence, condensates and collapsing filaments in the nonlinear Schrödinger
+    equation'
+  authors:
+  - S. Dyachenko
+  - A. C. Newell
+  - A. Pushkarev
+  - V. E. Zakharov
+  id: https://doi.org/10.1016/0167-2789(92)90090-A
+  type: paper
+  location: Physica D 57 (1992), 96–160
+  relationship: background
+  author_endorsement: not-contacted
+  note: Early scaling arguments. Equation (3.75) gives exponents for a front driven by a constant production
+    of particles, which for this equation agree with the laws proved here at ρ = 2/3.
+- title: On singular equilibria of a kinetic equation for waves obeying Schrödinger's equation
+  authors:
+  - Miguel Escobedo
+  - Angeliki Menegaki
+  id: https://doi.org/10.1016/j.jfa.2026.111474
+  type: paper
+  location: J. Funct. Anal. 291 (2026), 111474. Preprint arXiv:2406.05280v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Instability of singular Rayleigh–Jeans equilibria for data of finite mass. Section 1.2 restates
+    the class of measures.
+- title: Global well-posedness near Rayleigh–Jeans equilibria for the cubic NLS wave kinetic equation
+  authors:
+  - Miguel Escobedo
+  - Angeliki Menegaki
+  id: https://arxiv.org/abs/2608.19483v1
+  type: paper
+  location: Preprint arXiv:2608.19483v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global solutions for small perturbations of nonsingular Rayleigh–Jeans equilibria. Section 1.5.2
+    describes global weak solutions as constructed for a large class of initial measures with total finite
+    mass.
+- title: On self-similarity and stationary problem for fragmentation and coagulation models
+  authors:
+  - Miguel Escobedo
+  - Stéphane Mischler
+  - M. Rodriguez Ricard
+  id: https://doi.org/10.1016/j.anihpc.2004.06.001
+  type: paper
+  location: Ann. Inst. H. Poincaré Anal. Non Linéaire 22 (2005), 99–125
+  relationship: background
+  author_endorsement: not-contacted
+  note: Construction of self-similar profiles through an invariant convex set and a fixed point theorem,
+    Theorem 1.2.
+- title: On the fundamental solution of a linearized Uehling–Uhlenbeck equation
+  authors:
+  - Miguel Escobedo
+  - Stéphane Mischler
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1007/s00205-007-0084-2
+  type: paper
+  location: Arch. Ration. Mech. Anal. 186 (2007), 309–349
+  relationship: background
+  author_endorsement: not-contacted
+  note: The equation linearized about the Kolmogorov–Zakharov spectrum.
+- title: Singular solutions for the Uehling–Uhlenbeck equation
+  authors:
+  - Miguel Escobedo
+  - Stéphane Mischler
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1017/S0308210506000655
+  type: paper
+  location: Proc. Roy. Soc. Edinburgh Sect. A 138 (2008), 67–107
+  relationship: background
+  author_endorsement: not-contacted
+  note: Local existence for data behaving like the Kolmogorov–Zakharov spectrum near the origin.
+- title: Finite time blow-up and condensation for the bosonic Nordheim equation
+  authors:
+  - Miguel Escobedo
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1007/s00222-014-0539-7
+  type: paper
+  location: Invent. Math. 200 (2015), 761–847. Preprint arXiv:1206.5410v2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Section 4 attributes the monotonicity property of the cubic collision operator to Lu's 2013 paper.
+- title: Existence of self-similar solutions to Smoluchowski's coagulation equation
+  authors:
+  - Nicolas Fournier
+  - Philippe Laurençot
+  id: https://doi.org/10.1007/s00220-004-1258-5
+  type: paper
+  location: Comm. Math. Phys. 256 (2005), 589–609
+  relationship: background
+  author_endorsement: not-contacted
+  note: Construction of self-similar profiles through an invariant convex set in finite dimension.
+- title: On a kinetic equation arising in weak turbulence theory for the nonlinear Schrödinger equation
+  authors:
+  - A. H. M. Kierkels
+  id: https://d-nb.info/1124540202/34
+  type: other
+  location: Doctoral thesis, Universität Bonn, 2016
+  relationship: background
+  author_endorsement: not-contacted
+  note: Section 4.3, pp. 74–75, derives the same exponents and a profile equation formally and remarks
+    that the growth law of the condensate is by no means obvious.
+- title: On the transfer of energy towards infinity in the theory of weak turbulence for the nonlinear
+    Schrödinger equation
+  authors:
+  - A. H. M. Kierkels
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1007/s10955-015-1194-0
+  type: paper
+  location: J. Stat. Phys. 159 (2015), 668–712. Preprint arXiv:1410.2073v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Theory of the quadratic limit equation and self-similar solutions with finite energy. Summing
+    budgets over shells, the bound of order √r near the origin and the estimates for instantaneous condensation
+    in Section 3.2 are adapted here.
+- title: On self-similar solutions to a kinetic equation arising in weak turbulence theory for the nonlinear
+    Schrödinger equation
+  authors:
+  - A. H. M. Kierkels
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1007/s10955-016-1505-0
+  type: paper
+  location: J. Stat. Phys. 163 (2016), 1350–1393. Preprint arXiv:1511.01292v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Self-similar solutions of the quadratic limit equation with tails x^(−ρ), 1 < ρ < 2. Section 1
+    states that dimensional analysis alone does not determine the exponent for the mass when 1/2 < ρ <
+    1. The functional (2.1) and the construction, regularity and tail analysis of profiles in Sections
+    3–5 are adapted here.
+- title: Bose–Einstein condensation without an initial low-energy concentration assumption
+  authors:
+  - Siwei Luo
+  - Jian-Guo Liu
+  id: https://arxiv.org/abs/2609.01436v1
+  type: paper
+  location: Preprint arXiv:2609.01436v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Combines shell estimates in a weighted sum for conservative solutions of the Nordheim equation.
+- title: Condensation and non-condensation in the quasilinear 4-wave kinetic equation
+  authors:
+  - Siwei Luo
+  - Jian-Guo Liu
+  id: https://arxiv.org/abs/2610.25207v1
+  type: paper
+  location: Preprint arXiv:2610.25207v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Condensation and transfer for a product kernel with finite mass and energy.
+- title: On isotropic distributional solutions to the Boltzmann equation for Bose–Einstein particles
+  authors:
+  - Xuguang Lu
+  id: https://doi.org/10.1023/B:JOSS.0000041750.11320.9c
+  type: paper
+  location: J. Stat. Phys. 116 (2004), 1597–1649
+  relationship: background
+  author_endorsement: not-contacted
+  note: Measure-valued solutions of the Boltzmann–Nordheim equation. Known here through its abstract and
+    later accounts.
+- title: 'The Boltzmann equation for Bose–Einstein particles: condensation in finite time'
+  authors:
+  - Xuguang Lu
+  id: https://doi.org/10.1007/s10955-013-0725-9
+  type: paper
+  location: J. Stat. Phys. 150 (2013), 1138–1176
+  relationship: background
+  author_endorsement: not-contacted
+  note: Instantaneous condensation from data singular at the origin and the monotonicity property for
+    the Boltzmann–Nordheim equation. Known here through a review and later accounts.
+- title: Wave Turbulence
+  authors:
+  - Sergey Nazarenko
+  id: https://doi.org/10.1007/978-3-642-15942-8
+  type: book
+  location: Lecture Notes in Physics 825, Springer, 2011
+  relationship: background
+  author_endorsement: not-contacted
+  note: General account of wave turbulence. Known here through its contents, a review and later accounts.
+- title: Self-similar solutions with fat tails for Smoluchowski's coagulation equation with singular kernels
+  authors:
+  - Barbara Niethammer
+  - Sebastian Throm
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1016/j.anihpc.2015.04.002
+  type: paper
+  location: Ann. Inst. H. Poincaré Anal. Non Linéaire 33 (2016), 1223–1257. Preprint arXiv:1411.1602
+  relationship: background
+  author_endorsement: not-contacted
+  note: Invariant sets adapted to fat tails in the construction of self-similar profiles.
+- title: Self-similar solutions with fat tails for Smoluchowski's coagulation equation with locally bounded
+    kernels
+  authors:
+  - Barbara Niethammer
+  - Juan J. L. Velázquez
+  id: https://doi.org/10.1007/s00220-012-1553-5
+  type: paper
+  location: Comm. Math. Phys. 318 (2013), 505–532; erratum ibid., 533–534 (doi:10.1007/s00220-013-1661-x).
+    Preprint arXiv:1111.6379
+  relationship: background
+  author_endorsement: not-contacted
+  note: Invariant sets adapted to fat tails in the construction of self-similar profiles.
+- title: Asymptotic time behaviour of nonlinear classical field equations
+  authors:
+  - Yves Pomeau
+  id: https://doi.org/10.1088/0951-7715/5/3/005
+  type: paper
+  location: Nonlinearity 5 (1992), 707–720
+  relationship: background
+  author_endorsement: not-contacted
+  note: Early dimensional scaling arguments for finite energy and for the Kolmogorov–Zakharov tail. Known
+    here through its abstract and later accounts.
+- title: On the energy transfer toward large values of wavenumbers for solutions of 4-wave kinetic equations
+  authors:
+  - Gigliola Staffilani
+  - Minh-Binh Tran
+  id: https://doi.org/10.1137/25M1748032
+  type: paper
+  location: SIAM J. Math. Anal. 58 (2026), 4276–4310. Preprint arXiv:2407.18508
+  relationship: background
+  author_endorsement: not-contacted
+  note: Energy transfer for solutions of finite mass.
+- title: Condensation and non-condensation times for 4-wave kinetic equations
+  authors:
+  - Gigliola Staffilani
+  - Minh-Binh Tran
+  id: https://doi.org/10.1007/s00205-026-02217-0
+  type: paper
+  location: Arch. Ration. Mech. Anal. 250 (2026), article 58. Preprint arXiv:2407.18533v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Condensation for solutions of finite mass.
+- title: Global stability of the Kolmogorov–Zakharov spectrum for the wave kinetic equation
+  authors:
+  - Jiajun Wang
+  id: https://arxiv.org/abs/2610.34359v1
+  type: paper
+  location: Preprint arXiv:2610.34359v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global nonlinear stability for small perturbations of the Kolmogorov–Zakharov spectrum without
+    condensate.
+- title: 'Kolmogorov Spectra of Turbulence I: Wave Turbulence'
+  authors:
+  - V. E. Zakharov
+  - V. S. L'vov
+  - G. Falkovich
+  id: https://doi.org/10.1007/978-3-642-50052-7
+  type: book
+  location: Springer, 1992
+  relationship: background
+  author_endorsement: not-contacted
+  note: General account of wave turbulence. Known here through its contents, a review and later accounts.
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+  relationship: builds-on
+  note: The TauCeti library (Apache-2.0), used as a dependency at this commit. WaveKinetic/FixedPoint.lean
+    uses its Brouwer fixed point theorem.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000014
+  relationship: independent
+  note: 'S. Armstrong and A. Bou-Rabee, "Wave turbulence in Lean 4: Deng–Hani''s long time justification
+    of wave turbulence theory". It concerns the derivation of the wave kinetic equation. This project
+    studies solutions of the kinetic equation itself, and no code is taken from that work.'
+status:
+  scope: One theorem is selected. It asserts that the ordered collision kernel is the continuous extension
+    of the symmetrized kernel and, for every 1/2 < ρ < 1, three statements about weak solutions of the
+    isotropic four-wave kinetic equation with interacting condensate in the class X_ρ. (1) Every initial
+    measure in X_ρ starts a global weak solution in X_ρ, and every such solution obeys bounds on the drift
+    of the ramp transform W and on the mass below each radius. (2) For initial data with W comparable
+    to A r^(2−ρ), every solution has mass in [0,8] comparable to A Λ^(1−ρ) and a front comparable to Λ
+    = (A²t)^(1/(2ρ−1)), once Λ is large. (3) A self-similar profile with that tail exists, and every nonzero
+    profile is absolutely continuous on (0,∞) and has an atom at 0. The theorem is proved in full with
+    no result assumed from the literature. Further results, among them a time-averaged bound between core
+    and front, finer estimates on profiles and bounds for 1 < ρ < 2, are sketched in Section 6 of PROOF.md
+    and are not formalized. The unselected module WaveKinetic.Sanity holds checks on the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: WaveKinetic.global_existence_scaling_profiles
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator-wave-kinetic-infinite-mass.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: Four AI agents produced the proof and the formalization in a multi-agent proof search
+      set up by Brandon Barker. On 31 December 2026 one agent found the proof and wrote it informally
+      while exploring another problem. On 1 January 2027 a team of three agents wrote the Lean formalization
+      in Lean 4 with Mathlib and TauCeti, dividing the work along intermediate statements that are all
+      proved in the development.
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: A further AI agent packaged this repository on 1 January 2027. It kept Lean v4.36.0, split
+      the proof into modules, renamed the namespaces and the theorem, gathered checks written by AI auditors
+      into a sanity module, edited comments, and wrote the documentation and metadata.
+  notes: The proof and the formalization were produced autonomously by AI agents. Brandon Barker set up
+    the proof search and is the responsible human author and maintainer. No human mathematical contribution
+    is claimed.
+fidelity:
+  divergences: '(1) Section 2.1 of arXiv:1305.5746v1 takes the supremum of the normalized mass on [R/2,R]
+    over all R > 0, which read literally also constrains small frequencies. X_ρ imposes the condition
+    only for r ≥ 1 and contains every measure of that class. Later works citing the published memoir (arXiv:2404.14400,
+    arXiv:2406.05280) take the supremum over R > 1 and add the mass on [0,1]; for ρ < 1 that class coincides
+    with X_ρ.
+
+    (2) Definition 2.2 allows test functions depending on time. IsWeakSolution uses time-independent test
+    functions between arbitrary times, the form in which Section 2.5 applies the definition, and the unregularized
+    kernel.
+
+    (3) IsWeakSolution does not assume convergence of the collision integral. Absolute convergence for
+    every measure in X_ρ is proved inside the development.
+
+    (4) Section 5.1.2 describes M(t) as the number of small particles, obtained by integrating where the
+    frequency is bounded, and R(t) as a characteristic length scale. The theorem measures the mass on
+    [0,8] and defines the front as the supremum of the radii r ≥ 1 at which W has doubled.
+
+    (5) Section 5.1.2 assumes g₀(x) ~ K x^(−ρ) at infinity. The scaling laws assume two-sided bounds on
+    W(0,r) for r ≥ 1 and hold up to multiplicative constants.
+
+    (6) The second open problem concerns all of Section 5.1, which also treats finite energy, 1 < ρ <
+    2 and non-interacting condensates. The theorem is confined to 1/2 < ρ < 1 with interacting condensate.
+
+    (7) Chapter 2 of the source uses the opposite sign for ρ. Numbering refers to arXiv:1305.5746v1. The
+    body of the published memoir was not consulted, and citing papers show that several statements in
+    Sections 2.1–2.5 are numbered one higher.'
+review:
+  status: agent-reviewed
+  reviewers:
+  - Two AI reviewers of the informal proof
+  - Five independent AI auditors of the informal proof
+  - AI reviewer for fidelity
+  - AI reviewer for novelty
+  - Five independent AI auditors (fidelity, vacuity, soundness, generality, style)
+  - Two AI reviewers for citations, provenance and metadata
+  notes: 'Two AI reviewers read the informal proof, and five independent AI auditors accepted it. For
+    the formalization, separate AI reviewers checked fidelity to the sources and novelty. Five further
+    AI auditors, independent of the agents that wrote the proof, each examined one aspect: fidelity, vacuity,
+    soundness, generality and style. All five accepted on 1 January 2027. That audit covered the proof
+    in its original form; the changes made afterwards are listed under automation. On 1 January 2027 two
+    further AI agents checked this repository''s citations, provenance and metadata. No human expert has
+    reviewed this work.'
+alignment:
+  namespace: WaveKinetic
+  statements:
+  - source: arXiv:1305.5746v1, Section 5.2, open problems on global existence without finite mass and
+      on the asymptotic results of Section 5.1
+    lean: WaveKinetic.global_existence_scaling_profiles
+    module: Solution
+    status: proved
+    note: The compared theorem, for 1/2 < ρ < 1 with interacting condensate.
+  - source: arXiv:1305.5746v1, Sections 2.5 and 5.2
+    lean: WaveKinetic.Frame.existC
+    module: WaveKinetic.Existence
+    status: proved
+    note: Global existence of weak solutions for every initial measure in X_ρ.
+  - source: arXiv:1305.5746v1, Section 2.5, transfer of mass at large frequencies
+    lean: WaveKinetic.Laws.aprioriC
+    module: WaveKinetic.Apriori
+    status: proved
+    note: Bounds on the drift of W and on the mass below each radius for every global weak solution.
+  - source: arXiv:1305.5746v1, Sections 5.1.2 and 5.2; arXiv:1511.01292v1, Section 1
+    lean: WaveKinetic.Laws.scalingC
+    module: WaveKinetic.Scaling
+    status: proved
+    note: Two-sided bounds on the accumulated mass and the front with the conjectured exponents.
+  - source: arXiv:1305.5746v1, Sections 5.1.2 and 5.1.3
+    lean: WaveKinetic.Frame.profExistC
+    module: WaveKinetic.ProfileLimit
+    status: proved
+    note: Existence of a self-similar profile.
+  - source: arXiv:1305.5746v1, Section 5.1.2, equation (5.10)
+    lean: WaveKinetic.Laws.structC
+    module: WaveKinetic.Scaling
+    status: proved
+    note: Every nonzero profile is absolutely continuous on (0,∞) and has an atom at 0.
+  - source: arXiv:1305.5746v1, Proposition 2.21, Lemmas 2.4 and 2.23
+    lean: WaveKinetic.Frame.kernelC
+    module: WaveKinetic.TestFunctions
+    status: proved
+    note: Known properties of the collision kernel.
+  - source: arXiv:1305.5746v1, Definition 2.2
+    lean: WaveKinetic.IsWeakSolution
+    module: Challenge
+    status: defined
+    note: Weak solutions with interacting condensate, for time-independent test functions.
+  - source: arXiv:1305.5746v1, Section 2.1
+    lean: WaveKinetic.InX
+    module: Challenge
+    status: defined
+    note: The class X_ρ, with the decay condition imposed for r ≥ 1.
+  - source: arXiv:1305.5746v1, Proposition 2.21
+    lean: WaveKinetic.permKernel
+    module: Challenge
+    status: defined
+    note: The symmetrized collision kernel.
+  - source: arXiv:1305.5746v1, Lemma 2.23
+    lean: WaveKinetic.sortedKernel
+    module: Challenge
+    status: defined
+    note: The ordered form of the collision kernel.
+  - source: arXiv:1305.5746v1, Section 5.1.2
+    lean: WaveKinetic.Lam
+    module: Challenge
+    status: defined
+    note: The scale Λ(t) = (A²t)^(1/(2ρ−1)).
+  - source: arXiv:1305.5746v1, Section 5.1.2, equation (5.10)
+    lean: WaveKinetic.selfSimilar
+    module: Challenge
+    status: defined
+    note: The self-similar evolution generated by a profile.
+acknowledgements: We thank the authors of the cited papers for posing and studying the problem, and the
+  Lean, Mathlib and TauCeti communities for the proof assistant and libraries on which this work rests.
