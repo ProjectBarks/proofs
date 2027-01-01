@@ -1,5 +1,6 @@
 import { esc } from './markup.js';
 import { createRail } from './rail.js';
+import { share } from './share.js';
 
 const PACE = 0.75; // scene seconds per real second at normal speed
 
@@ -170,6 +171,8 @@ for (const type of ['pointerover', 'focusin', 'touchstart']) {
   app.addEventListener(type, (e) => { const o = owner(e); if (o && o[1].proof && !o[1].shown) proofOf(o[1]).catch(() => {}); }, { passive: true });
 }
 app.addEventListener('click', (e) => {
+  const s = e.target.closest?.('.share');
+  if (s) return share(s, byEl.get(s.closest('.entry')).title);
   const go = e.target.closest?.('[data-go]');
   if (go) {
     held = null;

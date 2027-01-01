@@ -72,11 +72,17 @@ const brief = (h) => {
 // A rediscovered proof keeps the credit to the earlier work.
 const printable = (p) => (p.combines ? p.sections.map((s, i) => `<h2>${i + 1}. ${s.label}</h2>${s.member.body}`).join('\n')
   : p.body && p.rediscovered ? `<p class="credit"><b>Earlier work.</b> ${p.priority}</p>${p.body}` : p.body);
-const pdf = (p, alone) => (printable(p) ? `<div class="save"><a class="pdf" href="./${alone ? '' : `${p.id}/`}${p.id}.pdf" download aria-label="Download PDF: ${esc(p.title)}">${ICON.save}Download PDF</a></div>` : '');
+
+// Quiet ways to take a proof elsewhere.
+function actions(p, alone, prints) {
+  const at = alone ? './' : `./${p.id}/`;
+  const pdf = prints && printable(p) ? `<a class="act pdf" href="${at}${p.id}.pdf" download title="Download the proof as a PDF" aria-label="PDF download: ${esc(p.title)}">${ICON.save}PDF</a>` : '';
+  return `<div class="acts">${pdf}<button type="button" class="act share" data-href="${at}" aria-label="Share: ${esc(p.title)}">${ICON.share}<span>Share</span></button><span class="told" role="status"></span></div>`;
+}
 
 function entry(p, alone = false, prints = false) {
   const intro = part('Background', p.background) + part('The question', p.question);
-  const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${prints ? pdf(p, alone) : ''}`;
+  const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${actions(p, alone, prints)}`;
   const link = onward(p, alone), end = alone ? detailsMarkup(p.details, related(p)) : '';
   const body = p.open ? p.body : '';
   const answer = p.statement + sections(p);
@@ -198,7 +204,7 @@ export function buildPage(dir, scenes, prints = false) {
     pages.push({
       id: p.id, title: p.title, url: `${where.site}${p.id}/`, body: printable(p),
       about: brief(p.statement || p.sections.map((s) => s.gist || s.html).join(' ') || p.question || ''),
-      html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">← All proofs</a>${source}</nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
+      html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">${ICON.back}All proofs</a>${source}</nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
     });
   };
   all.forEach(single);

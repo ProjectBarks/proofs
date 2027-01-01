@@ -1,7 +1,7 @@
 :root {
   --bg: #111111; --ink: #e8e6e1; --soft: #bdbbb6; --dim: #96948f; --line: #2e2e2e;
   --blue: #58c4dd; --gold: #f7d96f;
-  --small: 17px; --body: 20px; --head: 34px;
+  --fine: 15px; --small: 17px; --body: 20px; --head: 36px;
   color-scheme: dark;
   scrollbar-color: #444 var(--bg);
 }
@@ -24,29 +24,36 @@ button:disabled { opacity: .4; cursor: default; }
 svg { display: block; flex: none; }
 .katex { font-size: 1em; }
 
-.top { padding: 72px 0 0; }
+.top { padding: 56px 0 0; }
 h1, h2 { margin: 0; font-size: var(--head); line-height: 1.2; font-weight: 500; color: #fff; text-wrap: balance; }
+/* The site's name steps back so that each proof's title leads. */
+h1 { font-size: 24px; }
 .tabs { display: flex; gap: 28px; margin-top: 20px; border-bottom: 1px solid var(--line); }
 .tabs a { padding: 6px 0; margin-bottom: -1px; color: var(--dim); text-decoration: none; border-bottom: 2px solid transparent; }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current] { color: #fff; border-color: var(--gold); }
 .tabs span { margin-left: 4px; font-size: var(--small); color: var(--dim); font-variant-numeric: tabular-nums; }
-.lead { padding-top: 24px; }
-.lead p { margin: 0 0 12px; color: var(--soft); }
+.lead { padding-top: 8px; }
+.lead p { max-width: 34em; margin: 0; font-size: var(--small); line-height: 1.5; color: var(--dim); }
 .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, max-content)); justify-content: space-between; gap: 20px 24px; max-width: 820px; margin: 24px auto 0; font-size: 14.5px; line-height: 1.3; }
 .topics a { display: block; padding: 3px 0; color: var(--soft); text-decoration: none; }
 .topics a:hover { color: #fff; }
 h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 500; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
 
 .entry { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line); scroll-margin-top: -40px; }
-.lead + .entry, .topics + .entry { margin-top: 56px; padding-top: 0; border-top: 0; scroll-margin-top: 32px; }
+.lead + .entry, .topics + .entry { margin-top: 40px; padding-top: 48px; scroll-margin-top: -16px; }
 .logged { margin-top: 44px; padding-top: 40px; scroll-margin-top: 0; }
 .lead + .logged { margin-top: 44px; }
-.logged h2 { font-size: 25px; margin-bottom: 10px; }
+.logged h2 { font-size: 25px; }
 .logged .facts { margin-top: 16px; }
 .logged .facts dd:first-of-type { color: var(--ink); }
-.part { margin-top: 36px; }
-h3 { margin: 0 0 6px; font-size: var(--body); font-weight: 700; color: #fff; }
+.part { margin-top: 40px; }
+.part > :last-child { margin-bottom: 0; }
+h3 { margin: 0 0 8px; font-size: var(--body); font-weight: 700; line-height: 1.4; color: #fff; text-wrap: balance; }
+/* What leads up to the answer sits a step behind it. */
+.entry > .part:not(.answer) { color: var(--soft); }
+.entry > .part:not(.answer) h3 { color: var(--ink); }
+.entry > .answer { margin-top: 48px; }
 .answer h3 { color: var(--gold); }
 h4.sub { margin: 1.6em 0 .5em; font-size: 14px; line-height: 1.4; color: var(--soft); }
 h4.sub .katex { text-transform: none; letter-spacing: 0; font-size: 1.15em; }
@@ -61,8 +68,8 @@ h3 + h4.sub { margin-top: .9em; }
 .secs h4 { margin: 0 0 4px; font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-transform: none; color: #fff; }
 .secs h4 a { color: inherit; text-decoration-color: rgba(88, 196, 221, .6); text-underline-offset: 5px; }
 .secs h4 a:hover { color: var(--blue); }
-:is(h2, .save) + .secs { margin-top: 28px; border-bottom: 1px solid var(--line); font-size: 18px; }
-:is(h2, .save) + .secs > li { padding: 14px 0 0; }
+.acts + .secs { margin-top: 28px; border-bottom: 1px solid var(--line); font-size: 18px; }
+.acts + .secs > li { padding: 14px 0 0; }
 .logged .secs h4 { font-size: var(--body); }
 
 .sec { margin-top: 72px; padding-top: 36px; border-top: 1px solid #555; scroll-margin-top: 0; }
@@ -78,7 +85,7 @@ h3 + h4.sub { margin-top: .9em; }
 .stage-of h4 { display: grid; grid-template-columns: 34px 1fr; margin: 0 0 .6em; padding-top: 14px; border-top: 1px solid #555; font-size: 24px; line-height: 1.3; letter-spacing: 0; text-transform: none; color: #fff; }
 
 figure { margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
-figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); color: var(--soft); }
+figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--fine); line-height: 1.5; color: var(--dim); }
 .say { display: grid; align-items: end; max-width: 720px; margin: 0 auto 8px; text-align: center; color: #fff; }
 .say > * { grid-area: 1 / 1; margin: 0; visibility: hidden; text-wrap: balance; }
 .say > .on { visibility: visible; }
@@ -203,9 +210,12 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin-top: 56px; font-size: var(--small); line-height: 1.5; color: var(--soft); }
 .facts dt { color: var(--dim); }
 .facts dd { margin: 0; }
-.checks { margin-top: 72px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--small); line-height: 1.5; scroll-margin-top: 24px; }
-.checks .part { margin-top: 40px; }
-.checks h3 { margin-bottom: 14px; }
+.checks { margin-top: 72px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--small); line-height: 1.5; scroll-margin-top: 24px; }
+.checks .part { margin-top: 48px; }
+.checks > .part:first-child { margin-top: 32px; }
+/* Space alone sets these notes apart from the proof above them. */
+:is(.row, .more, .under) + .checks { margin-top: 40px; padding-top: 0; border-top: 0; }
+.checks h3 { margin-bottom: 12px; font-size: var(--small); color: var(--ink); }
 .checks p { color: var(--soft); }
 .checks .note { margin: 12px 0; padding-left: 14px; border-left: 2px solid #555; color: var(--soft); }
 .checks .note b { font-weight: 700; color: #fff; }
@@ -216,15 +226,16 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .checks li + li { margin-top: 6px; }
 .checks .why { display: block; margin-top: 4px; font-size: 15.5px; color: var(--dim); }
 .asked + .asked { margin-top: 18px; }
-.asked q { color: #fff; font-style: italic; }
+.asked q { color: var(--ink); font-style: italic; }
 .asked .why a { text-decoration: none; }
 .refs { list-style: none; margin: 0; padding: 0; color: var(--soft); }
 .refs li { display: grid; grid-template-columns: 40px 1fr; overflow-wrap: break-word; scroll-margin-top: 24px; }
 .refs li + li { margin-top: 10px; }
 .refs li > span { color: var(--dim); font-variant-numeric: tabular-nums; }
 .refs li:target > span { color: var(--gold); }
-.refs a { font-style: italic; }
-.checks table { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; border-block: 1px solid #555; }
+.refs a { font-style: italic; color: var(--ink); text-decoration-color: rgba(88, 196, 221, .55); }
+.refs a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.checks table { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; border-block: 1px solid #3a3a3a; }
 .checks th, .checks td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; font-weight: 500; overflow-wrap: break-word; }
 .checks th:last-child, .checks td + td { padding-right: 0; }
 .checks th { font-size: 12.5px; line-height: 1.9; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
@@ -251,13 +262,18 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--small); col
 .spin, .tilt { transform-box: fill-box; transform-origin: center; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
 .onward { padding: 6px 0; font-size: var(--small); color: var(--dim); text-decoration: none; }
 .onward:hover { color: var(--ink); text-decoration: underline; }
-.save { margin-top: 16px; line-height: 1; }
-.save + .part { margin-top: 28px; }
-.save + .summary { margin-top: 16px; }
-.pdf { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px 7px 10px; border: 1px solid #444; border-radius: 999px; font-size: 15px; line-height: 1.2; color: var(--soft); text-decoration: none; white-space: nowrap; transition: color .15s, border-color .15s; }
-.pdf svg { width: 16px; height: 16px; }
-.pdf:focus-visible { border-radius: 999px; }
-@media (hover: hover) and (pointer: fine) { .pdf:hover { color: var(--gold); border-color: var(--gold); } }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 12px; }
+.acts + .part { margin-top: 36px; }
+.acts + .summary { margin-top: 12px; }
+.logged .acts { margin-top: 4px; }
+.alone .logged .acts { margin-top: 12px; }
+.act { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 28px; font-size: var(--fine); line-height: 1; color: var(--dim); text-decoration: none; white-space: nowrap; transition: color .15s; }
+.act::after { content: ''; position: absolute; inset: -8px; }
+.act svg { width: 15px; height: 15px; stroke-width: 1.4; }
+.act.ok { color: var(--soft); }
+.acts input { flex: 1 1 100%; min-width: 0; margin-top: 8px; padding: 6px 8px; border: 1px solid #444; border-radius: 2px; background: none; font: inherit; font-size: 16px; color: var(--ink); }
+.told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .act:hover { color: var(--ink); } }
 
 /* The animation kept in view beside a proof. */
 .tool { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 8px; color: var(--soft); white-space: nowrap; transition: color .15s, transform .16s cubic-bezier(.16, 1, .3, 1); }
@@ -322,17 +338,22 @@ body.split .eq { font-size: 17px; }
 .paper ul, .paper ol { padding-left: 1.3em; margin: .4em 0; }
 
 @media (max-width: 640px) {
-  :root { --small: 16px; --body: 18px; --head: 28px; }
+  :root { --small: 16px; --body: 18px; --head: 30px; }
+  h1 { font-size: 22px; }
+  .part { margin-top: 32px; }
+  .entry > .answer { margin-top: 40px; }
+  .acts + .part { margin-top: 28px; }
   #app { padding: 0 20px 80px 30px; }
   .top { padding-top: 44px; }
   .entry { margin-top: 56px; padding-top: 48px; }
   .logged, .lead + .logged { margin-top: 36px; }
+  .lead + .entry { margin-top: 32px; padding-top: 36px; }
   .logged h2 { font-size: 22px; }
   figure { margin-inline: 0 -8px; }
   .secs > li { grid-template-columns: 24px 1fr; gap: 0 8px; }
   .num { font-size: 22px; }
   .secs h4 { font-size: 20px; }
-  :is(h2, .save) + .secs { font-size: 17px; }
+  .acts + .secs { font-size: 17px; }
   .checks table, .checks tbody, .checks tr, .checks td, .checks th { display: block; }
   .checks .cols { display: none; }
   .checks .cols + tbody tr:first-child { border-top: 1px solid var(--line); }
@@ -340,6 +361,8 @@ body.split .eq { font-size: 17px; }
   .checks td + td { padding-top: 0; padding-bottom: 12px; }
   .checks td.again { display: block; }
   .checks { margin-top: 52px; }
+  .checks .part { margin-top: 40px; }
+  :is(.row, .more, .under) + .checks { margin-top: 24px; }
   .refs li { grid-template-columns: 34px 1fr; }
   .sec { margin-top: 52px; padding-top: 28px; }
   .sec h3 { font-size: 23px; }
@@ -379,7 +402,9 @@ body.split .eq { font-size: 17px; }
 .entry > h2 a { color: inherit; text-decoration: none; }
 .entry > h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(88, 196, 221, .6); text-underline-offset: 6px; }
 .alone .top { padding-top: 40px; }
-.alone .tabs { justify-content: space-between; margin-top: 0; font-size: var(--small); }
-.alone .entry { margin-top: 48px; padding-top: 0; border-top: 0; }
+.alone .tabs { justify-content: space-between; align-items: center; margin-top: 0; border: 0; font-size: var(--fine); }
+.alone .tabs a { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 0; border: 0; transition: color .15s; }
+.alone .tabs svg { width: 15px; height: 15px; stroke-width: 1.4; }
+.alone .entry { margin-top: 40px; padding-top: 0; border-top: 0; }
 .alone .logged h2 { font-size: var(--head); }
-@media (max-width: 640px) { #app.alone { padding-inline: 24px; } .alone .top { padding-top: 24px; } .alone .entry { margin-top: 32px; } }
+@media (max-width: 640px) { #app.alone { padding-inline: 24px; } .alone .top { padding-top: 20px; } .alone .entry { margin-top: 24px; } }
