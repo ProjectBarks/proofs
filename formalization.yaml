@@ -1,0 +1,583 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Norm convergence of multiple ergodic averages along ⌊n^c⌋ for commuting transformations, 1 < c < 2"
+  description: >-
+    A Lean 4 proof that for every real c with 1 < c < 2, every ℓ ≥ 1, all
+    commuting invertible measure-preserving transformations T_1, …, T_ℓ of a
+    probability space (X, μ) and all f_1, …, f_ℓ in L^∞(μ), the averages (1/N)
+    Σ_{n=1}^N ∏_i f_i ∘ T_i^⌊n^c⌋ converge in L²(μ) as N → ∞ to the limit of
+    the linear averages (1/N) Σ_{n=1}^N ∏_i f_i ∘ T_i^n. No ergodicity is
+    assumed. The existence of the linear limit (Tao 2008) is part of the
+    statement, and the theorem assumes nothing from the literature.
+    Frantzikinakis posed this question in 2009 for every positive c, with
+    equality of the limits for non-integer c (J. Anal. Math. 2010, Problem 5),
+    and restated it for non-integer c > 1 (Bull. Hellenic Math. Soc. 2016,
+    Problem 29) and for Hardy field functions (Trans. Amer. Math. Soc. 2015,
+    Problem 2). Frantzikinakis and Kuca (arXiv:2510.27627) and Kuca
+    (arXiv:2603.18974, Problems 29–31) list it as open. The case ℓ = 1 is
+    classical. Frantzikinakis proved the identity for powers of one
+    transformation, Donoso, Koutsogiannis and Sun (Israel J. Math. 2025)
+    settled it under difference and product ergodicity, Daskalakis
+    (arXiv:2504.18307) proved it for ℓ = 2 and 1 < c < 23/22, and
+    Frantzikinakis and Kuca proved the weak form for ℓ = 2 and all non-integer
+    c. The proof differences the average ℓ − 1 times by the van der Corput
+    inequality with fixed shifts on separated scales and groups indices by
+    exact integer lags. This gives direct control by a box quantity of optimal
+    order, after which Host's scheme (Studia Math. 2009) yields convergence.
+    The result is a partial solution: non-integer c > 2 is not covered. It is
+    qualitative and concerns Cesàro averages.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.DS", "math.CO"]
+  msc2020: ["37A46", "37A30", "11B30"]
+
+sources:
+  - title: "Norm convergence of commuting multiple averages along ⌊n^c⌋ for 1 < c < 2"
+    type: "original-proof"
+    location: "SparseCorners/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers L² convergence of the averages along ⌊n^c⌋ to the
+      linear limit on general systems of commuting transformations, for ℓ = 2
+      with 23/22 ≤ c < 2 and for every ℓ ≥ 3 throughout 1 < c < 2. In method,
+      the new ingredients for these superlinear sequences are van der Corput
+      differencing with fixed shifts on separated scales, grouping of indices
+      by exact integer lags with one fixed Fejér majorant, the resulting
+      direct control by a box quantity of optimal order, and a version of
+      Host's uniformity estimate for trees of intervals. To our knowledge this
+      formalization is the first presentation of these results. Known cases
+      and ingredients are credited in the entries below. Literature searches
+      on 31 December 2026 (US Eastern time), covering arXiv, Semantic Scholar,
+      zbMATH, Crossref, DataCite, Zenodo, Hexagon, the Palomar registry, HAL,
+      MathOverflow, indexes of AI-produced proofs, GitHub and author
+      homepages, found no earlier proof. The question is still treated as open
+      in arXiv:2510.27627v4 (1 December 2026). Unpublished work cannot be
+      excluded and a few sources were read only secondhand; coverage and
+      limits are described in README.md. The proof was found by an AI agent,
+      as described under automation, so no bibliographic author is listed.
+
+  - title: "Multiple recurrence and convergence for Hardy sequences of polynomial growth"
+    authors:
+      - "Nikos Frantzikinakis"
+    contributors:
+      - name: "Nikos Frantzikinakis"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1007/s11854-010-0026-z"
+    type: "paper"
+    location: "J. Anal. Math. 112 (2010), 79–135; preprint arXiv:0903.0042v6. Section 2.3.5, Problem 5, (18), p. 10; Theorem 2.2, p. 4; Proposition 5.3 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question, first posted on 28 February 2009: for every positive
+      real c the averages along ⌊n^c⌋ converge in L², and for non-integer c
+      the limit equals that of the linear averages. The case 0 < c < 1 reduces
+      to c = 1. The theorem answers the question for 1 < c < 2. Theorem 2.2 of
+      the source proves the identity when T_i = T^i for one transformation T,
+      so that case is known. For iterates of at most linear growth, the proof
+      of Proposition 5.3 differences with fixed shifts and holds rounding
+      errors fixed, an idea related to the grouping used here.
+
+  - title: "Some open problems on multiple ergodic averages"
+    authors:
+      - "Nikos Frantzikinakis"
+    contributors:
+      - name: "Nikos Frantzikinakis"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/1103.3808v3"
+    type: "paper"
+    location: "Bull. Hellenic Math. Soc. 60 (2016), 41–90; preprint arXiv:1103.3808v3. Section 6.2, Problem 29, (22), p. 33; Section 1.2 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Restates the question for non-integer c > 1 and adds multiple recurrence
+      along ⌊n^c⌋. The theorem proves the identity of L² limits for 1 < c < 2.
+      Recurrence is argued on paper only.
+
+  - title: "A multidimensional Szemerédi theorem for Hardy sequences of different growth"
+    authors:
+      - "Nikos Frantzikinakis"
+    contributors:
+      - name: "Nikos Frantzikinakis"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1090/S0002-9947-2014-06275-2"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 367 (2015), 5653–5692; preprint arXiv:1202.4784v1. Section 2.6, Problem 2, (11), p. 8; Theorem 2.3, p. 4; Section 4.7 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Extends the question to Hardy field functions of polynomial growth that
+      stay away from multiples of integer polynomials. The theorem covers t^c
+      for 1 < c < 2, and the informal argument covers a wider class of convex
+      functions. Theorem 2.3 treats iterates of different growth rates.
+      Section 4.7 freezes slowly varying iterates.
+
+  - title: "Ergodic averages for sparse corners"
+    authors:
+      - "Nikos Frantzikinakis"
+      - "Borys Kuca"
+    id: "https://arxiv.org/abs/2510.27627v4"
+    type: "paper"
+    location: "arXiv:2510.27627v4 (2025). Conjecture 1, p. 2; Theorem 1.1, p. 4; Section 1.3, (7), pp. 6–7; Theorem 2.6; Section 3.4, pp. 25–26"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture in weak form and proves it for ℓ = 2 and all
+      non-integer c > 0, with multiple recurrence as a consequence. The weak
+      form of the theorem for ℓ = 2 is therefore known. Section 3.4 says that
+      formidable obstacles remain for ℓ ≥ 3 and for mean convergence. The
+      present proof takes a different route from the degree lowering used
+      there.
+
+  - title: "Joint ergodicity – 40 years on"
+    authors:
+      - "Borys Kuca"
+    id: "https://arxiv.org/abs/2603.18974v1"
+    type: "paper"
+    location: "arXiv:2603.18974v1 (2026). Definition 6.1(iii), p. 55; Section 6.1.3, Problems 29–31, pp. 58–59; Section 6.4, Problem 39, p. 63"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A survey listing the question (Problem 29), its L² form for two
+      transformations (Problem 30), its extension to three transformations
+      (Problem 31) and the recurrence counterpart (Problem 39). The theorem
+      answers part of Problems 29–31. The polynomial half of Problem 31 is not
+      covered. Problem 39 is addressed in part on paper only.
+
+  - title: "Ergodic theorems for bilinear averages, Roth's theorem and corners along fractional powers"
+    authors:
+      - "Leonidas Daskalakis"
+    id: "https://arxiv.org/abs/2504.18307v1"
+    type: "paper"
+    location: "arXiv:2504.18307v1 (2025). Theorems 1.1 and 1.5, pp. 1–2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the L² identity for two commuting transformations and 1 < c <
+      23/22, and for regularly varying functions in that range including n log
+      n. That case of the theorem is known. The source works with weighted
+      linear averages and also gives quantitative bounds for corner-free sets.
+
+  - title: "Joint ergodicity for functions of polynomial growth"
+    authors:
+      - "Sebastián Donoso"
+      - "Andreas Koutsogiannis"
+      - "Wenbo Sun"
+    id: "https://doi.org/10.1007/s11856-025-2737-y"
+    type: "paper"
+    location: "Israel J. Math. 268 (2025), 315–363; preprint arXiv:2301.06911v2. Theorem 1.1, p. 3; Theorem 5.1, p. 24 (numbering of the preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Characterizes joint ergodicity for equal iterates through ergodicity of
+      the differences T_i T_j^(−1) and of the product transformation along the
+      sequence, and controls the averages by box seminorms of nonoptimal
+      order. Under those ergodicity assumptions the conclusion of the theorem
+      is known for every ℓ.
+
+  - title: "Seminorm estimates and joint ergodicity for pairwise independent Hardy sequences"
+    authors:
+      - "Sebastián Donoso"
+      - "Andreas Koutsogiannis"
+      - "Borys Kuca"
+      - "Wenbo Sun"
+      - "Konstantinos Tsinas"
+    id: "https://arxiv.org/abs/2410.15130v3"
+    type: "paper"
+    location: "arXiv:2410.15130v3 (2024). Corollary 1.17, p. 11"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Controls averages along equal Hardy iterates by box seminorms of
+      nonoptimal order. A remark before Corollary 1.17 attributes an L²
+      identity for ⌊n^(3/2)⌋ to arXiv:2510.27627, which proves only the weak
+      identity.
+
+  - title: "Resolving the joint ergodicity problem for Hardy sequences"
+    authors:
+      - "Sebastián Donoso"
+      - "Andreas Koutsogiannis"
+      - "Borys Kuca"
+      - "Wenbo Sun"
+      - "Konstantinos Tsinas"
+    id: "https://arxiv.org/abs/2506.20459v2"
+    type: "paper"
+    location: "arXiv:2506.20459v2 (2025)."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that a family of Hardy sequences satisfying the difference and
+      product ergodicity conditions on a system is jointly ergodic there.
+
+  - title: "Multiple ergodic averages for tempered functions"
+    authors:
+      - "Andreas Koutsogiannis"
+    id: "https://doi.org/10.3934/dcds.2020314"
+    type: "paper"
+    location: "Discrete Contin. Dyn. Syst. 41 (2021), 1177–1205; preprint arXiv:2005.04294v2."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Treats multiple averages along tempered functions of different growth.
+
+  - title: "Random sequences and pointwise convergence of multiple ergodic averages"
+    authors:
+      - "Nikos Frantzikinakis"
+      - "Emmanuel Lesigne"
+      - "Máté Wierdl"
+    id: "https://doi.org/10.1512/iumj.2012.61.4571"
+    type: "paper"
+    location: "Indiana Univ. Math. J. 61 (2012), 585–617; preprint arXiv:1012.1130v3. Theorem 1.4, p. 4 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves an analogue of the L² identity for random sparse sequences and
+      two commuting transformations.
+
+  - title: "Ergodic seminorms for commuting transformations and applications"
+    authors:
+      - "Bernard Host"
+    id: "https://doi.org/10.4064/sm195-1-3"
+    type: "paper"
+    location: "Studia Math. 195 (2009), 31–49; preprint arXiv:0811.3703v1. Proposition 1 and Theorem 2, p. 3; Sections 2.2–2.5; Lemma 2, p. 10; Lemma 3 (numbering of the preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces box measures and box seminorms for commuting transformations,
+      control of linear averages by them, a uniformity estimate over boxes in
+      arbitrary positions, and magic extensions on which functions split into
+      a part with zero seminorm and a part built from invariant functions. The
+      present proof follows this scheme with a finite Fejér-weighted box
+      quantity and an approximate decomposition, and adapts the estimate of
+      Lemma 2 to trees of intervals. All of it is proved in Lean.
+
+  - title: "Norm convergence of multiple ergodic averages for commuting transformations"
+    authors:
+      - "Terence Tao"
+    id: "https://doi.org/10.1017/S0143385708000011"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 28 (2008), 657–688; preprint arXiv:0707.1117v3. Theorem 1.1, p. 1 (numbering of the preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves L² convergence of the linear averages for any number of commuting
+      transformations. The existence of this limit is included in the theorem
+      and is proved here independently, following Host's scheme.
+
+  - title: "On the norm convergence of non-conventional ergodic averages"
+    authors:
+      - "Tim Austin"
+    id: "https://doi.org/10.1017/s014338570900011x"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 30 (2010), 321–338; preprint arXiv:0805.0320v3."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An ergodic-theoretic proof of convergence of the linear averages.
+
+  - title: "Théorèmes ergodiques pour des mesures diagonales"
+    authors:
+      - "Jean-Pierre Conze"
+      - "Emmanuel Lesigne"
+    id: "https://doi.org/10.24033/bsmf.2003"
+    type: "paper"
+    location: "Bull. Soc. Math. France 112 (1984), 143–175"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves mean convergence of the linear averages for two transformations.
+
+  - title: "Uniform distribution and Hardy fields"
+    authors:
+      - "Michael Boshernitzan"
+    id: "https://doi.org/10.1007/BF02835955"
+    type: "paper"
+    location: "J. Anal. Math. 62 (1994), 225–240. Theorem 1.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Equidistribution modulo one of Hardy field sequences, from which the
+      case ℓ = 1 follows. Known to us as described in later work.
+
+  - title: "Ergodic averaging sequences"
+    authors:
+      - "Michael Boshernitzan"
+      - "Grigori Kolesnik"
+      - "Anthony Quas"
+      - "Máté Wierdl"
+    id: "https://doi.org/10.1007/BF02791497"
+    type: "paper"
+    location: "J. Anal. Math. 95 (2005), 63–103. Theorems 3.2 and 6.3 (numbering of the authors' preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that averages for one transformation along integer parts of such
+      sequences converge in L² to the conditional expectation on the invariant
+      σ-algebra. The case ℓ = 1 of the theorem is classical.
+
+  - title: "On the sequence of integer parts of a good sequence for the ergodic theorem"
+    authors:
+      - "Emmanuel Lesigne"
+    id: "https://dml.cz/handle/10338.dmlcz/118801"
+    type: "paper"
+    location: "Comment. Math. Univ. Carolin. 36 (1995), 737–743. Theorem 1 and Remark 1, p. 738"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies whether goodness for the ergodic theorem passes from a real
+      sequence to its integer parts.
+
+  - title: "Integer and fractional parts of good averaging sequences in ergodic theory"
+    authors:
+      - "Michael Boshernitzan"
+      - "Roger L. Jones"
+      - "Máté Wierdl"
+    id: "https://doi.org/10.1515/9783110889383.117"
+    type: "paper"
+    location: "In Convergence in Ergodic Theory and Probability, de Gruyter, 1996, 117–132"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies averaging along integer and fractional parts of good sequences.
+      Known to us from a review and later citations.
+
+  - title: "Weak mixing implies weak mixing of higher orders along tempered functions"
+    authors:
+      - "Vitaly Bergelson"
+      - "Inger J. Håland Knutson"
+    id: "https://doi.org/10.1017/S0143385708000862"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 29 (2009), 1375–1416. Definition 1.4 and Theorem 7.1 (numbering of the authors' preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Ergodic averages along tempered functions. The class of functions in the
+      informal argument is a variant of tempered functions of order one.
+
+  - title: "Uniform distribution of sequences"
+    authors:
+      - "Lauwerens Kuipers"
+      - "Harald Niederreiter"
+    id: "Wiley, 1974"
+    type: "book"
+    location: "Wiley, 1974. Chapter 1, Theorem 2.7, p. 17"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The second derivative test for exponential sums. A discrete form is
+      proved in Lean.
+
+  - title: "An ergodic Szemerédi theorem for commuting transformations"
+    authors:
+      - "Hillel Furstenberg"
+      - "Yitzhak Katznelson"
+    id: "https://doi.org/10.1007/BF02790016"
+    type: "paper"
+    location: "J. Anal. Math. 34 (1978), 275–291. Theorem A, p. 275"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The multiple recurrence theorem for commuting transformations, used only
+      in the recurrence corollary given on paper.
+
+  - title: "Ergodic averages for sparse sequences along primes"
+    authors:
+      - "Andreas Koutsogiannis"
+      - "Konstantinos Tsinas"
+    id: "https://doi.org/10.3934/jmd.2026001"
+    type: "paper"
+    location: "J. Mod. Dyn. 22 (2026), 1–71; preprint arXiv:2309.04939v1. Theorem 1.2, p. 5 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Transfers convergence from averages over integers to averages over
+      primes. The corollary on primes given on paper is a direct application.
+
+related_formalizations:
+  - id: "https://github.com/PalomarArchive/roos-j--lean-nct--1dbeba32ad47/tree/3e09aa52c478ec69abb02eb250c5e5ed06653c3a"
+    relationship: "independent"
+    note: >-
+      The Lean 4 formalization by Floris van Doorn, Polona Durcik, Joris Roos,
+      Lenka Slavíková and Christoph Thiele of norm-variation of multiple
+      ergodic averages for commuting transformations (blueprint
+      arXiv:2608.27321v1). It includes Tao's norm-convergence theorem for
+      linear averages, which is also part of the present statement. It does
+      not treat sparse sequences, and no code is taken from it.
+
+status:
+  scope: >-
+    One theorem is selected. For every real c with 1 < c < 2, every ℓ ≥ 1, all
+    commuting invertible measure-preserving transformations of a probability
+    space and all bounded functions, it proves that the multiple averages
+    along ⌊n^c⌋ converge in L² to the limit of the linear averages. The
+    existence of that limit is included, and the theorem assumes no result
+    from the literature. Non-integer c > 2 is not covered. Four results are
+    given on paper only in PROOF.md: the extension to general admissible C²
+    functions (Theorem 2); multiple recurrence and the multidimensional
+    Szemerédi-type consequence (Corollary 3); averages along ⌊p^c⌋ over
+    primes, including recurrence there (Corollary 4); and the explicit bound
+    on the limsup by a power of the box seminorm after Proposition 5.3. The
+    unselected module SparseCorners.Sanity holds checks on the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SparseCorners.tendsto_sparse_average"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-sparse-corners-many.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        Four AI agents produced the proof and the formalization in a
+        multi-agent proof search set up by Brandon Barker. On 31 December 2026
+        one agent, while exploring another topic, came upon this question. It
+        first wrote an informal proof for two transformations, with grouping
+        by exact integer lags and one fixed Fejér majorant, and then the
+        general informal proof. The same day a team of three agents formalized
+        the main theorem in Lean 4 with Mathlib: one wrote the control of the
+        linear averages, the induction, the reduction and the assembly, one
+        the decomposition, and one the control of the averages along ⌊n^c⌋.
+        They adapted the argument to a finite box quantity.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository on 31 December 2026. It
+        ported the audited proof from Lean v4.36.0 to Lean v4.37.1, replaced
+        one step that relied on the TauCeti library by a direct argument,
+        arranged the proof in modules, renamed namespaces, the definition and
+        the theorem, gathered checks based on those of the AI auditors into a
+        sanity module, edited comments, and wrote the documentation and
+        metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents.
+    Brandon Barker set up the proof search and is the responsible human author
+    and maintainer. No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) Problem 5 of arXiv:0903.0042v6 concerns every positive real c, with equality of limits for non-integer c, and Problem 29 of arXiv:1103.3808v3 every non-integer c > 1. The theorem covers only 1 < c < 2.
+    (2) Problem 29 of arXiv:1103.3808v3 also asks for multiple recurrence. This is argued on paper only (Corollary 3 in PROOF.md).
+    (3) Problem 2 of arXiv:1202.4784v1 and Problems 29–31 of arXiv:2603.18974v1 concern general Hardy field functions. The theorem covers t^c for 1 < c < 2. A wider class of convex C² functions is treated on paper only (Theorem 2). Concave functions, t log t and the polynomial half of Problem 31 are not covered.
+    (4) Conjecture 1 of arXiv:2510.27627v4 is stated for weak limits. The theorem proves the stronger L² form in the range 1 < c < 2.
+    (5) Several sources work on Lebesgue or standard probability spaces. The theorem allows any probability space, as Problem 5 of arXiv:0903.0042v6 does.
+    (6) Functions are complex valued, as in Section 1.2 of arXiv:1103.3808v3. Transformations are measurable bijections that commute pointwise, and the iterate is the natural-number floor of the real power n^c.
+    (7) The Lean proof differs from the informal argument in PROOF.md: it uses a finite box quantity in place of Host's seminorm, positivity of trigonometric polynomials in place of the spectral theorem, Fejér interpolation in place of Fourier series, and an approximate decomposition in place of a magic extension. This affects only the proof.
+    (8) Section, theorem and equation numbers and page numbers of cited papers follow their arXiv versions.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two further AI reviewers of this repository"
+  notes: >-
+    AI reviewers read the informal proof before it was formalized. For the
+    formalization, separate AI reviewers checked fidelity to the sources and
+    novelty. Five further AI auditors, independent of the agents that wrote
+    the proof, each examined one aspect: fidelity, vacuity, soundness,
+    generality and style. All five accepted on 31 December 2026. That audit
+    covered the proof in its original form on Lean v4.36.0; the changes made
+    afterwards are listed under automation. Two further AI agents then checked
+    this repository. No human expert has reviewed this work.
+
+alignment:
+  namespace: "SparseCorners"
+  statements:
+    - source: "arXiv:0903.0042v6, Problem 5; arXiv:1103.3808v3, Problem 29; arXiv:2603.18974v1, Problems 29–31"
+      lean: "SparseCorners.tendsto_sparse_average"
+      module: "Solution"
+      status: "proved"
+      note: "Identity of the L² limits for 1 < c < 2 and every ℓ ≥ 1."
+    - source: "arXiv:0903.0042v6, (18); arXiv:1103.3808v3, (22)"
+      lean: "SparseCorners.multipleAverage"
+      module: "Challenge"
+      status: "defined"
+      note: "The multiple ergodic average over 1 ≤ n ≤ N."
+    - source: "PROOF.md, Section 4, Γ_0; compare arXiv:0811.3703v1, Section 2.3"
+      lean: "SparseCorners.Core.box"
+      module: "SparseCorners.Basic"
+      status: "defined"
+      note: "The finite Fejér-weighted box quantity."
+    - source: "PROOF.md, (5.4)"
+      lean: "SparseCorners.Core.ip_term"
+      module: "SparseCorners.Basic"
+      status: "proved"
+      note: "The differencing identity."
+    - source: "arXiv:0811.3703v1, Proposition 1"
+      lean: "SparseCorners.Core.linear"
+      module: "SparseCorners.Linear"
+      status: "proved"
+      note: "Control of the linear averages by the finite box quantity."
+    - source: "PROOF.md, Lemma 2.2; Kuipers and Niederreiter, Chapter 1, Theorem 2.7"
+      lean: "SparseCorners.Control.second_deriv"
+      module: "SparseCorners.ExponentialSums"
+      status: "proved"
+      note: "A discrete second derivative test."
+    - source: "PROOF.md, Lemma 3.1"
+      lean: "SparseCorners.Control.selected_sum"
+      module: "SparseCorners.ExponentialSums"
+      status: "proved"
+      note: "Exponential sums selected by differences of integer parts."
+    - source: "PROOF.md, Lemma 2.4"
+      lean: "SparseCorners.Control.transfer"
+      module: "SparseCorners.Tree"
+      status: "proved"
+      note: "Transfer from characters to correlations, for functions bounded by one."
+    - source: "PROOF.md, Lemma 4.3; compare arXiv:0811.3703v1, Lemma 2"
+      lean: "SparseCorners.Control.tree_aux"
+      module: "SparseCorners.Tree"
+      status: "proved"
+      note: "One level of the tree estimate."
+    - source: "PROOF.md, Lemma 2.1"
+      lean: "SparseCorners.Control.vdc"
+      module: "SparseCorners.Tree"
+      status: "proved"
+      note: "Van der Corput inequality with spaced shifts."
+    - source: "PROOF.md, Proposition 5.3 and Lemma 5.2"
+      lean: "SparseCorners.Control.sparse"
+      module: "SparseCorners.Tree"
+      status: "proved"
+      note: "Control of the averages along ⌊n^c⌋ by the finite box quantity."
+    - source: "arXiv:0811.3703v1, Section 2.2"
+      lean: "SparseCorners.Decomp.join"
+      module: "SparseCorners.Joining"
+      status: "defined"
+      note: "The relatively independent self-joining over the invariant σ-algebra."
+    - source: "arXiv:0811.3703v1, Theorem 2"
+      lean: "SparseCorners.Decomp.ext"
+      module: "SparseCorners.Decomposition"
+      status: "proved"
+      note: "Approximate decomposition through Host's box system."
+    - source: "PROOF.md, Section 6"
+      lean: "SparseCorners.Core.conv_all"
+      module: "SparseCorners.Reduction"
+      status: "proved"
+      note: "Induction on the number of factors."
+    - source: "PROOF.md, Remark 6.1"
+      lean: "SparseCorners.Core.main"
+      module: "SparseCorners.Reduction"
+      status: "proved"
+      note: "Reduction to a standard system and assembly."
+    - source: "arXiv:0903.0042v6, Problem 5"
+      lean: "SparseCorners.Sanity.witness"
+      module: "SparseCorners.Sanity"
+      status: "proved"
+      note: "Check: the hypotheses hold for three distinct rotations of the circle."
+
+acknowledgements: >-
+  We thank the authors of the cited papers for posing and studying the
+  problem, and the Lean and Mathlib communities for the proof assistant and
+  library on which this work rests.
