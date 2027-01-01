@@ -1,0 +1,269 @@
+/-
+Copyright 2026 Brandon Barker.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import DegreeSixKernel.Imports
+public import DegreeSixKernel.LatticeDecay.Hq.Elem
+import all DegreeSixKernel.Imports
+
+@[expose] public section
+
+attribute [-ext] TauCeti.AlgebraicGeometry.WeilDivisor.ext
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+set_option linter.all false
+
+section
+/-! # The group `SL₃(ℍ)` -/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+set_option linter.deprecated false
+
+namespace LatticeDecay.Hq
+
+open Matrix TauCeti Quaternion
+open scoped Quaternion commutatorElement
+
+noncomputable section
+/-- `3 × 3` quaternionic matrices. -/
+abbrev MH := Matrix (Fin 3) (Fin 3) ℍ
+
+/-- `GL₃(ℍ)`. -/
+abbrev GH := GL (Fin 3) ℍ
+
+/-- The action of a quaternionic matrix on column vectors, as a real linear map. -/
+def act : MH →* Module.End ℝ (Fin 3 → ℍ) where
+  toFun A :=
+    { toFun := fun w ↦ A *ᵥ w
+      map_add' := mulVec_add A
+      map_smul' := fun r w ↦ mulVec_smul A r w }
+  map_one' := LinearMap.ext fun w ↦ one_mulVec w
+  map_mul' A B := LinearMap.ext fun w ↦ (mulVec_mulVec w A B).symm
+
+@[simp] theorem act_apply (A : MH) (w : Fin 3 → ℍ) : act A w = A *ᵥ w := rfl
+
+/-- The determinant of the real action, the square of the reduced norm. -/
+def rdet : MH →* ℝ := LinearMap.det.comp act
+
+theorem rdet_diag (d : Fin 3 → ℍ) : rdet (diagonal d) = ∏ i, normSq (d i) ^ 2 := by
+  have : act (diagonal d) = LinearMap.pi fun i ↦
+      (LinearMap.mulLeft ℝ (d i)).comp (LinearMap.proj i) :=
+    LinearMap.ext fun w ↦ funext fun i ↦ by simp [mulVec_diagonal]
+  change LinearMap.det (act _) = _
+  rw [this, LinearMap.det_pi]
+  simp
+
+/-- The real determinant on `GL₃(ℍ)`. -/
+def gdet : GH →* ℝ := rdet.comp (Units.coeHom MH)
+
+/-- `SL₃(ℍ)`, as a subgroup of `GL₃(ℍ)`. -/
+def slH : Subgroup GH := gdet.toHomUnits.ker
+
+/-- The group `SL₃(ℍ)`. -/
+abbrev SLH : Type := slH
+
+theorem el_le_slH : El (Fin 3) ℍ ≤ slH :=
+  (elementarySubgroup_le_commutator (n := Fin 3) (A := ℍ) (by simp)).trans
+    (Group.Abelianization.commutator_le_ker gdet.toHomUnits)
+
+theorem mem_slH {g : GH} : g ∈ slH ↔ rdet (g : MH) = 1 := Units.ext_iff
+
+/-! ### Unit quaternions are commutators -/
+
+theorem exists_sq {a : ℍ} (ha : normSq a = 1) : ∃ b : ℍ, normSq b = 1 ∧ b * b = a := by
+  by_cases h : 1 + a = 0
+  · refine ⟨⟨0, 1, 0, 0⟩, by simp [normSq_def'], ?_⟩
+    rw [eq_neg_of_add_eq_zero_right h]
+    ext <;> simp
+  · set t := normSq (1 + a) with ht
+    have ht0 : 0 < t := lt_of_le_of_ne normSq_nonneg (Ne.symm (normSq_ne_zero.2 h))
+    have hs : (1 + a) * (1 + a) = t • a := by
+      have e1 : (t : ℍ) = (1 + a) * (1 + star a) := by rw [ht, ← self_mul_star]; simp
+      have e2 : (1 + star a) * a = 1 + a := by
+        rw [add_mul, star_mul_self, ha, one_mul, coe_one, add_comm]
+      rw [← coe_mul_eq_smul, e1, mul_assoc, e2]
+    have hr : 0 < √t := Real.sqrt_pos.2 ht0
+    have hrr : (√t)⁻¹ * (√t)⁻¹ * t = 1 := by
+      rw [← mul_inv, Real.mul_self_sqrt ht0.le, inv_mul_cancel₀ ht0.ne']
+    refine ⟨(√t)⁻¹ • (1 + a), ?_, ?_⟩
+    · rw [normSq_smul, ← ht, sq, hrr]
+    · rw [smul_mul_smul_comm, hs, smul_smul, hrr, one_smul]
+
+theorem exists_perp (b : ℍ) : ∃ c : ℍ, c ≠ 0 ∧ c * star b = b * c := by
+  by_cases h : b.imI = 0 ∧ b.imJ = 0
+  · refine ⟨⟨0, 1, 0, 0⟩, by simp [QuaternionAlgebra.ext_iff], ?_⟩
+    ext <;> simp [h.1, h.2]
+  · refine ⟨⟨0, -b.imJ, b.imI, 0⟩, fun e ↦ h ?_, ?_⟩
+    · rw [QuaternionAlgebra.ext_iff] at e
+      simp at e
+      exact ⟨e.2, e.1⟩
+    · ext <;> simp <;> ring
+
+theorem mem_commutator {a : ℍˣ} (ha : normSq (a : ℍ) = 1) : a ∈ commutator ℍˣ := by
+  obtain ⟨b, hb, hbb⟩ := exists_sq ha
+  obtain ⟨c, hc, hcb⟩ := exists_perp b
+  have hb0 : b ≠ 0 := normSq_ne_zero.1 (by rw [hb]; exact one_ne_zero)
+  have hinv : b⁻¹ = star b := inv_eq_of_mul_eq_one_right (by rw [self_mul_star, hb]; simp)
+  have : a = ⁅Units.mk0 b hb0, Units.mk0 c hc⁆ := by
+    ext1
+    simp only [commutatorElement_def, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_mk0]
+    rw [hinv, mul_assoc b, hcb, ← hbb]
+    simp [mul_assoc, hc]
+  rw [this, commutator_def]
+  exact Subgroup.commutator_mem_commutator trivial trivial
+
+theorem gdet_dg (o : Fin 3) (a : ℍˣ) : gdet (dg o a) = normSq (a : ℍ) ^ 2 := by
+  change rdet (diagonal fun i ↦ ((Pi.mulSingle o a : Fin 3 → ℍˣ) i : ℍ)) = _
+  rw [rdet_diag, Finset.prod_eq_single o]
+  · simp
+  · intro i _ hi; simp [hi]
+  · simp
+
+/-- `SL₃(ℍ)` is generated by elementary matrices. -/
+theorem slH_eq : slH = El (Fin 3) ℍ := by
+  refine le_antisymm (fun g hg ↦ ?_) el_le_slH
+  refine mem_of_eq_one 0 gdet.toHomUnits le_rfl el_le_slH (fun a ha ↦ ?_) hg
+  have ha : gdet (dg 0 a) = 1 := congrArg Units.val ha
+  rw [gdet_dg] at ha
+  have h1 : normSq (a : ℍ) = 1 :=
+    (pow_left_inj₀ normSq_nonneg zero_le_one two_ne_zero).1 (by rw [ha, one_pow])
+  exact commutator_le_comap_dg (j := 1) (by decide) (mem_commutator h1)
+
+/-! ### Elementary and diagonal elements -/
+
+/-- The matrix of an element. -/
+abbrev mt (g : SLH) : MH := ((g : GH) : MH)
+
+/-- The elementary matrix `1 + c E_ij`. -/
+def tv {i j : Fin 3} (h : i ≠ j) (c : ℍ) : SLH := ⟨transvectionUnit h c, el_le_slH (tv_mem h c)⟩
+
+/-- A subgroup of `SL₃(ℍ)` containing all elementary matrices is everything. -/
+theorem mem_of_tv (N : Subgroup SLH)
+    (hN : ∀ (i j : Fin 3) (h : i ≠ j) (c : ℍ), tv h c ∈ N) (g : SLH) : g ∈ N := by
+  have : El (Fin 3) ℍ ≤ N.map slH.subtype :=
+    elementarySubgroup_le_iff.2 fun i j h c ↦ ⟨_, hN i j h c, rfl⟩
+  obtain ⟨g', hg', e⟩ := this (slH_eq.le g.2)
+  rwa [← (Subtype.ext e : g' = g)]
+
+theorem mt_tv {i j : Fin 3} (h : i ≠ j) (c : ℍ) : mt (tv h c) = 1 + Matrix.single i j c := (rfl)
+
+@[ext] theorem ext_mt {g h : SLH} (e : mt g = mt h) : g = h := Subtype.ext (Units.ext e)
+
+theorem coe_inj {g h : SLH} (e : (g : GH) = h) : g = h := Subtype.ext e
+
+@[simp] theorem mt_mul (g h : SLH) : mt (g * h) = mt g * mt h := rfl
+@[simp] theorem mt_one : mt 1 = 1 := rfl
+theorem mt_inv_mul (g : SLH) : mt g⁻¹ * mt g = 1 := by rw [← mt_mul, inv_mul_cancel, mt_one]
+theorem mt_mul_inv (g : SLH) : mt g * mt g⁻¹ = 1 := by rw [← mt_mul, mul_inv_cancel, mt_one]
+
+@[simp] theorem tv_zero {i j : Fin 3} (h : i ≠ j) : tv h 0 = 1 := coe_inj (transvectionUnit_zero h)
+theorem tv_add {i j : Fin 3} (h : i ≠ j) (c d : ℍ) : tv h (c + d) = tv h c * tv h d :=
+  coe_inj (transvectionUnit_add h c d)
+theorem tv_inv {i j : Fin 3} (h : i ≠ j) (c : ℍ) : (tv h c)⁻¹ = tv h (-c) :=
+  coe_inj (transvectionUnit_inv h c)
+
+/-- Every homomorphism from `SL₃(ℍ)` to a commutative monoid is trivial. -/
+theorem hom_eq_one {M : Type} [CommMonoid M] (φ : SLH →* M) (g : SLH) : φ g = 1 := by
+  have : g ∈ φ.toHomUnits.ker := by
+    refine mem_of_tv _ (fun i j h c ↦ ?_) g
+    obtain ⟨l, hli, hlj⟩ : ∃ l : Fin 3, l ≠ i ∧ l ≠ j := by revert i j; decide
+    have e : tv h c = ⁅tv hli.symm c, tv hlj 1⁆ := coe_inj (by
+      simp only [commutatorElement_def, Subgroup.coe_mul, Subgroup.coe_inv, tv]
+      rw [← commutatorElement_def, commutatorElement_transvectionUnit hli.symm hlj h, mul_one])
+    rw [MonoidHom.mem_ker, e, commutatorElement_def]
+    simp
+  exact congrArg Units.val (MonoidHom.mem_ker.1 this)
+
+/-- A real diagonal matrix. -/
+def rdiag (d : Fin 3 → ℝ) : MH := diagonal fun i ↦ (d i : ℍ)
+
+theorem rdet_rdiag (d : Fin 3 → ℝ) : rdet (rdiag d) = (∏ i, d i) ^ 4 := by
+  rw [rdiag, rdet_diag, ← Finset.prod_pow]
+  exact Finset.prod_congr rfl fun i _ ↦ by rw [normSq_coe]; ring
+
+theorem rdiag_mul (d e : Fin 3 → ℝ) : rdiag d * rdiag e = rdiag fun i ↦ d i * e i := by
+  simp [rdiag, diagonal_mul_diagonal]
+
+theorem rdiag_one : rdiag (fun _ ↦ 1) = 1 := by simp [rdiag]
+
+/-- The real diagonal element with entries `d`, or `1` if the product is not `±1`. -/
+def dgm (d : Fin 3 → ℝ) : SLH :=
+  if h : (∏ i, d i) ^ 2 = 1 then
+    ⟨⟨rdiag d, rdiag fun i ↦ (d i)⁻¹, by
+        rw [rdiag_mul, ← rdiag_one]; congr 1; funext i
+        refine mul_inv_cancel₀ fun h0 ↦ ?_
+        rw [Finset.prod_eq_zero (Finset.mem_univ i) h0] at h; norm_num at h, by
+        rw [rdiag_mul, ← rdiag_one]; congr 1; funext i
+        refine inv_mul_cancel₀ fun h0 ↦ ?_
+        rw [Finset.prod_eq_zero (Finset.mem_univ i) h0] at h; norm_num at h⟩, by
+      rw [mem_slH]
+      change rdet (rdiag d) = 1
+      rw [rdet_rdiag, show 4 = 2 * 2 from rfl, pow_mul, h, one_pow]⟩
+  else 1
+
+/-- `g` is the real diagonal matrix with entries `d`. -/
+def IsDg (g : SLH) (d : Fin 3 → ℝ) : Prop := mt g = rdiag d
+
+theorem isDg_dgm {d : Fin 3 → ℝ} (h : ∏ i, d i = 1) : IsDg (dgm d) d := by
+  rw [IsDg, dgm, dif_pos (by rw [h, one_pow])]
+
+namespace IsDg
+variable {g : SLH} {d : Fin 3 → ℝ} (hg : IsDg g d)
+include hg
+
+theorem prod_sq : (∏ i, d i) ^ 4 = 1 := by
+  rw [← rdet_rdiag, ← hg]; exact mem_slH.1 g.2
+
+theorem ne (i : Fin 3) : d i ≠ 0 := fun h0 ↦ by
+  have := hg.prod_sq
+  rw [Finset.prod_eq_zero (Finset.mem_univ i) h0] at this; norm_num at this
+
+theorem inv : IsDg g⁻¹ fun i ↦ (d i)⁻¹ := by
+  have : rdiag d * rdiag (fun i ↦ (d i)⁻¹) = 1 := by
+    rw [rdiag_mul, ← rdiag_one]; congr 1; funext i; exact mul_inv_cancel₀ (hg.ne i)
+  rw [IsDg, ← mul_one (mt g⁻¹), ← this, ← mul_assoc, ← hg, mt_inv_mul, one_mul]
+
+theorem mul_apply (e : SLH) (i j : Fin 3) : mt (g * e) i j = d i • mt e i j := by
+  rw [mt_mul, hg, rdiag, diagonal_mul, coe_mul_eq_smul]
+
+theorem apply_mul (e : SLH) (i j : Fin 3) : mt (e * g) i j = d j • mt e i j := by
+  rw [mt_mul, hg, rdiag, mul_diagonal, mul_coe_eq_smul]
+
+theorem conj_apply (e : SLH) (i j : Fin 3) : mt (g⁻¹ * e * g) i j = (d j / d i) • mt e i j := by
+  rw [hg.apply_mul, hg.inv.mul_apply, smul_smul, div_eq_mul_inv]
+
+theorem mul_tv {i j : Fin 3} (h : i ≠ j) {c c' : ℍ} (e : d i • c = d j • c') :
+    g * tv h c = tv h c' * g := by
+  refine ext_mt (Matrix.ext fun a b ↦ ?_)
+  rw [hg.mul_apply, hg.apply_mul, mt_tv, mt_tv, Matrix.add_apply, Matrix.one_apply,
+    Matrix.single_apply]
+  by_cases hab : a = b
+  · subst hab
+    have : ¬(i = a ∧ j = a) := fun ⟨h1, h2⟩ ↦ h (h1.trans h2.symm)
+    simp [this]
+  · by_cases hc : i = a ∧ j = b
+    · obtain ⟨rfl, rfl⟩ := hc; simpa [hab] using e
+    · simp [hab, hc]
+
+end IsDg
+
+end
+
+end LatticeDecay.Hq
+end
