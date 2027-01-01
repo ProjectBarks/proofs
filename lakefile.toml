@@ -1,0 +1,23 @@
+name = "widomcontinuum"
+defaultTargets = ["WidomContinuum", "Solution", "Challenge"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "WidomContinuum"
+globs = ["WidomContinuum.+"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+warn.sorry = false

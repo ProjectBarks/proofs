@@ -1,0 +1,615 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Widom factors are bounded on every plane continuum"
+  description: >-
+    A Lean 4 proof that there is an absolute constant C such that the Widom
+    factor W_n(K) = t_n(K)/cap(K)^n is at most C for every compact connected set
+    K in the complex plane with more than one point and every integer n ≥ 1.
+    Here t_n(K) is the infimum of sup_K |p| over monic complex polynomials p of
+    degree n and cap(K) is the logarithmic capacity, defined through the
+    logarithmic energy. The theorem also proves cap(K) > 0 and assumes nothing
+    from the literature. At an Oberwolfach meeting in February 1970 Ch.
+    Pommerenke asked for a plane continuum of capacity one with unbounded t_n,
+    adding that a proof of nonexistence would be preferable (Problem 4.4 in
+    Jahresber. DMV 73 (1971) and Bull. London Math. Soc. 4 (1972)). A
+    counterexample attributed in the 1972 printing to D. Wrase was apparently
+    never published. Boundedness was known for smooth curves and arcs (Widom
+    1969, Totik 2014), convex sets (Kövari and Pommerenke 1967), piecewise
+    Dini-smooth boundaries (Totik and Varga 2015), quasismooth and
+    quasiconformal boundaries and piecewise quasiconformal boundaries with John
+    exteriors (Andrievskii 2016, 2017), and quasidisks (Andrievskii and Nazarov
+    2019). For general continua Andrievskii proved O(log n) (Acta Math. Hungar.
+    2017). Christiansen, Simon and Zinchenko, who proved the bound 2 exp(PW) for
+    regular Parreau–Widom sets on the real line (2017), revived the question (J.
+    Anal. Math. 2020), and Rubin's survey (arXiv:2411.14175v2) poses it as
+    Problem 5.1. The proof builds on Andrievskii's reduction to a localized
+    polynomial kernel on a level line of the Green function near height 1/n, and
+    on Widom's pattern of duality and geometric means. By duality log t_n is at
+    most the mean over the level line of the logarithm of a weighted Cauchy
+    transform. A multiscale weight built from smoothed equilibrium measure has
+    bounded mean, and the kernel error divided by this weight has a
+    uniformly bounded integral. The estimates use area packing along the level
+    line and power growth of the Green function. In Lean the set is enclosed in
+    a connected lemniscate with an explicit exterior map. The constant is
+    unspecified and very large (above 10^1700 in this proof), while known
+    examples reach about 4. Sets with infinitely many components are not covered
+    and the general planar Parreau–Widom question remains open. An extension to
+    finitely many components, with a constant depending on their mutual
+    position, is given on paper only.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.CV", "math.CA"]
+  msc2020: ["41A50", "30C10", "41A10", "31A15"]
+
+sources:
+  - title: "An absolute bound on the Widom factors of plane continua"
+    type: "original-proof"
+    location: "WidomContinuum/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the theorem that one absolute constant bounds the Widom
+      factors W_n(K) for every compact connected plane set K with more than one
+      point and every n ≥ 1, and, on paper only, boundedness for compact plane
+      sets of positive capacity with finitely many components. Inserting an
+      outer weight into a Faber integral is classical, so the novelty claimed
+      for the method is limited to combining the geometric mean over the level
+      line with the error of Andrievskii's localized kernel, and to the
+      multiscale weight with its two estimates. To our knowledge this
+      formalization is the first presentation of these results. Known cases and
+      ingredients are credited in the entries below. Literature searches on 31
+      December 2026 (US Eastern time), covering arXiv, Semantic Scholar,
+      Crossref, zbMATH, DataCite, Zenodo, Hexagon, the Palomar registry, HAL,
+      MathOverflow, indexes of AI-produced proofs, GitHub and author homepages,
+      found no earlier proof. The only contrary claim found, attributed to D.
+      Wrase in 1972, was apparently never published and is discounted in the
+      later literature. The question is still treated as open in
+      arXiv:2612.01919 (1 December 2026). Unpublished work cannot be excluded
+      and some sources were read only secondhand; coverage and limits are
+      described in README.md. The proof was found by an AI agent, as described
+      under automation, so no bibliographic author is listed.
+
+  - title: "Probleme aus der Funktionentheorie"
+    authors:
+      - "Christian Pommerenke"
+    contributors:
+      - name: "Christian Pommerenke"
+        role: "problem-proposer"
+    id: "https://eudml.org/doc/146607"
+    type: "paper"
+    location: "Jahresber. Deutsch. Math.-Verein. 73 (1971), 2. Abt., 1–5. Problem 4.4, p. 4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A list of problems proposed at the Oberwolfach meeting on function theory
+      in February 1970, compiled by Pommerenke. Problem 4.4, proposed by him,
+      asks for a plane continuum of capacity one whose Chebyshev minima are
+      unbounded and remarks that a proof of nonexistence would be preferable.
+      Read in the original.
+
+  - title: "Problems in complex function theory"
+    authors:
+      - "Christian Pommerenke"
+    contributors:
+      - name: "Christian Pommerenke"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1112/blms/4.3.354"
+    type: "paper"
+    location: "Bull. London Math. Soc. 4 (1972), 354–366. Problem 4.4, p. 365"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reprints the question and reports a counterexample by D. Wrase based on a
+      construction of Clunie (Ann. of Math. 69 (1959)). That claim was
+      apparently never published. This paper is known to us through quotations
+      in Andrievskii (2017), Alpan (2016) and Rubin's survey.
+
+  - title: "Asymptotics of Chebyshev polynomials, IV. Comments on the complex case"
+    authors:
+      - "Jacob S. Christiansen"
+      - "Barry Simon"
+      - "Maxim Zinchenko"
+    id: "https://doi.org/10.1007/s11854-020-0120-9"
+    type: "paper"
+    location: "J. Anal. Math. 141 (2020), 207–223; preprint arXiv:1812.10667v1. Section 5 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Revives the question, calls it one of the most important open questions in
+      the theory of Chebyshev polynomials and discusses candidate
+      counterexamples with rough or inaccessible boundaries.
+
+  - title: "Widom factors and Szegő–Widom asymptotics, a review"
+    authors:
+      - "Jacob S. Christiansen"
+      - "Barry Simon"
+      - "Maxim Zinchenko"
+    id: "https://doi.org/10.1007/978-3-031-13851-5_14"
+    type: "paper"
+    location: "Oper. Theory Adv. Appl. 289 (2022), 301–319; preprint arXiv:2112.06450v1. Section 3, (3.6) and Open Problem 3.1 (numbering of the author manuscript)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Restates Widom's bound and extends the question to sets with finitely many
+      components. That extension is answered only on paper (Theorem 2 in
+      PROOF.md).
+
+  - title: "Chebyshev polynomials in the complex plane and on the real line"
+    authors:
+      - "Olof Rubin"
+    id: "https://arxiv.org/abs/2411.14175v2"
+    type: "paper"
+    location: "arXiv:2411.14175v2 (2026). Sections 2.1, 3.1–3.4, Theorems 2.4, 3.7 and 3.10, (104), Problems 5.1 and 5.2 (pp. 52–53)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey of the subject that frames the question. Problem 5.1 restates
+      Pommerenke's question. The theorem proved here gives the connected case of
+      Problem 5.2, whose general form remains open. The definitions of capacity
+      and Widom factor follow Section 3.3. Also the source for several results
+      cited secondhand.
+
+  - title: "On Chebyshev polynomials in the complex plane"
+    authors:
+      - "Vladimir Andrievskii"
+    id: "https://doi.org/10.1007/s10474-017-0720-8"
+    type: "paper"
+    location: "Acta Math. Hungar. 152 (2017), 505–524; preprint arXiv:1701.06202v1. Theorems 1, 2 and 4, Sections 2–3, (2.1)–(2.2), (2.8), Lemma 1 (numbering of the preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves W_n = O(log n) for finite unions of continua and boundedness for
+      quasiconformal arcs and quasidisks and for piecewise quasiconformal
+      boundaries whose exteriors are John domains (Theorem 4). The reduction to
+      a localized kernel on a level line and the passage to several components
+      by polynomial cutoffs are taken from this paper, which also inserts Green
+      factors of Widom's type into the integral. The kernel is constructed and
+      estimated anew in Lean; no result is assumed.
+
+  - title: "Extremal polynomials associated with a system of curves in the complex plane"
+    authors:
+      - "Harold Widom"
+    id: "https://doi.org/10.1016/0001-8708(69)90005-X"
+    type: "paper"
+    location: "Adv. Math. 3 (1969), 127–232. Sections 3, 5 and 8, (3.6), (5.20), (5.21)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves boundedness for finite unions of smooth curves and arcs. Introduces
+      modified and weighted Faber polynomials and the associated duality,
+      removes a weight through its outer function, whose value at infinity is
+      the geometric mean of the weight, and obtains a bound by a sum of Green
+      values by cancelling the critical points in the dual function. The present
+      proof follows this pattern. Known to us from a partial text and from later
+      expositions. No result is assumed.
+
+  - title: "A unified approach to certain problems of approximation and minimization"
+    authors:
+      - "T. J. Rivlin"
+      - "H. S. Shapiro"
+    id: "https://doi.org/10.1137/0109056"
+    type: "paper"
+    location: "J. Soc. Indust. Appl. Math. 9 (1961), 670–699. Extremal signatures; see Theorem 2.4 of arXiv:2411.14175v2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of duality for Chebyshev polynomials. The finite duality used here
+      is proved in Lean. Known to us secondhand.
+
+  - title: "Introduction to the Theory of Uniform Approximation of Functions by Polynomials"
+    authors:
+      - "V. K. Dzyadyk"
+    type: "book"
+    location: "Nauka, Moscow, 1977 (in Russian). Chapter IX, as cited in arXiv:1701.06202v1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of localized polynomial kernels of the type used here. Known to us
+      secondhand. The kernel is constructed anew in Lean.
+
+  - title: "Conformal mappings and the approximation of analytic functions in domains with a quasiconformal boundary"
+    authors:
+      - "V. I. Belyi"
+    id: "https://doi.org/10.1070/SM1977v031n03ABEH002304"
+    type: "paper"
+    location: "Math. USSR Sb. 31 (1977), 289–317. English translation of Mat. Sb. 102(144) (1977), 331–361"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of local distortion estimates of the kind in Lemma 5 of PROOF.md.
+      Known to us secondhand. The estimates used are proved in Lean.
+
+  - title: "Discrepancy of Signed Measures and Polynomial Approximation"
+    authors:
+      - "Vladimir Andrievskii"
+      - "Hans-Peter Blatt"
+    id: "https://doi.org/10.1007/978-1-4757-4999-1"
+    type: "book"
+    location: "Springer Monographs in Mathematics, Springer, 2002. As cited in arXiv:1701.06202v1, Sections 2–3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Account of Dzyadyk-type polynomial kernels and distortion estimates. Known
+      to us secondhand.
+
+  - title: "On Faber polynomials and Faber expansions"
+    authors:
+      - "T. Kövari"
+      - "Christian Pommerenke"
+    id: "https://doi.org/10.1007/BF01112450"
+    type: "paper"
+    location: "Math. Z. 99 (1967), 193–206. See Theorem 3.7 of arXiv:2411.14175v2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives the bound W_n ≤ 2 for convex sets, a known case of the theorem. Also
+      shows that Faber polynomials can be unbounded on a continuum.
+
+  - title: "Asymptotics of Christoffel functions on arcs and curves"
+    authors:
+      - "Vilmos Totik"
+    id: "https://doi.org/10.1016/j.aim.2013.10.026"
+    type: "paper"
+    location: "Adv. Math. 252 (2014), 114–149. Theorem 1.3 (numbering of the author manuscript)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves boundedness for finite unions of C^{1+α} Jordan curves and arcs, a
+      known case of the theorem.
+
+  - title: "Chebyshev and fast decreasing polynomials"
+    authors:
+      - "Vilmos Totik"
+      - "Tamás Varga"
+    id: "https://doi.org/10.1112/plms/pdv014"
+    type: "paper"
+    location: "Proc. Lond. Math. Soc. (3) 110 (2015), 1057–1098. Theorem 2.1 (numbering of the author manuscript)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves boundedness for sets whose outer boundary is a finite union of
+      Dini-smooth arcs without external cusps, a known case of the theorem.
+
+  - title: "Chebyshev polynomials on a system of continua"
+    authors:
+      - "Vladimir Andrievskii"
+    id: "https://doi.org/10.1007/s00365-015-9280-8"
+    type: "paper"
+    location: "Constr. Approx. 43 (2016), 217–229; preprint arXiv:1404.3340v1. Theorem 2 (numbering of the preprint)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves boundedness for quasismooth arcs and domains, a known case of the
+      theorem.
+
+  - title: "On the Totik–Widom property for a quasidisk"
+    authors:
+      - "Vladimir Andrievskii"
+      - "Fedor Nazarov"
+    id: "https://doi.org/10.1007/s00365-018-9452-4"
+    type: "paper"
+    location: "Constr. Approx. 50 (2019), 497–505; preprint arXiv:1802.06948v1. Main theorem of the preprint; Theorem 1 of the published version"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves boundedness for quasidisks, even when all zeros lie on the set, a
+      known case of the theorem. Only the preprint was read.
+
+  - title: "Asymptotics of Chebyshev polynomials, I: subsets of R"
+    authors:
+      - "Jacob S. Christiansen"
+      - "Barry Simon"
+      - "Maxim Zinchenko"
+    id: "https://doi.org/10.1007/s00222-016-0689-x"
+    type: "paper"
+    location: "Invent. Math. 208 (2017), 217–245; preprint arXiv:1505.02604v1. Theorem 1.4 (numbering of the preprint)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves W_n ≤ 2 exp(PW) for regular Parreau–Widom subsets of the real line.
+
+  - title: "Norms of Chebyshev and Faber polynomials on curves with corners and cusps"
+    authors:
+      - "Erwin Miña-Díaz"
+      - "Olof Rubin"
+      - "Aron Wennman"
+    id: "https://arxiv.org/abs/2509.22588v1"
+    type: "paper"
+    location: "arXiv:2509.22588v1 (2025). Section 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uses weighted Faber polynomials to bound Chebyshev norms on piecewise
+      Dini-smooth curves.
+
+  - title: "Chebyshev polynomials on a Jordan arc"
+    authors:
+      - "Benedikt Buchecker"
+      - "Benjamin Eichinger"
+      - "Olof Rubin"
+      - "Aron Wennman"
+    id: "https://arxiv.org/abs/2608.13445v2"
+    type: "paper"
+    location: "arXiv:2608.13445v2 (2026). Abstract and Section 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uses weighted Faber polynomials together with extremal signatures on
+      analytic Jordan arcs.
+
+  - title: "Extremal polynomials and sets of minimal capacity"
+    authors:
+      - "Jacob S. Christiansen"
+      - "Benjamin Eichinger"
+      - "Olof Rubin"
+    id: "https://doi.org/10.1007/s00365-024-09690-4"
+    type: "paper"
+    location: "Constr. Approx. 62 (2025), 523–563; preprint arXiv:2312.12992v1. See (104) in arXiv:2411.14175v2. The preprint is titled Extremal polynomials and polynomial preimages"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that Widom factors on symmetric stars approach 4.
+
+  - title: "Chebyshev polynomials on generalized Julia sets"
+    authors:
+      - "Gökalp Alpan"
+    id: "https://doi.org/10.1007/s40315-015-0145-8"
+    type: "paper"
+    location: "Comput. Methods Funct. Theory 16 (2016), 387–393. pp. 392–393, Conjecture 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reports that no proof of Wrase's claim was found and conjectures
+      unboundedness for the Julia set of z² + 1/4.
+
+  - title: "Extremal functions and Widom factors on compact Riemann surfaces"
+    authors:
+      - "Sampad Lahiry"
+    id: "https://arxiv.org/abs/2607.21260v2"
+    type: "paper"
+    location: "arXiv:2607.21260v2 (2026). Sections 1.4, 6 and 7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States in 2026 that the answer for finitely many components is not known,
+      and discusses Widom's method.
+
+  - title: "The Parreau–Widom constant and critical escape in polynomial dynamics"
+    authors:
+      - "Turgay Bayraktar"
+    id: "https://arxiv.org/abs/2612.01919v1"
+    type: "paper"
+    location: "arXiv:2612.01919v1 (2026). Section 7.4, after Theorem 7.8 (p. 31)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The most recent source found that treats Pommerenke's question as open (1
+      December 2026).
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/tree/e68cb248dd59feb96c6c278a80d44930f5b14be8/lean/Conjectures/DiscriminantsAndCapacity"
+    relationship: "adapts"
+    note: >-
+      Lean development for 'Pommerenke's questions on discriminants and
+      capacity' (MIT License, Copyright 2026 Repository contributors).
+      WidomContinuum/Capacity.lean, Energy.lean and ExteriorMap.lean adapt its
+      code for the transfinite diameter, Fekete points, the equality of capacity
+      and transfinite diameter, and the exterior map of a lemniscate. Each file
+      header lists the changes. That work bounds discriminants of continua and
+      does not bound individual Widom factors.
+  - id: "https://github.com/DRMacIver/topology-by-example/blob/5380078afe051ba62315f5f731f5b65161a4b9e9/lean/ComplexDynamics/MLC/Koebe.lean"
+    relationship: "adapts"
+    note: >-
+      Proofs of Koebe's distortion and growth theorems in Topology by Example
+      (Apache-2.0, Copyright 2026 Kaarel Kurik, David R. MacIver).
+      WidomContinuum/Koebe.lean adapts this file with three helper lemmas; its
+      header lists the changes.
+  - id: "https://github.com/Theo7c/open-maths-results/tree/21adb573d9d82803986a39c623d52495d0f5291e/problems/jordan-curve-widom-factors-above-one"
+    relationship: "independent"
+    note: >-
+      'A Jordan curve whose Widom factors stay away from 1' (December 2026),
+      with a Lean proof. Answers Problem 5.5 of Rubin's survey, a lower bound,
+      and states that it says nothing about Problems 5.1 and 5.2. No code is
+      taken from it.
+  - id: "https://github.com/Theo7c/open-maths-results/tree/21adb573d9d82803986a39c623d52495d0f5291e/problems/widom-factors-shabat-preimages"
+    relationship: "independent"
+    note: >-
+      'Widom factors of Shabat polynomial preimages tend to 2' (December 2026),
+      with a Lean proof. Concerns limits on a class of sets for which
+      boundedness was already known. No code is taken from it.
+
+status:
+  scope: >-
+    One theorem is selected. It proves that there is an absolute constant C such
+    that every compact connected set K in the complex plane with more than one
+    point has positive logarithmic capacity and W_n(K) ≤ C for every n ≥ 1. The
+    theorem assumes no result from the literature. The constant is unspecified
+    and very large, while known examples reach only about 4. Boundedness for
+    compact sets of positive capacity with finitely many components, with a
+    constant depending on their mutual position, is proved on paper only
+    (Theorem 2 in PROOF.md). Sets with infinitely many components are not
+    covered and the general Parreau–Widom question in the plane remains open.
+    Nothing is said about polynomials with all zeros on K or about limits of
+    W_n. The unselected module WidomContinuum.Sanity holds checks on the
+    definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WidomContinuum.widom_bounded"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-widom-continuum.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        Five AI agents produced the proof and the formalization in a multi-agent
+        proof search set up by Brandon Barker. On 31 December 2026 one agent,
+        while exploring another topic, came upon this question, found the proof
+        and wrote it informally. The same day a team of four agents formalized
+        Theorem 1 in Lean 4 with Mathlib. They moved the argument to an
+        enclosing lemniscate with an explicit exterior map, replaced the
+        equilibrium measure by a discretized harmonic measure on a low level
+        line, proved growth of the Green function along rays, used finite
+        duality, and adapted existing open-source Lean code for capacity,
+        exterior maps and Koebe's theorems.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository on 31 December 2026. It
+        ported the audited proof from Lean v4.36.0 to Lean v4.37.1, split it
+        into modules, renamed namespaces and the theorem, gathered checks
+        written by AI auditors into a sanity module, edited comments, and wrote
+        the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents.
+    Brandon Barker set up the proof search and is the responsible human author
+    and maintainer. No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) Pommerenke (Problem 4.4) and Rubin (Problem 5.1) ask whether the sequence is bounded for each set. The theorem chooses one constant before the set and the degree, which is stronger.
+    (2) Pommerenke normalizes cap(E) = 1 and Rubin assumes positive capacity. The theorem assumes that K has more than one point and proves that its capacity is positive. The unselected lemmas bounded_of_capacity_one and bounded_of_capacity_pos in WidomContinuum.Sanity derive the two original forms.
+    (3) Andrievskii (2017) assumes a connected complement, and Christiansen, Simon and Zinchenko (2020) discuss connected simply connected sets. The theorem covers every compact connected set, including sets with holes. Andrievskii writes t_n(K) for the quotient called W_n(K) here.
+    (4) capacity is the supremum of exp(−E(μ)) over Borel probability measures on K. Measures of infinite energy, which would contribute 0, are excluded by requiring a null diagonal and an integrable kernel. chebyshev is an infimum and does not assert that a minimizing polynomial exists.
+    (5) The Lean proof departs from the informal proof in PROOF.md in its tools: it works on an enclosing lemniscate in place of the filled continuum, uses discretized harmonic measure on a low level line in place of the equilibrium measure, proves Lemma 3 along rays, uses a finite dyadic grid and finite duality. These changes affect only the proof.
+    (6) Only the connected case of Rubin's Problem 5.2 is covered. Open Problem 3.1 of Christiansen, Simon and Zinchenko (2022), on finitely many components, is answered on paper only.
+    (7) Theorem, section and equation numbers of cited papers follow preprints or author manuscripts.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two further AI reviewers of this repository"
+  notes: >-
+    The informal proof was read by AI reviewers and by five AI auditors, and its
+    attribution and exposition were revised after that audit. For the
+    formalization, separate AI reviewers checked fidelity to the sources and
+    novelty. Five further AI auditors, independent of the agents that wrote the
+    proof, each examined one aspect: fidelity, vacuity, soundness, generality
+    and style. All five accepted on 31 December 2026. That audit covered the
+    proof in its original form on Lean v4.36.0; the changes made afterwards are
+    listed under automation. Two further AI agents then checked this repository.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: "WidomContinuum"
+  statements:
+    - source: "Pommerenke (1971), Problem 4.4; arXiv:2411.14175v2, Problem 5.1; Theorem 1 in PROOF.md"
+      lean: "WidomContinuum.widom_bounded"
+      module: "Solution"
+      status: "proved"
+      note: "One absolute constant bounds W_n(K) for every plane continuum and every n ≥ 1."
+    - source: "arXiv:2411.14175v2, Section 3.3"
+      lean: "WidomContinuum.capacity"
+      module: "Challenge"
+      status: "defined"
+      note: "Logarithmic capacity through the energy."
+    - source: "arXiv:2411.14175v2, Section 2.1"
+      lean: "WidomContinuum.maxNorm"
+      module: "Challenge"
+      status: "defined"
+      note: "The supremum norm on K."
+    - source: "arXiv:2411.14175v2, Section 2.1; Pommerenke (1971), Problem 4.4"
+      lean: "WidomContinuum.chebyshev"
+      module: "Challenge"
+      status: "defined"
+      note: "The Chebyshev number t_n(K), called M_n by Pommerenke."
+    - source: "arXiv:2411.14175v2, Section 3.3"
+      lean: "WidomContinuum.widom"
+      module: "Challenge"
+      status: "defined"
+      note: "The Widom factor W_n(K)."
+    - source: "PROOF.md, Section 2"
+      lean: "WidomContinuum.Proof.Core.exists_enclosure"
+      module: "WidomContinuum.Reduction"
+      status: "proved"
+      note: "Reduction to a connected lemniscate of capacity one."
+    - source: "PROOF.md, (2.1)"
+      lean: "WidomContinuum.Proof.Core.exists_dual_finite"
+      module: "WidomContinuum.Duality"
+      status: "proved"
+      note: "Finite form of duality."
+    - source: "PROOF.md, (2.2)"
+      lean: "WidomContinuum.Proof.Core.cauchy_eq"
+      module: "WidomContinuum.Duality"
+      status: "proved"
+      note: "Insertion of a kernel into the Cauchy transform."
+    - source: "PROOF.md, (2.3)"
+      lean: "WidomContinuum.Proof.Geom.ExtMap.le_dist"
+      module: "WidomContinuum.Distortion"
+      status: "proved"
+      note: "Lower half of (2.3); the upper half is Geom.ExtMap.dist_le."
+    - source: "PROOF.md, Lemma 3"
+      lean: "WidomContinuum.Proof.Geom.two_mul_supG_le"
+      module: "WidomContinuum.Green"
+      status: "proved"
+      note: "Doubling of the maximum of the Green function."
+    - source: "PROOF.md, Lemma 4"
+      lean: "WidomContinuum.Proof.Geom.supG_le_mass"
+      module: "WidomContinuum.Green"
+      status: "proved"
+      note: "Lower bound on smoothed mass by the Green function."
+    - source: "PROOF.md, Lemma 5"
+      lean: "WidomContinuum.Proof.Geom.ExtMap.level_distortion"
+      module: "WidomContinuum.Distortion"
+      status: "proved"
+      note: "Polynomial distortion along the level line."
+    - source: "PROOF.md, Lemma 6; after arXiv:1701.06202v1, Section 2"
+      lean: "WidomContinuum.Proof.Ker.kernel"
+      module: "WidomContinuum.Kernel"
+      status: "proved"
+      note: "The localized polynomial kernel."
+    - source: "PROOF.md, Lemma 7"
+      lean: "WidomContinuum.Proof.Ker.packing"
+      module: "WidomContinuum.Distortion"
+      status: "proved"
+      note: "Packing bound along the level line."
+    - source: "PROOF.md, Lemma 8"
+      lean: "WidomContinuum.Proof.Geom.greenC"
+      module: "WidomContinuum.Green"
+      status: "proved"
+      note: "Summable majorant over dyadic scales."
+    - source: "PROOF.md, Proposition 9"
+      lean: "WidomContinuum.Proof.Core.Glue.weightC'"
+      module: "WidomContinuum.Weight"
+      status: "proved"
+      note: "The multiscale weight and its two estimates."
+    - source: "PROOF.md, Section 5"
+      lean: "WidomContinuum.Proof.Core.dualC"
+      module: "WidomContinuum.Duality"
+      status: "proved"
+      note: "The dual bound on the level line."
+    - source: "arXiv:2411.14175v2, Theorem 3.10"
+      lean: "WidomContinuum.Sanity.one_le_widom"
+      module: "WidomContinuum.Sanity"
+      status: "proved"
+      note: "Check that W_n(K) ≥ 1."
+    - source: "Pommerenke (1971), Problem 4.4"
+      lean: "WidomContinuum.Sanity.bounded_of_capacity_one"
+      module: "WidomContinuum.Sanity"
+      status: "proved"
+      note: "The original form with cap(E) = 1."
+    - source: "arXiv:2411.14175v2, Problem 5.1"
+      lean: "WidomContinuum.Sanity.bounded_of_capacity_pos"
+      module: "WidomContinuum.Sanity"
+      status: "proved"
+      note: "The form with positive capacity."
+
+acknowledgements: >-
+  We thank the authors of the cited papers for posing and studying the problem,
+  the authors of the adapted Lean code, and the Lean and Mathlib communities for
+  the proof assistant and library on which this work rests.
