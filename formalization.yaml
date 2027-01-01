@@ -1,0 +1,978 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The congruence subgroup property for definite ternary special unitary groups over Q with one split prime inverted"
+  description: >-
+    Let K be an imaginary quadratic field, (W, h) a definite hermitian space of
+    dimension three over K and G = SU(W, h) its special unitary group, an algebraic
+    group over ℚ. Let S be a finite set of places of ℚ containing the archimedean place
+    and at least one prime p that splits in K. We prove that the congruence kernel
+    C^S(G) is trivial. In particular, for every O_K-lattice L in W and Γ the stabilizer
+    of L[1/p] in G(ℚ), every subgroup of finite index in Γ contains the subgroup of
+    elements g with (g − 1)L[1/p] ⊂ nL[1/p] for some integer n ≥ 1 prime to p.
+    Jean-Pierre Serre asked in 1970 (Annals of Mathematics 92, p. 489, footnote 1)
+    whether the congruence kernel of a simply connected simple group is finite whenever
+    the sum of its relative ranks at the places of S is at least two. Here G(ℚ_p) is
+    isomorphic to SL₃(ℚ_p) and has rank two. For anisotropic special unitary groups of
+    hermitian forms in m variables, Rapinchuk and Tomanov independently proved the
+    conjecture in 1989 when m ≥ 4, extending a method of Kneser (1979). Prasad and
+    Rapinchuk recorded that centrality of the kernel was not known "for most of the
+    anisotropic outer forms" of type A_n, and Rapinchuk and Tralle wrote that the
+    conjecture "remains completely open for anisotropic groups of types A_n (both inner
+    and outer forms)". First and Kaufman treated exactly the present case, with S = {∞,
+    p}, as conditional on the conjecture. The known unconditional results that include
+    these groups concern infinite sets S (Prasad and Rapinchuk, 2016; Rapinchuk and
+    Tralle; Rapinchuk, 2026). Other results assume bounded generation (Rapinchuk, 1999),
+    slow subgroup growth (Platonov and Rapinchuk, 1993; Lubotzky, 1995) or finite
+    conjugacy width (Avni and Meiri). The proof reduces to S = {∞, p}. Following Prasad
+    and Rapinchuk, no nontrivial quotient of the kernel C is central in the S-arithmetic
+    completion, and every nontrivial quotient is moved by the local groups at infinitely
+    many primes splitting K. The general scheme, in which each layer of C is excluded by
+    counting elements that commute with an element moving that layer, comes from earlier
+    work of the same proof search on quaternion algebras and cubic division algebras.
+    Here the counted elements are g ∈ Γ, and the commutator t = [g, c] with a fixed
+    half-turn c lies in the special unitary group of the plane spanned by e₀ and g e₀.
+    The commuting element s is taken from the one-dimensional torus centralizing that
+    group. This torus has S-rank one, and up to isomorphism it does not depend on g.
+    Whether a suitable s is integral is governed by the prime factors of the glue
+    modulus 1 − N(ζ), where ζ = h(g e₀, e₀). A sieve shows that for most ζ in a chosen
+    family no prime factor lies in two thin residue classes. Over each such ζ the proof
+    builds many elements g in distinct double cosets of the stabilizer of e₀ in Γ, and a
+    measure on Γ that equidistributes in every finite quotient gives them positive mass.
+    A nontrivial abelian or nonabelian quotient of C would confine these elements to an
+    exponentially small subset of a finite quotient of moderate size. Every step is
+    proved in Lean, and the theorem has no hypothesis. The development includes strong
+    approximation, the absence of proper normal subgroups of finite index in G(ℚ), the
+    exclusion of central quotients of C, almost strong approximation in tori, an
+    elementary decay estimate for matrix coefficients of SL₃(ℚ_p) and Brun's sieve.
+    Class field theory, Kummer theory and Mertens' theorems come from the TauCeti
+    library. The Hasse–Minkowski theorem and Meyer's theorem are adapted from the
+    atlas-lean library. The same theorem also proves that the definitions are not
+    degenerate. To our knowledge no proof of this statement was public before. Other
+    base fields, sets S with no split prime and unitary groups of cubic division
+    algebras are not covered.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.NT"
+  msc2020:
+    - "20G30"
+
+sources:
+  - title: >-
+      Proof that the congruence kernel of SU(W, h) is trivial for definite ternary
+      hermitian spaces over imaginary quadratic fields and finite S containing a split
+      prime
+    type: "original-proof"
+    location: "TernaryKernel/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the theorem that the congruence kernel of SU(W, h) is trivial
+      for every definite ternary hermitian space over an imaginary quadratic field and
+      every finite S containing a split prime, and the following parts of its method:
+      supplying witnesses of S-rank one in the torus centralizing the special unitary
+      group of the plane spanned by e₀ and g e₀, by discarding the values of ζ whose
+      glue modulus has a prime factor congruent to ±1 modulo v^j; a uniform lower bound,
+      over a chosen family of values of ζ, for the number of double cosets of an
+      arithmetic subgroup of SU₂ in SU₃ above each value and for their mass, which are
+      relative orbital integrals for this pair, and the use of this bound to supply
+      witnesses; the frame at the detecting prime in which the half-turn, the commutator
+      and the witness act in standard form; and the bounds for commutators with the
+      half-turn in windows moved by the commutator. The general counting scheme and the
+      known ingredients are credited in the other entries. Part of the Lean code on
+      decay of matrix coefficients on cocompact lattices, density bounds for ray classes
+      and almost strong approximation in tori comes from an unpublished Lean development
+      on the abelianized congruence kernel, written by AI agents in the same proof
+      search. To our knowledge no proof of this result was public before. Literature
+      searches on 31 December 2026 and 1 January 2027 (UTC), covering arXiv, citing
+      works, Crossref, zbMATH, Zenodo, Hexagon, the Palomar registry, repositories of
+      AI-produced proofs, GitHub, author homepages and the web, found no earlier public
+      proof or disproof. Unpublished work cannot be excluded, the full scope of
+      Calegari's withheld proof is unknown, and three works of 1990–1991 were seen only
+      secondhand. Coverage and limits are described in README.md. The proof was found by
+      AI agents, as described under automation, so no bibliographic author is listed.
+  - title: "Le problème des groupes de congruence pour SL₂"
+    authors:
+      - "Jean-Pierre Serre"
+    contributors:
+      - name: "Jean-Pierre Serre"
+        role: "problem-proposer"
+    id: "https://doi.org/10.2307/1970630"
+    type: "paper"
+    location: "Annals of Mathematics 92 (1970), 489–527. p. 489, footnote 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question whether the congruence kernel of every simply connected simple
+      algebraic group is finite when the sum of its relative ranks at the places of S is
+      at least two, and infinite when it is one. This work answers the first half for
+      definite ternary special unitary groups over ℚ when S contains a split prime. The
+      question was read in a Russian translation and in the French wording quoted by
+      Calegari.
+  - title: "On the congruence problem for algebraic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://www.mathnet.ru/eng/dan7075"
+    type: "paper"
+    location: >-
+      Doklady Akademii Nauk SSSR 306 (1989), no. 6, 1304–1307; English translation in
+      Soviet Mathematics Doklady 39 (1989), 618–621. Theorem 1
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves Serre's conjecture for special unitary groups of hermitian forms in at
+      least four variables over a quadratic extension.
+  - title: >-
+      On the congruence-subgroup problem for some anisotropic algebraic groups over
+      number fields
+    authors:
+      - "George Tomanov"
+    id: "https://doi.org/10.1515/crll.1989.402.138"
+    type: "paper"
+    location: >-
+      Journal für die reine und angewandte Mathematik 402 (1989), 138–152. p. 139, case
+      (a)
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves centrality of the congruence kernel for anisotropic special unitary groups
+      of hermitian forms in at least four variables.
+  - title: "Normalteiler ganzzahliger Spingruppen"
+    authors:
+      - "Martin Kneser"
+    id: "https://doi.org/10.1515/crll.1979.311-312.191"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik 311/312 (1979), 191–214"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Centrality of the congruence kernel for spin groups of quadratic forms in at least
+      five variables. Kneser's induction step, in the form of Platonov and Rapinchuk
+      (1994), Theorem 9.13, is proved here in Lean for SU₃.
+  - title: >-
+      Developments on the congruence subgroup problem after the work of Bass, Milnor and
+      Serre
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/0809.1622v2"
+    type: "paper"
+    location: >-
+      Collected works of John Milnor V (2010), 307–325, arXiv:0809.1622v2. §§2.2, 3.4,
+      3.6, Theorems 2 and 3, §§5.1–5.3. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The definitions of the completion and the kernel follow this survey. It records
+      the identification of invariant characters of the congruence kernel with the
+      metaplectic kernel and the vanishing of the latter for these sets S, which
+      corresponds to the absence of central quotients proved here. It also describes the
+      status of the conjecture for outer forms of type A_n and outlines Kneser's method.
+  - title: "On almost strong approximation in reductive algebraic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+      - "Wojciech Tralle"
+    id: "https://arxiv.org/abs/2503.00696v7"
+    type: "paper"
+    location: "2025, revised 2026, arXiv:2503.00696v7. Theorem 1.5, Corollary 1.6, §8.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Triviality of the kernel when S is a tractable set, and the assessment that the
+      conjecture remains open for anisotropic groups of type A_n.
+  - title: >-
+      On good 2-query locally testable codes from sheaves on high dimensional expanders
+    authors:
+      - "Uriya A. First"
+      - "Tali Kaufman"
+    id: "https://arxiv.org/abs/2208.01778v3"
+    type: "paper"
+    location: >-
+      2022, revised 2024, arXiv:2208.01778v3. Theorems 13.12 and 13.13, Construction
+      13.16, Remark 13.18
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Builds lattices from definite unitary groups over ℚ(i) with S = {∞, p} and treats
+      the three-dimensional case as conditional on Serre's conjecture. The present work
+      proves the conjecture in that case.
+  - title: "On the congruence kernel for simple algebraic groups"
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/1503.03713v1"
+    type: "paper"
+    location: >-
+      Proceedings of the Steklov Institute of Mathematics 292 (2016), 216–246,
+      doi:10.1134/S0081543816010144, arXiv:1503.03713v1. Theorem B, Propositions 2.2 and
+      2.5, Lemma 2.3, Theorem 3.1, §4. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem B gives triviality of the kernel when S contains almost all of a
+      generalized arithmetic progression. Its content for these groups, centrality of a
+      quotient of the kernel on which almost all primes splitting K act trivially, is
+      proved here in Lean following the lifting statement of Proposition 2.2, the use of
+      centralizers of torus elements in Theorem 3.1, the centrality criterion of
+      Proposition 2.5 and a case of Lemma 2.3. The paper also notes that for finite S
+      the relevant quotient of a torus has infinite exponent.
+  - title: >-
+      The congruence subgroup property for S-arithmetic subgroups of simple algebraic
+      groups when S has positive Dirichlet density
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/2603.27472v1"
+    type: "paper"
+    location: "2026, arXiv:2603.27472v1. Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Triviality of the kernel when S has positive Dirichlet density."
+  - title: "Computation of the metaplectic kernel"
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://doi.org/10.1007/BF02698836"
+    type: "paper"
+    location: >-
+      Publications Mathématiques de l'IHÉS 84 (1996), 91–187. Main Theorem, §§1, 3 and
+      Appendix B
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The vanishing of the metaplectic kernel corresponds to the absence of nontrivial
+      central quotients of the congruence kernel proved here. The argument on the
+      quaternionic subgroup follows this paper.
+  - title: >-
+      The congruence subgroup property for quaternion division algebras over number
+      fields in S-rank at least two
+    authors:
+      - "Brandon Barker"
+    id: "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+    type: "other"
+    location: "Lean formalization produced by AI agents in the same proof search"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents.
+      The present work takes from it the scheme of excluding each layer of the
+      congruence kernel by a count of elements commuting with an element that moves the
+      layer, the counting criterion on finite quotients, the use of Brun's sieve and the
+      tests on characters and on equal orders. New here are the theorem for ternary
+      unitary groups, the supply of witnesses through the glue modulus and the lower
+      bound for the masses over the chosen family.
+  - title: "The congruence subgroup property for cubic division algebras over Q"
+    authors:
+      - "Brandon Barker"
+    id: "https://github.com/ProjectBarks/proofs/tree/4d9945f8f962a8a386df69f293a4f37af060e495"
+    type: "other"
+    location: "Lean formalization produced by AI agents in the same proof search"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents.
+      The present work takes from it the equidistribution estimate for a measure on a
+      cocompact lattice in SL₃(ℚ_p), the construction of the finite quotient in the
+      abelian case and the adaptation of the windows to the case where the element t
+      moves them. New here are the theorem for ternary unitary groups, the supply of
+      witnesses through the glue modulus and the lower bound for the masses over the
+      chosen family.
+  - title: "The congruence problem for a unitary group of rank ≥ 2"
+    authors:
+      - "Leonid N. Vaserstein"
+    id: "https://doi.org/10.1070/SM1968v005n03ABEH002289"
+    type: "paper"
+    location: "Mathematics of the USSR-Sbornik 5 (1968), 351–355. p. 351"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The congruence kernel of a unitary group of rational rank at least two is a
+      quotient of that of Sp₄.
+  - title: "Algebraic groups and number theory"
+    authors:
+      - "Vladimir P. Platonov"
+      - "Andrei S. Rapinchuk"
+    id: "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/agnt_english.pdf"
+    type: "book"
+    location: >-
+      Pure and Applied Mathematics 139, Academic Press, 1994. §9.2, Theorems 5.5, 9.5,
+      9.13 and 9.23
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Records the known result in dimension at least four. Kneser's induction step, a
+      weak form of Theorem 9.5 for normal subgroups of finite index, the end of
+      Margulis' argument for quaternion algebras and the cocompactness of Γ are proved
+      here in Lean.
+  - title: "Congruence subgroup problem for algebraic groups: old and new"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://www.numdam.org/item/AST_1992__209__73_0/"
+    type: "paper"
+    location: "Astérisque 209 (1992), 73–84. Theorem 1, p. 78"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey keeping the condition m ≥ 4 for hermitian forms over a quadratic extension.
+  - title: "The congruence subgroup problem"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://doi.org/10.1090/conm/243/03693"
+    type: "paper"
+    location: >-
+      Algebra, K-theory, Groups, and Education, Contemporary Mathematics 243, American
+      Mathematical Society, 1999, 175–188. Theorems 3 and 5, p. 182
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey keeping the condition m ≥ 4. Bounded generation implies finiteness of the
+      kernel.
+  - title: "Congruence subgroup problem for anisotropic groups over semilocal rings"
+    authors:
+      - "B. Sury"
+    id: "https://doi.org/10.1007/BF02868019"
+    type: "paper"
+    location: >-
+      Proceedings of the Indian Academy of Sciences, Mathematical Sciences 101 (1991),
+      87–110. Theorem 0.2, Chapter I
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The congruence subgroup property over semilocal rings for many anisotropic groups,
+      among them outer forms of type A_n with n ≥ 3. The semilocal property for the
+      quaternionic subgroups is proved here after Chapter I.
+  - title: "The Margulis–Platonov conjecture over number fields"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Margulis-Platonov-conjecture-over-number-fields-September-23-2026"
+    type: "paper"
+    location: "Preprint, 2026. Corollary 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Triviality of the kernel when S has positive Dirichlet density, as a consequence
+      of the Margulis–Platonov conjecture.
+  - title: "Non-virtually abelian anisotropic linear groups are not boundedly generated"
+    authors:
+      - "Pietro Corvaja"
+      - "Andrei S. Rapinchuk"
+      - "Jinbo Ren"
+      - "Umberto M. Zannier"
+    id: "https://arxiv.org/abs/2101.09386v3"
+    type: "paper"
+    location: >-
+      Inventiones Mathematicae 227 (2022), 1–26, doi:10.1007/s00222-021-01064-y,
+      arXiv:2101.09386v3. Theorem 1.3. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Infinite S-arithmetic subgroups of absolutely almost simple anisotropic groups are
+      never boundedly generated.
+  - title: "Abstract properties of S-arithmetic groups and the congruence problem"
+    authors:
+      - "Vladimir P. Platonov"
+      - "Andrei S. Rapinchuk"
+    id: "https://doi.org/10.1070/IM1993v040n03ABEH002173"
+    type: "paper"
+    location: >-
+      Russian Academy of Sciences Izvestiya Mathematics 40 (1993), 455–476. Theorem 1,
+      §§4–5
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Slow growth implies finiteness of the kernel. One of the sources of the reduction
+      to layers of the congruence kernel.
+  - title: "Subgroup growth and congruence subgroups"
+    authors:
+      - "Alexander Lubotzky"
+    id: "https://doi.org/10.1007/BF01245183"
+    type: "paper"
+    location: "Inventiones Mathematicae 119 (1995), 267–295. Theorem C, (2.4)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Slow subgroup growth implies the congruence subgroup property. One of the sources
+      of the reduction to layers of the congruence kernel.
+  - title: "Subgroup growth"
+    authors:
+      - "Alexander Lubotzky"
+      - "Dan Segal"
+    id: "https://doi.org/10.1007/978-3-0348-8965-0"
+    type: "book"
+    location: "Progress in Mathematics 212, Birkhäuser, 2003. Propositions 7.1.2 and 7.1.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The reduction to layers of the congruence kernel. The decomposition of a
+      nonabelian layer proved here is comparable to the proof of Proposition 7.1.3.
+  - title: "Conjugacy width in uniform higher rank arithmetic groups of orthogonal type"
+    authors:
+      - "Nir Avni"
+      - "Chen Meiri"
+    id: "https://arxiv.org/abs/2304.13173v3"
+    type: "paper"
+    location: "2023, revised 2025, arXiv:2304.13173v3. Theorem 1.1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Equivalence of the congruence subgroup property with finite conjugacy width of the
+      profinite completion.
+  - title: "On the strong spectral gap conjecture"
+    authors:
+      - "Uri Bader"
+      - "Alon Dogon"
+      - "Michael Glasner"
+      - "Yuval Gorfine"
+    id: "https://arxiv.org/abs/2612.46985v1"
+    type: "paper"
+    location: "2026, arXiv:2612.46985v1. Theorem 1.8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Property (τ) for higher-rank lattices, independently of the congruence subgroup
+      property.
+  - title: "Combinatorial theory of arithmetic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/comb_th_arith_gr1990.pdf"
+    type: "paper"
+    location: "Preprint 20(420), Institute of Mathematics, Minsk, 1990. p. 4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      One of the origins of the reduction to layers of the congruence kernel. It
+      describes the open cases of type A_n more loosely than the theorems it cites.
+  - title: "On the profinite rigidity of lattices in higher rank Lie groups"
+    authors:
+      - "Holger Kammeyer"
+      - "Steffen Kionke"
+    id: "https://arxiv.org/abs/2009.13442v3"
+    type: "paper"
+    location: >-
+      Mathematical Proceedings of the Cambridge Philosophical Society 174 (2023),
+      369–384, doi:10.1017/S0305004122000305, arXiv:2009.13442v3. Theorem 2.4. Numbering
+      refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lists SU_m with m ≥ 3 among groups with finite congruence kernel, under the
+      condition that the sum of the archimedean ranks is at least two, which excludes
+      definite forms over ℚ.
+  - title: "Profinite non-rigidity of arithmetic lattices and the Kähler property"
+    authors:
+      - "Yukun Du"
+      - "Feng Hao"
+      - "Kejia Zhu"
+    id: "https://arxiv.org/abs/2609.31523v4"
+    type: "paper"
+    location: "2026, arXiv:2609.31523v4. Theorem 2.8(3)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Repeats the list of Kammeyer and Kionke under the same condition on the
+      archimedean rank.
+  - title: "The abelian congruence subgroup property, Part I"
+    authors:
+      - "Frank Calegari"
+    id: "https://github.com/fcale75/1.5/blob/c5250e9787df30b60b9a9fd0762dd1c6cf778c88/acsp.tex"
+    type: "paper"
+    location: "Preprint, 2026. Lines 283–289, §4.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Announces and withholds an AI-produced proof of the congruence subgroup property
+      for indefinite quaternion algebras over ℚ with one inverted prime. Uses
+      commutators with a fixed involution, lying in the isometry group of the span of
+      two lines, for characters of the kernel.
+  - title: "On the congruence subgroup problem"
+    authors:
+      - "M. S. Raghunathan"
+    id: "https://doi.org/10.1007/BF02684320"
+    type: "paper"
+    location: "Publications Mathématiques de l'IHÉS 46 (1976), 107–161. Lemma 6.2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The comparison of congruence kernels for nested sets of places lies behind the
+      reduction to S = {∞, p}, which is proved here directly in the finite-index form.
+  - title: "Strong approximation for algebraic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/1207.4425v1"
+    type: "paper"
+    location: >-
+      Thin Groups and Superstrong Approximation, MSRI Publications 61, Cambridge
+      University Press, 2014, 269–298, doi:10.1017/9781009701228.014, arXiv:1207.4425v1.
+      Theorem 2.3. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statement of strong approximation, due to Kneser and Platonov, which is proved
+      here in Lean for these groups.
+  - title: >-
+      The problem of strong approximation and the Kneser–Tits conjecture for algebraic
+      groups
+    authors:
+      - "Vladimir P. Platonov"
+    id: "https://doi.org/10.1070/IM1969v003n06ABEH000838"
+    type: "paper"
+    location: "Mathematics of the USSR-Izvestiya 3 (1969), 1139–1147. Theorem B"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Strong approximation and the simplicity of local groups modulo their centers. The
+      corresponding facts for these groups are proved here in Lean.
+  - title: "Elementary proof of a theorem of Bruhat–Tits–Rousseau and of a theorem of Tits"
+    authors:
+      - "Gopal Prasad"
+    id: "https://doi.org/10.24033/bsmf.1959"
+    type: "paper"
+    location: >-
+      Bulletin de la Société Mathématique de France 110 (1982), 197–202. Theorem (T)
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Tits' theorem that a proper open subgroup of a local group is bounded, cited in
+      the written proof. The Lean proof shows directly how a proper subgroup containing
+      SL₃(ℤ_v) meets a unipotent subgroup.
+  - title: "Quaternion algebras"
+    authors:
+      - "John Voight"
+    id: "https://doi.org/10.1007/978-3-030-56694-4"
+    type: "book"
+    location: >-
+      Graduate Texts in Mathematics 288, Springer, 2021. Proposition 14.6.7, Lemma
+      26.4.1, Main Theorem 28.5.3
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Strong approximation for quaternion algebras and embedding of quadratic
+      extensions, proved here in Lean. The triangular representatives used to build the
+      counted elements are standard.
+  - title: "Class Field Theory"
+    authors:
+      - "James S. Milne"
+    id: "https://www.jmilne.org/math/CourseNotes/CFT.pdf"
+    type: "other"
+    location: "Course notes, version 4.03. Chapter VII, §§4 and 6"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The proof of Hasse's norm theorem for quadratic extensions adapts the algebraic
+      proof of the fundamental inequalities of class field theory, which goes back to
+      Chevalley, as presented here.
+  - title: "On the multiplicative group of a quaternion algebra over a global field"
+    authors:
+      - "G. A. Margulis"
+    id: "https://www.mathnet.ru/eng/dan43603"
+    type: "paper"
+    location: "Soviet Mathematics Doklady 21 (1980), 780–784"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the Margulis–Platonov conjecture for quaternion algebras. The argument is
+      carried out here in Lean in the form needed for the quaternionic subgroups,
+      following its presentation by Platonov and Rapinchuk.
+  - title: "Sur un résultat de Waldspurger"
+    authors:
+      - "Hervé Jacquet"
+    id: "https://doi.org/10.24033/asens.1506"
+    type: "paper"
+    location: "Annales scientifiques de l'École normale supérieure (4) 19 (1986), 185–229"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The relative trace formula, whose geometric side for SU₂ inside SU₃ is the
+      two-sided averaged measure of the written proof. Not consulted directly.
+  - title: "A general simple relative trace formula"
+    authors:
+      - "Jayce R. Getz"
+      - "Heekyoung Hahn"
+    id: "https://arxiv.org/abs/1406.5912v2"
+    type: "paper"
+    location: >-
+      Pacific Journal of Mathematics 277 (2015), 99–118, doi:10.2140/pjm.2015.277.99,
+      arXiv:1406.5912v2. §4. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      General form of the geometric side of the relative trace formula and of relative
+      orbital integrals.
+  - title: >-
+      Averages of central L-values of Hilbert modular forms with an application to
+      subconvexity
+    authors:
+      - "Brooke Feigon"
+      - "David Whitehouse"
+    id: "https://arxiv.org/abs/0810.4726v2"
+    type: "paper"
+    location: >-
+      Duke Mathematical Journal 149 (2009), 347–410, doi:10.1215/00127094-2009-041,
+      arXiv:0810.4726v2. §4. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Works out the relative trace formula for a torus in a definite quaternion algebra
+      with a Hecke function at one prime.
+  - title: "Spectral aspect subconvex bounds for U_{n+1} × U_n"
+    authors:
+      - "Paul D. Nelson"
+    id: "https://arxiv.org/abs/2012.02187v4"
+    type: "paper"
+    location: >-
+      Inventiones Mathematicae 232 (2023), 1273–1438, doi:10.1007/s00222-023-01180-x,
+      arXiv:2012.02187v4. §1.5.3. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Uses weighted integrals of this kind for a unitary pair."
+  - title: >-
+      Bessel periods on U(2,1) × U(1,1), relative trace formula and non-vanishing of
+      central L-values
+    authors:
+      - "Philippe Michel"
+      - "Dinakar Ramakrishnan"
+      - "Liyang Yang"
+    id: "https://arxiv.org/abs/2309.08490v6"
+    type: "paper"
+    location: "2023, revised 2026, arXiv:2309.08490v6. Proposition 6.4, §9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uses the same invariant for U(2) inside U(3) and gives upper bounds for the local
+      relative orbital integrals.
+  - title: >-
+      Uniform pointwise bounds for matrix coefficients of unitary representations and
+      applications to Kazhdan constants
+    authors:
+      - "Hee Oh"
+    id: "https://doi.org/10.1215/S0012-7094-02-11314-3"
+    type: "paper"
+    location: "Duke Mathematical Journal 113 (2002), 133–192. Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uniform decay of matrix coefficients, cited in the written proof. The Lean proof
+      replaces it by an elementary estimate.
+  - title: "On some exponential sums"
+    authors:
+      - "André Weil"
+    id: "https://doi.org/10.1073/pnas.34.5.204"
+    type: "paper"
+    location: "Proceedings of the National Academy of Sciences 34 (1948), 204–207. p. 207"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Bound for Kloosterman sums, cited in the written proof. The Lean proof replaces it
+      by a fourth-moment bound.
+  - title: "The large sieve"
+    authors:
+      - "Hugh L. Montgomery"
+      - "Robert C. Vaughan"
+    id: "https://doi.org/10.1112/S0025579300004708"
+    type: "paper"
+    location: "Mathematika 20 (1973), 119–134. Theorem 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Brun–Titchmarsh inequality, cited in the written proof. The Lean proof
+      replaces it by a bound deduced from Brun's sieve.
+  - title: "On the GCD of an infinite number of integers"
+    authors:
+      - "T. N. Venkataramana"
+    id: "https://arxiv.org/abs/math/0409377v1"
+    type: "paper"
+    location: >-
+      Number Theory, Ramanujan Mathematical Society Lecture Notes Series 1 (2005),
+      155–161, arXiv:math/0409377v1
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A related method: control of exponents through prime factors, going back to Serre,
+      and a bound on the greatest common divisor of such exponents.
+  - title: "Centrality"
+    authors:
+      - "T. N. Venkataramana"
+    id: "https://arxiv.org/abs/2108.09006v1"
+    type: "paper"
+    location: >-
+      Michigan Mathematical Journal 72 (2022), 599–619, doi:10.1307/mmj/20217212,
+      arXiv:2108.09006v1. Theorem 2. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "A related method: a bound on an exponent in the isotropic case."
+  - title: "Common divisors of totients of polynomial sequences"
+    authors:
+      - "Jörg Brüdern"
+      - "Kannan Soundararajan"
+    id: "https://arxiv.org/abs/1909.10808v1"
+    type: "paper"
+    location: >-
+      Mathematische Zeitschrift 299 (2021), 527–542, doi:10.1007/s00209-020-02674-7,
+      arXiv:1909.10808v1. Theorem 4. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A related method: a sieve and the switching principle find polynomial values with
+      no prime factor congruent to 1 modulo h.
+  - title: "Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper"
+    authors:
+      - "Walther Landherr"
+    id: "https://doi.org/10.1007/BF02940728"
+    type: "paper"
+    location: >-
+      Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 11 (1936),
+      245–248
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classification of hermitian forms, behind the unformalized remark that every
+      indefinite ternary hermitian form over K/ℚ is isotropic. Known here from a review
+      and later accounts.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti library (Apache-2.0). The modules in TauCeti/ are copied from this
+      commit with their module names and copyright headers unchanged, and the proof
+      builds on them. One file,
+      TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean, is modified:
+      the proof of one step in the private theorem exists_relBrInfl_eq_layerInv_eq was
+      replaced on 2027-01-01, following a suggestion in Tau Ceti issue 75050, so that
+      Lean's kernel can check the proof again from an export. That file carries a
+      modification notice. No statement or definition was changed, and every other file
+      is unmodified.
+  - id: "https://github.com/ProjectBarks/proofs/tree/4d9945f8f962a8a386df69f293a4f37af060e495"
+    relationship: "adapts"
+    note: >-
+      The congruence subgroup property for cubic division algebras over Q, an earlier
+      Lean 4 proof produced by AI agents in the same proof search. Most of
+      TernaryKernel/Completion/, Layers/, Abelian/, Nonabelian/ and Central/, the
+      centrality criteria in Moving/ and a few modules elsewhere are adapted from it.
+      Nothing is imported from it.
+  - id: "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+    relationship: "adapts"
+    note: >-
+      The congruence subgroup property for quaternion division algebras over number
+      fields in S-rank at least two, an earlier Lean 4 proof produced by AI agents in
+      the same proof search. TernaryKernel/Quaternion/, Sieve/ and Cover/ and parts of
+      Central/ are adapted from it. Nothing is imported from it.
+  - id: "https://github.com/ProjectBarks/proofs/tree/6eee5269297e6029bbd5e90b4b387ad07c8b4198"
+    relationship: "adapts"
+    note: >-
+      The congruence subgroup property for division algebras of odd degree at least five
+      over Q, an earlier Lean 4 proof produced by AI agents in the same proof search.
+      Much of TernaryKernel/Measure/, together with Ray/Supp.lean and
+      Shell/Sup/Crit.lean, is adapted from it. Nothing is imported from it.
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "adapts"
+    note: >-
+      The atlas-lean library, copyright Meta Platforms, Inc. and affiliates
+      (Apache-2.0). The files in TernaryKernel/HasseMinkowski/, which prove the
+      Hasse–Minkowski theorem and Meyer's theorem over ℚ, are adapted from it. Each file
+      names its original and the changes made: the declarations are placed in the
+      namespace OrbitLib.HM, imports point to the adapted modules, non-private
+      declarations are public and exposed, and option settings are adjusted.
+
+status:
+  scope: >-
+    One theorem is selected, with no hypothesis. For every imaginary quadratic field K,
+    every definite hermitian form on K³, every O_K-lattice L and every finite set S of
+    places containing the archimedean place and a prime p that splits in K, it states
+    that the completion induces the S-arithmetic topology on G(ℚ), that the map to
+    G(A_S) is surjective and that its kernel C^S(G) is trivial. For every prime p
+    splitting in K, every finite-index subgroup of the stabilizer of L[1/p] contains a
+    principal congruence subgroup of level prime to p. The same theorem shows that such
+    data exist and that every imaginary quadratic field has a nontrivial automorphism
+    and a lattice. Other base fields, sets S whose finite places are all nonsplit in K
+    and unitary groups SU(D, *) of cubic division algebras are not covered. The remark
+    that every indefinite ternary hermitian form over K/ℚ is isotropic and the other
+    remarks of Section 10 of PROOF.md are not formalized. The proof gives no bound on
+    the detecting prime or on the level. The unselected module TernaryKernel.Sanity
+    holds checks on the meaning of the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "TernaryKernel.congruence_subgroup_property"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-full-kernel-su3-one-place.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by AI agents running
+        on Grok, in a multi-agent proof search set up by Brandon Barker. Seven agents
+        took part. On 30 December 2026 one AI agent found the proof and wrote it up, and
+        a team of six AI agents wrote the Lean proof. Several steps were worked out in
+        earlier, unpublished drafts by AI agents in the same proof search: the use of a
+        half-turn together with an element commuting with the commutator, the witness
+        torus and its integrality condition, the counting criterion, the sieve and the
+        windows, and the windows for commutators. The Lean code builds on three earlier
+        formalizations produced by AI agents in the same proof search, listed under
+        related_formalizations. The agents worked in Lean 4 with Mathlib and TauCeti.
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        Further AI agents packaged this repository on 1 January 2027. They moved the
+        modules to a new folder and renamed namespaces, added module headers, removed
+        unused modules and declarations of the quaternion library, assembled the sanity
+        checks and wrote the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon Barker
+    set up the proof search and is the responsible human author and maintainer. No human
+    mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) Serre asks for a finite kernel. Here the kernel is shown to be trivial, which for these groups and sets S is equivalent by arXiv:0809.1622v2, Theorems 2–3. Serre's question for S-rank one is not treated.
+    (2) The space is K³ with the form given by a Gram matrix. Definiteness is expressed through rational values and agrees with the usual notion under a complex embedding (TernaryKernel.Sanity.isDefinite_iff).
+    (3) The Lean field S holds only the finite places of S. The full set is that field together with the archimedean place.
+    (4) Membership in L ⊗ ℤ_S is expressed by clearing denominators supported on S (TernaryKernel.Sanity.inLS_single for a single prime).
+    (5) The completion is built inside G(A_S) times a permutation group. The main theorem asserts that it induces the S-arithmetic topology.
+    (6) Where the unpublished draft cites the vanishing of the metaplectic kernel and Theorem B of arXiv:1503.03713v1, the Lean proof shows directly that the kernel has no nontrivial central quotient and that a quotient is central when almost all primes splitting K act trivially on it. The metaplectic kernel itself is not defined.
+    (7) The Lean proof takes other routes than the draft in several places, without changing the conclusion. Fixed scales replace local neighbourhoods at the exceptional primes. The counted elements are built explicitly from pairs of quaternions in place of a computation with local densities. A single kernel replaces the two-sided average of a Hecke operator. Elementary bounds replace Oh's decay theorem, Weil's bound for Kloosterman sums and the Brun–Titchmarsh inequality, and bad primes are split at a threshold near A^1.1. In the abelian part, characters extend across the pro-v factor by transfer and Lemma 16 is stated in dual form.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two AI reviewers of this repository"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five independent AI
+    auditors each examined one of fidelity, vacuity, soundness, generality and style, and
+    all accepted the proof on 1 January 2027. They audited the proof in its original form,
+    before packaging. On 1 January 2027 two further AI agents checked this repository's
+    citations, provenance and metadata against the sources. No human expert has reviewed
+    this work.
+
+alignment:
+  namespace: "TernaryKernel"
+  statements:
+    - source: "Serre (1970), p. 489, footnote 1"
+      lean: "TernaryKernel.congruence_subgroup_property"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Answers the question for definite ternary special unitary groups over ℚ when S
+        contains a split prime.
+    - source: "arXiv:2208.01778v3, Remark 13.18"
+      lean: "TernaryKernel.congruence_subgroup_property"
+      module: "Solution"
+      status: "proved"
+      note: "Establishes the conjecture for the group and the set S of that remark."
+    - source: "arXiv:0809.1622v2, §§2.2 and 3.4"
+      lean: "TernaryKernel.kernel"
+      module: "Challenge"
+      status: "defined"
+      note: "The kernel of the projection from the S-arithmetic completion to G(A_S)."
+    - source: "Prasad and Rapinchuk (1996), Main Theorem; arXiv:0809.1622v2, Theorems 2–3"
+      lean: "CoreLib.NC.noCentral_of"
+      module: "TernaryKernel.Central.Main"
+      status: "proved"
+      note: >-
+        Absence of nontrivial central quotients of the congruence kernel for S = {∞, p}.
+        The hypothesis is discharged in TernaryKernel.Main.
+    - source: "Prasad and Rapinchuk (1996), Appendix B"
+      lean: "HQm.HDec.symZero_of_tor"
+      module: "TernaryKernel.Cover.Torus"
+      status: "proved"
+      note: >-
+        Reciprocity on a quadratic torus, applied to an abstract cover of the adelic
+        group of the quaternionic subgroup.
+    - source: "arXiv:1503.03713v1, Theorems B and 3.1"
+      lean: "TorusLib.moving"
+      module: "TernaryKernel.Tori.Moving"
+      status: "proved"
+      note: >-
+        A noncentral quotient of the kernel is moved by infinitely many good primes
+        splitting K. Proved inside the completion for S = {∞, p}.
+    - source: "arXiv:1503.03713v1, Proposition 2.2"
+      lean: "TorusLib.Mv.exists_lift_of_good"
+      module: "TernaryKernel.Moving.Crit"
+      status: "proved"
+      note: "The lifting statement in the form used here."
+    - source: "arXiv:1503.03713v1, Proposition 2.5"
+      lean: "TorusLib.Mv.central_of_lifts"
+      module: "TernaryKernel.Moving.Adelic"
+      status: "proved"
+      note: "The centrality criterion in the form used here."
+    - source: "arXiv:1503.03713v1, Lemma 2.3"
+      lean: "LayerLib.NL.Socle.exists_centralizing_lift"
+      module: "TernaryKernel.Nonabelian.Central"
+      status: "proved"
+      note: "The case used here."
+    - source: "arXiv:1207.4425v1, Theorem 2.3; Platonov (1969)"
+      lean: "PlaneLib.approx"
+      module: "TernaryKernel.Planes.Approx"
+      status: "proved"
+      note: "Strong approximation for these groups."
+    - source: "Platonov (1969), Theorem B"
+      lean: "LayerLib.locNormal"
+      module: "TernaryKernel.Layers.LocNormal"
+      status: "proved"
+      note: >-
+        A normal subgroup of a local group containing a noncentral element is the whole
+        group.
+    - source: "Platonov and Rapinchuk (1994), Theorem 9.5"
+      lean: "PlaneLib.mp_of"
+      module: "TernaryKernel.Planes.MP"
+      status: "proved"
+      note: >-
+        The weak form that G(ℚ) has no proper normal subgroup of finite index. The
+        hypothesis is discharged in TernaryKernel.Main.
+    - source: "Kneser (1979); Platonov and Rapinchuk (1994), Theorem 9.13"
+      lean: "TorusLib.kneserCore"
+      module: "TernaryKernel.Tori.Kneser"
+      status: "proved"
+      note: "Kneser's induction step for SU₃."
+    - source: "Platonov and Rapinchuk (1994), Theorem 5.5"
+      lean: "ShellLib.exists_cocompact"
+      module: "TernaryKernel.Measure.Cls"
+      status: "proved"
+      note: "Cocompactness of Γ in G(ℚ_p)."
+    - source: "Raghunathan (1976), Lemma 6.2"
+      lean: "LayerLib.Abs.Sys.cspW_of_csp"
+      module: "TernaryKernel.Completion.Reduce"
+      status: "proved"
+      note: "The passage to larger sets of places, proved directly in finite-index form."
+    - source: "Lubotzky and Segal (2003), proof of Proposition 7.1.3"
+      lean: "LayerLib.NL.joint_surjective"
+      module: "TernaryKernel.Nonabelian.Ribet"
+      status: "proved"
+      note: "Independence of finitely many factors of a nonabelian layer."
+    - source: "Margulis (1980); Platonov and Rapinchuk (1994), §9.2"
+      lean: "QLib.semiFull"
+      module: "TernaryKernel.Quaternion.Inputs.Use"
+      status: "proved"
+      note: >-
+        The congruence subgroup property for the quaternionic subgroups when every split
+        finite place is inverted.
+    - source: "Sury (1991), Chapter I"
+      lean: "QLib.semiAb"
+      module: "TernaryKernel.Quaternion.Inputs.Use"
+      status: "proved"
+      note: >-
+        The abelian form of the semilocal congruence subgroup property for the
+        quaternionic subgroups.
