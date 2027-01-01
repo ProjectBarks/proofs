@@ -1,0 +1,652 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to Bellissard's gap labelling conjecture"
+  description: >-
+    A Lean 4 proof that Bellissard's gap labelling conjecture has a
+    counterexample: for some n ≥ 1 there are a free minimal action of Z^n by
+    homeomorphisms on a Cantor set X and an invariant Borel probability measure
+    μ on X such that the image τ_μ(K_0(C(X) ⋊ Z^n)) of the trace induced by μ on
+    the K_0-group of the crossed product C*-algebra properly contains the group
+    μ(C(X,Z)) of integrals of continuous integer-valued functions on X. The
+    witness in the proof has n = 10, and the theorem assumes nothing from the
+    literature. The conjecture grew out of J. Bellissard's work on gap labelling
+    by K-theory (Lecture Notes in Phys. 257, 1986; From Number Theory to
+    Physics, 1992) and was posed for hulls of point sets by Bellissard, D. J. L.
+    Herrmann and M. Zarrouati (CRM Monogr. Ser. 13, 2000, Problem 1.15). The
+    form refuted here is Conjecture 1.1 of J. Kaminker and I. Putnam (Michigan
+    Math. J. 51, 2003). It holds for n ≤ 3 by work of Bellissard, A. van Elst,
+    and Bellissard, J. Kellendonk and A. Legrand. From 2001 M.-T. Benameur and
+    H. Oyono-Oyono, Kaminker and Putnam, and Bellissard, R. Benedetti and J.-M.
+    Gambaudo proposed general proofs that reduce the question, through the
+    measured index theorem of A. Connes in the form of C. C. Moore and C.
+    Schochet, to integrality of the top Chern character on the mapping torus.
+    That integrality is unjustified in general: F. Gähler, J. Hunton and J.
+    Kellendonk are reported to have noted difficulties from torsion, and E.
+    Akkermans, Y. Don, J. Rosenberg and C. L. Schochet (J. Geom. Phys. 165,
+    2021) explained the gap. J. Liu, Rosenberg and R. Treviño (Algebr. Geom.
+    Topol. 26, 2026) looked for a counterexample and found failures only for
+    variants. H. Matui (arXiv:2607.00577, July 2026) wrote that the general
+    integral problem should not be regarded as completely settled. The witness
+    is the transversal dynamics of a cut-and-project arrangement over the order
+    Z[s,√2], s^3 = s+1, with nine families of singular lines in a plane, in the
+    setting studied by A. Forrest, Hunton and Kellendonk, by Gähler, Hunton and
+    Kellendonk, and by P. Kalugin. An explicit integer-valued functional on a
+    group containing μ(C(X,Z)) detects halves. A cobordism calculus produces an
+    equivariant family of closed surfaces whose integrated Euler characteristic
+    χ has odd value under it, and χ/2 is realized as a trace value through the
+    halved measured index of the de Rham complex. The informal proof instead
+    uses the half-integral Chern character, an instance of the integrality
+    theory of J. F. Adams. Limits: one example in dimension ten; dimensions 4 to
+    9 stay open; the theorem up to dimension 3 and the bounds up to denominators
+    are unaffected; the witness is a K-theory class with no explicit
+    Hamiltonian; the generic transcendental offsets and the two short exact
+    computer calculations of the informal proof are replaced in Lean by powers
+    of one real number and kernel-checked certificates. Unique ergodicity of the
+    witness and the cohomological route are on paper only.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.OA", "math.KT", "math.DS"]
+  msc2020: ["46L87", "52C23", "19K14", "82D25"]
+
+sources:
+  - title: "A counterexample to the gap labelling conjecture for free minimal Z^n-actions on a Cantor set"
+    type: "original-proof"
+    location: "GapLabelling/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the first counterexample to the gap labelling conjecture
+      for a free minimal action of Z^n on a Cantor set; the arithmetic design
+      over Z[s,√2] with nine directions and generic offsets; on paper, the
+      evaluation of the obstruction as the cup square of a relative 2-class in
+      the bar resolution; and, in Lean, the cobordism calculus of equivariant
+      surface families and the direct computation of the halved measured index
+      of their de Rham complex. The known inclusion of μ(C(X,Z)) in the range of
+      the trace is credited below. To our knowledge this formalization is the
+      first presentation of these results. Literature searches on 31 December
+      2026 and 1 January 2027 (US Eastern time), covering arXiv, Semantic
+      Scholar, zbMATH, DataCite, Zenodo, Hexagon, the Palomar registry, HAL,
+      MathOverflow, indexes of AI-produced proofs, GitHub and author homepages,
+      found no earlier counterexample. The general proofs claimed in 2001–2007
+      rest on an unjustified integrality assumption. A few sources were read
+      only secondhand and unpublished work cannot be excluded; coverage and
+      limits are described in README.md. The proof was found by an AI agent, as
+      described under automation, so no bibliographic author is listed.
+
+  - title: "A proof of the gap labeling conjecture"
+    authors:
+      - "J. Kaminker"
+      - "I. Putnam"
+    id: "https://doi.org/10.1307/mmj/1070919558"
+    type: "paper"
+    location: "Michigan Math. J. 51 (2003), 537–546; preprint arXiv:math/0205102v1. Conjecture 1.1, Propositions 2.1–2.5, 3.1, 3.2, Theorem 4.3, Section 5"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture in the form refuted here and proposes one of the
+      three general proofs. The easy inclusion of Proposition 2.5 is part of the
+      theorem and is proved in Lean. The reduction through the index theorem is
+      used in the informal proof.
+
+  - title: "K-theory of C*-algebras in solid state physics"
+    authors:
+      - "J. Bellissard"
+    contributors:
+      - name: "J. Bellissard"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1007/3-540-16777-3_74"
+    type: "paper"
+    location: "in Statistical Mechanics and Field Theory: Mathematical Aspects, Lecture Notes in Phys. 257, Springer, 1986, 99–156"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of gap labelling by K-theory, cited as the source of the conjecture
+      in arXiv:2409.18789. Known to us through later accounts.
+
+  - title: "Gap labelling theorems for Schrödinger operators"
+    authors:
+      - "J. Bellissard"
+    contributors:
+      - name: "J. Bellissard"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1007/978-3-662-02838-4_12"
+    type: "paper"
+    location: "in From Number Theory to Physics, Springer, 1992, 538–630. Theorems 15, 19, Section 6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the equality for Z-actions, recalls Connes' formula for free smooth
+      actions of R^n on manifolds, and conjectures that the related formulae
+      hold for compact spaces. Read in the author's copy. Cited as the source of
+      the conjecture in arXiv:1508.01064.
+
+  - title: "Hulls of aperiodic solids and gap labeling theorems"
+    authors:
+      - "J. Bellissard"
+      - "D. J. L. Herrmann"
+      - "M. Zarrouati"
+    contributors:
+      - name: "J. Bellissard"
+        role: "problem-proposer"
+      - name: "D. J. L. Herrmann"
+        role: "problem-proposer"
+      - name: "M. Zarrouati"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1090/crmm/013/08"
+    type: "paper"
+    location: "in Directions in Mathematical Quasicrystals, CRM Monogr. Ser. 13, Amer. Math. Soc., 2000, 207–258. Problem 1.15, Theorems 1.16, 3.8, 6.1, 6.13, Sections 3.4, 6.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture as a problem for hulls of point sets, records the
+      cases d = 1, 2, and describes hulls of model sets as cut tori. Read in the
+      authors' manuscript.
+
+  - title: "On Chern characters and the structure of the unitary group"
+    authors:
+      - "J. F. Adams"
+    id: "https://doi.org/10.1017/S0305004100035052"
+    type: "paper"
+    location: "Proc. Cambridge Philos. Soc. 57 (1961), 189–199"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical integrality properties of the Chern character. Lemma 4.1 of the
+      informal proof is an instance, proved there directly. Known to us through
+      later accounts, among them arXiv:1103.4084.
+
+  - title: "Relating diffraction and spectral data of aperiodic tilings: towards a Bloch theorem"
+    authors:
+      - "E. Akkermans"
+      - "Y. Don"
+      - "J. Rosenberg"
+      - "C. L. Schochet"
+    id: "https://doi.org/10.1016/j.geomphys.2021.104217"
+    type: "paper"
+    location: "J. Geom. Phys. 165 (2021), 104217; preprint arXiv:2007.15961v1. Theorems 9.1, 9.2, Remarks 9.4, 9.6, 9.7, Corollary 9.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the reduction of the trace range to the image of the top Chern
+      character under the Ruelle–Sullivan current, explains that the earlier
+      general proofs all use integrality of that image, and gives a bound up to
+      the factor ⌈d/2⌉!.
+
+  - title: "Spaces of tilings, finite telescopic approximations and gap-labeling"
+    authors:
+      - "J. Bellissard"
+      - "R. Benedetti"
+      - "J.-M. Gambaudo"
+    id: "https://doi.org/10.1007/s00220-005-1445-z"
+    type: "paper"
+    location: "Comm. Math. Phys. 261 (2006), 1–41; preprint arXiv:math/0109062v2. Remarks 1.1, 5.8, Theorems 1.16, 6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      One of the three general proofs proposed around 2001, stated for hulls of
+      tilings. Its Theorem 6.1 uses the same normalization constant in the trace
+      formula and to make the cohomology class integral.
+
+  - title: "Gap-labelling for three-dimensional aperiodic solids"
+    authors:
+      - "J. Bellissard"
+      - "J. Kellendonk"
+      - "A. Legrand"
+    id: "https://doi.org/10.1016/S0764-4442(01)01892-4"
+    type: "paper"
+    location: "C. R. Acad. Sci. Paris Sér. I Math. 332 (2001), 521–525. Theorem 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the conjecture for n ≤ 3 by explicit lifts in a spectral sequence.
+      Read in the authors' preprint.
+
+  - title: "Gap-labelling conjecture with nonzero magnetic field"
+    authors:
+      - "M.-T. Benameur"
+      - "V. Mathai"
+    id: "https://doi.org/10.1016/j.aim.2017.11.030"
+    type: "paper"
+    location: "Adv. Math. 325 (2018), 116–164; preprint arXiv:1508.01064v5. Section 1, Section 3.1, Conjecture 1, Appendix B"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      History of the conjecture. The realization of the crossed product in the
+      regular representation follows Section 3.1. Conjecture 1 is a magnetic
+      generalization whose zero-field case is Bellissard's conjecture.
+
+  - title: "Gap-labelling for quasi-crystals (proving a conjecture by J. Bellissard)"
+    authors:
+      - "M.-T. Benameur"
+      - "H. Oyono-Oyono"
+    id: "https://arxiv.org/abs/math/0112113v1"
+    type: "paper"
+    location: "in Operator Algebras and Mathematical Physics (Constanța, 2001), Theta, Bucharest, 2003, 11–22; preprint arXiv:math/0112113v1. Conjecture 1, Theorems 1, 3, Propositions 5, 7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      One of the three general proofs proposed around 2001. Its reduction
+      through the measured index theorem is used in the informal proof.
+
+  - title: "Calcul du label des gaps pour les quasi-cristaux"
+    authors:
+      - "M.-T. Benameur"
+      - "H. Oyono-Oyono"
+    id: "https://doi.org/10.1016/S1631-073X(02)02312-9"
+    type: "paper"
+    location: "C. R. Math. Acad. Sci. Paris 334 (2002), 667–670. Conjecture 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Announcement of the same proof, with a statement of the conjecture for
+      minimal Z^p-actions.
+
+  - title: "Index theory for quasi-crystals I. Computation of the gap-label group"
+    authors:
+      - "M.-T. Benameur"
+      - "H. Oyono-Oyono"
+    id: "https://doi.org/10.1016/j.jfa.2006.03.029"
+    type: "paper"
+    location: "J. Funct. Anal. 252 (2007), 137–170. Introduction, Section 1.1, Theorems 7, 9, 10, Proposition 7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full version of that proof. Records the referee's doubt about the
+      homogeneity of the Chern character on which its integrality step rests.
+      Section 1.1 defines the induced map on K_0 as the Lean encoding does. Read
+      in the authors' manuscript hal-00483066.
+
+  - title: "Cyclic cohomology, the Novikov conjecture and hyperbolic groups"
+    authors:
+      - "A. Connes"
+      - "H. Moscovici"
+    id: "https://doi.org/10.1016/0040-9383(90)90003-3"
+    type: "paper"
+    location: "Topology 29 (1990), 345–388"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the Connes–Moscovici idempotent, which the Lean proof uses to
+      represent a measured index by projections. The properties needed are
+      proved in Lean. The attribution is known to us through later accounts.
+
+  - title: "A survey of foliations and operator algebras"
+    authors:
+      - "A. Connes"
+    id: "https://doi.org/10.1090/pspum/038.1/679730"
+    type: "paper"
+    location: "in Operator Algebras and Applications, Part 1, Proc. Sympos. Pure Math. 38, Amer. Math. Soc., 1982, 521–628. Section 4, Theorem 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The measured index theorem for foliations, which underlies the reduction
+      used in the informal proof. Read in the retypeset version on the author's
+      website.
+
+  - title: "Topological invariants for projection method patterns"
+    authors:
+      - "A. Forrest"
+      - "J. Hunton"
+      - "J. Kellendonk"
+    id: "https://doi.org/10.1090/memo/0758"
+    type: "paper"
+    location: "Mem. Amer. Math. Soc. 159 (2002), no. 758; preprint arXiv:math/0010265v1. Corollary I.10.10, Chapters IV, V"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes hulls of projection method patterns by disconnecting the
+      internal space along singular hyperplanes, identifies them with mapping
+      tori of minimal Cantor Z^d systems, and studies their cohomology.
+
+  - title: "Integral cohomology of rational projection method patterns"
+    authors:
+      - "F. Gähler"
+      - "J. Hunton"
+      - "J. Kellendonk"
+    id: "https://doi.org/10.2140/agt.2013.13.1661"
+    type: "paper"
+    location: "Algebr. Geom. Topol. 13 (2013), 1661–1708; preprint arXiv:1202.2240v2. Definition 2.7, Section 3.1, Definition 3.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Integral cohomology of almost canonical cut-and-project patterns.
+      According to arXiv:2607.00577, Section 1.2, observed that torsion may
+      invalidate assumptions implicit in the earlier arguments.
+
+  - title: "Algebraic Topology"
+    authors:
+      - "A. Hatcher"
+    id: "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+    type: "book"
+    location: "Cambridge University Press, 2002. Lemma 4.6, Corollary 4.24"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Compression lemma and Freudenthal suspension theorem, used in the informal
+      proof.
+
+  - title: "Cohomology of matching rules"
+    authors:
+      - "P. Kalugin"
+    id: "https://arxiv.org/abs/math-ph/0407076v1"
+    type: "paper"
+    location: "arXiv:math-ph/0407076v1 (2004)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Identifies the cohomology ring of the hull of a quasiperiodic pattern with
+      that of the complement in a torus of an arrangement of thickened affine
+      tori, using completions of such complements. This anticipates the
+      approximation scheme in Section 3 of the informal proof. Published as
+      Cohomology of quasiperiodic patterns and matching rules, J. Phys. A 38
+      (2005), 3115–3132.
+
+  - title: "New results on tilings via cup products and Chern characters on tiling spaces"
+    authors:
+      - "J. Liu"
+      - "J. Rosenberg"
+      - "R. Treviño"
+    id: "https://doi.org/10.2140/agt.2026.26.1155"
+    type: "paper"
+    location: "Algebr. Geom. Topol. 26 (2026), 1155–1193; preprint arXiv:2409.18789v3. Sections 1, 2.4, 4, Theorem 2.1, Corollary 2.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Looked for a counterexample through a non-integral Chern character and
+      wrote that one would not be surprising. Found non-integrality caused by
+      torsion and counterexamples to an equivariant variant and for rotational
+      tiling spaces.
+
+  - title: "HK and GL"
+    authors:
+      - "H. Matui"
+    id: "https://arxiv.org/abs/2607.00577v1"
+    type: "paper"
+    location: "arXiv:2607.00577v1 (2026). Sections 1.2, 1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States that the general integral problem should not be regarded as
+      completely settled, formulates a groupoid version, and proves gap
+      labelling up to a factor of two for Z^4 and Z^5.
+
+  - title: "Étale groupoids arising from products of shifts of finite type"
+    authors:
+      - "H. Matui"
+    id: "https://doi.org/10.1016/j.aim.2016.08.023"
+    type: "paper"
+    location: "Adv. Math. 303 (2016), 502–548; preprint arXiv:1512.01724v1. Proposition 3.7, Remark 3.8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uses the gap labelling statement for free minimal Z^N-actions and asks
+      whether it holds for principal minimal almost finite groupoids.
+
+  - title: "Global analysis on foliated spaces"
+    authors:
+      - "C. C. Moore"
+      - "C. Schochet"
+    id: "https://doi.org/10.1017/CBO9780511756368"
+    type: "book"
+    location: "2nd ed., Math. Sci. Res. Inst. Publ. 9, Cambridge University Press, 2006"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The measured index theorem for foliated spaces. Known to us through
+      arXiv:math/0205102, Proposition 2.4, arXiv:2007.15961, Theorem 9.1, and
+      reviews.
+
+  - title: "Complex K-theory of 4-complexes"
+    authors:
+      - "J. Rosenberg"
+    id: "https://arxiv.org/abs/2409.16557v3"
+    type: "paper"
+    location: "arXiv:2409.16557v3 (2025 (first version 2024))"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that K^0 of a 4-complex is determined as a ring by its even
+      cohomology ring. arXiv:2409.18789, Section 4, draws from it the link
+      between a non-integral Chern character and cup squares not divisible by 2.
+
+  - title: "Ranges of the pairings for N fermions on a Delone set"
+    authors:
+      - "Y. Shmalo"
+    id: "https://doi.org/10.5281/zenodo.25624784"
+    type: "paper"
+    location: "Zenodo, 2026. Section 8, Open problem 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lists gap labelling in dimension at least four as an open question on 25
+      December 2026.
+
+  - title: "Gap-labelling theorems for Schrödinger operators on the square and cubic lattice"
+    authors:
+      - "A. van Elst"
+    id: "https://doi.org/10.1142/S0129055X94000158"
+    type: "paper"
+    location: "Rev. Math. Phys. 6 (1994), 319–342"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proof for a class of Z^2-actions. Known to us through Bellissard, Herrmann
+      and Zarrouati (2000), Section 6.3.
+
+status:
+  scope: >-
+    One theorem is selected. It proves that for some n ≥ 1 there are a free
+    minimal action of Z^n on a Cantor set X and an invariant Borel probability
+    measure μ such that τ_μ(K_0(C(X) ⋊ Z^n)) properly contains μ(C(X,Z)). The
+    witness has n = 10. The theorem assumes no result from the literature. On
+    paper only, in Part II of PROOF.md: the refinement that twice the trace of
+    the witness lies in Γ = μ(C(X,Z)) itself; unique ergodicity; the
+    identification with the hull of a cut-and-project scheme; the equality of
+    μ(C(X,Z)) with the group of areas; the reduction to the Chern character; the
+    approximation by complements of walls, the half-integral lifts, the class γ
+    and the parity formula (Sections 3–6); the arithmetic lemmas and
+    computations of Section 7; and the particular offsets and complement of
+    Section 2. Limits: one example in dimension ten; dimensions 4 to 9 open;
+    dimension at most 3 and bounds up to denominators unaffected; no explicit
+    Hamiltonian. The unselected module GapLabelling.Sanity holds checks on the
+    definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GapLabelling.exists_counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-gap-labelling-counterexample.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by five AI
+        agents in a multi-agent proof search set up by Brandon Barker. On 31
+        December 2026 one agent running on Grok, while exploring another topic,
+        found the counterexample and wrote the informal proof. A team of four
+        agents running on Grok then formalized the existence of a counterexample
+        in Lean 4 with Mathlib, finishing by 1 January 2027. They kept the
+        arithmetic data and replaced the cohomological route by an explicit
+        functional on areas, a cobordism calculus of equivariant surface
+        families and the halved measured index of a de Rham complex, with the
+        finite certificates checked in the kernel.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        Another AI agent on Grok packaged this repository on 1 January 2027. It
+        split the proof into modules, renamed namespaces and the theorem,
+        replaced one imported lemma on the countability of Hilbert bases by a
+        self-contained one, gathered checks from the audit into a sanity module,
+        edited comments, added citations and clarifications suggested in review
+        to the informal proof, and wrote the documentation.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents.
+    Brandon Barker set up the proof search and is the responsible human author
+    and maintainer. No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) arXiv:math/0205102v1, Conjecture 1.1 is a universal equality. The theorem asserts the existence of an instance in which μ(C(X,Z)) is properly contained in τ_μ(K_0(C(X) ⋊ Z^n)). This negates the conjecture (Sanity.not_conjecture) and includes the known easy inclusion of Proposition 2.5 there. The value n = 10 occurs only inside the proof.
+    (2) The same hypotheses imply those of Benameur and Oyono-Oyono (2002, Conjecture 1.1; 2007, Theorem 10) and arXiv:2607.00577v1, Section 1.2. No source requires unique ergodicity. Ergodic measures occur in low-dimensional theorems (Bellissard 1992, Theorem 15; Bellissard, Herrmann and Zarrouati 2000, Theorem 1.16) and in motivation.
+    (3) Problem 1.15 of Bellissard, Herrmann and Zarrouati and Theorem 1.16 of arXiv:math/0109062v2 concern hulls of point sets and tilings. The literature links these to the Cantor form (arXiv:math/0205102v1, Section 5; arXiv:2007.15961v1, Remark 9.7). Lean states the Cantor form; the identification of the witness with a cut-and-project hull is on paper only.
+    (4) IsCantorSet asks for a nonempty compact, totally disconnected, metrizable space without isolated points. frequencyModule is μ(C(X,Z)), which arXiv:math/0205102v1, Section 1 identifies with μ(K_0(C(X))).
+    (5) crossedProduct is the norm closure of the algebra generated by C(X) and Z^n in the regular representation on L²(X,μ) ⊗ ℓ²(Z^n), as in arXiv:1508.01064v5, Section 3.1. Its agreement with the abstract crossed product, which follows from amenability of Z^n and full support of μ, is not formalized. trace is the real part of the vector state of 1_X ⊗ δ_0.
+    (6) K_0 is not defined as a group. traceRange is the subgroup generated by the traces of projections in matrix algebras over the crossed product. Every class in K_0 of a unital C*-algebra is a difference of such classes (compare Sanity.range_eq_closure), and Benameur and Oyono-Oyono (2007, Section 1.1) define the induced map by this formula.
+    (7) The Lean proof keeps the arithmetic data of the informal proof and replaces its cohomological route by an explicit functional on an overgroup of the area group, a cobordism calculus of surface families and a halved measured index. It uses offsets θ^(3^i) and a sheared complement in the lattice. Unique ergodicity and the statement that twice the trace lies in μ(C(X,Z)) itself stay on paper.
+    (8) Numbers of cited results follow preprints where available, and author manuscripts for Bellissard (1992), Bellissard, Herrmann and Zarrouati (2000), Bellissard, Kellendonk and Legrand (2001) and Benameur and Oyono-Oyono (2007).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two further AI reviewers of this repository"
+  notes: >-
+    The informal proof was read by AI reviewers and by five AI auditors. For the
+    formalization, separate AI reviewers checked fidelity to the sources and
+    novelty. Five independent AI auditors each examined one of fidelity,
+    vacuity, soundness, generality and style, and all five accepted the proof in
+    its original form, before packaging, on 1 January 2027. Two further AI
+    agents then checked this repository. No human expert has reviewed this work.
+
+alignment:
+  namespace: "GapLabelling"
+  statements:
+    - source: "Negation of arXiv:math/0205102v1, Conjecture 1.1; PROOF.md, Part II, Theorem"
+      lean: "GapLabelling.exists_counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of a counterexample."
+    - source: "arXiv:math/0205102v1, Section 1"
+      lean: "GapLabelling.IsCantorSet"
+      module: "Challenge"
+      status: "defined"
+      note: "Cantor set."
+    - source: "arXiv:math/0205102v1, Conjecture 1.1"
+      lean: "GapLabelling.IsFreeAction"
+      module: "Challenge"
+      status: "defined"
+      note: "Free action."
+    - source: "arXiv:math/0205102v1, Section 1"
+      lean: "GapLabelling.IsMinimalAction"
+      module: "Challenge"
+      status: "defined"
+      note: "Minimal action."
+    - source: "arXiv:math/0205102v1, Section 1"
+      lean: "GapLabelling.frequencyModule"
+      module: "Challenge"
+      status: "defined"
+      note: "The group μ(C(X,Z))."
+    - source: "arXiv:1508.01064v5, Section 3.1"
+      lean: "GapLabelling.crossedProduct"
+      module: "Challenge"
+      status: "defined"
+      note: "Crossed product in the regular representation."
+    - source: "arXiv:1508.01064v5, Section 3.1"
+      lean: "GapLabelling.trace"
+      module: "Challenge"
+      status: "defined"
+      note: "The trace induced by μ."
+    - source: "Benameur and Oyono-Oyono (2007), Section 1.1"
+      lean: "GapLabelling.traceRange"
+      module: "Challenge"
+      status: "defined"
+      note: "Image of K_0 under the trace."
+    - source: "arXiv:math/0205102v1, Proposition 2.5"
+      lean: "GapLabelling.Oper.frequencyModule_le_traceRange"
+      module: "GapLabelling.Oper.Operators"
+      status: "proved"
+      note: "The easy inclusion."
+    - source: "PROOF.md, Part I, The system; Part II, Section 2"
+      lean: "GapLabelling.Oper.isCantorSet"
+      module: "GapLabelling.Oper.Space"
+      status: "proved"
+      note: "The witness space is a Cantor set."
+    - source: "PROOF.md, Part I, The system; Part II, Section 2"
+      lean: "GapLabelling.Oper.isFreeAction"
+      module: "GapLabelling.Oper.Space"
+      status: "proved"
+      note: "The action is free."
+    - source: "PROOF.md, Part I, The system; Part II, Section 2"
+      lean: "GapLabelling.Oper.isMinimalAction"
+      module: "GapLabelling.Oper.Space"
+      status: "proved"
+      note: "The action is minimal."
+    - source: "PROOF.md, Part I, The system; Part II, Section 2"
+      lean: "GapLabelling.Oper.frequencyModule_le_areaGroup"
+      module: "GapLabelling.Oper.Space"
+      status: "proved"
+      note: "μ(C(X,Z)) lies in the area group."
+    - source: "PROOF.md, Part I, The allowed group; compare Part II, Lemma 7.2"
+      lean: "GapLabelling.Arith.gammaBound"
+      module: "GapLabelling.Arith.Gamma"
+      status: "proved"
+      note: "Integer-valued functional on the area group."
+    - source: "PROOF.md, Part I, The cobordism group"
+      lean: "GapLabelling.Shared.cobExists"
+      module: "GapLabelling.Shared.Exists"
+      status: "proved"
+      note: "Existence of the cobordism group."
+    - source: "PROOF.md, Part I, Vanishing of ε; compare Part II, Section 7"
+      lean: "GapLabelling.Arith.cobVanishes"
+      module: "GapLabelling.Arith.CobCycle"
+      status: "proved"
+      note: "The odd class vanishes."
+    - source: "PROOF.md, Part I, Measured index theory; after Connes and Moscovici (1990)"
+      lean: "GapLabelling.Oper.Frame.Fredholm.ind_mem_traceRange"
+      module: "GapLabelling.Oper.IndexTrace"
+      status: "proved"
+      note: "The measured index is a trace value."
+    - source: "PROOF.md, Part I, Measured index theory"
+      lean: "GapLabelling.Oper.Frame.Fredholm.halving_of_eq"
+      module: "GapLabelling.Oper.Halving"
+      status: "proved"
+      note: "Halving of the index."
+    - source: "PROOF.md, Part I, Green's identity"
+      lean: "GapLabelling.Sobolev.modelExists_of"
+      module: "GapLabelling.Sobolev.Green"
+      status: "proved"
+      note: "Sobolev model on squares."
+    - source: "PROOF.md, Part I, The double complex"
+      lean: "GapLabelling.Arith.datumExists"
+      module: "GapLabelling.Arith.DatTrace"
+      status: "proved"
+      note: "Double complex of a surface family."
+    - source: "PROOF.md, Part I, Comparison and halving"
+      lean: "GapLabelling.Oper.datumIndex"
+      module: "GapLabelling.Oper.DatumIdx"
+      status: "proved"
+      note: "Half the Euler characteristic is a trace."
+    - source: "PROOF.md, Part I, Architecture"
+      lean: "GapLabelling.Shared.counterexample_of"
+      module: "GapLabelling.Join"
+      status: "proved"
+      note: "Assembly of the counterexample."
+    - source: "arXiv:math/0205102v1, Conjecture 1.1"
+      lean: "GapLabelling.Sanity.not_conjecture"
+      module: "GapLabelling.Sanity"
+      status: "proved"
+      note: "The statement negates the conjecture."
+    - source: "PROOF.md, Part I, Checks on the definitions"
+      lean: "GapLabelling.Sanity.witness_hypotheses"
+      module: "GapLabelling.Sanity"
+      status: "proved"
+      note: "Check that the hypotheses hold jointly."
+
+acknowledgements: >-
+  We thank the authors of the cited works for posing and studying this question,
+  and the Lean and Mathlib communities for the proof assistant and library on
+  which this work rests.
