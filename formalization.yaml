@@ -1,0 +1,520 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-time blowup for wave maps from 3+1 dimensional Minkowski space into the hyperbolic plane
+  description: 'A wave map from Minkowski space R^{1+3} into the hyperbolic plane H² = {Z = X + iY : Y
+    > 0}, with metric h = (dX² + dY²)/Y² of curvature −1, is a critical point of the Dirichlet integral.
+    In three space dimensions the equation is energy supercritical. Krieger proved global regularity for
+    data small in the critical norm Ḣ^{3/2} (Comm. Math. Phys. 238 (2003)). In 2005 he conjectured that
+    there exist (large) smooth initial data which lead to breakdown in finite time, noting that breakdown
+    in 3+1 dimensions was known only for special targets not including the hyperbolic plane (Stability
+    of spherically symmetric wave maps, arXiv:math/0503048v1, Section 1; Mem. Amer. Math. Soc. 181 (2006),
+    no. 853). Tao (arXiv:0805.4666) also expected singularities in supercritical dimensions. Glogić, Hofmanová
+    and Luongo (arXiv:2510.25326, Section 1.4) called the existence of blowup for targets of constant
+    negative curvature a major open problem. Earlier constructions for negative curvature use corotational,
+    strictly self-similar maps into targets of variable curvature: Cazenave, Shatah and Tahvildar-Zadeh
+    (1998) in d = 7, Donninger and Glogić (2019) for d ≥ 8, and Wei (arXiv:2611.35933) in d = 6, who states
+    that the constant-curvature target is not addressed. The Lean theorem proves that there exist smooth
+    radial Cauchy data on R³ at t = −1, constant and at rest outside a ball, whose wave map Z into H²
+    is smooth on [−1,0) × R³ with |∂ₜZ(t,0)|_h = g₀/(−t) for some g₀ > 0. Every smooth wave map with the
+    same data agrees with Z, and none exists beyond t = 0, so the maximal smooth lifespan ends at t =
+    0. Inside the backward light cone Z(t,x) = (−t)^w f(|x|/(−t)) with w > 0, which is continuously self-similar
+    up to the isometry Z ↦ ℓ^w Z of H². This ansatz comes from the literature on critical collapse. Hirschmann
+    and Eardley (Phys. Rev. D 56 (1997)) computed self-similar solutions of the gravity-coupled model
+    and expected them to persist without gravity; Álvarez-Gaumé and Hatefi (2012, 2013) introduced the
+    hyperbolic class and Antonelli and Hatefi (JHEP 2020) computed several solutions in it, all with gravity.
+    A scalar analogue with drift along a symmetry of the target S¹ is due to Suárez Fernández, Vicente
+    and Hilditch (2021) and Glogić, Hilditch and Wallauch (arXiv:2512.16623). The proof matches an inner
+    solution close to the spiral of the radial Gelfand equation (Gelfand 1959; Joseph and Lundgren 1973;
+    the same accumulation ratio appears for wave maps into S³ in Bizoń 2000) to an outer solution close
+    to the explicit singular solution Z = −t + ir, by three-parameter shooting closed with the Poincaré–Miranda
+    theorem. The exterior is built with a solver for the radial equation in characteristic form, and uniqueness
+    follows from a weighted energy estimate. To our knowledge this is the first proof of finite-time blowup
+    for wave maps into a target of constant negative curvature. The result gives existence only and says
+    nothing about stability.'
+  authors:
+  - Brandon Barker
+  license: Apache-2.0
+  responsible_maintainers:
+  - Brandon Barker
+classification:
+  arxiv:
+  - math.AP
+  - math-ph
+  msc2020:
+  - 35L71
+  - 58J45
+  - 35B44
+  - 35C06
+  - 35L05
+sources:
+- title: Proof of finite-time blowup for wave maps from R^{1+3} into the hyperbolic plane
+  type: original-proof
+  location: HyperbolicWaveMap/ in this repository; informal account in PROOF.md
+  relationship: other
+  note: This entry covers the existence of smooth localized radial data whose wave map from R^{1+3} into
+    the hyperbolic plane blows up in finite time, and the construction of a profile that is self-similar
+    up to an isometry of the target by matching a Gelfand core to the singular solution Z = −t + ir. To
+    our knowledge this formalization is its first presentation. Known ingredients are credited in the
+    entries below. Literature searches on 30 December 2026 and 1 January 2027, covering arXiv, Semantic
+    Scholar, INSPIRE, zbMATH, Zenodo, Hexagon, the Palomar registry, indexes of AI-produced proofs, GitHub
+    and author homepages, found no earlier proof. Unpublished work cannot be excluded. Coverage and limits
+    are described in README.md. The proof was found by an AI agent, as described under automation, so
+    no bibliographic author is listed.
+- title: Stability of spherically symmetric wave maps
+  authors:
+  - Joachim Krieger
+  contributors:
+  - name: Joachim Krieger
+    role: problem-proposer
+  id: https://doi.org/10.1090/memo/0853
+  type: paper
+  location: Mem. Amer. Math. Soc. 181 (2006), no. 853. Preprint arXiv:math/0503048v1, Section 1, pp. 1–3,
+    second conjecture, equations (1) and (2), Theorem 1.1, Definition 1.2
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'States the conjecture proved here: in three space dimensions there exist (large) smooth initial
+    data for wave maps into the hyperbolic plane which lead to breakdown in finite time. Supplies the
+    model of the target and the equations. Locations refer to the preprint; of the published memoir only
+    metadata were consulted.'
+- title: Critical collapse in the axion-dilaton system in diverse dimensions
+  authors:
+  - Luis Álvarez-Gaumé
+  - Ehsan Hatefi
+  id: https://doi.org/10.1088/0264-9381/29/2/025006
+  type: paper
+  location: Classical Quantum Gravity 29 (2012), 025006. Preprint arXiv:1108.0078v1, equation (9)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Introduces the elliptic, hyperbolic and parabolic classes of solutions of the Einstein–axion–dilaton
+    system that are self-similar up to an isometry of the hyperbolic plane. The solution constructed here
+    has the form of the hyperbolic class, on Minkowski space.
+- title: More on critical collapse of axion-dilaton system in dimension four
+  authors:
+  - Luis Álvarez-Gaumé
+  - Ehsan Hatefi
+  id: https://doi.org/10.1088/1475-7516/2013/10/037
+  type: paper
+  location: J. Cosmol. Astropart. Phys. 10 (2013), 037. Preprint arXiv:1307.1378v2, equation (14)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Numerical study of the hyperbolic-class ansatz in the Einstein–axion–dilaton system.
+- title: On self-similar axion-dilaton configurations
+  authors:
+  - Riccardo Antonelli
+  - Ehsan Hatefi
+  id: https://doi.org/10.1007/JHEP03(2020)074
+  type: paper
+  location: J. High Energy Phys. 03 (2020), 074. Preprint arXiv:1912.00078v3, Sections 2.1.2, 4.1.3 and
+    4.2.3, equations (15) and (45)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Writes the hyperbolic-class ansatz as (−t)^w f(r/(−t)) with the normalization f(0) = 1 + i Im
+    f(0), argues that strictly self-similar radial solutions are constant, and finds numerically several
+    hyperbolic-class solutions of rapidly decreasing Im f(0) in the presence of gravity.
+- title: Equivariant self-similar wave maps from Minkowski spacetime into 3-sphere
+  authors:
+  - Piotr Bizoń
+  id: https://doi.org/10.1007/s002200000291
+  type: paper
+  location: Comm. Math. Phys. 215 (2000), 45–56. Preprint arXiv:math-ph/9910026v2, equations (22) and
+    (28)
+  relationship: background
+  author_endorsement: not-contacted
+  note: A countable family of equivariant self-similar wave maps into the 3-sphere, accumulating with
+    the same ratio e^(2π/√7).
+- title: Harmonic maps of the hyperbolic space and development of singularities in wave maps and Yang–Mills
+    fields
+  authors:
+  - Thierry Cazenave
+  - Jalal Shatah
+  - A. Shadi Tahvildar-Zadeh
+  id: https://www.numdam.org/item/AIHPA_1998__68_3_315_0/
+  type: paper
+  location: Ann. Inst. H. Poincaré Phys. Théor. 68 (1998), 315–349, p. 322, Theorems 1.1, 1.2 and 3.1,
+    Section 3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Corotational self-similar blowup from R^{7,1} into a target of variable negative curvature, truncation
+    of self-similar data outside the light cone, and lifting to one dimension higher.
+- title: On the regularity of spherically symmetric wave maps
+  authors:
+  - Demetrios Christodoulou
+  - A. Shadi Tahvildar-Zadeh
+  id: https://doi.org/10.1002/cpa.3160460705
+  type: paper
+  location: Comm. Pure Appl. Math. 46 (1993), 1041–1091
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global regularity of spherically symmetric wave maps in 2+1 dimensions and estimates along characteristics.
+    Known here through its abstract and later accounts.
+- title: On the existence and stability of blowup for wave maps into a negatively curved target
+  authors:
+  - Roland Donninger
+  - Irfan Glogić
+  id: https://doi.org/10.2140/apde.2019.12.389
+  type: paper
+  location: Anal. PDE 12 (2019), 389–416. Preprint arXiv:1705.06352v1, Sections 2 and 3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Corotational self-similar blowup into targets of variable negative curvature for every d ≥ 8,
+    with a proof of stability in d = 9.
+- title: Some problems in the theory of quasilinear equations
+  authors:
+  - I. M. Gelfand
+  id: https://doi.org/10.1090/trans2/029/12
+  type: paper
+  location: Uspekhi Mat. Nauk 14 (1959), no. 2, 87–158 (in Russian); English translation in Amer. Math.
+    Soc. Transl. (2) 29 (1963), 295–381, Section 15, pp. 141–142 of the Russian original
+  relationship: background
+  author_endorsement: not-contacted
+  note: Section 15, written by G. I. Barenblatt, describes the spiral in the phase plane of the radial
+    Gelfand equation and the accumulation of solutions it produces. The DOI is that of the English translation;
+    the Russian original is at https://www.mathnet.ru/eng/rm7290.
+- title: Self-similar blowup from arbitrary data for supercritical wave maps with additive noise
+  authors:
+  - Irfan Glogić
+  - Martina Hofmanová
+  - Eliseo Luongo
+  id: https://arxiv.org/abs/2510.25326v1
+  type: paper
+  location: Preprint arXiv:2510.25326v1, Section 1.4
+  relationship: background
+  author_endorsement: not-contacted
+  note: Restates the existence of blowup for targets of constant negative curvature in supercritical dimensions
+    as a major open problem.
+- title: Critical phenomena in gravitational collapse
+  authors:
+  - Carsten Gundlach
+  - David Hilditch
+  - José M. Martín-García
+  id: https://arxiv.org/abs/2507.07636v1
+  type: paper
+  location: Preprint arXiv:2507.07636v1, Sections IV A 3 and VI D
+  relationship: background
+  author_endorsement: not-contacted
+  note: Review of critical collapse. Reads the large-κ limit of the Hirschmann–Eardley model as weak coupling
+    to gravity and remarks that on Minkowski spacetime the equations admit continuously self-similar blowup
+    solutions, referring to its section on corotational wave maps.
+- title: Existence and stability of discretely self-similar blowup for a wave maps type equation
+  authors:
+  - Irfan Glogić
+  - David Hilditch
+  - David Wallauch
+  id: https://arxiv.org/abs/2512.16623v1
+  type: paper
+  location: Preprint arXiv:2512.16623v1, Section 1.1, Theorem 1.2
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'The scalar analogue: a countable family of explicit discretely self-similar blowup solutions,
+    with drift along a symmetry of the target, for a linearizable equation for maps into the circle.'
+- title: Globally stable blowup profile for supercritical wave maps in all dimensions
+  authors:
+  - Irfan Glogić
+  id: https://doi.org/10.1007/s00526-024-02901-7
+  type: paper
+  location: Calc. Var. Partial Differential Equations 64 (2025), article 46. Preprint arXiv:2207.06952v2,
+    Section 1.3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the existence of blowup for negatively curved targets in 3 ≤ d ≤ 6 as open.
+- title: Criticality and bifurcation in the gravitational collapse of a self-coupled scalar field
+  authors:
+  - Eric W. Hirschmann
+  - Douglas M. Eardley
+  id: https://doi.org/10.1103/PhysRevD.56.4696
+  type: paper
+  location: Phys. Rev. D 56 (1997), 4696–4705. Preprint arXiv:gr-qc/9511052v1, Sections III and IV, Table
+    1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Introduces the model of a complex scalar field with target of constant curvature and variable
+    coupling to gravity. Computes continuously self-similar solutions up to κ = 15 and expects them to
+    persist in the limit κ = ∞ of vanishing coupling.
+- title: Quasilinear Dirichlet problems driven by positive sources
+  authors:
+  - D. D. Joseph
+  - T. S. Lundgren
+  id: https://doi.org/10.1007/BF00250508
+  type: paper
+  location: Arch. Ration. Mech. Anal. 49 (1973), 241–269
+  relationship: background
+  author_endorsement: not-contacted
+  note: The oscillating bifurcation curve of the Gelfand problem in dimensions 3 to 9. Known here through
+    later accounts.
+- title: Global regularity of wave maps from R^{3+1} to surfaces
+  authors:
+  - Joachim Krieger
+  id: https://doi.org/10.1007/s00220-003-0836-2
+  type: paper
+  location: Comm. Math. Phys. 238 (2003), 333–366. Preprint arXiv:math/0203143v1, Section 1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global regularity of wave maps from R^{3+1} into the hyperbolic plane for data small in the critical
+    norm. The preprint is titled 'Global regularity of wave maps from R^{3+1} to H^2'. Calls small-data
+    regularity the best result to be hoped for, in view of the failure of strong well-posedness at the
+    critical level.
+- title: Global regularity and singularity development for wave maps
+  authors:
+  - Joachim Krieger
+  id: https://doi.org/10.4310/SDG.2007.v12.n1.a5
+  type: paper
+  location: Surv. Differ. Geom. 12 (2008), 167–201, Sections 2 and 7, pp. 172 and 193
+  relationship: background
+  author_endorsement: not-contacted
+  note: Survey recording the expectation of singularities in supercritical dimensions and that only strictly
+    self-similar blowup was known there.
+- title: 'Nonlinear field dynamics in general relativity: black hole critical phenomena and topological defects'
+  authors:
+  - Steven Lawrence Liebling
+  id: http://had.liu.edu/steve/research/thesis_phd.pdf
+  type: other
+  location: Ph.D. thesis, The University of Texas at Austin, 1998, Section 5.6
+  relationship: background
+  author_endorsement: not-contacted
+  note: Reports numerical evolutions suggesting singularity formation for the hyperboloid target and
+    says that it is hard to establish firmly that the continuum equations do so.
+- title: Weak solutions and development of singularities of the SU(2) σ-model
+  authors:
+  - Jalal Shatah
+  id: https://doi.org/10.1002/cpa.3160410405
+  type: paper
+  location: Comm. Pure Appl. Math. 41 (1988), 459–469
+  relationship: background
+  author_endorsement: not-contacted
+  note: The first self-similar blowup of wave maps in 3+1 dimensions, for the target S³. Cited after Krieger's
+    survey and Bizoń.
+- title: Regularity of wave-maps in dimension 2+1
+  authors:
+  - Jacob Sterbenz
+  - Daniel Tataru
+  id: https://doi.org/10.1007/s00220-010-1062-3
+  type: paper
+  location: Comm. Math. Phys. 298 (2010), 231–264. Preprint arXiv:0907.3148v1, Corollary 1.4
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global regularity of wave maps in two space dimensions for targets without nontrivial finite-energy
+    harmonic maps.
+- title: A semi-linear wave model for critical collapse
+  authors:
+  - Isabel Suárez Fernández
+  - Rodrigo Vicente
+  - David Hilditch
+  id: https://doi.org/10.1103/PhysRevD.103.044016
+  type: paper
+  location: Phys. Rev. D 103 (2021), 044016. Preprint arXiv:2007.13764v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Deformations of the wave equation with discretely self-similar threshold solutions, the origin
+    of the scalar analogue.
+- title: Global regularity of wave maps III. Large energy from R^{1+2} to hyperbolic spaces
+  authors:
+  - Terence Tao
+  id: https://arxiv.org/abs/0805.4666v3
+  type: paper
+  location: Preprint arXiv:0805.4666v3, Remark 1.6
+  relationship: background
+  author_endorsement: not-contacted
+  note: Global regularity in two space dimensions. Notes that singularities are expected to form in supercritical
+    dimensions.
+- title: The wave maps equation
+  authors:
+  - Daniel Tataru
+  id: https://doi.org/10.1090/S0273-0979-04-01005-5
+  type: paper
+  location: Bull. Amer. Math. Soc. (N.S.) 41 (2004), 185–204, Problem 4, p. 189
+  relationship: background
+  author_endorsement: not-contacted
+  note: Asks for blowup examples in three or more dimensions and notes that for negatively curved manifolds
+    the known examples applied only to n ≥ 7.
+- title: Target curvature as the homotopy between the sigma model, the scalar field, and vacuum
+  authors:
+  - elvin40
+  id: https://github.com/elvin40/cosmic_censorship/blob/c27ca0128845a94ff523af6bf1e9123aa7a22556/feedback/TARGET_CURVATURE.md
+  type: other
+  location: Unreviewed AI-written note in the repository elvin40/cosmic_censorship, 30 December 2026,
+    Sections 4.1–4.3, Theorem B, Section 5
+  relationship: background
+  author_endorsement: not-contacted
+  note: Argues that in three dimensions strictly self-similar maps into nonpositively curved targets are
+    constant, and observes that the sign argument fails when scaling is compensated by an isometry of
+    the target. Recomputes the rotating family of Hirschmann and Eardley with gravity and leaves the hyperbolic
+    class out.
+- title: Finite-time blowup for six-dimensional wave maps into a negatively curved target
+  authors:
+  - Xuyi Wei
+  id: https://arxiv.org/abs/2611.35933v1
+  type: paper
+  location: Preprint arXiv:2611.35933v1, Theorem 1.1, Section 5
+  relationship: background
+  author_endorsement: not-contacted
+  note: Corotational self-similar blowup into a target of variable negative curvature in d = 6. States
+    that the construction does not address the constant-curvature hyperbolic target.
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+  relationship: builds-on
+  note: The TauCeti library (Apache-2.0), used as a dependency at this commit. The proof uses its Brouwer
+    fixed point theorem, radial retractions, global solutions and regularity of ordinary differential
+    equations, cutoff functions, smooth extensions from an interval and parametric primitives.
+status:
+  scope: One theorem is selected. It asserts the existence of smooth radial Cauchy data on R³, constant
+    and at rest outside a ball, whose wave map from R^{1+3} into the hyperbolic plane is smooth on [−1,0)
+    × R³ with |∂ₜZ(t,0)|_h = g₀/(−t) and has the form (−t)^w f(|x|/(−t)) with w > 0 inside the backward
+    light cone. Every smooth wave map on [−1,T) × R³ with the same data agrees with it for t < min(T,0),
+    and no smooth wave map on [−1,T) × R³ with T > 0 has these data or extends it. The theorem is proved
+    in full with no result assumed from the literature. The countable family of profiles with its asymptotics,
+    the extension to d > 3, H^m and quotients, and data of arbitrarily small energy are sketched in Section
+    9 of PROOF.md and are not formalized. The unselected module HyperbolicWaveMap.Sanity holds checks
+    on the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: HyperbolicWaveMap.exists_finite_time_blowup
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator-hyperbolic-wave-map-blowup.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: Five AI agents produced the proof and the formalization in a multi-agent proof search
+      set up by Brandon Barker. On 30 December 2026 one agent found the proof and wrote it informally
+      while exploring another problem. On 1 January 2027 a team of three agents wrote the Lean formalization
+      in Lean 4 with Mathlib and TauCeti, dividing the work along intermediate statements that are all
+      proved in the development. After a first audit objected that the finite lifespan was not tied to
+      the data, a further agent added uniqueness and the lifespan of the data to the statement, reusing
+      a uniqueness proof written by an AI auditor.
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: A further AI agent packaged this repository on 1 January 2027. It kept Lean v4.36.0, regrouped
+      the proof into modules, renamed the namespaces and the theorem, gathered checks written by AI auditors
+      into a sanity module, edited comments, and wrote the documentation and metadata.
+  notes: The proof and the formalization were produced autonomously by AI agents. Brandon Barker set up
+    the proof search and is the responsible human author and maintainer. No human mathematical contribution
+    is claimed.
+fidelity:
+  divergences: '(1) arXiv:math/0503048v1 prescribes data at t = 0. Here they are given at t = −1, a translation
+    in time.
+
+
+    (2) The source writes the equations (1), (2) for log y and x/y. IsWaveMap uses the equivalent complex
+    form □Z = −i (∂Z·∂Z)/Im Z. The algebraic equivalence is checked in HyperbolicWaveMap.Sanity.krieger_iff.
+
+
+    (3) The conjecture imposes no symmetry. The data here are radial, the class studied in the source,
+    and are constant with zero velocity outside a ball, which is what the source calls compactly supported
+    data.
+
+
+    (4) The parenthetical "(large)" refers to the critical norm Ḣ^{3/2} named in the preceding sentence.
+    The theorem states no norm; by the small-data theorem (Theorem 1.1 of the source) data leading to
+    breakdown are large in that norm.
+
+
+    (5) Breakdown is expressed as unbounded speed at the origin in the hyperbolic metric together with
+    the nonexistence of any smooth wave map with these data beyond t = 0. The image of the origin also
+    escapes to infinity in H².
+
+
+    (6) The description "continuously self-similar up to an isometry" follows the usage of the critical-collapse
+    literature; in arXiv:2512.16623v1 the term continuously self-similar is reserved for strict invariance
+    under scaling. The Lean statement contains only the formula (−t)^w f(|x|/(−t)).
+
+
+    (7) Compared with the written proof, the Lean proof builds one profile instead of a family, uses fixed
+    amplitude coordinates instead of a Frobenius basis and polynomial test functions instead of a Jost
+    bound, obtains a C^∞ profile normalized by Im f(0) = 1, and replaces the Sobolev local theory by a
+    solver for the characteristic system.
+
+
+    (8) Locations refer to arXiv:math/0503048v1. The body of the published memoir was not consulted.'
+review:
+  status: agent-reviewed
+  reviewers:
+  - AI referee of the informal proof
+  - Two AI reviewers of the informal proof
+  - Five independent AI auditors of the informal proof
+  - AI reviewer for fidelity
+  - AI reviewer for novelty
+  - Five independent AI auditors (fidelity, vacuity, soundness, generality, style)
+  - Two AI reviewers for citations, provenance and metadata
+  notes: "One AI referee and two AI reviewers read the informal proof, and five independent AI auditors accepted it. Separate AI reviewers checked fidelity to the sources and novelty on the first version of the formalization. Five further AI auditors, independent of the agents that wrote the proof, each examined one aspect: fidelity, vacuity, soundness, generality and style. After one objection was repaired, all five accepted the revised proof on 1 January 2027. That audit covered the proof in its form before packaging; the changes made afterwards are listed under automation. On 1 January 2027 two further AI agents checked this repository's citations, provenance and metadata. No human expert has reviewed this work. Revised during the audit. The revision added to the Lean statement that the wave map with the given data is unique and that no smooth wave map with these data exists past the breakdown time."
+alignment:
+  namespace: HyperbolicWaveMap
+  statements:
+  - source: arXiv:math/0503048v1, Section 1, second conjecture; arXiv:2510.25326v1, Section 1.4
+    lean: HyperbolicWaveMap.exists_finite_time_blowup
+    module: Solution
+    status: proved
+    note: The compared theorem.
+  - source: arXiv:math/0503048v1, Section 1, p. 2, breakdown in finite time
+    lean: WaveMapProof.WaveUniq.no_wave_map_beyond
+    module: HyperbolicWaveMap.Uniqueness
+    status: proved
+    note: Given that the constructed solution has no extension beyond t = 0, no smooth wave map with its
+      data exists beyond t = 0.
+  - source: arXiv:math/0503048v1, Section 1, p. 2, breakdown in finite time
+    lean: WaveMapProof.Frame.no_extension
+    module: HyperbolicWaveMap.Assembly
+    status: proved
+    note: A wave map with speed g₀/(−t) at the origin has no smooth extension beyond t = 0.
+  - source: arXiv:math/0503048v1, Section 1; Ann. Inst. H. Poincaré Phys. Théor. 68 (1998), Theorem 1.1
+    lean: WaveMapProof.WaveUniq.unique
+    module: HyperbolicWaveMap.Uniqueness
+    status: proved
+    note: Two smooth wave maps on the same slab with the same Cauchy data agree.
+  - source: arXiv:math/0503048v1, Section 1, second conjecture
+    lean: WaveMapProof.Frame.assembly
+    module: HyperbolicWaveMap.Assembly
+    status: proved
+    note: Assembly of the solution from a smooth profile and its exterior.
+  - source: arXiv:1108.0078v1, equation (9); arXiv:1912.00078v3, equation (15)
+    lean: WaveMapProof.Fwd.matching
+    module: HyperbolicWaveMap.Matching
+    status: proved
+    note: A solution of the profile system in the hyperbolic class on Minkowski space, obtained by matching
+      forward and backward solutions.
+  - source: arXiv:1912.00078v3, equation (15)
+    lean: WaveMapProof.Frame.regularity
+    module: HyperbolicWaveMap.Regularity
+    status: proved
+    note: The matched solution gives a profile smooth through the center and across the light cone.
+  - source: PROOF.md, Section 6
+    lean: WaveMapProof.Bwd.no_connecting_solution
+    module: HyperbolicWaveMap.Nondegeneracy
+    status: proved
+    note: The forced linear equation has no solution regular at both ends, so the connection coefficient
+      is nonzero.
+  - source: arXiv:math/0503048v1, Section 1, p. 1
+    lean: HyperbolicWaveMap.H2
+    module: Challenge
+    status: defined
+    note: The hyperbolic plane as the upper half plane.
+  - source: arXiv:math/0503048v1, Section 1, p. 1
+    lean: HyperbolicWaveMap.hNorm
+    module: Challenge
+    status: defined
+    note: Length of a tangent vector in the hyperbolic metric.
+  - source: arXiv:math/0503048v1, Section 1, equations (1) and (2)
+    lean: HyperbolicWaveMap.IsWaveMap
+    module: Challenge
+    status: defined
+    note: Smooth wave maps on [−1,T) × R³, in complex form.
+  - source: arXiv:math/0503048v1, Section 1, p. 2, Definition 1.2
+    lean: HyperbolicWaveMap.IsRadial
+    module: Challenge
+    status: defined
+    note: Radial dependence on R³.
+acknowledgements: We thank the authors of the cited papers for posing and studying the problem, and the
+  Lean, Mathlib and TauCeti communities for the proof assistant and libraries on which this work rests.
