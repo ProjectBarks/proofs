@@ -1,0 +1,906 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "A logarithmic upper bound for critical first-passage percolation in every dimension"
+  description: >-
+    We prove an inequality on every finite directed or undirected multigraph with
+    independent Bernoulli or Poisson edge weights: if T is the passage time between
+    two vertex sets and g = P(T = 0) > 0, then E T ≤ −log g, E z^T ≥ g^(1−z) for 0 < z
+    < 1, E z^T ≤ g^(1−z) for z > 1, and T obeys the Chernoff tail bound of a Poisson
+    variable of mean −log g. The standard bound from the van den Berg–Kesten
+    inequality is E T ≤ (1−g)/g. The proof explores the graph in layers of equal
+    passage time and controls the generating function with a potential in two
+    variables, removing an error term by subdividing edges. We apply the inequality in
+    every dimension d ≥ 2 to critical Bernoulli first-passage percolation, where each
+    nearest-neighbour edge of ℤ^d independently has passage time 0 with probability
+    p_c, the critical probability of bond percolation, and 1 otherwise. T(0, A) is the
+    least number of edges of weight 1 on a path from 0 to A, and T_n = T(0, ∂B(n)) for
+    B(n) = [−n, n]^d. With π(n) = P(T_n = 0), E T_n ≤ −log π(n) ≤ ((d−1)/2) log n + C
+    for n ≥ 2, hence E T_n ≤ log n + C on ℤ³. Almost surely T_n ≤ (L + ε) log n
+    eventually whenever L ≥ limsup (−log π(n))/log n and ε > 0. Moreover E T(0, x) ≤ C
+    log ‖x‖_∞ for ‖x‖_∞ ≥ 2 and almost surely T(0, x) ≤ C′ log ‖x‖_∞ for all but
+    finitely many x. The method gives no lower bound. On the lattice the proof uses
+    the classical bound π(n) ≥ c n^(−(d−1)/2), which goes back to Hammersley (1957)
+    and Kesten (1987). Everything is proved in Lean. Chayes, Chayes and Durrett (J.
+    Stat. Phys. 45, 1986, Theorem 3.3) proved that the expected passage time is of
+    order log n for d = 2. Chayes (Helv. Phys. Acta 64, 1991, Theorem B) proved T(0, n
+    e₁) = o(n^ε) almost surely by an argument valid for every d ≥ 2, and Kesten (Ann.
+    Appl. Probab. 3, 1993, Remark 3) remarked that the argument can be sharpened, to
+    exp(C √(log n)) as reported by Damron, Lam and Wang (Ann. Probab. 45, 2017).
+    Kesten (Proc. ICM 2002, Open problem 6) asked for an improved bound in dimension ≥
+    3, and Auffinger, Damron and Hanson (50 years of first passage percolation, AMS
+    2017; arXiv:1511.03262v2, Question 19) asked whether E T_n ≍ log n for d = 3. The
+    bound above gives the upper half of that question. In high dimensions the true
+    order is expected to be smaller; in a 2020 talk, joint with Addario-Berry and
+    without a written account, Hanson announced order log log n for d > 6 under an
+    assumption on the two-point function. For d = 3, Damböck (Physics Commons,
+    December 2026) derived E T_n ≍ log n from hypotheses on critical percolation.
+    Theorem 1.1 of Guo, Li and Zeng (arXiv:2612.50439), submitted after the present
+    proof was found, verifies these hypotheses, relying on Theorem 0.2 of their
+    companion manuscript "An improved one-arm lower bound for three-dimensional
+    critical percolation" (working draft, 31 December 2026). The two works together
+    give E T_n ≍ log n on ℤ³ with an exponential upper tail and almost sure bounds,
+    and logarithmic point-to-point bounds on ℤ³ follow readily from the same
+    ingredients. The agent that found the present proof had read Damböck's notes
+    beforehand. To our knowledge the graph inequality and the unconditional
+    logarithmic bounds for d ≥ 4 are new; on ℤ³ the result adds the explicit bound E
+    T_n ≤ −log π(n) and the Poisson tail.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.PR", "math-ph"]
+  msc2020: ["60K35", "82B43"]
+
+sources:
+  - title: "Proof of a logarithmic upper bound for critical first-passage percolation from a Poisson-type inequality on general graphs"
+    type: "original-proof"
+    location: "CriticalFPP/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the inequality E T ≤ −log P(T = 0) with its Poisson-type
+      generating function and tail bounds on every finite graph, the two-variable
+      exploration potential that proves it, the unconditional logarithmic upper bounds
+      for critical first-passage times in every dimension d ≥ 4, and on ℤ³ the
+      comparisons of expected passage times with −log P(T = 0), the Poisson tail and
+      the explicit coefficients. To our knowledge this formalization is the first
+      presentation of these. For d = 3, logarithmic upper bounds with unspecified
+      constants also follow from Damböck's conditional notes together with Theorem 1.1
+      of arXiv:2612.50439, as recorded in the entries below; the present proof was
+      found before that preprint. Literature searches on 30 and 31 December 2026 and 1
+      January 2027, covering arXiv, zbMATH, Zenodo, Hexagon, the Palomar registry,
+      indexes of AI-produced proofs, citing works, author homepages and GitHub, found
+      no earlier proof of the inequality and no unconditional logarithmic upper bound
+      for d ≥ 4. Unpublished work cannot be excluded. Coverage and limits are
+      described in README.md. The proof was found by an AI agent, which had read the
+      notes of Damböck and Kuang beforehand, as described under automation, so no
+      bibliographic author is listed.
+
+  - title: "50 years of first passage percolation"
+    authors:
+      - "Antonio Auffinger"
+      - "Michael Damron"
+      - "Jack Hanson"
+    contributors:
+      - name: "Antonio Auffinger"
+        role: "problem-proposer"
+      - name: "Michael Damron"
+        role: "problem-proposer"
+      - name: "Jack Hanson"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1090/ulect/068"
+    type: "book"
+    location: "University Lecture Series 68, American Mathematical Society (2017). Preprint arXiv:1511.03262v2, Section 1.1, Theorem 2.5, Section 3.7.1 (pp. 68–71, Theorems 3.42 and 3.45 and Question 19), Section 4.1 (pp. 74–75) and Section 8 (p. 147)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Question 19 (arXiv numbering) asks whether E T(0, ∂B(n)) ≍ log n for d = 3 in
+      critical Bernoulli first-passage percolation. Only the upper half is proved
+      here; both halves follow from Damböck's notes together with arXiv:2612.50439.
+      Supplies the model (Section 1.1), the box and its boundary (Section 4.1), and
+      the account of earlier work, which calls the bounds of Chayes and Kesten the
+      extent of knowledge on the critical case in general (p. 69) and notes that for
+      large d it is conceivable that T_n ≪ log n (p. 71). The survey was read in
+      arXiv:1511.03262v2, to which all numbers refer; the book numbers questions by
+      section.
+
+  - title: "Some highlights of percolation"
+    authors:
+      - "Harry Kesten"
+    contributors:
+      - name: "Harry Kesten"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/math/0212398v1"
+    type: "paper"
+    location: "Proceedings of the International Congress of Mathematicians 2002, vol. I, 345–362. Preprint arXiv:math/0212398v1, Section 4, (4.19) and Open problem 6 (p. 356)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Open problem 6 asks to improve the bound for N(v), the least number of closed
+      vertices on a path from 0 to v, and to find a limit theorem for N(v) in
+      dimension ≥ 3. Kesten discusses N(v) for bond percolation and records only
+      O(|v|^ε) almost surely for d ≥ 3. The lattice theorem improves the bound for
+      bond percolation; no limit theorem is proved. For d = 3 a logarithmic bound also
+      follows from Damböck's notes together with arXiv:2612.50439.
+
+  - title: "Critical behavior of the two-dimensional first passage time"
+    authors:
+      - "J. T. Chayes"
+      - "L. Chayes"
+      - "R. Durrett"
+    id: "https://doi.org/10.1007/BF01020583"
+    type: "paper"
+    location: "Journal of Statistical Physics 45 (1986), 933–951, Theorems 3.1 and 3.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 3.3 proves that the expected passage time in critical Bernoulli
+      first-passage percolation on ℤ² is of order log n. The upper bound for d = 2 is
+      contained in CriticalFPP.critical_passage_time_le_log, where it follows from the
+      general argument. In the proof of Theorem 3.1 the authors observe that E_p z^T ≤
+      P_(p+(1−p)z)(T = 0) for 0 < z < 1, which with Jensen's inequality gives a lower
+      bound on E_p T in terms of the connection probability at a larger parameter. The
+      passages cited here were checked against the original. The paper also compares
+      the time constant below p_c with the inverse correlation length, which is
+      mentioned only in an informal side remark. The relationship is recorded as other
+      because of the overlap with Theorem 3.3.
+
+  - title: "On the critical behavior of the first passage time in d ≥ 3"
+    authors:
+      - "L. Chayes"
+    id: "https://doi.org/10.5169/seals-116330"
+    type: "paper"
+    location: "Helvetica Physica Acta 64 (1991), 1055–1071, Theorems A and B and Proposition 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem B proves T(0, n e₁)/n^ε → 0 almost surely for every ε > 0 in the
+      critical Bernoulli case, by an argument valid for every d ≥ 2. The main result,
+      Theorem A, bounds the time constant just below p_c by a constant times
+      ξ(p)^(−(1−ε)), where ξ(p) is the correlation length. Proposition 2 considers a
+      box crossed at cost zero with probability at least c and bounds the probability
+      that the crossing time exceeds n by (1−c)^n, by conditioning on successive
+      disjoint separating surfaces or with the van den Berg–Kesten inequality. The
+      paper was read in full. The unselected check CriticalFPP.Sanity.chayes derives
+      the statement of Theorem B for d ≥ 3 from the lattice theorem.
+
+  - title: "On the speed of convergence in first-passage percolation"
+    authors:
+      - "Harry Kesten"
+    id: "https://doi.org/10.1214/aoap/1177005426"
+    type: "paper"
+    location: "Annals of Applied Probability 3 (1993), 296–338, Remark 3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Remarks that the argument of Chayes can be sharpened somewhat and that this is
+      probably not optimal. arXiv:1505.07544v2, Section 1.3, reports the sharpened
+      bound as T(0, n e₁) ≤ exp(C √(log n)) for large n almost surely. Only the
+      introduction was read.
+
+  - title: "Double behavior of critical first-passage percolation"
+    authors:
+      - "Y. Zhang"
+    id: "https://doi.org/10.1007/978-1-4612-2168-5_8"
+    type: "paper"
+    location: "Perplexing Problems in Probability, Progress in Probability 44, Birkhäuser (1999), 143–158"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that the critical passage time on ℤ² stays bounded or diverges depending
+      on the edge law, and gives a lower bound of order log log n on the expected
+      passage time in sufficiently high dimension. Only the abstract and pages 143–144
+      were read; arXiv:2205.14355v1, Section 4, reports the lower bound as E T_n ≥ C
+      log log n.
+
+  - title: "Asymptotics for 2D critical first passage percolation"
+    authors:
+      - "Michael Damron"
+      - "Wai-Kit Lam"
+      - "Xuan Wang"
+    id: "https://doi.org/10.1214/16-AOP1129"
+    type: "paper"
+    location: "Annals of Probability 45 (2017), 2941–2970. Preprint arXiv:1505.07544v2, Theorems 1.2 and 1.5 and Sections 1.1 and 1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorems 1.2 and 1.5 determine the order of the mean and variance of passage
+      times in two dimensions for general critical laws under mild moment assumptions.
+      Section 1.3 reports the sharpened form of Chayes's bound that follows Kesten's
+      remark. Section 1.1 defines the boundary of the box as the set where the sup
+      norm equals n.
+
+  - title: "Comparison of limit shapes for Bernoulli first-passage percolation"
+    authors:
+      - "Naoki Kubota"
+      - "Masato Takei"
+    id: "https://doi.org/10.1142/S2661335222500058"
+    type: "paper"
+    location: "International Journal of Mathematics for Industry 14 (2022), 2250005. Preprint arXiv:2205.14355v1, Section 4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Compares Bernoulli first-passage times across parameters. Section 4 restates the
+      two-dimensional result with constants on both sides and reports Zhang's log log
+      n lower bound for large d.
+
+  - title: "Critical first passage percolation on random graphs"
+    authors:
+      - "Shankar Bhamidi"
+      - "Rick Durrett"
+      - "Xiangying Huang"
+    id: "https://doi.org/10.1214/26-AAP2331"
+    type: "paper"
+    location: "Annals of Applied Probability 36 (2026), 4362–4392. Preprint arXiv:2412.03415v1, Section 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies critical first-passage percolation on random graphs and calls the
+      questions in d > 2 difficult open problems.
+
+  - title: "Critical first-passage percolation (part 2)"
+    authors:
+      - "Jack Hanson"
+    id: "https://www.youtube.com/watch?v=-DKVRLLExIs"
+    type: "other"
+    location: "Recording of a talk at the One World Probability Seminar, 14 May 2020, joint work with L. Addario-Berry"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Announces results for d > 6 under the assumption that P(T(0, x) = 0) is of order
+      ‖x‖_∞^(2−d). For critical laws whose positive weights have infimum δ > 0, the
+      talk states that almost surely T_n/log₂ log₂ n converges to δ for d ≥ 8 and to
+      3δ/2 for d = 7. It describes the growth of the set of vertices reachable at cost
+      at most k as the attachment of open clusters in a refreshed environment outside
+      the previous set. Consulted through its abstract and a transcript of the
+      recording. No written account was found.
+
+  - title: "Critical first passage percolation. Part 1: background and behaviour on regular trees"
+    authors:
+      - "L. Addario-Berry"
+    id: "https://www.problab.ca/louigi/talks/2020-05-OWPS-crit-perc.pdf"
+    type: "other"
+    location: "Slides of a talk at the One World Probability Seminar, 14 May 2020, joint work with J. Hanson"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The first part of the joint presentation with Hanson in which the results for d
+      > 6 were announced.
+
+  - title: "A lower tail bound from disjoint open arms"
+    authors:
+      - "Feng-Yuan Kuang"
+    id: "https://github.com/OpenRSI-Foundation/physics-commons/issues/9231"
+    type: "web discussion"
+    location: "Physics Commons PC-8770, issue 9231 (December 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An almost sure lower bound of order log log n on the critical passage time on
+      ℤ³, taking as input the polynomial decay of the one-arm probability in
+      arXiv:2612.24674v2, Theorem 1. The agent that found the present proof read this
+      account beforehand; see automation.
+
+  - title: "A conditional logarithmic upper bound and a volume criterion for critical passage in three dimensions"
+    authors:
+      - "Jacob Damböck"
+    id: "https://github.com/OpenRSI-Foundation/physics-commons/issues/10500"
+    type: "web discussion"
+    location: "Physics Commons PC-8770, issue 10500 (December 2026). Notes at https://github.com/JD-AI-Research-Labs/physics-commons-pc8770/tree/6667b1473b53f32c64dca1ee6cf2987496d80d88, Section 2 and (6) of paths.md and Section 2 of passage.md"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Derives a logarithmic upper bound on T_n on ℤ³ under the hypothesis π(s)/π(r) ≤
+      C (r/s)^a for some a < 1 and all 1 ≤ s ≤ r, and E T_n ≍ log n with almost sure
+      bounds in both directions under the additional hypothesis that the sum of P(T(0,
+      x) = 0) over B(r) is at least c r³ π(r)². The lower bound needs only that the
+      probability of an open crossing from B(r) to ∂B(Mr) is bounded away from 1 for
+      some fixed M. Theorem 1.1 of arXiv:2612.50439 verifies these hypotheses, relying
+      on Theorem 0.2 of a companion manuscript, so the two works together give E T_n ≍
+      log n on ℤ³ with an exponential upper tail and almost sure bounds, and
+      logarithmic point-to-point bounds on ℤ³ follow readily from the same
+      ingredients. These upper bounds for d = 3 are contained in
+      CriticalFPP.critical_passage_time_le_log, which follows from the general graph
+      inequality and was found before arXiv:2612.50439. The relationship is recorded
+      as other for that reason. The notes reveal successive layers of equal passage
+      time, choose one path in the explored set, and estimate by a second moment
+      argument on the cubic lattice the chance that this path connects to the next
+      scale in a fresh configuration, which bounds the cost of each dyadic scale by a
+      geometric variable. The present proof shares the exploration in layers and the
+      use of a connection probability in a fresh configuration, and differs in
+      comparing the passage time with the connection probability on an arbitrary
+      finite graph by an induction over single edges. The agent that found the present
+      proof read these notes beforehand; see automation. The cited passages were
+      checked against the original. The notes state that AI agents performed the
+      derivation.
+
+  - title: "Quasi-multiplicativity and scaling relations in three-dimensional critical percolation"
+    authors:
+      - "Huankun Guo"
+      - "Xinyi Li"
+      - "Yinfei Zeng"
+    id: "https://arxiv.org/abs/2612.50439v1"
+    type: "paper"
+    location: "arXiv:2612.50439v1 (submitted 31 December 2026), Theorem 1.1, (1.1), (1.3), Theorem A, (2.4), (4.10) and Sections 5 and 6"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 1.1 shows that on ℤ³ there are 0 < κ ≤ a < 1 such that for 1 ≤ r ≤ R the
+      ratio π(R)/π(r) and the probability of an open crossing from B(r) to ∂B(R) are
+      comparable and lie between c (r/R)^a and C (r/R)^κ, and that P(T(0, x) = 0) ≍
+      π(n)² for x in ∂B(n). These estimates verify the hypotheses of Damböck's notes,
+      so the two works together give E T_n ≍ log n on ℤ³, P(T_n > C log n + u) ≤ C
+      e^(−cu) and almost sure bounds c log n ≤ T_n ≤ C log n for large n. Logarithmic
+      point-to-point bounds on ℤ³ follow readily from the same ingredients, using
+      (2.4), (4.10) and the second moment estimate of Section 5. Theorem 1.1 relies on
+      Theorem 0.2 of the companion manuscript "An improved one-arm lower bound for
+      three-dimensional critical percolation" (working draft, 31 December 2026),
+      quoted as Theorem A. Neither work states the combination, and the preprint does
+      not discuss passage times. It treats only d = 3. The present proof was found
+      before this preprint was submitted and does not use it. The upper bounds for d =
+      3 obtained from the combination are contained in
+      CriticalFPP.critical_passage_time_le_log, and the relationship is recorded as
+      other for that reason. The cited passages were checked against the original; the
+      proofs were not verified step by step.
+
+  - title: "An improved one-arm lower bound for three-dimensional critical percolation"
+    authors:
+      - "Huankun Guo"
+      - "Xinyi Li"
+      - "Yinfei Zeng"
+    id: "https://faculty.bicmr.pku.edu.cn/~xinyili/3D_LB.pdf"
+    type: "paper"
+    location: "Working draft, 31 December 2026, Theorems 0.1 and 0.2 and Remark 6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Companion manuscript of arXiv:2612.50439, which cites the same address as in
+      preparation and under another title. Theorem 0.2 is an estimate on the
+      probability of an open crossing of an annulus on ℤ³, proved by contradiction, on
+      which Theorem 1.1 of arXiv:2612.50439 and all logarithmic bounds obtained from
+      its combination with Damböck's notes rely. Theorem 0.1 gives π(n) ≥ c n^(−1+ε)
+      for some ε > 0. Remark 6.1 records estimates for 4 ≤ d ≤ 6 that give no relative
+      bound on π(s)/π(r) with exponent less than 1. The manuscript does not discuss
+      passage times and is not used in the present proof. The cited passages were
+      checked against the original; the proofs were not verified step by step.
+
+  - title: "Percolation processes: lower bounds for the critical probability"
+    authors:
+      - "J. M. Hammersley"
+    id: "https://doi.org/10.1214/aoms/1177706894"
+    type: "paper"
+    location: "Annals of Mathematical Statistics 28 (1957), 790–795, Theorems 1 and 2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the observation that the expected number of open exits from the
+      cluster of the origin in a box is at least 1 at p_c. This known lemma is folded
+      into the proof and proved again in Lean as CriticalFPP.Proof.ham_step and
+      CriticalFPP.Proof.pc_spec, following the account in arXiv:2612.24674v2, Section
+      5. The relationship is recorded as other for that reason. The cited passages
+      were checked against the original.
+
+  - title: "Scaling relations for 2D-percolation"
+    authors:
+      - "Harry Kesten"
+    id: "https://doi.org/10.1007/BF01205674"
+    type: "paper"
+    location: "Communications in Mathematical Physics 109 (1987), 109–156, Section 5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Contains an argument on ℤ² of the kind that extends to give the lower bound π(n)
+      ≥ c n^(−(d−1)/2) for d ≥ 2, as noted by Grimmett, Holroyd and Kozma. The cited
+      passage was checked against the original.
+
+  - title: "Percolation of finite clusters and infinite surfaces"
+    authors:
+      - "Geoffrey R. Grimmett"
+      - "Alexander E. Holroyd"
+      - "Gady Kozma"
+    id: "https://doi.org/10.1017/S030500411300073X"
+    type: "paper"
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 156 (2014), 263–279. Preprint arXiv:1303.1657v2, after (4.5)"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Notes that an argument of the kind used by Kesten (1987, Section 5) on ℤ²
+      extends to give the lower bound π(n) ≥ c n^(−(d−1)/2) for d ≥ 2. The cited
+      passage was checked against the original. This known bound is the second
+      inequality of clause (a) of CriticalFPP.critical_passage_time_le_log and is
+      proved again in Lean as CriticalFPP.Proof.one_arm. The relationship is recorded
+      as other for that reason.
+
+  - title: "Polynomial decay of the one-arm probability for critical percolation in dimensions three and higher"
+    authors:
+      - "Yu Feng"
+    id: "https://arxiv.org/abs/2612.24674v2"
+    type: "paper"
+    location: "arXiv:2612.24674v2 (2026), Section 1 (Theorem 1) and Section 5"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Lean proof of the classical lower bound on the one-arm probability
+      (CriticalFPP.Proof.one_arm) follows Section 5, and the definition of p_c follows
+      Section 1. The polynomial upper bound of that preprint is not used. The
+      relationship is recorded as other for that reason.
+
+  - title: "A lower bound for the critical probability in a certain percolation process"
+    authors:
+      - "T. E. Harris"
+    id: "https://doi.org/10.1017/S0305004100034241"
+    type: "paper"
+    location: "Proceedings of the Cambridge Philosophical Society 56 (1960), 13–20"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Harris inequality for increasing events is used to chain connections and is
+      proved again in Lean as CriticalFPP.Proof.harris. The relationship is recorded
+      as other for that reason.
+
+  - title: "A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model"
+    authors:
+      - "Hugo Duminil-Copin"
+      - "Vincent Tassion"
+    id: "https://doi.org/10.1007/s00220-015-2480-z"
+    type: "paper"
+    location: "Communications in Mathematical Physics 343 (2016), 725–745. Preprint arXiv:1502.03050v3, Theorem 1.1 and Section 1.4, Lemma 1.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lemma 1.5 is a recursion similar to the one used for Hammersley's lemma. The
+      mean-field bound of Theorem 1.1 is used only in an informal side remark outside
+      Lean.
+
+  - title: "Inequalities with applications to percolation and reliability"
+    authors:
+      - "J. van den Berg"
+      - "Harry Kesten"
+    id: "https://doi.org/10.2307/3213860"
+    type: "paper"
+    location: "Journal of Applied Probability 22 (1985), 556–569"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The inequality for disjoint occurrence gives the standard bound E T ≤ (1−g)/g on
+      general graphs. It is not used in the proof.
+
+  - title: "θ(p_c, ℤ^d) = 0?"
+    authors:
+      - "Raphaël Cerf"
+    id: "https://arxiv.org/abs/2608.23661v1"
+    type: "paper"
+    location: "arXiv:2608.23661v1 (2026), Section 14, Lemma 14.1 and Proposition 14.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies the same kind of quantity for site percolation on ℤ^d, called travel
+      time, when θ(p) > 0. Lemma 14.1 is the geometric tail bound (1−θ(p))^t from the
+      van den Berg–Kesten inequality. Exploring shell by shell, Proposition 14.4
+      improves this to a product of factors, one for each layer, each equal to the
+      probability that an ℓ¹ ball around the starting vertex is not joined to
+      infinity.
+
+  - title: "Asymptotics for first-passage percolation on logarithmic subgraphs of ℤ²"
+    authors:
+      - "Michael Damron"
+      - "Wai-Kit Lam"
+    id: "https://doi.org/10.1214/25-AAP2253"
+    type: "paper"
+    location: "Annals of Applied Probability (2026). Preprint arXiv:2502.18235v2, between (2.7) and (2.8), and (3.1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Applies a geometric bound obtained from the van den Berg–Kesten inequality to
+      the number of disjoint open crossings. Its coupling between general and
+      Bernoulli weights is used in the same way in an informal side remark outside
+      Lean.
+
+  - title: "The self-dual point of the two-dimensional random-cluster model is critical for q ≥ 1"
+    authors:
+      - "Vincent Beffara"
+      - "Hugo Duminil-Copin"
+    id: "https://doi.org/10.1007/s00440-011-0353-8"
+    type: "paper"
+    location: "Probability Theory and Related Fields 153 (2012), 511–542. Preprint arXiv:1006.5073v2, Section 3, Proposition 10 and (3.2)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proposition 10 states the differential inequality (d/dp) P_p(A) ≥ 4 P_p(A) E_p
+      H_A for an increasing event A and its Hamming distance H_A. It refers to
+      Grimmett and Piza (1997) and, for the main step of its proof, to Bezuidenhout,
+      Grimmett and Kesten (1993, Proposition 4). Integrating between two parameters
+      gives (3.2). An upper bound on E H_A derived from it needs a lower bound on the
+      probability of the event at the smaller parameter.
+
+  - title: "Strict inequality for critical values of Potts models and random-cluster processes"
+    authors:
+      - "C. E. Bezuidenhout"
+      - "Geoffrey R. Grimmett"
+      - "Harry Kesten"
+    type: "paper"
+    location: "Communications in Mathematical Physics 158 (1993), 1–16, Proposition 4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proposition 4 gives the formula for the derivative on which the main step in the
+      proof of the Hamming distance inequality of arXiv:1006.5073v2 rests. The cited
+      passage was checked against the original.
+
+  - title: "Decay of correlations in subcritical Potts and random-cluster models"
+    authors:
+      - "Geoffrey R. Grimmett"
+      - "M. S. T. Piza"
+    type: "paper"
+    location: "Communications in Mathematical Physics 189 (1997), 465–480"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited through arXiv:1006.5073v2, Proposition 10, which refers to it for the
+      differential inequality on the Hamming distance to an increasing event.
+
+  - title: "A stochastic characterization of wear-out for components and systems"
+    authors:
+      - "Z. W. Birnbaum"
+      - "J. D. Esary"
+      - "A. W. Marshall"
+    id: "https://doi.org/10.1214/aoms/1177699362"
+    type: "paper"
+    location: "Annals of Mathematical Statistics 37 (1966), 816–825, Theorem 4.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The closure theorem for distributions with increasing failure rate average
+      bounds the connection probability under scaling of all rates. The generating
+      function bound for z < 1 is stronger for path systems.
+
+  - title: "Percolation inequalities and decision trees"
+    authors:
+      - "Nikita Gladkov"
+    id: "https://arxiv.org/abs/2408.08457v2"
+    type: "paper"
+    location: "arXiv:2408.08457v2 (2024), Conjectures 1.4 and 10.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjecture 10.2 proposes a related comparison with the Poisson law for the
+      number of edge-disjoint open paths between two vertices. The weaker Conjecture
+      1.4 asserts that the tail of this number is log-concave.
+
+  - title: "Disjoint paths and log-concavity in random networks"
+    authors:
+      - "Xu Cao"
+      - "Wenxuan Xiao"
+    id: "https://zenodo.org/records/25720964"
+    type: "paper"
+    location: "Zenodo record 25720964 (December 2026), Theorems 1 and 2 and Section 5.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 1 claims a proof of Gladkov's Conjecture 1.4 (arXiv:2408.08457v2) that
+      the tail of the number of edge-disjoint open paths is log-concave, as a case of
+      a statement on maximum flows with independent capacities (Theorem 2). Section
+      5.2 leaves the comparison with the Poisson law open and observes that its proof
+      would require more than the polynomial property used there. The paper was read
+      in full.
+
+  - title: "Distribution tail of the distance to infinity in supercritical bond percolation"
+    authors:
+      - "Julien Verges"
+    id: "https://arxiv.org/abs/2610.18033v1"
+    type: "paper"
+    location: "arXiv:2610.18033v1 (2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies the tail of the passage time to infinity above p_c, including the number
+      of disjoint cutsets.
+
+  - title: "Exploration-based proof of the Kozma–Nitzan inequality"
+    authors:
+      - "Joost Jorritsma"
+    id: "https://arxiv.org/abs/2612.12949v1"
+    type: "paper"
+    location: "arXiv:2612.12949v1 (2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An example of an argument along the exploration of a percolation cluster.
+      Nothing is taken from it.
+
+  - title: "Mean-field behavior for nearest-neighbor percolation in d > 10"
+    authors:
+      - "Robert Fitzner"
+      - "Remco van der Hofstad"
+    id: "https://doi.org/10.1214/17-EJP56"
+    type: "paper"
+    location: "Electronic Journal of Probability 22 (2017), paper no. 43, Theorem 1.6 (as cited in arXiv:2612.24674v2)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The order n^(−2) of the one-arm probability for d ≥ 11, as reported in
+      arXiv:2612.24674v2. Used only in an informal side remark outside Lean.
+
+  - title: "A pointwise lower bound for one-arm probabilities in critical Bernoulli percolation"
+    authors:
+      - "Huankun Guo"
+      - "Xinyi Li"
+      - "Yinfei Zeng"
+    id: "https://arxiv.org/abs/2612.44905v1"
+    type: "paper"
+    location: "arXiv:2612.44905v1 (2026), Theorem 0.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The lower bound c n^(−d/3) on the one-arm probability claimed in this preprint.
+      Used only in an informal side remark outside Lean. The cited passage was checked
+      against the original.
+
+  - title: "The time constant of critical first-passage percolation on the square lattice"
+    authors:
+      - "Yan Ru Pei"
+    id: "https://hexagonmath.org/2612.07450"
+    type: "paper"
+    location: "Hexagon 2612.07450 (December 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A recent preprint on critical first-passage percolation on the square lattice.
+
+  - title: "Sharp asymptotics for critical first-passage percolation in a half-plane"
+    authors:
+      - "Rui-Jian Li"
+      - "Kai Wu"
+      - "Chang-Long Yao"
+    id: "https://hexagonmath.org/2612.07822"
+    type: "paper"
+    location: "Hexagon 2612.07822 (December 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A recent preprint on critical first-passage percolation in a planar half-plane.
+
+  - title: "First-passage percolation, subadditive processes, stochastic networks, and generalized renewal theory"
+    authors:
+      - "J. M. Hammersley"
+      - "D. J. A. Welsh"
+    type: "paper"
+    location: "Proc. Internat. Res. Semin., Statist. Lab., Univ. California, Berkeley, Calif., Springer-Verlag, New York (1965), 61–110"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced first-passage percolation.
+
+  - title: "Aspects of first passage percolation"
+    authors:
+      - "Harry Kesten"
+    type: "paper"
+    location: "École d'été de probabilités de Saint-Flour XIV–1984, Lecture Notes in Mathematics 1180, Springer, Berlin (1986), 125–264, Theorem 6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 6.1 shows that the time constant vanishes if and only if the probability
+      of zero weight is at least p_c, as reported in arXiv:1511.03262v2, Theorem 2.5.
+
+  - title: "A central limit theorem for \"critical\" first-passage percolation in two dimensions"
+    authors:
+      - "Harry Kesten"
+      - "Y. Zhang"
+    type: "paper"
+    location: "Probability Theory and Related Fields 107 (1997), 137–160"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves a central limit theorem in two dimensions for critical laws whose
+      positive weights are bounded away from zero, as reported in arXiv:1511.03262v2,
+      Theorem 3.45.
+
+related_formalizations:
+  - id: "https://github.com/anthropics/formal-math/tree/795efb86f191735c5481675763537cfb4ff37e55/percolation"
+    relationship: "other"
+    note: >-
+      A Lean 4 development proving θ(p_c) = 0 for Bernoulli bond percolation on ℤ^d
+      for every d ≥ 2, through a gluing inequality conjectured by Kozma and Nitzan. It
+      treats the same percolation model and no passage times. No code is taken from
+      it, and the present proof does not depend on θ(p_c) = 0.
+
+status:
+  scope: >-
+    Two theorems are selected. The first states that on every finite directed or
+    undirected multigraph with independent Bernoulli edge weights (0 with probability
+    p_e in (0, 1], 1 otherwise) or independent Poisson edge weights, if the passage
+    time T between two vertex sets satisfies g = P(T = 0) > 0, then E T ≤ −log g, E
+    z^T ≥ g^(1−z) for 0 < z < 1, E z^T ≤ g^(1−z) for z > 1, and P(T ≥ k) ≤
+    e^(−μ)(eμ/k)^k for k > μ = −log g. The second states that for every d ≥ 2 one has
+    0 < p_c < 1 and that at p_c the passage times from 0 to ∂B(n) and from 0 to x grow
+    at most logarithmically, in mean and almost surely, with the same tail bounds. In
+    particular E T(0, ∂B(n)) ≤ −log π(n) ≤ ((d−1)/2) log n + C for n ≥ 2, where π(n)
+    is the probability that this time vanishes. Both are proved in full with no result
+        assumed from the literature. The method gives no lower bound on passage times, so
+    only the upper half of Question 19 of arXiv:1511.03262v2 is proved; for d = 3 both
+    halves follow from Damböck's notes together with arXiv:2612.50439. Further
+    consequences in Section 11 of PROOF.md and the consequences of that combination
+    described in README.md are informal remarks outside the claim. The unselected
+    module CriticalFPP.Sanity holds checks on the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CriticalFPP.graph_passage_time_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-critical-fpp-log-bound.json"
+      literature_dependencies: []
+    - declaration: "CriticalFPP.critical_passage_time_le_log"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-critical-fpp-log-bound.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        Two AI agents worked in a multi-agent proof search set up by Brandon Barker.
+        On 30 December 2026 (US Eastern time) one agent, exploring critical exponents
+        of three-dimensional percolation, found the proof and wrote it informally,
+        saving it at 9:53 p.m. On 31 December 2026 a second agent wrote the
+        formalization in Lean 4 with Mathlib. The agent that found the proof read the
+        notes of Damböck and Kuang on Physics Commons before finding it. According to
+        the log of its commands, it came across the question in Physics Commons and
+        read all of Damböck's notes. It then chose to look for an unconditional
+        logarithmic or polylogarithmic upper bound in every dimension d ≥ 3, read
+        those notes again, and read Kuang's account. Only after this did it begin
+        numerical experiments comparing the expected passage time with minus the
+        logarithm of the connection probability. It reread both works during these
+        experiments, before the first experiment on exploration in layers. The log
+        records the commands of the agent and not its reasoning, so it does not show
+        how much Damböck's notes influenced the proof. The proof shares with Damböck's
+        argument, and with earlier work of Cerf and Hanson, the exploration of the
+        graph in layers of equal passage time. Both this proof and Damböck's use the
+        probability of a connection from the explored set, or part of it, in a
+        configuration in which the examined edges are sampled afresh. The rest of the
+        method differs: Damböck estimates, by a second moment argument on the cubic
+        lattice, the chance that one path in the explored set connects to the next
+        scale, whereas this proof compares the passage time with the connection
+        probability on an arbitrary finite graph by an induction over single edges.
+        The proof was found before the preprint arXiv:2612.50439 of Guo, Li and Zeng,
+        which was submitted on 31 December 2026; the available version of its
+        companion manuscript is dated the same day.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A further AI agent packaged this repository on 31 December 2026. It ported the
+        audited proof from Lean v4.36.0 to Lean v4.37.1, split it into modules,
+        renamed the namespaces, split the single conjunction that was audited into two
+        theorems, moved its two small examples into a sanity module together with
+        checks drawn from the work of AI auditors, edited comments, and wrote the
+        documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer.
+    No human mathematical contribution is claimed. On 1 January 2027 AI agents
+    refreshed the literature search. Another AI agent compared arXiv:2612.50439 and
+    its companion manuscript with this result, checked the arguments of Damböck used
+    in their combination, and deduced the point-to-point bound on ℤ³ sketched in
+    README.md; the proofs in the two works of Guo, Li and Zeng were not verified step
+    by step. A further AI agent read Chayes (1991) and Cao and Xiao (2026) in full and
+    checked the passages cited in the sources above from Chayes, Chayes and Durrett
+    (1986), Hammersley (1957), Kesten (1987), Grimmett, Holroyd and Kozma (2014),
+    Bezuidenhout, Grimmett and Kesten (1993), Damböck and the three works of Guo, Li
+    and Zeng against the original texts. An AI agent then revised the documentation
+    and metadata accordingly.
+
+fidelity:
+  divergences: |-
+    (1) Question 19 of arXiv:1511.03262v2 asks whether E T(0, ∂B(n)) ≍ log n. The survey does not define ≍; it uses the sign for the two-dimensional result of Chayes, Chayes and Durrett, which arXiv:2205.14355v1, Section 4, states as C₁ log n ≤ E T_n ≤ C₂ log n. Only the upper inequality is proved, in the form E T_n ≤ ((d−1)/2) log n + C for n ≥ 2. CriticalFPP.Sanity.upper_half derives E T_n ≤ K log n on ℤ³.
+    (2) Question 19 concerns d = 3. The theorem covers every d ≥ 2.
+    (3) The survey calls p_c the critical threshold for bond percolation on ℤ^d and gives no formula. Lean uses p_c = inf {p ∈ [0, 1] : θ(p) > 0}, as in arXiv:2612.24674v2, Section 1, and proves 0 < p_c < 1. Nothing is assumed about θ(p_c).
+    (4) Section 3.7.1 of the survey defines B(n) = [−n, n]². The d-dimensional box and its boundary {x : ‖x‖_∞ = n} are those of Section 4.1, pp. 74–75.
+    (5) Passage times are infima over finite walks, which may repeat edges, while a path in Section 1.1 of the survey has consecutive edges sharing exactly one endpoint. For nonnegative weights the infima agree. Only lattice points are considered.
+    (6) Kesten (arXiv:math/0212398v1, (4.19)) defines N(v) with closed vertices and then discusses it for bond percolation. The theorem treats bond percolation. It improves the bound asked for in Open problem 6 and gives no limit theorem.
+    (7) If no walk joins the two vertex sets in a finite multigraph, passageTime is 0 for every weighting, so g = 1 and the bounds hold trivially. On the lattice every target considered is reachable.
+    (8) In clause (c) the almost sure event is taken for each fixed L and ε.
+    (9) Question, theorem, section and page numbers of the survey refer to arXiv:1511.03262v2. The survey was read in that version; the 2017 book numbers questions by section.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two AI reviewers for citations, provenance and metadata"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five further AI
+    auditors, independent of the agents that wrote the proof, each examined one
+    aspect: fidelity, vacuity, soundness, generality and style. All five accepted the
+    proof. That audit covered the proof in its original form on Lean v4.36.0; the
+    changes made afterwards are listed under automation. On 31 December 2026 two
+    further AI agents checked this repository's citations, provenance and metadata. No
+    human expert has reviewed this work.
+
+alignment:
+  namespace: "CriticalFPP"
+  statements:
+    - source: "PROOF.md, Section 1, Theorem 1 (original to this repository)"
+      lean: "CriticalFPP.graph_passage_time_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "The inequality on finite multigraphs from which the lattice bounds follow."
+    - source: "arXiv:1511.03262v2, Section 3.7.1, Question 19 (upper half)"
+      lean: "CriticalFPP.critical_passage_time_le_log"
+      module: "Solution"
+      status: "proved"
+      note: "E T_n ≤ −log π(n) ≤ ((d−1)/2) log n + C for every d ≥ 2 and n ≥ 2. The method gives no lower bound. For d = 3 both halves follow from Damböck's notes together with arXiv:2612.50439, Theorem 1.1."
+    - source: "arXiv:math/0212398v1, Section 4, Open problem 6 (improved bound)"
+      lean: "CriticalFPP.critical_passage_time_le_log"
+      module: "Solution"
+      status: "proved"
+      note: "Clauses (d) and (e) give logarithmic bounds on T(0, x) for bond percolation. No limit theorem is proved. For d = 3 such bounds also follow from Damböck's notes together with arXiv:2612.50439."
+    - source: "arXiv:1511.03262v2, Section 3.7.1, Question 19 (upper half for d = 3)"
+      lean: "CriticalFPP.Sanity.upper_half"
+      module: "CriticalFPP.Sanity"
+      status: "proved"
+      note: "E T_n ≤ K log n on ℤ³ for n ≥ 2. This also follows from Damböck's notes together with arXiv:2612.50439, Theorem 1.1."
+    - source: "Chayes, Helv. Phys. Acta 64 (1991), Theorem B; arXiv:1511.03262v2, Theorem 3.42"
+      lean: "CriticalFPP.Sanity.chayes"
+      module: "CriticalFPP.Sanity"
+      status: "proved"
+      note: "T(0, n e₁)/n^ε → 0 almost surely for d ≥ 3, derived from clause (e)."
+    - source: "arXiv:1511.03262v2, Section 1.1"
+      lean: "CriticalFPP.perc"
+      module: "Challenge"
+      status: "defined"
+      note: "Independent Bernoulli weights on the nearest-neighbour edges of ℤ^d."
+    - source: "arXiv:1511.03262v2, Section 1.1, (1.1)"
+      lean: "CriticalFPP.latticeTime"
+      module: "Challenge"
+      status: "defined"
+      note: "Passage time from the origin to a set of vertices."
+    - source: "arXiv:1511.03262v2, Section 4.1, pp. 74–75"
+      lean: "CriticalFPP.boundary"
+      module: "Challenge"
+      status: "defined"
+      note: "The boundary of the box B(n)."
+    - source: "arXiv:1511.03262v2, Section 3.7.1, (3.39) and Question 19"
+      lean: "CriticalFPP.boxTime"
+      module: "Challenge"
+      status: "defined"
+      note: "T(0, ∂B(n))."
+    - source: "arXiv:2612.24674v2, Section 1"
+      lean: "CriticalFPP.pc"
+      module: "Challenge"
+      status: "defined"
+      note: "The critical probability."
+    - source: "arXiv:2612.24674v2, Section 1"
+      lean: "CriticalFPP.oneArm"
+      module: "Challenge"
+      status: "defined"
+      note: "The one-arm probability at criticality."
+    - source: "Hammersley, Ann. Math. Statist. 28 (1957), Theorems 1 and 2; arXiv:2612.24674v2, Section 5"
+      lean: "CriticalFPP.Proof.pc_spec"
+      module: "CriticalFPP.Peierls"
+      status: "proved"
+      note: "0 < p_c < 1 and the expected number of open exits is at least 1 at p_c."
+    - source: "arXiv:2612.24674v2, Section 5 (lower bound in Theorem 1)"
+      lean: "CriticalFPP.Proof.one_arm"
+      module: "CriticalFPP.Arms"
+      status: "proved"
+      note: "The classical lower bound on the one-arm probability."
+    - source: "Harris, Proc. Cambridge Philos. Soc. 56 (1960)"
+      lean: "CriticalFPP.Proof.harris"
+      module: "CriticalFPP.Local"
+      status: "proved"
+      note: "The Harris inequality."
+
+acknowledgements: >-
+  We thank the authors of the cited papers for posing and studying the problem, and
+  the Lean and Mathlib communities for the proof assistant and library on which this
+  work rests.
