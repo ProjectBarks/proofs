@@ -7,6 +7,25 @@
   "references": [
    "V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total orders and preorders to pairwise distances of points in Euclidean space](https://doi.org/10.1016/j.comgeo.2022.101898), Computational Geometry 107 (2022), 101898, arXiv:2111.08895",
    "P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)"
-  ]
+  ],
+  "front": {
+   "authors": [
+    "Brandon Barker"
+   ],
+   "msc": [
+    "52C10",
+    "06A05"
+   ],
+   "note": "The proof and the formalization were produced autonomously by AI agents. Brandon Barker set up the proof search and is the responsible human author and maintainer. No human mathematical contribution is claimed.",
+   "abstract": "Let $G$ be a graph. An injective placement of its vertices in $\\mathbb{R}^d$ with pairwise distinct edge lengths orders the edges by length. Following [3], $R(G)$ is the least $d$ such that every total order on the edges of $G$ arises in this way. For the complete bipartite graph $K_{n,n}$ the edges are the pairs $(i,j)$ between two groups of points $p_1,\\dots,p_n$ and $q_1,\\dots,q_n$.\n\nThe question of which orders of distances can be realized in a given dimension has come up in several fields, as [3, Section 1.1] recounts. Shepard [6] studied it in nonmetric multidimensional scaling. Bilu and Linial [9] studied it for monotone embeddings of finite metric spaces, and their parameter $d(n,\\ell_2)$ is $R(K_n)$. Ordinal embedding [10] uses distance comparisons to recover geometry. According to [3, Problem 6.3], the value of $R(K_n)$ is still open for $n \\ge 7$.\n\nAlmendra-Hernández and Martínez-Sandoval [1] introduced the bipartite version in 2021, proved $n-1 \\le R(K_{n,m}) \\le n$ for $2 \\le n \\le m$, and asked which value is correct. Explaining why their argument for the complete graph could not be adapted directly to the bipartite case, they wrote: \"The problem is that the naïve construction does not offer a way to compare the minimal distances obtained for constructions corresponding to different $q_i$'s\" [1, p. 14]. In 2023 Maldonado, Raggi and Roldán-Pensado [2] proved $R(K_{n,m}) = n$ for $2 \\le n < m$. On the balanced case they wrote: \"An exhaustive computer analysis shows this to be true when $n\\le 3$, but we have not been able to prove it for larger values of $n$\" [2, p. 2]. In May 2024 they conjectured that $n-1$ suffices. In 2026 the question was listed again as Problem 6.4 of [3], which notes that for complete bipartite graphs the earlier papers \"settle every case except the balanced one\". With the present result and the published theorems, $R(K_{n,m})$ is known for all $n, m \\ge 2$.\n\nThe proof starts from a configuration in which all distances between the groups are equal and moves the points slightly, so that the first-order changes of the squared distances follow the prescribed order. For $n \\ge 4$ one group lies on a sphere and the other at two antipodal poles on the orthogonal axis. This works whenever some matrix in the given order, or its transpose, admits nonzero weights of sum zero, at least two of each sign, for which the weighted column sums take at most two values, one per pole. Every $4\\times 4$ order admits such a matrix, which is checked on small integer matrices through the signs of $3\\times 3$ minors. An induction that removes the row and column of the smallest entry extends this to all larger $n$. The cases $n=2$ and $n=3$ are handled directly. A further small perturbation gives general position and distinct distances.",
+   "references": {
+    "3": "G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado. Disconnected graphs and extremal bounds for realizable distance orders. 2026. [arXiv:2608.15853v3](https://arxiv.org/abs/2608.15853v3).",
+    "6": "R. N. Shepard. The analysis of proximities: multidimensional scaling with an unknown distance function. I. *Psychometrika* 27 (2) (1962), 125–140. [doi:10.1007/BF02289630](https://doi.org/10.1007/BF02289630).",
+    "9": "Y. Bilu and N. Linial. Monotone maps, sphericity and bounded second eigenvalue. *J. Combin. Theory Ser. B* 95 (2) (2005), 283–299. [doi:10.1016/j.jctb.2005.04.005](https://doi.org/10.1016/j.jctb.2005.04.005).",
+    "10": "E. Arias-Castro. Some theory for ordinal embedding. *Bernoulli* 23 (3) (2017), 1663–1693. [doi:10.3150/15-BEJ792](https://doi.org/10.3150/15-BEJ792).",
+    "1": "V. H. Almendra-Hernández and L. Martínez-Sandoval. On prescribing total orders and preorders to pairwise distances of points in Euclidean space. *Comput. Geom.* 107 (2022), 101898. [doi:10.1016/j.comgeo.2022.101898](https://doi.org/10.1016/j.comgeo.2022.101898). Preprint, titled \"On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space\": [arXiv:2111.08895v2](https://arxiv.org/abs/2111.08895v2).",
+    "2": "G. L. Maldonado, M. Raggi and E. Roldán-Pensado. Total orders realizable as the distances between two sets of points. *Discrete Appl. Math.* 378 (2026), 755–761. [doi:10.1016/j.dam.2025.10.002](https://doi.org/10.1016/j.dam.2025.10.002), [arXiv:2304.05535v4](https://arxiv.org/abs/2304.05535v4)."
+   }
+  }
  }
 }

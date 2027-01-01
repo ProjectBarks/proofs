@@ -1,197 +1,285 @@
-// Prints each proof, its title and the proof itself, to a PDF with headless Chrome.
-// CHROME_PATH names the browser when it is not found in the usual places.
-import { spawn } from 'node:child_process';
+// Typesets each proof with pdflatex. Wide formulas are measured and broken across lines first.
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { esc } from '../src/markup.js';
+import { clean, dress, foreign, others } from './glyphs.mjs';
+import { cells, gather, latex, packages, rows, tokens, walk, whole } from './latex.mjs';
 
-// The colors of the dark page, darkened for white paper.
-const INK = { '#58C4DD': '#0b6e99', '#F7D96F': '#9a6700', '#5CD0B3': '#0f7b6c', '#FC6255': '#c0392b', '#83C167': '#3d7a1f' };
-const MATHML = /<span class="katex-mathml">[\s\S]*?<\/math><\/span>/g;
-// US Letter with one-inch sides, in CSS pixels.
-const WIDTH = 624, HEIGHT = 880;
+const PLACES = ['/Library/TeX/texbin/pdflatex', '/usr/texbin/pdflatex'];
+export const engine = () => [...(process.env.PATH || '').split(path.delimiter).filter(Boolean).map((d) => path.join(d, process.platform === 'win32' ? 'pdflatex.exe' : 'pdflatex')), ...PLACES].find((f) => fs.existsSync(f));
 
-const CSS = `
-@page { size: letter; margin: 0.9in 1in; @bottom-center { content: counter(page); font: 500 10pt 'CMU Serif', serif; color: #666; } }
-* { box-sizing: border-box; }
-body { width: ${WIDTH}px; margin: 0; color: #111; background: #fff; font: 500 11.5pt/1.5 'CMU Serif', 'Latin Modern Roman', serif; orphans: 3; widows: 3; overflow-wrap: break-word; }
-h1 { margin: 0 0 1.4em; font-size: 21pt; line-height: 1.2; font-weight: 500; text-align: center; text-wrap: balance; }
-h2 { margin: 2.2em 0 1em; padding-top: .6em; border-top: 1px solid #999; font-size: 17pt; line-height: 1.25; font-weight: 700; }
-h1 + h2 { margin-top: 0; padding-top: 0; border: 0; }
-.credit { margin-bottom: 1.6em; padding-bottom: 1em; border-bottom: 1px solid #ccc; }
-h1, h2, h3, h4, h5, h6, .lead-in { break-after: avoid; break-inside: avoid; }
-h4 { margin: 2em 0 .8em; font-size: 14pt; line-height: 1.3; font-weight: 700; }
-h4 > span { margin-right: .7em; }
-h4.sub { font-size: 12pt; }
-p { margin: 0 0 .6em; text-wrap: pretty; }
-a { color: inherit; text-decoration-color: #999; text-underline-offset: 2px; }
-b, strong { font-weight: 700; }
-ul, ol { margin: .4em 0 .6em; padding-left: 1.5em; }
-tr, pre, .eq, .whole { break-inside: avoid; }
-pre { white-space: pre-wrap; }
-code { font-size: .9em; }
-table { margin: .8em auto; border-collapse: collapse; }
-th, td { padding: .2em .7em; border-bottom: 1px solid #ccc; }
-blockquote { margin: .8em 1.5em; }
-.katex { font-size: 1em; }
-.katex .mark { font-family: 'CMU Serif', serif; font-weight: 500; }
-:is(em, .blk-theorem .stmt, .blk-conjecture .stmt) .mark { font-style: italic; }
-:is(h2, h4, b, strong, .blk-title) .mark { font-weight: 700; }
-.eq { margin: .7em 0; }
-.eq .katex-display { margin: 0; }
-.blk { margin: 0 0 1.1em; }
-.blk-theorem { margin: 1.3em 0; }
-.stage-of { margin-top: 2em; }
-h1 + .stage-of, h2 + .stage-of { margin-top: 0; }
-.blk p.runin { display: inline; }
-.blk p.runin + * { margin-top: .6em; }
-.blk-title { font-weight: 700; }
-.blk-theorem .stmt, .blk-conjecture .stmt { font-style: italic; }
-.blk-theorem .blk-title, .blk-conjecture .blk-title, .blk-conjecture .blk-name { font-style: normal; }
-.pf { margin-top: .5em; }
-.pf-title { font-style: italic; }
-.pf > p:last-child::after { content: ''; display: inline-block; width: .55em; height: .7em; margin-left: .6em; border: 1px solid #555; }
-`;
-
-const NAMES = ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser', 'chrome', 'microsoft-edge'];
-const PLACES = [
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
-  ...[process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean)
-    .flatMap((d) => [`${d}\\Google\\Chrome\\Application\\chrome.exe`, `${d}\\Microsoft\\Edge\\Application\\msedge.exe`]),
-];
-export const browser = () => process.env.CHROME_PATH
-  || [...(process.env.PATH || '').split(path.delimiter).flatMap((d) => NAMES.map((n) => path.join(d, n))), ...PLACES].find((f) => fs.existsSync(f));
-
-const sheet = (dir, file) => {
-  const base = pathToFileURL(fs.realpathSync(path.resolve('node_modules', dir))).href;
-  return fs.readFileSync(path.resolve('node_modules', dir, file), 'utf8').replace(/url\((?:\.\/)?(f(?:onts|iles)\/[^)]+)\)/g, `url(${base}/$1)`);
+function run(dir, name, src, kit) {
+  fs.writeFileSync(path.join(dir, `${name}.tex`), kit ? dress(src, kit, kit.lost) : src);
+  return new Promise((ok) => {
+    execFile(kit?.engine || engine(), ['-interaction=nonstopmode', '-halt-on-error', '-no-shell-escape', `${name}.tex`],
+      { cwd: dir, timeout: 120000, maxBuffer: 1 << 26, env: { ...process.env, max_print_line: '10000', error_line: '254', half_error_line: '238', openout_any: 'p', openin_any: 'p' } },
+      (err) => {
+        const file = path.join(dir, `${name}.log`);
+        const log = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : String(err?.message || '');
+        ok({ ok: !err, log });
+      });
+  });
+}
+const why = (log) => {
+  const i = log.search(/^! /m);
+  return (i < 0 ? log.slice(-1500) : log.slice(i)).replace(/\n(?:!  ==> Fatal error|Here is how much)[\s\S]*/, '').replace(/\nSee the LaTeX manual[\s\S]*?\n\s*\n/, '\n').slice(0, 1500);
 };
 
-// Runs in the page before printing: waits for fonts, fits wide formulas and keeps short statements whole.
-async function fit(height) {
-  await Promise.all([...document.fonts].map((f) => f.load().catch(() => {})));
-  await document.fonts.ready;
-  for (const eq of document.querySelectorAll('.eq')) {
-    const k = eq.querySelector('.katex'), room = eq.clientWidth;
-    k.style.display = 'inline-block';
-    const tag = k.querySelector('.katex-tag');
-    const need = k.getBoundingClientRect().width + (tag ? 2 * tag.getBoundingClientRect().width + 16 : 0);
-    k.style.display = '';
-    if (need > room) eq.style.fontSize = `${Math.floor((room / need) * 99) / 100}em`;
-  }
-  for (const k of document.querySelectorAll('.katex')) {
-    if (k.closest('.eq')) continue;
-    // Punctuation right after a formula stays on the line of its last piece.
-    const next = k.nextSibling, mark = next?.nodeType === 3 && next.data.match(/^[,.;:!?)\]’”]+/)?.[0];
-    const last = k.querySelector('.katex-html > .katex-base:last-child');
-    if (mark && last) {
-      const m = document.createElement('span');
-      m.className = 'mark';
-      m.textContent = mark;
-      last.append(m);
-      next.deleteData(0, mark.length);
+// ---------- Breaking wide formulas ----------
+
+const set = (s) => new Set(s.split(' '));
+const REL = set('= < > \\le \\ge \\leq \\geq \\ne \\neq \\approx \\equiv \\sim \\simeq \\cong \\in \\notin \\subset \\subseteq \\supset \\supseteq \\subsetneq \\to \\mapsto \\rightarrow \\Rightarrow \\implies \\iff \\Leftrightarrow \\Longrightarrow \\longrightarrow \\longmapsto \\prec \\succ \\preceq \\succeq \\lesssim \\gtrsim \\asymp \\ll \\gg \\propto \\coloneqq \\triangleq \\leqslant \\geqslant \\leftrightarrow \\vdash \\models');
+const BIN = set('+ - \\cdot \\times \\pm \\mp \\cup \\cap \\setminus \\wedge \\vee \\oplus \\otimes \\land \\lor \\sqcup \\ast \\div');
+const OPEN = set('( [ \\{ \\langle \\lfloor \\lceil \\lbrace \\lvert \\lVert \\lbrack');
+const CLOSE = set(') ] \\} \\rangle \\rfloor \\rceil \\rbrace \\rvert \\rVert \\rbrack');
+const SPACE = set('\\quad \\qquad');
+const GLUE = set('\\, \\; \\: \\! ~').add('\\ ');
+
+/** Places where a formula may break: {at, from, cost, kind}. The line before ends at `at`; the next starts at `from`. */
+function breaks(ts) {
+  const out = [];
+  let soft = 0, prev = '', skip = false;
+  const solid = (j) => { while (j < ts.length && (ts[j] === ' ' || GLUE.has(ts[j]) || SPACE.has(ts[j]))) j++; return j; };
+  walk(ts, (t, i, d) => {
+    if (d > 0 || t === ' ') return;
+    if (skip) { skip = false; return; }
+    if (t === '}' || t === '\\right' || t.startsWith('\\end{')) { prev = '}'; skip = t === '\\right'; return; }
+    const deep = soft > 0 ? 8 : 0;
+    const operand = prev && !REL.has(prev) && !BIN.has(prev) && !OPEN.has(prev) && !/^[,;:&^_]$|^\\(left|not|big\w*|Big\w*|quad|qquad)$/.test(prev);
+    if (SPACE.has(t) && prev && !SPACE.has(prev)) {
+      const j = solid(i);
+      if (j < ts.length) out.push({ at: i, from: j, cost: deep + (t === '\\qquad' ? 0 : 0.5), kind: 'gap' });
+    } else if ((t === ',' || t === ';') && !/\d,\d\d\d/.test(ts.slice(i - 1, i + 4).join(''))) {
+      const j = solid(i + 1);
+      if (j < ts.length && !ts.slice(i + 1, j).some((x) => SPACE.has(x))) out.push({ at: i + 1, from: j, cost: deep + 1, kind: 'gap' });
+    } else if (REL.has(t) && operand) {
+      out.push({ at: i, from: i, cost: deep + 2, kind: 'rel' });
+    } else if (BIN.has(t) && operand) {
+      out.push({ at: i, from: i, cost: deep + 4, kind: 'bin' });
     }
-    const room = k.closest('td, th, li')?.clientWidth || document.body.clientWidth;
-    const need = Math.max(...[...k.querySelectorAll('.katex-base')].map((b) => b.getBoundingClientRect().width));
-    if (need > room) k.style.fontSize = `${Math.floor((room / need) * 99) / 100}em`;
-  }
-  for (const s of document.querySelectorAll('.stmt, .prose, .pf')) {
-    const h = s.getBoundingClientRect().height;
-    if (h < height * (s.matches('.stmt') ? 0.25 : 0.15)) s.classList.add('whole');
-    // A title alone on its line stays with the formula or the first item below it.
-    const first = s.querySelector(':scope > p, :scope > div, :scope > ul, :scope > ol');
-    if (!first || first.matches('p.runin') || !s.querySelector(':scope > .blk-title, :scope > .pf-title')) continue;
-    const list = first.matches('ul, ol');
-    const hold = document.createElement('div');
-    hold.className = list ? 'lead-in' : 'whole';
-    const upto = [...s.childNodes].slice(0, [...s.childNodes].indexOf(first) + (list ? 0 : 1));
-    s.prepend(hold);
-    hold.append(...upto);
-  }
-  // A short line that introduces a formula stays with it.
-  for (const p of document.querySelectorAll('p:has(+ .eq):not(.runin)')) if (p.getBoundingClientRect().height < height * 0.06) p.classList.add('lead-in');
+    if (OPEN.has(t)) soft++;
+    if (CLOSE.has(t)) soft = Math.max(0, soft - 1);
+    if (!GLUE.has(t)) prev = t;
+  });
+  return out.filter((b) => b.at > 0);
 }
 
-function connect(child) {
-  const waiting = new Map();
-  let n = 0, rest = [], dead;
-  const fail = (e) => { dead ||= e; for (const w of waiting.values()) w.reject(e); waiting.clear(); };
-  child.on('error', fail);
-  child.on('exit', (code) => fail(new Error(`Chrome stopped while printing (${code})`)));
-  child.stdio[3].on('error', fail);
-  child.stdio[4].setEncoding('utf8').on('data', (d) => {
-    if (!d.includes('\0')) { rest.push(d); return; }
-    const parts = (rest.join('') + d).split('\0');
-    rest = [parts.pop()];
-    for (const part of parts) {
-      const m = JSON.parse(part), w = waiting.get(m.id);
-      if (!w) continue;
-      waiting.delete(m.id);
-      m.error ? w.reject(new Error(m.error.message)) : w.resolve(m.result);
+const join = (ts, a, b) => ts.slice(a, b).join('').trimStart().replace(/(?<!\\)\s+$/, '');
+const lead = (b) => (b && b.kind !== 'gap' ? '{}' : '');
+
+/** The cheapest way to break a formula into lines of at most `room` points. Returns [{text, kind}] or null. */
+function split(s, room, width, indent = 0) {
+  const ts = tokens(s), bs = breaks(ts);
+  if (!bs.length) return null;
+  const stops = [{ at: 0, from: 0, cost: 0, kind: '' }, ...bs, { at: ts.length, from: ts.length, cost: 0 }];
+  const seg = stops.slice(0, -1).map((b, i) => width(lead(b) + join(ts, b.from, stops[i + 1].at)));
+  const gap = stops.map((b) => (b.at < b.from ? width(join(ts, b.at, b.from)) : 0));
+  if ([...seg, ...gap].some((w) => w === undefined)) return undefined;
+  const n = stops.length - 1, best = [{ cost: 0 }];
+  for (let j = 1; j <= n; j++) {
+    let w = 0;
+    for (let i = j - 1; i >= 0; i--) {
+      w += seg[i] + (i < j - 1 ? gap[i + 1] : 0);
+      const cap = room - (i ? indent : 0);
+      if (w > cap && i < j - 1) break;
+      if (!best[i]) continue;
+      const over = w > cap ? 100 + (w - cap) : 0;
+      const slack = (1 - Math.min(1, w / cap)) ** 2 * 4;
+      const cost = best[i].cost + 10 + over + slack + stops[i].cost * 4;
+      if (!best[j] || cost < best[j].cost) best[j] = { cost, i, over: over > 0 || best[i].over };
     }
-  });
-  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-    if (dead) return reject(dead);
-    waiting.set(++n, { resolve, reject });
-    child.stdio[3].write(`${JSON.stringify({ id: n, method, params, sessionId })}\0`);
-  });
-  send.dead = () => dead;
-  return send;
+  }
+  const lines = [];
+  for (let j = n; j > 0; j = best[j].i) lines.unshift({ text: join(ts, stops[best[j].i].from, stops[j].at), kind: stops[best[j].i].kind });
+  lines.over = best[n].over;
+  return lines;
 }
 
-/** Writes <out>/<id>/<id>.pdf for each {id, title, body}. `link` turns the id of a linked proof into its address. */
+const INDENT = 22;
+
+/** Lays one long formula out over several lines. */
+function stack(s, room, width) {
+  // A chain of relations lines up on its first relation.
+  const ts = tokens(s), bs = breaks(ts), first = bs.find((b) => b.kind === 'rel' && b.cost < 8);
+  if (first && !bs.some((b) => b.kind === 'gap' && b.cost < 8)) {
+    const lhs = join(ts, 0, first.at), lw = width(lhs);
+    if (lw === undefined) return undefined;
+    if (lw < room * 0.4) {
+      const lines = split(join(ts, first.at, ts.length), room - lw - INDENT - 12, width);
+      if (lines === undefined) return undefined;
+      if (lines && !lines.over) return `\\begin{aligned}${lhs}&${lines.map((l, i) => (i && l.kind === 'bin' ? `\\quad ${l.text}` : l.text)).join('\\\\&')}\\end{aligned}`;
+    }
+  }
+  const lines = split(s, room - 12, width, INDENT);
+  if (!lines) return lines;
+  if (lines.slice(1).every((l) => l.kind === 'gap')) return gather(lines.map((l) => l.text));
+  return `\\begin{aligned}&${lines.map((l, i) => (i ? `\\quad ${l.text}` : l.text)).join('\\\\&')}\\end{aligned}`;
+}
+
+function spread(rs, room, width) {
+  const out = [];
+  let wait = false;
+  for (const r of rs) {
+    const w = width(r);
+    if (w === undefined) { wait = true; continue; }
+    if (w <= room - 12) { out.push(r); continue; }
+    const lines = split(r, room - 12, width);
+    if (lines === undefined) { wait = true; continue; }
+    out.push(...(lines ? lines.map((l) => (l.kind === 'gap' || !l.kind ? l.text : `{}${l.text}`)) : [r]));
+  }
+  return wait ? undefined : gather(out);
+}
+
+function realign(body, room, width) {
+  let grid = rows(body).map(cells);
+  const cols = Math.max(...grid.map((r) => r.length));
+  // Side-by-side pairs go one under another.
+  if (cols > 2) grid = grid.flatMap((r) => Array.from({ length: Math.ceil(r.length / 2) }, (_, k) => r.slice(2 * k, 2 * k + 2)).filter((p) => p.some(Boolean)));
+  grid = grid.map(([a = '', b = '']) => [a, b]);
+  const ws = grid.map(([a, b]) => [width(a), width(`{}${b}`)]);
+  if (ws.flat().some((w) => w === undefined)) return undefined;
+  const left = Math.max(...ws.map((w) => w[0]));
+  const flat = () => spread(grid.map(([a, b]) => `${a}${b}`), room, width);
+  if (left > room * 0.45) return flat();
+  const out = [];
+  let wait = false;
+  let stuck = false;
+  grid.forEach(([a, b], i) => {
+    const cap = room - left - 16;
+    if (ws[i][1] <= cap) { out.push(`${a}&${b}`); return; }
+    const lines = split(b, cap, width, INDENT);
+    if (lines === undefined) { wait = true; return; }
+    if (!lines || lines.over || lines.some((l) => l.kind === 'gap')) { stuck = true; return; }
+    out.push(...lines.map((l, k) => (k ? `&${l.kind === 'rel' ? '' : '\\quad '}${l.text}` : `${a}&${l.text}`)));
+  });
+  if (wait) return undefined;
+  return stuck ? flat() : `\\begin{aligned}${out.join('\\\\')}\\end{aligned}`;
+}
+
+/** A version of the formula that fits in `room` points, or undefined while widths are missing. */
+function fitted(s, room, width) {
+  const w = width(s);
+  if (w === undefined) return undefined;
+  if (w <= room) return s;
+  const e = whole(s);
+  let f = null;
+  if (!e) f = stack(s, room, width);
+  else if (e.name === 'aligned') f = realign(e.body, room, width);
+  else if (e.name === 'gathered') f = spread(rows(e.body), room, width);
+  if (f === undefined) return undefined;
+  if (f) {
+    const fw = width(f);
+    if (fw === undefined) return undefined;
+    if (fw <= room) return f;
+    s = fw < w ? f : s;
+  }
+  return `\\resizebox{${Math.floor(room)}pt}{!}{$\\displaystyle ${s}$}`;
+}
+
+// ---------- Running LaTeX ----------
+
+const PRE = (s) => `\\documentclass[11pt]{amsart}\n${packages(s)}\n\\usepackage{color}\n${['blue', 'gold', 'teal', 'red', 'green'].map((c) => `\\definecolor{${c}}{gray}{0}`).join('')}\n\\newsavebox\\gauge\n\\newcommand\\measure[2]{\\sbox\\gauge{$\\displaystyle #2$}\\typeout{GAUGE #1 \\the\\wd\\gauge}}\n\\begin{document}\n\\typeout{GAUGE line \\the\\textwidth}\\typeout{GAUGE indent \\the\\leftmargini}\n`;
+
+async function measure(dir, list, widths, kit) {
+  const src = list.map((f, i) => `\\measure{${i}}{${f}}`).join('\n');
+  const r = await run(dir, 'gauge', `${PRE(src)}${src}\n\\end{document}\n`, kit);
+  if (!r.ok) throw new Error(`LaTeX could not set a formula:\n${why(r.log)}`);
+  for (const [, k, v] of r.log.matchAll(/^GAUGE (\w+) (-?[\d.]+)pt/gm)) widths.set(/^\d+$/.test(k) ? list[+k] : `\0${k}`, +v);
+}
+
+async function fitter(dir, wanted, kit) {
+  const widths = new Map([['', 0], ['{}', 0]]);
+  await measure(dir, [...new Set(wanted.map(([f]) => f))], widths, kit);
+  // The abstract is set narrower than the text.
+  const room = ({ numbered, depth, qed, narrow }) => widths.get('\0line') - (depth + (narrow ? 4 : 0)) * widths.get('\0indent') - (numbered ? 40 : 0) - (qed ? 20 : 0) - 2;
+  const done = new Map();
+  const key = (f, o) => `${room(o)}\0${f}`;
+  for (let round = 0; round < 12; round++) {
+    const need = new Set();
+    const width = (f) => { const w = widths.get(f); if (w === undefined) need.add(f); return w; };
+    for (const [f, o] of wanted) {
+      if (done.has(key(f, o))) continue;
+      const g = fitted(f, room(o), width);
+      if (g !== undefined) done.set(key(f, o), g);
+    }
+    if (!need.size) break;
+    await measure(dir, [...need], widths, kit);
+  }
+  return (f, o) => done.get(key(f, o)) ?? f;
+}
+
+const overfull = (log) => [...log.matchAll(/^Overfull \\hbox \(([\d.]+)pt too wide\) (?:in paragraph at lines (\d+)--(\d+)|in alignment at lines (\d+)--(\d+)|detected at line (\d+))/gm)]
+  .map((m) => ({ by: +m[1], from: +(m[2] || m[4] || m[6]), to: +(m[3] || m[5] || m[6]), para: Boolean(m[2]) }));
+
+const missing = (log) => [...log.matchAll(/Missing character: There is no (\S+)/gu)].map((m) => m[1]).filter((c) => /[^\x00-\x7f]/.test(c));
+
+async function typeset(doc, dir, link, lacks) {
+  const wanted = [];
+  const first = clean(latex(doc, { link, fit: (f, o) => { wanted.push([clean(f), o]); return f; } }));
+  const kit = lacks || foreign(first) ? { ...(await others(engine())), lost: new Set(), lacks } : null;
+  const fit = await fitter(dir, wanted, kit);
+  const loose = new Set();
+  let src, r;
+  for (let tries = 0; tries < 3; tries++) {
+    src = clean(latex(doc, { link, fit: (f, o) => fit(clean(f), o), loose }));
+    r = await run(dir, 'doc', src, kit);
+    if (!r.ok) throw new Error(`LaTeX failed:\n${why(r.log)}`);
+    const lines = src.split('\n');
+    const before = loose.size;
+    for (const o of overfull(r.log).filter((o) => o.para && o.by > 1)) {
+      for (let i = o.from - 1; i >= 0 && i > o.from - 40; i--) {
+        const m = lines[i].match(/%p(\d+)$/);
+        if (m) { loose.add(+m[1]); break; }
+      }
+    }
+    if (loose.size === before) break;
+  }
+  for (let i = 0; i < 3 && /Rerun to get|may have changed/.test(r.log); i++) {
+    r = await run(dir, 'doc', src, kit);
+    if (!r.ok) throw new Error(`LaTeX failed:\n${why(r.log)}`);
+  }
+  const bad = r.log.match(/^.*(?:Reference .* undefined|Citation .* undefined|multiply defined|multiply-defined).*$/m);
+  if (bad) throw new Error(`LaTeX reported: ${bad[0]}`);
+  const gone = r.log.match(/^.*Missing character.*$/m);
+  if (gone) {
+    // A character that this installation's fonts lack is tried once more in another font.
+    const cs = missing(r.log);
+    if (!lacks && cs.length) return typeset(doc, dir, link, new Set(cs));
+    if (!cs.length) throw new Error(`LaTeX reported: ${gone[0]}`);
+    console.warn(`warning: ${doc.id}: ${gone[0]}`);
+  }
+  if (kit?.lost.size) console.warn(`warning: ${doc.id}: no font has ${[...kit.lost].slice(0, 20).join(' ')}; the PDF shows their code points`);
+  return overfull(r.log);
+}
+
+/** Writes <out>/<id>/<id>.pdf for each {id, doc}. `link` turns the id of a linked proof into its address. */
 export async function printAll(docs, out, link) {
   if (!docs.length) return;
-  const fonts = ['500', '500-italic', '700', '700-italic'].map((f) => sheet('@fontsource/cmu-serif', `${f}.css`)).join('') + sheet('katex/dist', 'katex.min.css');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pdf-'));
-  fs.writeFileSync(`${tmp}/fonts.css`, fonts);
-  // The pages hold only this site's own markup, and Ubuntu's runners often refuse Chrome's sandbox.
-  const child = spawn(browser(), ['--headless', '--remote-debugging-pipe', `--user-data-dir=${tmp}/profile`, '--no-first-run', '--no-default-browser-check',
-    '--disable-gpu', '--disable-extensions', '--disable-background-networking', '--mute-audio', ...(process.platform === 'linux' ? ['--no-sandbox'] : []), 'about:blank'],
-  { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
-  const send = connect(child);
-  const timer = setTimeout(() => child.kill('SIGKILL'), 60000 + 20000 * docs.length);
   const todo = [...docs];
   const worker = async () => {
-    const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
-    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-    const tab = (method, params) => send(method, params, sessionId);
-    await tab('Emulation.setEmulatedMedia', { media: 'print' });
-    await tab('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
     for (let d; (d = todo.shift());) {
-      const body = d.body.replace(MATHML, '').replace(/<nav class="contents"[\s\S]*?<\/nav>/, '')
-        .replace(/color:(#[0-9A-F]{6})/g, (m, c) => (INK[c] ? `color:${INK[c]}` : m))
-        .replace(/<a href="#([\w-]+)">([\s\S]*?)<\/a>/g, (_, id, t) => (link(id) ? `<a href="${esc(link(id))}">${t}</a>` : t));
-      const file = `${tmp}/${d.id}.html`;
-      fs.writeFileSync(file, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.title)}</title><link rel="stylesheet" href="fonts.css"><style>${CSS}</style></head><body><h1>${esc(d.title)}</h1>${body}</body></html>`);
-      const url = pathToFileURL(file).href;
-      await tab('Page.navigate', { url });
-      for (;;) {
-        const r = await tab('Runtime.evaluate', { expression: `location.href === ${JSON.stringify(url)} && document.readyState === 'complete'` }).catch((e) => { if (send.dead()) throw e; return {}; });
-        if (r.result?.value) break;
-        await new Promise((ok) => setTimeout(ok, 20));
+      const dir = path.join(tmp, d.id);
+      fs.mkdirSync(dir);
+      try {
+        const over = await typeset(d.doc, dir, link).catch((e) => {
+          // The abstract comes from outside the gallery's checks. If only it fails, the PDF goes without it.
+          if (!d.doc.front?.abstract) throw e;
+          return typeset({ ...d.doc, front: { ...d.doc.front, abstract: '' } }, dir, link).then((o) => { console.warn(`warning: ${d.id}: PDF without its abstract: ${e.message.slice(0, 300)}`); return o; }, () => { throw e; });
+        });
+        for (const o of over.filter((o) => o.by > 1)) console.warn(`warning: ${d.id}: PDF line ${o.from} is ${o.by}pt too wide`);
+        fs.mkdirSync(path.join(out, d.id), { recursive: true });
+        fs.copyFileSync(path.join(dir, 'doc.pdf'), path.join(out, d.id, `${d.id}.pdf`));
+      } catch (e) {
+        todo.length = 0;
+        throw new Error(`${d.id}: PDF: ${e.message}`);
       }
-      const r = await tab('Runtime.evaluate', { expression: `(${fit})(${HEIGHT})`, awaitPromise: true });
-      if (r.exceptionDetails) throw new Error(`${d.id}: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
-      const { data } = await tab('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, generateTaggedPDF: true, generateDocumentOutline: true });
-      fs.mkdirSync(path.join(out, d.id), { recursive: true });
-      fs.writeFileSync(path.join(out, d.id, `${d.id}.pdf`), Buffer.from(data, 'base64'));
     }
   };
   try {
-    await Promise.all(Array.from({ length: Math.min(4, docs.length) }, worker));
+    await Promise.all(Array.from({ length: Math.min(8, os.availableParallelism?.() || 2, docs.length) }, worker));
   } finally {
-    if (child.pid && child.exitCode === null && !child.signalCode) {
-      const gone = new Promise((ok) => child.once('exit', ok));
-      send('Browser.close').catch(() => child.kill());
-      await gone;
-    }
-    clearTimeout(timer);
-    try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); } catch { /* a leftover scratch folder is harmless */ }
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 }

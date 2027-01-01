@@ -4,7 +4,7 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import { textFaces } from './scripts/fonts.mjs';
 import { buildPage } from './scripts/page.mjs';
-import { browser, printAll } from './scripts/pdf.mjs';
+import { engine, printAll } from './scripts/pdf.mjs';
 import { esc } from './src/markup.js';
 
 const dir = path.resolve('proofs');
@@ -21,10 +21,10 @@ if(t&&!t.classList.contains('entry'))t=null;
 if(v[1]&&(h==='rediscovered'||(t&&v[1].contains(t)))){v[0].hidden=true;v[1].hidden=false;var l=a.querySelectorAll('.tabs a');l[0].removeAttribute('aria-current');l[1].setAttribute('aria-current','page');a.querySelector('.rail').style.visibility='hidden'}
 if(t){if(t.classList.contains('wait'))t.removeAttribute('id');a.classList.add('going');setTimeout(function(){a.classList.remove('going')},3000)}}catch(e){}})()`.replace(/\n/g, '');
 
-// PDFs are printed only for a build. A machine without Chrome builds the site without them; CI must have it.
+// PDFs are typeset only for a build. A machine without LaTeX builds the site without them; CI must have it.
 function prints() {
-  if (browser()) return true;
-  const why = 'Chrome was not found, so the proofs get no PDF. Set CHROME_PATH to a Chrome or Chromium binary.';
+  if (engine()) return true;
+  const why = 'pdflatex was not found, so the proofs get no PDF. Install TeX Live or MacTeX to build them.';
   if (process.env.CI) throw new Error(why);
   console.warn(`warning: ${why}`);
   return false;
@@ -79,7 +79,7 @@ function proofs() {
         fs.writeFileSync(path.join(out, p.id, 'index.html'), alone(shell, s, p));
       }
       const urls = new Map(s.pages.map((p) => [p.id, p.url]));
-      if (print) await printAll(s.pages.filter((p) => p.body), out, (id) => urls.get(id));
+      if (print) await printAll(s.pages.filter((p) => p.doc).map((p) => ({ id: p.id, doc: { ...p.doc, url: p.url } })), out, (id) => urls.get(id));
     } },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {

@@ -68,10 +68,22 @@ const brief = (h) => {
   return t.length > 200 ? `${t.slice(0, 200).replace(/\s+\S*$/, '')}…` : t;
 };
 
-// What a proof's PDF holds: the proof itself, or for a combined entry the proofs of its sections.
+// What a proof's PDF holds: the proof itself, or for a combined entry the proofs of its sections, and its references.
 // A rediscovered proof keeps the credit to the earlier work.
-const printable = (p) => (p.combines ? p.sections.map((s, i) => `<h2>${i + 1}. ${s.label}</h2>${s.member.body}`).join('\n')
-  : p.body && p.rediscovered ? `<p class="credit"><b>Earlier work.</b> ${p.priority}</p>${p.body}` : p.body);
+// Authors, subject classes and abstract for a PDF. An abstract is used only when it covers exactly the proofs shown.
+function frontMatter(parts, all = {}) {
+  const ids = parts.map((p) => p.id), got = ids.map((id) => all[id]);
+  if (!got.some(Boolean)) return {};
+  const union = (k) => [...new Set(got.flatMap((g) => g?.[k] || []))];
+  const covers = got[0]?.covers || [ids[0]];
+  const whole = covers.length === ids.length && ids.every((id) => covers.includes(id));
+  return { authors: union('authors'), msc: union('msc'), note: got.every((g) => g?.note) ? got[0].note : '', ...(whole && { abstract: got[0]?.abstract, references: got[0]?.references }) };
+}
+
+const printable = (p, front) => {
+  const parts = p.combines ? p.sections.filter((s) => s.member.source).map((s) => ({ id: s.member.id, heading: s.heading, source: s.member.source })) : p.source ? [{ id: p.id, source: p.source }] : [];
+  return parts.length ? { id: p.id, title: p.title, short: p.short, credit: p.rediscovered ? p.given.priority : '', parts, works: p.details.works, front: frontMatter(parts, front) } : null;
+};
 
 // Quiet ways to take a proof elsewhere.
 function actions(p, alone, prints) {
@@ -202,7 +214,7 @@ export function buildPage(dir, scenes, prints = false) {
     const source = where.files[p.id] ? `<a href="${esc(where.files[p.id])}" target="_blank" rel="noopener noreferrer">Source files</a>` : '';
     const data = JSON.stringify({ alone: true, novel: p.rediscovered ? 0 : 1, entries: [meta] }).replace(/</g, '\\u003c');
     pages.push({
-      id: p.id, title: p.title, url: `${where.site}${p.id}/`, body: printable(p),
+      id: p.id, title: p.title, url: `${where.site}${p.id}/`, doc: printable(p, where.front),
       about: brief(p.statement || p.sections.map((s) => s.gist || s.html).join(' ') || p.question || ''),
       html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">${ICON.back}All proofs</a>${source}</nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
     });

@@ -224,13 +224,14 @@ export function compileEntry(file) {
       sections: sections.map((s) => {
         // In a combined entry the first paragraph goes in the overview and the rest opens the full section.
         const [gist, ...more] = s.of ? s.text.split(/\n\s*\n/) : [''];
-        return { label: r.inline(s.label), name: s.of && plainText(s.label), of: s.of, html: r.block(more.length ? more.join('\n\n') : s.text), gist: gist && r.block(gist) };
+        return { label: r.inline(s.label), heading: s.label, name: s.of && plainText(s.label), of: s.of, html: r.block(more.length ? more.join('\n\n') : s.text), gist: gist && r.block(gist) };
       }),
       priority: rediscovered ? r.inline(meta.priority) : '',
       details: combines ? null : details([about], checks, r),
       caption: parts.Figure ? r.inline(parts.Figure) : '',
       animation: anim && { marks: meta.sound, duration: anim.duration, chapters: anim.chapters, lines: (anim.lines || []).map((l) => ({ time: l.time, html: l.text ? line(l.text) : '' })) },
       body: parts.Proof ? compileBody(scenes, r, where) : '',
+      source: parts.Proof ? scenes.text.replace(/^SCENEX\d+X$/gm, '') : '',
       checks,
     },
   };

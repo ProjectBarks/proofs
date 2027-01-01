@@ -311,7 +311,21 @@ function cite(r) {
   return /[.?!]$/.test(s) ? s : `${s}.`;
 }
 
-// {refs: [markdown], quotes: [{quote, n, loc, gloss, where}]}. `parts` lists {source, questions, read, related, minor, relied}.
+// The same work in parts, for the references of a PDF.
+function work(r) {
+  const { url = '', arxiv = '' } = r, keys = [...(r.keys || [])];
+  if (!r.title) return { raw: r.raw, url, arxiv, keys };
+  const by = etal(trim(r.authors || '')), known = names(by);
+  return {
+    authors: !by ? [] : known ? people(by.replace(/ et al\.$/, '')).map(initials) : [by],
+    more: known && / et al\.$/.test(by),
+    sort: known ? people(by.replace(/ et al\.$/, '')).map(surname).join(' ') : '',
+    names: known ? people(by.replace(/ et al\.$/, '')).map(surname) : [], keys,
+    title: r.title.replace(/\.+$/, ''), url, venue: r.venue || '', year: r.year || '', arxiv,
+  };
+}
+
+// {refs: [markdown], works, quotes: [{quote, n, loc, gloss, where}]}. `parts` lists {source, questions, read, related, minor, relied}.
 export function references(parts) {
   const list = [], quotes = [];
   const each = (k) => parts.flatMap((p) => p[k] || []);
@@ -391,6 +405,117 @@ export function references(parts) {
   const order = [...list].sort((a, b) => a.rank - b.rank || (a.rank ? 0 : at(a) - at(b)) || a.n - b.n);
   return {
     refs: order.map((r) => (r.title ? cite(r) : /[.?!]$/.test(r.raw) ? r.raw : `${r.raw}.`)),
+    works: order.map(work),
     quotes: quotes.map((q) => ({ quote: q.quote, n: q.r ? order.indexOf(q.r) + 1 : 0, loc: q.loc, gloss: q.gloss, where: q.where })),
   };
 }
+
+// ---- Works cited by the abstract of a PDF
+
+// Ends of sentences in "A. Author. Title. Venue 1 (2020), 2–3."
+const ends = (s) => [...s.matchAll(/[.?!]["”*]?\s+(?=[\p{L}"“(\u0001*\d$])/gu)].map((m) => ({ at: m.index + 1, next: m.index + m[0].length }));
+const GIVEN = /(?:^|[\s,(-])(?:Ya|Yu|Ye|Sh|Ch|Zh|Kh|Th|Ph|Ts|Dz|Ju|Vl|Sz|Gy|Zs|Cs)$/;
+const ABBR = /(?:^|[\s.(-])(?:vs|St|Dr|Prof|Jr|al|eds?|Vol|vol|No|no|cf|approx|resp|transl|Ph\.D|e\.g|i\.e)$/u;
+const closed = (s) => (s.match(/\(/g) || []).length <= (s.match(/\)/g) || []).length;
+// Whether the text after a title looks like the place it appeared.
+const placed = (s) => /^[*\d(]|^[iI]n:? |^to appear|^accepted|^forthcoming|preprint|manuscript|thesis|dissertation/i.test(s.slice(0, 30)) || VENUE.test(s.slice(0, 60)) || YEAR.test(s.slice(0, 120).split(/\.\s+(?=\p{Lu}\p{Ll}{3,}\s+\p{Ll})/u)[0]) || /^\p{Lu}\p{L}*\./u.test(s);
+
+// Where the title at the start of `s` ends.
+function titleEnd(s) {
+  const all = ends(s).filter((e) => closed(s.slice(0, e.at)));
+  const star = all.find((e) => s[e.next] === '*');
+  if (star && !s.slice(0, star.at).includes('*')) return star;
+  return all.find((e, i) => {
+    const b = s.slice(0, e.at - 1), rest = s.slice(e.next), later = all[i + 1];
+    if (s[e.at - 1] === '.') {
+      if (ABBR.test(b) || GIVEN.test(b)) return false;
+      // "mixing I. Proc. ..." ends the title; "on R. Schwartz's" does not.
+      if (/(?:^|[\s.(-])\p{Lu}$/u.test(b) && !(/\s[IVX]$/.test(b) && placed(rest) && !/^\p{Lu}\p{Ll}*[’']/u.test(rest))) return false;
+      if (/^\p{Ll}/u.test(rest) && !placed(rest)) return false;
+    }
+    // "Symbolic dynamics II. Sturmian trajectories. Amer. J. Math.": a subtitle belongs to the title.
+    const seg = later && s.slice(e.next, later.at);
+    const after = later && s.slice(later.next);
+    return !(seg && !placed(seg) && !/\d/.test(seg.replace(/\u0001\d+\u0002/g, '')) && seg.split(' ').length > 2 && !/^\p{Lu}\p{Ll}{1,7}$/u.test(seg.split(' ').at(-1)) && placed(after) && !/^\p{Lu}\p{Ll}*\.?\s*\(?\d/u.test(after));
+  });
+}
+
+// One entry of the form "A. Author and B. Author. Title. *Venue* 1 (2020), 2–3. [doi:..](..)".
+function entry(raw) {
+  const M = mask(raw);
+  let s = M.text;
+  const ls = M.links(s), arxiv = arxivOf(raw);
+  const url = ls.find((l) => !/web\.archive\.org/.test(l.url))?.url || (arxiv ? `https://arxiv.org/abs/${arxiv}` : '');
+  const keys = [...ls.map((l) => key(l.url)), arxiv && `arxiv:${arxiv}`].filter(Boolean);
+  // The authors end at the first full stop that follows a surname.
+  const a = ends(s).find((e) => {
+    const b = s.slice(0, e.at - 1);
+    if (/^\p{Ll}/u.test(s.slice(e.next))) return false;
+    return !/(?:^|[\s.(-])(?:\p{Lu}|St)$/u.test(b) && !GIVEN.test(b);
+  });
+  const by = a ? s.slice(0, a.at - (/(?:et al|Jr)\.$/.test(s.slice(0, a.at)) ? 0 : 1)) : '';
+  if (!a || !names(by) ) {
+    const c = parse(raw.replace(/\*/g, ''));
+    if (!c || !(c.url || c.year)) return { raw, url, arxiv, keys };
+    // "Siegen 1979, ..., Springer, 1980, 331–339" appeared in 1980.
+    const last = [...raw.matchAll(new RegExp(`, (${Y})(?=,|$)`, 'g'))].at(-1)?.[1];
+    return { ...c, year: last || c.year, venue: last && c.venue && !c.venue.includes(last) ? `${c.venue} (${last})` : c.venue, url: c.url || url, arxiv: c.arxiv || arxiv, keys };
+  }
+  s = s.slice(a.next);
+  let title, rest;
+  const it = s.match(/^\*([^*]+?)(\.?)\*([.,]?)\s*/);
+  if (it) { title = it[1]; rest = s.slice(it[0].length); }
+  else {
+    const e = titleEnd(s);
+    title = e ? s.slice(0, e.at).replace(/\.$/, '') : trim(s); rest = e ? s.slice(e.next) : '';
+  }
+  if (M.links(title).length || title.length < 4) return { raw, url, arxiv, keys };
+  const dated = title.match(new RegExp(`\\s*\\((${Y})\\)(?:,\\s*(.*))?$`));
+  if (dated && !rest.trim().replace(/\u0001\d+\u0002|[\s.,]/g, '')) { title = title.slice(0, dated.index); rest = dated[1]; }
+  // The venue runs up to the first link or the end of its sentence.
+  const l = M.links(rest)[0];
+  if (l) rest = /[.:,(]\s*$/.test(rest.slice(0, l.at)) || isId(M.bare(l.t)) ? rest.slice(0, l.at) : rest;
+  rest = M.bare(rest).replace(/\*/g, '').replace(/^[iI]n:? /, '').replace(/\s*\(?$/, '');
+  const stop = ends(rest).find((e) => {
+    const b = rest.slice(0, e.at - 1), clause = b.split(/[;,]\s*/).at(-1);
+    return YEAR.test(b) && !ABBR.test(b) && closed(b) && !/(?:transl|trans)\.[^,;]*$/.test(b) && !(/^\p{Lu}\p{Ll}{1,5}$/u.test(clause) && /^\p{Lu}/u.test(rest.slice(e.next)));
+  });
+  if (stop) rest = rest.slice(0, stop.at);
+  let v = trim(rest).replace(/\.$/, '').replace(/(\d)\((\d)/, '$1 ($2').replace(/(?<![\w-])(\d+)-(\d)/g, '$1–$2');
+  v = v.replace(/,\s*(?:Theorems?|Lemmas?|Propositions?|Sections?|Chapters?|Problems?|Conjectures?) [\dA-Z.]+$/, '');
+  const year = v.match(YEAR)?.[1] || '';
+  if (v === year || new RegExp(`^${DATE}$`).test(v) || /^(?:arXiv )?preprint,? ?(?:\(?\d{4}\)?)?$/i.test(v)) v = '';
+  return { authors: by, title: M.bare(title), url, venue: v, year: year || arxivYear(arxiv), arxiv, keys };
+}
+
+/** The works of a PDF with those that its abstract cites added. `cited` maps labels to entries; `at` maps each label to its index in `works`. */
+export function extend(works, cited) {
+  const out = [...works], at = {};
+  const keysOf = (w) => new Set([...(w.keys || []), key(w.url), w.arxiv && `arxiv:${w.arxiv}`].filter(Boolean));
+  const index = out.map((w) => ({ title: w.title || '', url: w.url, arxiv: w.arxiv, keys: keysOf(w) }));
+  for (const [label, raw] of Object.entries(cited || {})) {
+    const c = entry(raw);
+    let r = index.find((r) => c.keys.some((k) => r.keys.has(k))) || find(index, c);
+    if (r) {
+      const i = index.indexOf(r), w = out[i];
+      for (const k of c.keys) r.keys.add(k);
+      // The fuller record fills what the shorter one lacks.
+      const x = c.title ? work(c) : {};
+      out[i] = { ...w, keys: [...r.keys] };
+      if (!w.title && x.title) out[i] = { ...x, keys: [...r.keys] };
+      else if (x.title) {
+        if (!w.names?.length && x.names.length || w.more && !x.more && x.names.length >= w.names?.length) Object.assign(out[i], { authors: x.authors, more: x.more, sort: x.sort, names: x.names });
+        if (!w.venue && x.venue) Object.assign(out[i], { venue: x.venue, year: x.year || w.year });
+        out[i].arxiv ||= x.arxiv; out[i].url ||= x.url; out[i].year ||= x.year;
+      }
+    } else {
+      r = { title: c.title || '', url: c.url, arxiv: c.arxiv, keys: new Set(c.keys) };
+      index.push(r);
+      out.push({ ...work(c), keys: c.keys });
+    }
+    at[label] = index.indexOf(r);
+  }
+  return { works: out, at };
+}
+
+export { key as workKey };

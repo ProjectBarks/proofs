@@ -57,11 +57,12 @@ function summary(s, table) {
 export function details(parts, checks, r, own = '') {
   // A citation that cannot be drawn stays as plain text.
   const t = (s) => { try { return r.inline(s); } catch { return esc(s.replace(/\$|MATHX/g, '')); } };
-  const { refs, quotes } = references(parts.map((p) => ({ source: p.source, related: p.related, ...p.checks?.cited, relied: `${p.checked || ''} ${p.checks?.how || ''}` })));
+  const { refs, works, quotes } = references(parts.map((p) => ({ source: p.source, related: p.related, ...p.checks?.cited, relied: `${p.checked || ''} ${p.checks?.how || ''}` })));
   const groups = (checks?.groups || [{ statements: checks?.statements || [] }]).filter((g) => g.statements.length);
   const notes = parts.map((p) => summary(p.checked, p.checks?.statements.length));
   return {
     refs: refs.map(t),
+    works,
     quotes: quotes.map((q) => ({ quote: t(q.quote), n: q.n, loc: q.loc && t(q.loc), gloss: q.gloss && t(q.gloss), where: q.where && t(q.where) })),
     groups: groups.map((g) => ({ ...g, note: g.id ? t(notes[g.n - 1]) : '' })),
     notes: (checks?.groups ? [summary(own, true), ...parts.map((p, i) => (p.checks?.statements.length ? '' : notes[i]))] : notes).filter(Boolean).map(t),

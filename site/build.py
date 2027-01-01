@@ -67,11 +67,12 @@ def main():
     os.symlink(f"{app}/node_modules", f"{stage}/node_modules")
     for sub in ("proofs", "animations", "checks"): os.makedirs(f"{stage}/{sub}", exist_ok=True)
 
-    entries, plain, paper, where, refs = {}, [], False, {}, {}
+    entries, plain, paper, where, refs, front = {}, [], False, {}, {}, {}
     for i, m in tree.meta(root).items():
         rel = f"proofs/{m['field']}/{i}"
         d, where[i] = f"{root}/{rel}", REPO + rel
         if m.get("references"): refs[i] = m["references"]
+        if m.get("front"): front[i] = m["front"]
         if i in ("assets", "novel", "rediscovered"): sys.exit(f"{i} cannot be the address of a proof")
         if os.path.isfile(f"{d}/gallery/entry.md"):
             entries[i] = tree.text(f"{d}/gallery/entry.md")
@@ -84,12 +85,17 @@ def main():
         s = tree.text(f"{root}/{f}")
         if set(tree.list_of(tree.front(s)[0], "combines")) <= set(entries): entries[c] = s
     for i, s in entries.items(): tree.write(f"{stage}/proofs/{i}.md", tree.unlink(s, shown | set(entries)))
-    tree.write(f"{stage}/pages.json", json.dumps({"site": SITE, "files": where, "references": refs}))
+    tree.write(f"{stage}/pages.json", json.dumps({"site": SITE, "files": where, "references": refs, "front": front}))
 
     if paper:  # the stock sentence promises a Lean proof for every entry
         p = f"{stage}/scripts/page.mjs"
         tree.write(p, tree.text(p).replace(LEAD, "Open questions in mathematics that we settled. The page of each entry says how its proof was checked."))
     run = lambda *cmd: subprocess.run(cmd, cwd=stage, check=True)
+    # GitHub's runners come without TeX, which typesets the PDFs.
+    if os.environ.get("GITHUB_ACTIONS") and not shutil.which("pdflatex"):
+        run("sudo", "apt-get", "update", "-q")
+        run("sudo", "apt-get", "install", "-y", "-q", "--no-install-recommends",
+            "texlive-latex-base", "texlive-latex-recommended", "texlive-fonts-recommended", "lmodern")
     if plain:
         tree.write(f"{stage}/fallback.json", json.dumps(plain))
         run("node", "scripts/fallback.mjs", "fallback.json")
