@@ -1,0 +1,1320 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The congruence subgroup property for division algebras of odd degree at least five
+    over Q
+  description: >-
+    Let n ≥ 5 be odd, D a central division algebra of degree n over ℚ and G = SL₁(D) the
+    group of its elements of reduced norm one. Let S be a finite set of places of ℚ that
+    contains the archimedean place and no finite place v at which D ⊗ ℚ_v is a division
+    algebra. We prove that the congruence kernel C^S(G), the kernel of the natural
+    surjection from the S-arithmetic completion of G(ℚ) onto G(𝔸_S), is trivial. In
+    particular, for every maximal order O of D and Γ = {g ∈ O : nrd(g) = 1}, every
+    subgroup of finite index in Γ contains {g ∈ Γ : g − 1 ∈ N O} for some integer N ≥ 1.
+    Jean-Pierre Serre asked in 1970 (Annals of Mathematics 92, p. 489, footnote 1) whether
+    the congruence kernel of a simply connected simple group is finite whenever the sum of
+    its relative ranks at the places of S is at least two. Here G(ℝ) ≅ SLₙ(ℝ) has rank n −
+    1 ≥ 4. Raghunathan (1976, 1986) settled the conjecture for isotropic groups and Kneser
+    (1979) for spin groups. For anisotropic inner forms of type Aₙ, that is for G =
+    SL₁(D), the published results that assume no further hypothesis on the group concern
+    infinite sets S: sets containing almost all of a generalized arithmetic progression
+    (Prasad and Rapinchuk, 2016), d-amenable sets (Radhika and Raghunathan, 2020),
+    tractable sets (Rapinchuk and Tralle) and sets of positive Dirichlet density
+    (Rapinchuk, 2026). Other results assume bounded generation (Rapinchuk, 1999), slow
+    subgroup growth (Platonov and Rapinchuk, 1993; Lubotzky, 1995) or finite conjugacy
+    width (Avni and Meiri). Raghunathan (2004) wrote that groups of type Aₙ "pose the
+    greatest challenge". Prasad and Rapinchuk (arXiv:0809.1622) wrote that centrality of
+    the kernel "is not known for any anisotropic inner form" of type Aₙ. In 2026 Avni and
+    Meiri (ICM 2026) called this "a main unresolved case", and Rapinchuk and Tralle wrote
+    that the conjecture "remains completely open for anisotropic groups of types Aₙ (both
+    inner and outer forms)". The proof reduces to the case where S consists of the
+    archimedean place. After the computation of the metaplectic kernel by Prasad and
+    Rapinchuk (1996), no nontrivial quotient of the kernel C is central in the completion.
+    After their centrality criterion and their argument for cofinite sets of places
+    (2016), every noncentral quotient is moved by the local groups at infinitely many
+    places. The proof then produces many elements t = 1 + Nu of Γ in totally real fields,
+    each commuting with a unit s that is nonscalar modulo one of m fixed primes. Members
+    of the family without such a unit are counted through pairs of integral quadratic
+    forms of determinant one, along the route of Shankar, Siad and Swaminathan (2025) in
+    dimension three. Under a measure on Γ that equidistributes in finite quotients, the
+    elements t carry a mass that decays only polylogarithmically, while a nontrivial
+    abelian or nonabelian layer of C would confine them to an exponentially small part of
+    a finite quotient. This scheme comes from an earlier result of the same proof search
+    for cubic algebras, which used the published orbit count in dimension three. The
+    passage to every odd degree rests on a new count of integral symmetric matrices of
+    fixed determinant in the cusp of SOₙ and on a uniformity estimate for the sieve. Every
+    step is proved in Lean, and the theorem has no hypothesis. The development includes
+    strong approximation, the Margulis–Platonov property for finite quotients of G(ℚ), the
+    exclusion of central quotients of the kernel, a bound on the number of fields of
+    bounded discriminant, a lower bound for class number times regulator and a decay
+    estimate for matrix coefficients. Class field theory, the Brauer group, Bochner's
+    theorem and Minkowski's second theorem come from the TauCeti library. The same theorem
+    also proves that the definitions are not degenerate. To our knowledge no proof of this
+    statement was public before.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.NT"
+  msc2020:
+    - "20G30"
+    - "11R52"
+
+sources:
+  - title: >-
+      Proof that the congruence kernel of SL₁(D) is trivial for division algebras of odd
+      degree at least five over ℚ and finite S
+    type: "original-proof"
+    location: "OddDegreeKernel/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the theorem that the congruence kernel is trivial for finite S in
+      the stated range, and the new parts of its method: a step-by-step count of integral
+      symmetric matrices of fixed determinant in skewed boxes for leading blocks of
+      arbitrary corank, with the cost of each step given by the position of the radical in
+      the coordinate flag and the pattern recorded by an involution; a uniform proof that
+      the weighted count decays like α₀^(−1/(3r+1)), r = (n−1)/2, in every odd dimension n
+      ≥ 5 and for every Witt index; a uniformity estimate for nonmaximal orders in a
+      family of monic polynomials with fixed constant term, proved with the Mason–Stothers
+      theorem; and the control of the square classes of units lost in such orders. The
+      overall scheme, the family of fields, the encoding, the measure, the criterion and
+      the windows are adapted from the earlier result on cubic algebras cited below, and
+      the known ingredients are credited in the other entries. To our knowledge no proof
+      of this result and no account of these new parts was public before. Part of the Lean
+      code on division algebras and their local groups, central extensions, decay of
+      matrix coefficients on cocompact lattices and density bounds for ray classes comes
+      from an unpublished Lean development on the abelianized congruence kernel, written
+      by AI agents in the same proof search, which treated the abelianized kernel in odd
+      degree. Literature searches on 31 December 2026 and 1 January 2027 (UTC), covering
+      arXiv, citing works, Zenodo, Hexagon, the Palomar registry, repositories of
+      AI-produced proofs, GitHub and the web, found no earlier public proof or disproof.
+      Unpublished work cannot be excluded; forthcoming work on 2-torsion announced in
+      arXiv:2611.23465 could overlap the cusp count. Coverage and limits are described in
+      README.md. The proof was found by AI agents, as described under automation, so no
+      bibliographic author is listed.
+  - title: "Le problème des groupes de congruence pour SL₂"
+    authors:
+      - "Jean-Pierre Serre"
+    contributors:
+      - name: "Jean-Pierre Serre"
+        role: "problem-proposer"
+    id: "https://doi.org/10.2307/1970630"
+    type: "paper"
+    location: "Annals of Mathematics 92 (1970), 489–527. p. 489, footnote 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question whether the congruence kernel of every simply connected simple
+      algebraic group is finite when the sum of its relative ranks at the places of S is
+      at least two, and infinite when it is one. This work answers the first half for
+      SL₁(D) with D of odd degree at least five over ℚ. The question was read in a Russian
+      translation and in the French wording quoted by Calegari.
+  - title: "On the congruence subgroup problem"
+    authors:
+      - "M. S. Raghunathan"
+    id: "https://doi.org/10.1007/BF02684320"
+    type: "paper"
+    location: "Publications Mathématiques de l'IHÉS 46 (1976), 107–161. Lemma 6.2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Settles the conjecture for isotropic groups, together with its sequel of 1986. The
+      surjection between congruence kernels of Lemma 6.2 lies behind the reduction to the
+      case where S consists of the archimedean place, which is proved here directly in the
+      finite-index form.
+  - title: "On the congruence subgroup problem. II"
+    authors:
+      - "M. S. Raghunathan"
+    id: "https://doi.org/10.1007/BF01388793"
+    type: "paper"
+    location: "Inventiones Mathematicae 85 (1986), 73–117"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Continues Raghunathan's work settling the conjecture for isotropic groups. Cited as
+      described in arXiv:0809.1622v2, §5.1.
+  - title: >-
+      Developments on the congruence subgroup problem after the work of Bass, Milnor and
+      Serre
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/0809.1622v2"
+    type: "paper"
+    location: >-
+      Collected works of John Milnor V (2010), 307–325, arXiv:0809.1622v2. §§2.2, 3.1–3.6,
+      5.1, 5.7, Theorems 2 and 3. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The definitions of the completion and the kernel follow this survey. It records that
+      centrality of the kernel was not known for any anisotropic inner form of type Aₙ,
+      summarizes the proof of the Margulis–Platonov conjecture for these groups, and
+      states the identification of a central kernel with the dual of the metaplectic
+      kernel and the vanishing of the latter, which corresponds to the absence of central
+      quotients proved here. Also the source for the summaries of Raghunathan (1986),
+      Kneser, Rapinchuk and Potapchik, Segev, and Segev and Seitz.
+  - title: "Normalteiler ganzzahliger Spingruppen"
+    authors:
+      - "M. Kneser"
+    id: "https://doi.org/10.1515/crll.1979.311-312.191"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik 311/312 (1979), 191–214"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Centrality of the congruence kernel for spin groups. Cited as described in
+      arXiv:0809.1622v2, §5.1.
+  - title: "On the congruence kernel for simple algebraic groups"
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/1503.03713v1"
+    type: "paper"
+    location: >-
+      Proceedings of the Steklov Institute of Mathematics 292 (2016), 216–246,
+      doi:10.1134/S0081543816010144, arXiv:1503.03713v1. Theorem B, Propositions 2.2 and
+      2.5, Lemmas 2.3 and 2.6, Theorem 3.1(ii), Theorem 4.3, Remark 4.4. Numbering refers
+      to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem B gives triviality of the kernel when S contains almost all of a generalized
+      arithmetic progression, and Theorem 4.3 when S is cofinite. The proof that every
+      noncentral quotient of the kernel is moved by infinitely many places follows this
+      paper: the lifting statement of Proposition 2.2, the centrality criterion of
+      Proposition 2.5, Lemmas 2.3 and 2.6, the limit step of Theorem 3.1(ii) and Theorem
+      4.3 are proved in Lean for the groups at hand. Remark 4.4 notes that the methods
+      behind the Margulis–Platonov property do not appear to adapt to degree above two.
+  - title: "On the congruence subgroup problem for anisotropic groups of inner type A_n"
+    authors:
+      - "M. M. Radhika"
+      - "M. S. Raghunathan"
+    id: "https://doi.org/10.1007/s00209-019-02373-y"
+    type: "paper"
+    location: "Mathematische Zeitschrift 295 (2020), 583–594. Theorem 1.6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Triviality of the kernel when S is d-amenable. The authors know no examples other
+      than cofinite sets and arithmetic progressions with a set of Dirichlet density zero
+      removed.
+  - title: "On almost strong approximation in reductive algebraic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+      - "Wojciech Tralle"
+    id: "https://arxiv.org/abs/2503.00696v7"
+    type: "paper"
+    location: "2025, revised 2026, arXiv:2503.00696v7. Theorem 1.5, §8.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Triviality of the kernel when S is a tractable set, and the 2026 assessment that the
+      conjecture remains completely open for anisotropic groups of type Aₙ.
+  - title: >-
+      The congruence subgroup property for S-arithmetic subgroups of simple algebraic
+      groups when S has positive Dirichlet density
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/2603.27472v1"
+    type: "paper"
+    location: "2026, arXiv:2603.27472v1. Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Triviality of the kernel when S has positive Dirichlet density."
+  - title: "Conjugacy width in higher-rank arithmetic groups"
+    authors:
+      - "Nir Avni"
+      - "Chen Meiri"
+    id: "https://epubs.siam.org/doi/full/10.1137/25M1804352"
+    type: "paper"
+    location: >-
+      Proceedings of the International Congress of Mathematicians 2026, vol. 3, 172–186.
+      §1.4, Conjecture 1.11, §4.1
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States Serre's conjecture and calls the case of anisotropic inner forms of type Aₙ,
+      that is G = SL₁(D), a main unresolved case.
+  - title: "Computation of the metaplectic kernel"
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://www.numdam.org/item/PMIHES_1996__84__91_0/"
+    type: "paper"
+    location: >-
+      Publications Mathématiques de l'IHÉS 84 (1996), 91–187, doi:10.1007/BF02698836. Main
+      Theorem, §4, Theorem 4.1, Appendix B, Lemma B
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Computes the metaplectic kernel, which vanishes for groups of inner type A when S
+      contains a real place at which the group is not topologically simply connected. The
+      proof that the congruence kernel has no nontrivial central quotient is after this
+      paper and is carried out in Lean for the groups at hand, including the two-place
+      exactness for Kummer extensions of Lemma B.
+  - title: >-
+      Counting integral points on symmetric varieties with applications to arithmetic
+      statistics
+    authors:
+      - "Arul Shankar"
+      - "Artane Siad"
+      - "Ashvin A. Swaminathan"
+    id: "https://arxiv.org/abs/2304.01050v2"
+    type: "paper"
+    location: >-
+      Proceedings of the London Mathematical Society 130 (2025), e70039,
+      doi:10.1112/plms.70039, arXiv:2304.01050v2. §1, p. 9, Definition 2.3, Lemma 2.4,
+      §§3–5, Theorem 4.4. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The route through averaging over SO_A and the counting in the cusp by patterns of
+      vanishing leading minors, developed there in dimension three. The authors note that
+      their handling of the cusp is specific to that situation. The second distinguished
+      class used here corresponds to their Δ-distinguished class, and §5 gives the cubic
+      uniformity estimate and the strategy of fibering by fields.
+  - title: "The congruence subgroup property for cubic division algebras over Q"
+    authors:
+      - "Brandon Barker"
+    id: "https://github.com/ProjectBarks/proofs/tree/4d9945f8f962a8a386df69f293a4f37af060e495"
+    type: "other"
+    location: "Lean 4 project, 2027"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents. It
+      proves that the congruence kernel of SL₁(D) is trivial for cubic division algebras
+      over ℚ, using a published orbit count in dimension three. The present work takes
+      from it the overall scheme of excluding each layer of the kernel through commuting
+      pairs, the family of elements t = 1 + Nu in totally real fields, the encoding of
+      square classes of units by pairs of integral forms of determinant one, the
+      equidistributing measure on Γ, the counting criterion and the windows in the abelian
+      and nonabelian layers, and adapts them to every odd degree n ≥ 5. New here are the
+      theorem in these degrees, the count of matrices of fixed determinant in the cusp of
+      SOₙ in every odd dimension, the uniformity estimate for the sieve and the control of
+      square classes lost in nonmaximal orders. No theorem of that work is used.
+  - title: "The Margulis–Platonov conjecture over number fields"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Margulis-Platonov-conjecture-over-number-fields-September-23-2026/build/sections/introduction.tex"
+    type: "paper"
+    location: "Preprint, 23 September 2026. Introduction"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Claims a proof of the Margulis–Platonov conjecture over number fields and deduces
+      triviality of the congruence kernel for sets S of positive Dirichlet density. States
+      that this does not address Serre's conjecture for finite S.
+  - title: "The congruence subgroup problem"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/bass_conf_01.pdf"
+    type: "paper"
+    location: >-
+      Algebra, K-theory, Groups, and Education, Contemporary Mathematics 243, American
+      Mathematical Society, 1999, 175–188, doi:10.1090/conm/243/03693. Theorem 5
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Bounded generation implies finiteness of the kernel."
+  - title: "Non-virtually abelian anisotropic linear groups are not boundedly generated"
+    authors:
+      - "Pietro Corvaja"
+      - "Andrei S. Rapinchuk"
+      - "Jinbo Ren"
+      - "Umberto Zannier"
+    id: "https://arxiv.org/abs/2101.09386v3"
+    type: "paper"
+    location: >-
+      Inventiones Mathematicae 227 (2022), 1–26, doi:10.1007/s00222-021-01064-y,
+      arXiv:2101.09386v3. Theorem 1.3
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Infinite S-arithmetic subgroups of absolutely almost simple anisotropic groups are
+      never boundedly generated.
+  - title: "Abstract properties of S-arithmetic groups and the congruence problem"
+    authors:
+      - "V. P. Platonov"
+      - "A. S. Rapinchuk"
+    id: "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/izvbg.pdf"
+    type: "paper"
+    location: >-
+      Russian Academy of Sciences Izvestiya Mathematics 40 (1993), 455–476,
+      doi:10.1070/IM1993v040n03ABEH002173. Theorem 1, §§4–5
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that slow growth implies the congruence subgroup property, and is an origin of
+      the study of the module spanned by translates of one character under one local group
+      and of the counting of simple factors fixed by congruence subgroups.
+  - title: "Subgroup growth and congruence subgroups"
+    authors:
+      - "Alexander Lubotzky"
+    id: "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0119/LOG_0023.pdf"
+    type: "paper"
+    location: >-
+      Inventiones Mathematicae 119 (1995), 267–295, doi:10.1007/BF01245183. Theorem C,
+      (2.4)–(2.5), (2.7)
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reduction to layers of the congruence kernel, and the implication from slow subgroup
+      growth.
+  - title: "Subgroup growth"
+    authors:
+      - "Alexander Lubotzky"
+      - "Dan Segal"
+    type: "book"
+    location: >-
+      Progress in Mathematics 212, Birkhäuser, 2003. Chapter 7, Propositions 7.1.2 and
+      7.1.3
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reduction to layers of the congruence kernel. The Lean proof uses Ribet's lemma in
+      place of Proposition 7.1.3.
+  - title: "Conjugacy width in uniform higher rank arithmetic groups of orthogonal type"
+    authors:
+      - "Nir Avni"
+      - "Chen Meiri"
+    id: "https://arxiv.org/abs/2304.13173v3"
+    type: "paper"
+    location: "2023, revised 2025, arXiv:2304.13173v3. Theorem 1.1.3, Lemma 8.1.1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reduction to layers of the congruence kernel, and the equivalence of the property
+      with finite conjugacy width.
+  - title: "On the strong spectral gap conjecture"
+    authors:
+      - "Uri Bader"
+      - "Alon Dogon"
+      - "Michael Glasner"
+      - "Yuval Gorfine"
+    id: "https://arxiv.org/abs/2612.46985v1"
+    type: "paper"
+    location: "2026, arXiv:2612.46985v1. Theorem 1.8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Property (τ) for higher-rank lattices, independently of the congruence subgroup
+      property, which is noted not always to be known.
+  - title: >-
+      The congruence subgroup property for quaternion division algebras over number fields
+      in S-rank at least two
+    authors:
+      - "Brandon Barker"
+    id: "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+    type: "other"
+    location: "Lean 4 project, 2027"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents. It
+      proves that the congruence kernel of SL₁(D) is trivial for quaternion division
+      algebras over number fields in S-rank at least two, except when S has only infinite
+      places and D splits only at complex ones. The work on cubic algebras took parts of
+      its scheme from earlier drafts on quaternion groups in the same search, and the
+      general idea of excluding each layer of the kernel by counting commuting pairs, one
+      of which moves the layer, is that of this work. The construction of the completion
+      and the lower bound for class number times regulator by the determinant method also
+      derive from it. The theorem for odd degree, the family of fields, the counts and the
+      measure are different, and no theorem of that work is used.
+  - title: "The congruence subgroup problem"
+    authors:
+      - "M. S. Raghunathan"
+    id: "https://doi.org/10.1007/BF02829437"
+    type: "paper"
+    location: >-
+      Proceedings of the Indian Academy of Sciences, Mathematical Sciences 114 (2004),
+      299–308. p. 304
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Survey stating that groups of type Aₙ pose the greatest challenge."
+  - title: "Volume vs. rank of lattices"
+    authors:
+      - "Tsachik Gelander"
+    id: "https://arxiv.org/abs/1102.3574v1"
+    type: "paper"
+    location: "2011, arXiv:1102.3574v1. p. 3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "States that the property is unknown for uniform lattices in SLₙ(ℝ), n ≥ 3."
+  - title: "Profinite commensurability of S-arithmetic groups"
+    authors:
+      - "Holger Kammeyer"
+    id: "https://arxiv.org/abs/1802.08559v2"
+    type: "paper"
+    location: "2018, arXiv:1802.08559v2. p. 9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Calls anisotropic inner forms of type Aₙ the most notorious open case of the
+      conjecture.
+  - title: "The abelian congruence subgroup property, Part I"
+    authors:
+      - "Frank Calegari"
+    id: "https://github.com/fcale75/1.5/blob/c5250e9787df30b60b9a9fd0762dd1c6cf778c88/acsp.tex"
+    type: "paper"
+    location: "Preprint, 2026. Lines 283–289, §§3.3 and 4.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Announces and withholds an AI-produced proof of the congruence subgroup property for
+      indefinite quaternion algebras over ℚ with one inverted prime, a case outside this
+      result. The manuscript also extends characters of the kernel and decomposes modules
+      under unipotent characters. The idea of building the completion inside the adelic
+      group times a permutation group follows this repository, by way of the earlier work
+      on quaternion algebras from the same proof search. No code was taken from it.
+  - title: "Effective equidistribution of S-integral points on symmetric varieties"
+    authors:
+      - "Yves Benoist"
+      - "Hee Oh"
+    id: "https://arxiv.org/abs/0706.1621v1"
+    type: "paper"
+    location: >-
+      Annales de l'Institut Fourier 62 (2012), 1889–1942, doi:10.5802/aif.2738,
+      arXiv:0706.1621v1. §§5, 12, 14, Theorem 11.5. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The written proof from which this was formalized used this effective
+      equidistribution theorem on SLₙ/SOₙ. The Lean proof replaces it by a direct count
+      over cells in SLₙ(ℤ).
+  - title: >-
+      On counting integer symmetric matrices of fixed determinant in families of slant
+      boxes
+    authors:
+      - "Yun-chi Tang"
+    id: "https://arxiv.org/abs/2611.23465v1"
+    type: "paper"
+    location: "2026, arXiv:2611.23465v1. §1, Theorems 1.1–1.4, Lemma 6.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Bounds the number of integral symmetric matrices of fixed determinant in slant boxes
+      in every dimension, for several classes of patterns of vanishing leading minors, and
+      prices one step by position in Lemma 6.3. Cited for comparison. Announces
+      forthcoming joint work with Bhargava, Shankar, Siad, Swaminathan and Wang on
+      2-torsion in unit-monogenised n-ic fields.
+  - title: >-
+      The average size of the 2-Selmer group of Jacobians of hyperelliptic curves having a
+      rational Weierstrass point
+    authors:
+      - "Manjul Bhargava"
+      - "Benedict H. Gross"
+    id: "https://arxiv.org/abs/1208.1007v2"
+    type: "paper"
+    location: >-
+      Automorphic representations and L-functions, Tata Institute of Fundamental Research
+      Studies in Mathematics 22 (2013), 23–91, arXiv:1208.1007v2. Propositions 4.1 and
+      4.5, §10. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The parametrization of square classes by orbits of self-adjoint operators and the
+      characterization of the distinguished orbit by a common isotropic subspace. §10
+      compares cusp exponents with the Haar weight in every odd degree when the
+      determinant of the second form is free.
+  - title: "Monogenicity and 2-torsion in the class group of number fields of odd degree"
+    authors:
+      - "Artane Siad"
+    id: "https://arxiv.org/abs/2011.08834v3"
+    type: "paper"
+    location: >-
+      Advances in Mathematics 501 (2026), 111108, doi:10.1016/j.aim.2026.111108,
+      arXiv:2011.08834v3. §5, Lemma 5.10. Numbering refers to the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Counts orbits of pairs of forms in every odd degree and cuts off the cusp for every
+      Witt index, with the determinant of the second form free.
+  - title: "Squarefree values of polynomial discriminants I"
+    authors:
+      - "Manjul Bhargava"
+      - "Arul Shankar"
+      - "Xiaoheng Wang"
+    id: "https://arxiv.org/abs/1611.09806v3"
+    type: "paper"
+    location: >-
+      Inventiones Mathematicae 228 (2022), 1037–1073, doi:10.1007/s00222-022-01098-w,
+      arXiv:1611.09806v3. Theorem 1.5. Numbering refers to the arXiv version
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uniformity estimates for monic polynomials of every degree whose constant term is
+      free. Cited for comparison.
+  - title: "Introduction to algebraic K-theory"
+    authors:
+      - "John Milnor"
+    type: "book"
+    location: "Annals of Mathematics Studies 72, Princeton University Press, 1971. §9"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Bruhat decomposition in the Steinberg group, used to split central extensions of
+      SLₙ over a field.
+  - title: "Normal subgroups of SL_{1,D} and the classification of finite simple groups"
+    authors:
+      - "Andrei Rapinchuk"
+      - "Alexander Potapchik"
+    id: "https://doi.org/10.1007/BF02837693"
+    type: "paper"
+    location: >-
+      Proceedings of the Indian Academy of Sciences, Mathematical Sciences 106 (1996),
+      329–368
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reduced the Margulis–Platonov conjecture for SL₁(D) to the absence of nonabelian
+      finite simple quotients of Dˣ. The property for finite quotients is proved here in
+      Lean by another route. Cited as described in arXiv:0809.1622v2, §3.5.
+  - title: "On finite homomorphic images of the multiplicative group of a division algebra"
+    authors:
+      - "Yoav Segev"
+    id: "https://doi.org/10.2307/121024"
+    type: "paper"
+    location: "Annals of Mathematics 149 (1999), 219–251"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the commuting graph into the study of finite quotients of Dˣ. Cited as
+      described in arXiv:0809.1622v2, §3.5, and by Rapinchuk (2006).
+  - title: "Anisotropic groups of type A_n and the commuting graph of finite simple groups"
+    authors:
+      - "Yoav Segev"
+      - "Gary M. Seitz"
+    id: "https://doi.org/10.2140/pjm.2002.202.125"
+    type: "paper"
+    location: "Pacific Journal of Mathematics 202 (2002), 125–225"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Completed the proof of the Margulis–Platonov conjecture for SL₁(D). Cited as
+      described in arXiv:0809.1622v2, §3.5.
+  - title: "Algebraic groups and number theory"
+    authors:
+      - "V. P. Platonov"
+      - "A. S. Rapinchuk"
+    type: "book"
+    location: >-
+      Pure and Applied Mathematics 139, Academic Press, 1994. §1.5.1, §9.2, Theorems 9.3
+      and 9.4
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      §1.5.1 gives the local criterion for embedding a field in a division algebra, and
+      §9.2 presents the results of Platonov, Rapinchuk and Raghunathan on normal subgroups
+      of G(k) on which the proof of the Margulis–Platonov property builds. The
+      corresponding facts are proved here in Lean for the groups at hand.
+  - title: >-
+      The Margulis–Platonov conjecture for SL_{1,D} and 2-generation of finite simple
+      groups
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://doi.org/10.1007/s00209-005-0854-1"
+    type: "paper"
+    location: "Mathematische Zeitschrift 252 (2006), 295–313. Theorem 1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      A later proof of the Margulis–Platonov conjecture for SL₁(D) and a survey of the
+      earlier work.
+  - title: "The Elementary Type Conjecture is true"
+    authors:
+      - "Piotr Pstrągowski"
+    id: "https://arxiv.org/abs/2612.34634v1"
+    type: "paper"
+    location: "2026, arXiv:2612.34634v1. §2, Theorem 2.1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs a valuation on a field from an ideal with finite-dimensional degree-one
+      part in mod-ℓ Milnor K-theory. The commuting-graph argument that attaches a
+      V-topology to a finite centerless quotient of Dˣ follows §2, transferred to division
+      algebras.
+  - title: >-
+      Finite quotients of the multiplicative group of a finite dimensional division
+      algebra are solvable
+    authors:
+      - "Andrei S. Rapinchuk"
+      - "Yoav Segev"
+      - "Gary M. Seitz"
+    id: "https://doi.org/10.1090/S0894-0347-02-00393-4"
+    type: "paper"
+    location: "Journal of the American Mathematical Society 15 (2002), 929–978"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Obtains valuations from commuting graphs of finite quotients of Dˣ. Cited as
+      described in arXiv:1401.8213v2.
+  - title: "On graphs and valuations"
+    authors:
+      - "Ido Efrat"
+      - "Andrei S. Rapinchuk"
+      - "Yoav Segev"
+    id: "https://arxiv.org/abs/1401.8213v2"
+    type: "paper"
+    location: "2014, arXiv:1401.8213v2. Definition 1, Proposition 3.7"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The framework of valuation graphs on finite quotients of Dˣ, in which the
+      commuting-graph argument used here is set.
+  - title: "Multiplicative subgroups of finite index in a division ring"
+    authors:
+      - "Gerhard Turnwald"
+    id: "https://doi.org/10.1090/S0002-9939-1994-1215206-9"
+    type: "paper"
+    location: >-
+      Proceedings of the American Mathematical Society 120 (1994), 377–381. Proposition
+      1.3
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The combinatorial theorem on subgroups of finite index in Dˣ, proved again in Lean.
+      Cited as described in arXiv:2612.34634v1 and arXiv:1401.8213v2.
+  - title: "On the commutator group of a simple algebra"
+    authors:
+      - "Shianghaw Wang"
+    id: "https://doi.org/10.2307/2372036"
+    type: "paper"
+    location: "American Journal of Mathematics 72 (1950), 323–334"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that SK₁ of a central simple algebra over a global field is trivial. The
+      control of finite abelian quotients of G(ℚ) belongs to this line of work. Cited as
+      described in arXiv:1808.09021v1.
+  - title: "The Tannaka–Artin problem and reduced K-theory"
+    authors:
+      - "V. P. Platonov"
+    id: "https://doi.org/10.1070/IM1976v010n02ABEH001686"
+    type: "paper"
+    location: "Mathematics of the USSR-Izvestiya 10 (1976), 211–243. Theorem 5.4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The strategy of descent through a cyclic extension over global fields, which the
+      control of abelian quotients follows. Cited as described in arXiv:1808.09021v1,
+      §13.1.
+  - title: "Reduced Whitehead groups of prime exponent algebras over p-adic curves"
+    authors:
+      - "Nivedita Bhaskhar"
+    id: "https://arxiv.org/abs/1808.09021v1"
+    type: "paper"
+    location: "2018, arXiv:1808.09021v1. §13.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes Platonov's strategy and the results of Wang and of Nakayama and
+      Matsushima.
+  - title: "Über die multiplikative Gruppe einer p-adischen Divisionsalgebra"
+    authors:
+      - "Tadasi Nakayama"
+      - "Yozô Matsushima"
+    id: "https://doi.org/10.3792/pia/1195573246"
+    type: "paper"
+    location: "Proceedings of the Imperial Academy 19 (1943), 622–628"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Every element of reduced norm one in a local division algebra is a product of
+      commutators. Proved again in Lean. Cited as described in arXiv:1808.09021v1.
+  - title: >-
+      The problem of strong approximation and the Kneser–Tits conjecture for algebraic
+      groups
+    authors:
+      - "V. P. Platonov"
+    id: "https://www.mathnet.ru/eng/im2220"
+    type: "paper"
+    location: >-
+      Mathematics of the USSR-Izvestiya 3 (1969), 1139–1147,
+      doi:10.1070/IM1969v003n06ABEH000838
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The proof of strong approximation formalized here follows Platonov's scheme."
+  - title: "Combinatorial theory of arithmetic groups"
+    authors:
+      - "Andrei S. Rapinchuk"
+    id: "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/comb_th_arith_gr1990.pdf"
+    type: "paper"
+    location: "Preprint 20(420), Institute of Mathematics, Minsk, 1990"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "One of the origins of the reduction to layers of the congruence kernel."
+  - title: "Higher composition laws II: On cubic analogues of Gauss composition"
+    authors:
+      - "Manjul Bhargava"
+    id: "https://doi.org/10.4007/annals.2004.159.865"
+    type: "paper"
+    location: "Annals of Mathematics 159 (2004), 865–886. Theorem 4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the parametrization of ideal classes of order two by pairs of quadratic
+      forms.
+  - title: "Parametrization of ideal classes in rings associated to binary forms"
+    authors:
+      - "Melanie Matchett Wood"
+    id: "https://arxiv.org/abs/1008.4781v1"
+    type: "paper"
+    location: >-
+      Journal für die reine und angewandte Mathematik 689 (2014), 169–199,
+      doi:10.1515/crelle-2012-0058, arXiv:1008.4781v1. Theorem 1.3. Numbering refers to
+      the arXiv version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The parametrization by pairs of quadratic forms in every degree."
+  - title: "Odd degree number fields with odd class number"
+    authors:
+      - "Wei Ho"
+      - "Arul Shankar"
+      - "Ila Varma"
+    id: "https://arxiv.org/abs/1603.06269v3"
+    type: "paper"
+    location: >-
+      Duke Mathematical Journal 167 (2018), 995–1047, doi:10.1215/00127094-2017-0050,
+      arXiv:1603.06269v3. Theorem 2.6, Corollary 2.16. Numbering refers to the arXiv
+      version
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The correspondence between orbits of pairs of forms and square classes, and the
+      characterization of the distinguished class, in odd degree. Counterparts of the
+      facts proved here.
+  - title: "Polynomial identities and Hauptmoduln"
+    authors:
+      - "W. W. Stothers"
+    id: "https://doi.org/10.1093/qmath/32.3.349"
+    type: "paper"
+    location: "Quarterly Journal of Mathematics 32 (1981), 349–370"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Mason–Stothers theorem, used in the uniformity estimate in the form proved in
+      Mathlib. Cited secondhand.
+  - title: "Diophantine equations over function fields"
+    authors:
+      - "R. C. Mason"
+    id: "https://doi.org/10.1017/CBO9780511752490"
+    type: "book"
+    location: >-
+      London Mathematical Society Lecture Note Series 96, Cambridge University Press, 1984
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Mason–Stothers theorem, used in the uniformity estimate in the form proved in
+      Mathlib. Cited secondhand.
+  - title: "ATLAS"
+    id: "https://github.com/facebookresearch/atlas-lean/tree/97ec02d03393309886ba140f7e76d8f2a7438b6f"
+    type: "other"
+    location: "Lean 4 library of Meta Platforms, Inc. and affiliates, 2026"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lean library from which the 21 modules in OddDegreeKernel/HasseMinkowski/ on Hilbert
+      symbols, the Hasse–Minkowski theorem and Meyer's theorem are adapted.
+  - title: "A Course in Arithmetic"
+    authors:
+      - "Jean-Pierre Serre"
+    type: "book"
+    location: "Graduate Texts in Mathematics 7, Springer, 1973. Chapter III"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Hilbert symbols and their properties, as followed in the code adapted from ATLAS.
+  - title: "18.782 Introduction to Arithmetic Geometry"
+    authors:
+      - "Andrew V. Sutherland"
+    id: "https://math.mit.edu/classes/18.782/2013fa/LectureNotes11.pdf"
+    type: "other"
+    location: "Lecture notes, MIT, Fall 2013. Lectures 9–11"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Parts of the proof of the Hasse–Minkowski theorem in the code adapted from ATLAS
+      follow these notes.
+  - title: "Class Field Theory"
+    authors:
+      - "J. S. Milne"
+    id: "https://www.jmilne.org/math/CourseNotes/CFT.pdf"
+    type: "other"
+    location: "Course notes, version 4.03, 2020. Chapter III, Aside 4.2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Hilbert's product formula, as cited in the code adapted from ATLAS."
+  - title: "Algebraic Number Theory"
+    authors:
+      - "J. S. Milne"
+    id: "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+    type: "other"
+    location: "Course notes, version 3.08, 2020. Theorem 7.20"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Weak approximation, as cited in the code adapted from ATLAS."
+  - title: "Lecture Notes on Quadratic Forms and their Arithmetic"
+    authors:
+      - "Rainer Schulze-Pillot"
+    id: "https://arxiv.org/abs/2008.12847v2"
+    type: "other"
+    location: "2021, arXiv:2008.12847v2. Theorems 5.31 and 6.1, Corollary 6.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Isotropy of quadratic forms in five or more variables, as cited in the code adapted
+      from ATLAS.
+  - title: "On Landau–Siegel zeros"
+    authors:
+      - "B. Green"
+    id: "https://hexagonmath.org/2610.00311v2"
+    type: "paper"
+    location: "2026, hexagon:2610.00311v2. Lemma 5.1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The derivative determinant behind the lower bound for class number times regulator.
+      Attribution taken from Murphy's repository.
+  - title: "Small algebraic integers and Frobenius prime sums"
+    authors:
+      - "Scott Kominers"
+    id: "https://hexagonmath.org/2610.00451"
+    type: "paper"
+    location: "2026, hexagon:2610.00451"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Applied the determinant method to each Frobenius class of a Galois extension of ℚ,
+      the idea used here. Attribution taken from Banks.
+  - title: "Landau–Siegel zeros over a base field and effective Brauer–Siegel"
+    authors:
+      - "W. D. Banks"
+    id: "https://arxiv.org/abs/2610.31402v2"
+    type: "paper"
+    location: "2026, arXiv:2610.31402v2. §1, Remark 7.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes Kominers' result and gives an effective Brauer–Siegel theorem by a related
+      method.
+  - title: "An elementary determinant bound for the tenth discriminant"
+    id: "https://github.com/twinheterodox/tenth-discriminant"
+    type: "other"
+    location: "Note, 2026"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Note on the determinant method that the Lean development follows. Attribution taken
+      from Murphy's repository.
+  - title: "A Frobenius determinant proof of the non-existence of Landau–Siegel zeros"
+    authors:
+      - "R. van Dijk"
+    id: "https://hexagonmath.org/2610.00409v1"
+    type: "paper"
+    location: "2026, hexagon:2610.00409v1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Finite-field proof of nonvanishing in the determinant method, cited in the adapted
+      code. The Lean proof obtains nonvanishing through a Wronskian. Attribution taken
+      from Murphy's repository.
+  - title: "The Boundaries of Class"
+    authors:
+      - "Peter W. Murphy"
+    id: "https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106"
+    type: "other"
+    location: "2026"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lean development from which the code in OddDegreeKernel/Zeta/Det/ and parts of two
+      further files in OddDegreeKernel/Zeta/ are adapted.
+  - title: "Number fields of given degree and bounded discriminant"
+    authors:
+      - "Wolfgang M. Schmidt"
+    id: "https://www.numdam.org/item/AST_1995__228__189_0/"
+    type: "paper"
+    location: "Astérisque 228 (1995), 189–195. (1.1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The written proof used this bound on the number of fields of bounded discriminant.
+      The Lean proof replaces it by a weaker count through Minkowski's second theorem.
+      Cited as described in arXiv:math/0309153v1, §1.
+  - title: "Some effective cases of the Brauer–Siegel theorem"
+    authors:
+      - "H. M. Stark"
+    id: "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/LOG_0016.pdf"
+    type: "paper"
+    location: "Inventiones Mathematicae 23 (1974), 135–152, doi:10.1007/BF01405166. Theorem 1'"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The written proof used Stark's lower bound for the residue of the Dedekind zeta
+      function. The Lean proof replaces it by a lower bound obtained with the determinant
+      method.
+  - title: "Sur les coefficients des représentations unitaires des groupes de Lie simples"
+    authors:
+      - "Michael Cowling"
+    id: "https://doi.org/10.1007/BFb0062491"
+    type: "paper"
+    location: >-
+      Analyse harmonique sur les groupes de Lie II, Lecture Notes in Mathematics 739,
+      Springer, 1979, 132–178. Theorem 2.4.2
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uniform decay of matrix coefficients, used in the written proof. The Lean proof
+      replaces it by a direct decay estimate. Cited as described in arXiv:1602.02892v2,
+      Theorem 6.2.
+  - title: >-
+      Uniform pointwise bounds for matrix coefficients of unitary representations and
+      applications to Kazhdan constants
+    authors:
+      - "Hee Oh"
+    id: "https://doi.org/10.1215/S0012-7094-02-11314-3"
+    type: "paper"
+    location: "Duke Mathematical Journal 113 (2002), 133–192. Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Uniform bounds for matrix coefficients, used in the written proof. The Lean proof
+      replaces them by a direct decay estimate.
+  - title: "Introduction aux groupes arithmétiques"
+    authors:
+      - "Armand Borel"
+    type: "book"
+    location: "Actualités scientifiques et industrielles 1341, Hermann, 1969. Theorem 13.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reduction theory cited in the written proof. The Lean proof builds its Siegel sets
+      directly. Cited as described in arXiv:1609.01315v6, Theorem 2.2.
+  - title: "Maximal orders"
+    authors:
+      - "Irving Reiner"
+    type: "book"
+    location: "Academic Press, 1975. Theorem 34.9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Eichler's theorem, cited in the written proof. The Lean proof replaces it by a
+      weighted count of embeddings. Cited as described in arXiv:1710.01517v1, Theorem 5.4.
+  - title: "Groups and geometric analysis"
+    authors:
+      - "Sigurdur Helgason"
+    type: "book"
+    location: "Pure and Applied Mathematics 113, Academic Press, 1984. Chapter I, Theorem 5.8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The integration formula for the Cartan decomposition, cited in the written proof.
+      The Lean proof does not use it. Cited as described in arXiv:2011.08087v5, §3.8.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti library (Apache-2.0). The modules in TauCeti/ are copied from this
+      commit with their module names and copyright headers unchanged, and the proof
+      builds on them. One file,
+      TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean, is modified:
+      the proof of one step in the private theorem exists_relBrInfl_eq_layerInv_eq was
+      replaced on 2027-01-01, following a suggestion in Tau Ceti issue 75050, so that
+      Lean's kernel can check the proof again from an export. That file carries a
+      modification notice. No statement or definition was changed, and every other file
+      is unmodified.
+  - id: "https://github.com/ProjectBarks/proofs/tree/4d9945f8f962a8a386df69f293a4f37af060e495"
+    relationship: "adapts"
+    note: >-
+      The Lean 4 proof of the congruence subgroup property for cubic division algebras
+      over ℚ, an earlier result from the same proof search produced by AI agents. Lean
+      code in OddDegreeKernel is adapted from it and generalized to every odd degree n ≥ 5
+      in the folders Orders, Brauer, Approx, Shell, Supply, MargulisPlatonov,
+      AbelianLayers, NonabelianLayers, Completion, Zeta, Orbits, Moving, Covers, Kummer,
+      Density, Metaplectic, Lattice, Multinorm and Local, and in a few lemmas in Forms.
+      The cusp count in Cusp/ is new here.
+  - id: "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+    relationship: "adapts"
+    note: >-
+      The Lean 4 proof of the congruence subgroup property for quaternion division
+      algebras over number fields, an earlier result from the same proof search produced
+      by AI agents. Lean code in OddDegreeKernel is adapted from it in the folders
+      Completion, Orders, Zeta, Kummer, Covers and Metaplectic and in the files
+      RayClass/IdeleApprox.lean and NonabelianLayers/Holonomy.lean.
+  - id: "https://github.com/facebookresearch/atlas-lean/tree/97ec02d03393309886ba140f7e76d8f2a7438b6f"
+    relationship: "adapts"
+    note: >-
+      ATLAS, copyright Meta Platforms, Inc. and affiliates (Apache-2.0). The 21 modules in
+      OddDegreeKernel/HasseMinkowski/ are adapted from it. Each keeps the upstream
+      copyright header and the notice that opens the upstream license file, and names its
+      original and the changes made.
+  - id: "https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106"
+    relationship: "adapts"
+    note: >-
+      Peter W. Murphy, The Boundaries of Class (Apache-2.0). The code in
+      OddDegreeKernel/Zeta/Det/ and parts of OddDegreeKernel/Zeta/Rows.lean and
+      OddDegreeKernel/Zeta/Minor.lean are adapted from it. Each adapted file names its
+      original and the changes made, and OddDegreeKernel/Zeta/Mertens.lean, which builds
+      on it, is marked too.
+  - id: "https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451"
+    relationship: "adapts"
+    note: >-
+      Anonymous Lean repository (Apache-2.0). A few lemmas in six files of OddDegreeKernel
+      are adapted from it: Shell/SL.lean, Example/Cyclic.lean, Approx/Span.lean,
+      MargulisPlatonov/Coord.lean, Orders/Norm.lean and Orders/Char.lean. Each names its
+      original and the changes made.
+  - id: "https://github.com/fcale75/1.5/tree/c5250e9787df30b60b9a9fd0762dd1c6cf778c88"
+    relationship: "other"
+    note: >-
+      Frank Calegari's repository on the abelian congruence subgroup property, which
+      includes Lean code. The idea of building the completion inside the adelic group
+      times a permutation group follows it, by way of the earlier work on quaternion
+      algebras from the same proof search. No code was taken from it.
+
+status:
+  scope: >-
+    One theorem is selected, with no hypothesis. Its first conjunct says that some central
+    division algebra of odd degree n ≥ 5 over ℚ exists. Its second says that every such
+    algebra D has a splitting and a maximal order, and that for every splitting and every
+    maximal order O two things hold. For every finite set S of finite places at which D ⊗
+    ℚ_v is not a division algebra, the completion induces the S-arithmetic topology on
+    G(ℚ) and the map from the completion to G(𝔸_S) is surjective with trivial kernel.
+    Every finite-index subgroup of Γ = {g ∈ O : nrd(g) = 1} contains {g ∈ Γ : g − 1 ∈ N O}
+    for some integer N ≥ 1. Even degrees, degree three, other global fields and outer
+    forms of type Aₙ are not covered. The remarks of Section 13 of the written proof,
+    including that a loss of a power of X in the main term would be fatal and that the
+    bound on coranks enters the cusp estimate only for split forms, are not formalized.
+    The number m of test primes is not computed and no bound on the level N is given. The
+    comparison of exponents in the cusp count uses the symmetry of the cusp of SOₙ. The
+    unselected module OddDegreeKernel.Sanity holds checks on the meaning of the
+    definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OddDegreeKernel.congruence_subgroup_property"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-full-kernel-all-odd.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by AI agents running on
+        Grok, in a multi-agent proof search set up by Brandon Barker. On 30 December 2026
+        one AI agent found the proof and wrote it up, and a team of five AI agents wrote
+        the Lean proof. Several steps were worked out in earlier, unpublished drafts by AI
+        agents in the same proof search: the averaging over isometry groups and the adelic
+        normalization of the written proof, the count of lattice points in cosets, the
+        induction over determinants, the use of optimal embeddings, the step-by-step count
+        at arbitrary corank, the uniformity estimate, the control of lost square classes,
+        the extension of characters to matrices and the commuting-graph argument; another
+        such draft gave an independent proof of the decay in the cusp. Part of the Lean
+        code on division algebras and their local groups, central extensions, decay of
+        matrix coefficients on cocompact lattices and density bounds for ray classes comes
+        from an unpublished Lean development on the abelianized congruence kernel, written
+        by AI agents in the same proof search, which treated the abelianized kernel in odd
+        degree. The method adapts that of the earlier result on cubic algebras, and Lean
+        code is adapted from it and from the earlier result on quaternion algebras, both
+        produced by AI agents in the same proof search and cited under sources and
+        related_formalizations. The agents worked in Lean 4 with Mathlib and TauCeti.
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        Further AI agents packaged this repository on 1 January 2027. They moved the
+        modules to a new folder and renamed namespaces, added module headers, removed an
+        unused hypothesis and the lemmas that depended on it, made small edits needed for
+        that conversion, assembled the sanity checks and wrote the documentation and
+        metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer. No
+    human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) Serre asks for a finite kernel. Here the kernel is shown to be trivial, which for these groups is equivalent by arXiv:0809.1622v2, Theorems 2–3.
+    (2) Only division algebras of odd degree at least five over ℚ are treated. The rank condition of Serre's conjecture holds automatically, since G(ℝ) ≅ SLₙ(ℝ) has rank at least four.
+    (3) The reduced norm is the determinant under a splitting of D into n × n matrices over an algebraic closure of ℚ (OddDegreeKernel.nrd, OddDegreeKernel.Sanity.mem_G). The theorem holds for every splitting.
+    (4) The Lean variable S holds only the finite places of S. The full set is that set together with the archimedean place, since OddDegreeKernel.Adeles is built from finite places only.
+    (5) Membership in O ⊗ ℤ_S is expressed by clearing denominators supported on S (OddDegreeKernel.InOS). OddDegreeKernel.arith asks that g and its inverse lie there; for an element of norm one in an order the second condition follows from the first.
+    (6) The adelic group is the group of norm-one units of 𝔸_S ⊗ D with the module topology (OddDegreeKernel.GA). The completion OddDegreeKernel.Ghat is constructed as the closure of the diagonal image of G(ℚ) in the product of that group with a group of permutations of cosets, and the theorem asserts that it induces the S-arithmetic topology on G(ℚ).
+    (7) Where the unpublished draft cites the vanishing of the metaplectic kernel, the Margulis–Platonov property and Theorem B of arXiv:1503.03713v1, the Lean proof shows directly, for these groups, that the kernel has no nontrivial central quotient, that finite quotients of G(ℚ) are controlled at the ramified places, and that infinitely many places move every noncentral quotient. The metaplectic kernel itself is not defined.
+    (8) The Lean proof takes other routes than the draft in several places, without changing the conclusion. The equidistribution theorem of Benoist and Oh is replaced by a cell count in SLₙ(ℤ), Schmidt's bound by a weaker count of fields, Stark's bound by a determinant bound, the decay estimates of Cowling and Oh by a direct estimate, Eichler's theorem and optimal embeddings by a weighted count of embeddings, and the adelic densities by a cruder count. Section 11 of PROOF.md lists the differences.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two AI reviewers of this repository"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five independent AI
+    auditors each examined one of fidelity, vacuity, soundness, generality and style, and
+    all accepted the proof on 1 January 2027. They audited the proof in its original form,
+    before packaging. On 1 January 2027 two further AI agents checked this repository's
+    citations, provenance and metadata against the sources. No human expert has reviewed
+    this work.
+
+alignment:
+  namespace: "OddDegreeKernel"
+  statements:
+    - source: "Serre (1970), p. 489, footnote 1"
+      lean: "OddDegreeKernel.congruence_subgroup_property"
+      module: "Solution"
+      status: "proved"
+      note: "Answers the question for SL₁(D) with D of odd degree at least five over ℚ."
+    - source: "Avni and Meiri (ICM 2026), Conjecture 1.11"
+      lean: "OddDegreeKernel.congruence_subgroup_property"
+      module: "Solution"
+      status: "proved"
+      note: "For SL₁(D) with D of odd degree at least five over ℚ."
+    - source: "arXiv:0809.1622v2, §§2.2, 3.1–3.4, definitions of the completion and the kernel"
+      lean: "OddDegreeKernel.Ghat"
+      module: "Challenge"
+      status: "defined"
+    - source: "Prasad and Rapinchuk (1996), Theorem 4.1; arXiv:0809.1622v2, Theorems 2–3"
+      lean: "CoverPart.noCentral"
+      module: "OddDegreeKernel.Metaplectic.Emb"
+      status: "proved"
+      note: "Absence of nontrivial central quotients of the congruence kernel."
+    - source: "Prasad and Rapinchuk (1996), Lemma B"
+      lean: "CoverPart.Kum.kummerPair"
+      module: "OddDegreeKernel.Kummer.Kummer"
+      status: "proved"
+      note: "Two-place exactness for a Kummer extension."
+    - source: "Milnor (1971), §9"
+      lean: "CoverPart.St.exists_section"
+      module: "OddDegreeKernel.Covers.Bruhat"
+      status: "proved"
+      note: >-
+        Splitting of a central cover, using the Bruhat decomposition in the Steinberg
+        group.
+    - source: "arXiv:1503.03713v1, Theorems B and 4.3"
+      lean: "CountPart.Mv.moving'"
+      module: "OddDegreeKernel.Moving.Main"
+      status: "proved"
+      note: >-
+        Infinitely many places move every noncentral quotient, for algebras of odd degree
+        over ℚ.
+    - source: "arXiv:1503.03713v1, Proposition 2.2"
+      lean: "CountPart.Mv.exists_lift_of_good"
+      module: "OddDegreeKernel.Moving.Crit"
+      status: "proved"
+    - source: "arXiv:1503.03713v1, Proposition 2.5"
+      lean: "CountPart.Mv.central_of_inZ"
+      module: "OddDegreeKernel.Moving.Adelic"
+      status: "proved"
+    - source: "arXiv:1503.03713v1, Lemma 2.6"
+      lean: "CountPart.Mv.commHom"
+      module: "OddDegreeKernel.Moving.Core"
+      status: "proved"
+    - source: "arXiv:1503.03713v1, Lemma 2.3"
+      lean: "LayerPart.NA.NL.Socle.exists_centralizing_lift"
+      module: "OddDegreeKernel.NonabelianLayers.Central"
+      status: "proved"
+      note: "In the form used for the moving places."
+    - source: "Raghunathan (1976), Lemma 6.2"
+      lean: "CountPart.bridge"
+      module: "OddDegreeKernel.Completion.Bridge"
+      status: "proved"
+      note: "The passage to larger sets S, proved directly in the finite-index form."
+    - source: >-
+        Rapinchuk and Potapchik (1996); Segev (1999); Segev and Seitz (2002);
+        arXiv:0809.1622v2, §3.5
+      lean: "LayerPart.mp"
+      module: "OddDegreeKernel.MargulisPlatonov.Result"
+      status: "proved"
+      note: "The Margulis–Platonov property for finite quotients, by another route."
+    - source: "Turnwald (1994), Proposition 1.3"
+      lean: "LayerPart.MP.QM.exists_ua_ne"
+      module: "OddDegreeKernel.MargulisPlatonov.QM"
+      status: "proved"
+    - source: "Wang (1950); Platonov (1976), Theorem 5.4; Platonov and Rapinchuk (1994), §9.2"
+      lean: "Inputs.abelianMP"
+      module: "OddDegreeKernel.AbelianQuotients.Result"
+      status: "proved"
+      note: "Control of finite abelian quotients."
+    - source: "Nakayama and Matsushima (1943)"
+      lean: "LayerPart.Loc.IsNrd.mem_commutator"
+      module: "OddDegreeKernel.Local.SK"
+      status: "proved"
+    - source: "Platonov (1969)"
+      lean: "LayerPart.approx"
+      module: "OddDegreeKernel.Approx.Result"
+      status: "proved"
+      note: "Strong approximation."
+    - source: "Platonov and Rapinchuk (1994), §1.5.1"
+      lean: "LayerPart.embed"
+      module: "OddDegreeKernel.Orders.Result"
+      status: "proved"
+      note: "Embedding of fields in D."
+    - source: "Lubotzky and Segal (2003), Proposition 7.1.3"
+      lean: "LayerPart.NA.NL.joint_surjective"
+      module: "OddDegreeKernel.NonabelianLayers.Ribet"
+      status: "proved"
+      note: "Ribet's lemma, used in its place."
+    - source: "Wood (2014), Theorem 1.3; arXiv:1603.06269v3"
+      lean: "LayerPart.Enc.exists_pair"
+      module: "OddDegreeKernel.Forms.Encode"
+      status: "proved"
+      note: "Encoding of square classes of units by pairs of integral forms."
+    - source: "arXiv:1208.1007v2, Propositions 4.1 and 4.5; arXiv:1603.06269v3"
+      lean: "LayerPart.isSquare_of_common_isotropic"
+      module: "OddDegreeKernel.Forms.Distinguished"
+      status: "proved"
+      note: "Characterization of the distinguished class."
+    - source: "Hasse–Minkowski theorem; Sutherland (2013), Lecture 11"
+      lean: "Inputs.HM.Rat.exists_quadratic_eq_zero_iff_forall_local"
+      module: "OddDegreeKernel.HasseMinkowski.HasseMinkowski"
+      status: "proved"
+    - source: "arXiv:2008.12847v2, Corollary 6.3"
+      lean: "Inputs.HM.Rat.exists_diagonal_eq_zero_of_indefinite_of_five_le"
+      module: "OddDegreeKernel.HasseMinkowski.Meyer"
+      status: "proved"
+      note: "Meyer's theorem."
+    - source: "Mason–Stothers theorem"
+      lean: "CountPart.Sv.ser_trivial"
+      module: "OddDegreeKernel.Sieve.Sq"
+      status: "proved"
+      note: "The step of the uniformity estimate that uses it."
+    - source: "arXiv:2304.01050v2, §4"
+      lean: "CountPart.cuspCount"
+      module: "OddDegreeKernel.Cusp.Result"
+      status: "proved"
+      note: >-
+        A new count in the cusp in every odd dimension n ≥ 5, along the route taken there
+        in dimension three.
+    - source: "Schmidt (1995), (1.1)"
+      lean: "LayerPart.card_le_of_discr_le"
+      module: "OddDegreeKernel.FieldCount.Bound"
+      status: "proved"
+      note: "A weaker bound, proved directly."
+    - source: "Green, hexagon:2610.00311v2, Lemma 5.1; Kominers, hexagon:2610.00451"
+      lean: "CountPart.Zeta.qmass_le"
+      module: "OddDegreeKernel.Zeta.Minor"
+      status: "proved"
+      note: "The determinant bound on the mass of primes."
