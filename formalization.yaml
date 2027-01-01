@@ -1,0 +1,987 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+"version": "v0.4"
+"project":
+  "name": "The congruence subgroup property for quaternion division algebras over F_q(T) in S-rank\
+    \ at least two"
+  "description": >-
+    Let F_q be a finite field with q ≡ 1 mod 4, k = F_q(T), D a quaternion division algebra over
+    k that splits at the place at infinity, and G = SL₁(D) the group of elements of reduced norm
+    one. Let S be a finite set of places of k that contains the place at infinity and at least
+    one other place, such that D splits at every place of S. We prove that the congruence kernel
+    C^S(G) is trivial. Equivalently, for every maximal F_q[T]-order O of D, every subgroup of
+    finite index in the norm-one group Γ of the S-order O_S contains a principal congruence subgroup
+    of some nonzero level prime to S. The formal statement allows a lower threshold for q depending
+    on the characteristic; the proof takes the threshold zero. Jean-Pierre Serre asked in 1970
+    (Annals of Mathematics 92, p. 489, footnote 1) whether the congruence kernel of a simply connected
+    simple group is finite whenever the sum of its relative ranks at the places of S is at least
+    two. Raghunathan (1976, 1986) settled the conjecture for isotropic groups. For SL₁(D) over
+    global function fields the known results that assume no further hypothesis on the group concern
+    infinite sets S: cofinite sets (Sury, 1991), sets containing almost all of a generalized arithmetic
+    progression (Prasad and Rapinchuk, 2016) and tractable sets (Rapinchuk and Tralle). In characteristic
+    zero, slow growth of subgroups or of representations implies the property (Lubotzky, 1995;
+    Lubotzky and Segal, 2003; Lubotzky and Martin, 2004). Prasad and Rapinchuk called the quaternionic
+    case "one of the important, but surprisingly difficult, open cases". In 2026 Rapinchuk and
+    Tralle wrote that the conjecture "remains completely open for anisotropic groups of types
+    A_n", and Avni and Meiri (ICM 2026) described anisotropic inner forms of type A_n as "a main
+    unresolved case of the CSP". The proof first reduces to two places. Following the computation
+    of the metaplectic kernel by Prasad and Rapinchuk (1996), no nontrivial quotient of the kernel
+    C is central in the S-arithmetic completion. Following their centrality criterion and their
+    argument for infinite sets of places (2016), any nontrivial quotient is moved by the local
+    groups at many places. The proof then carries over to F_q(T) the method of an earlier formalization
+    over number fields, produced by AI agents in the same proof search. It builds many elements
+    of Γ, each commuting with an element that moves such a quotient strongly, and shows that a
+    random walk on the product of the Bruhat–Tits trees at the two places gives them a mass that
+    decays only polynomially. A nontrivial abelian or nonabelian quotient of C would confine these
+    elements to rare events in small finite quotients, whose mass is exponentially small. This
+    excludes both kinds of quotient, including abelian quotients of exponent equal to the characteristic.
+    No uniform spectral gap is used. Every step is proved in Lean and the theorem has no hypothesis.
+    The development includes strong approximation, the part of class field theory over function
+    fields that the proof needs, a lower bound for class number times regulator of quadratic extensions
+    of k, the semilocal congruence subgroup property (after Sury and Margulis), the exclusion
+    of central quotients through local tame symbols and reciprocity, and almost strong approximation
+    in norm-one tori. The theory of places and divisors of function fields comes from the TauCeti
+    library. The same theorem also proves that the definitions are not degenerate. To our knowledge
+    no proof of this statement was public before. In December 2026 Calegari announced and withheld
+    an AI-produced proof for indefinite quaternion algebras over ℚ with one inverted prime. Characteristic
+    2, q ≡ 3 mod 4, function fields of positive genus and sets S without the place at infinity
+    are not covered.
+  "authors":
+  - "Brandon Barker"
+  "license": "Apache-2.0"
+  "responsible_maintainers":
+  - "Brandon Barker"
+"classification":
+  "arxiv":
+  - "math.NT"
+  - "math.GR"
+  "msc2020":
+  - "20G30"
+  - "11R52"
+"sources":
+- "title": >-
+    Proof that the congruence kernel of SL₁(D) is trivial for quaternion division algebras over
+    F_q(T) and finite S of S-rank at least two
+  "type": "original-proof"
+  "location": "FunctionFieldKernel/ in this repository; informal account in PROOF.md"
+  "relationship": "other"
+  "note": >-
+    This entry covers the theorem that the congruence kernel is trivial over F_q(T) for finite
+    S in the stated range, an abelian window valid for characters of order equal to the characteristic,
+    in which a bounded number of commutators of one shallow element generate a fixed congruence
+    subgroup, and the adaptation to function fields of the method credited in the next entry.
+    The known ingredients are credited in the other entries. Several steps were worked out in
+    other unpublished internal drafts by AI agents in the same proof search: the square-class
+    witnesses, the walk, the count of embeddings, the exclusion of nonabelian layers, the abelian
+    window and its test quotient, the transport of characters and the growth of their orbits,
+    the count at finite level, and the unconditional form of the argument. The Lean code for classical
+    class field theory over function fields, including Dirichlet densities, Hasse's norm theorem
+    for cyclic extensions and the one-place norm theorem for Kummer extensions, comes from a companion
+    Lean development for division algebras of odd degree over function fields, written by AI agents
+    in the same proof search. To our knowledge no proof of this result was public before. Literature
+    searches on 31 December 2026 and 1 January 2027 (UTC), covering arXiv, citing works, Zenodo,
+    Hexagon, the Palomar registry, repositories of AI-produced proofs, GitHub and the web, found
+    no earlier public proof or disproof. Unpublished work cannot be excluded; Calegari's withheld
+    proof is announced only for algebras over ℚ. Coverage and limits are described in README.md.
+    The proof was found by AI agents, as described under automation, so no bibliographic author
+    is listed.
+- "title": >-
+    The congruence subgroup property for quaternion division algebras over number fields in S-rank
+    at least two
+  "authors":
+  - "Brandon Barker"
+  "id": "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+  "type": "other"
+  "location": "Lean 4 project"
+  "relationship": "other"
+  "author_endorsement": "participated"
+  "note": >-
+    An earlier formalization over number fields, produced by AI agents in the same proof search.
+    Taken from it: the method of excluding each layer of the congruence kernel by a count, under
+    a random walk, of elements that commute with an element moving that layer; detecting square
+    classes of S-units at fixed places; counting sifted pairs that are clean for a detector built
+    from those places; estimating the orbital mass; replacing equidistribution in one large quotient
+    by tests on small quotients of a subgroup of finite index; the design of the windows in both
+    layers; and the plan of the direct proofs of the absence of central quotients and of centrality
+    from a Frobenius class. New here: the theorem over F_q(T); an abelian window valid for characters
+    of order equal to the characteristic, in which a bounded number of commutators of one shallow
+    element generate a fixed congruence subgroup, so that neither an exponential map nor characters
+    of unipotent groups are needed; and the adaptation of the method to two Bruhat–Tits trees
+    and to polynomials, including witnesses by descent on pole orders and a direct proof, in this
+    setting, of a lower bound for class number times regulator.
+- "title": "Le problème des groupes de congruence pour SL₂"
+  "authors":
+  - "Jean-Pierre Serre"
+  "contributors":
+  - "name": "Jean-Pierre Serre"
+    "role": "problem-proposer"
+  "id": "https://doi.org/10.2307/1970630"
+  "type": "paper"
+  "location": "Annals of Mathematics 92 (1970), 489–527. p. 489, footnote 1"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Poses the question whether the congruence kernel of every simply connected simple algebraic
+    group is finite when the sum of its relative ranks at the places of S is at least two, and
+    infinite when it is one. This work answers the first half for SL₁(D) over F_q(T) with q ≡
+    1 mod 4 and sets S containing the place at infinity. The question was read in a Russian translation
+    and in the French wording quoted by Calegari.
+- "title": "Developments on the congruence subgroup problem after the work of Bass, Milnor and\
+    \ Serre"
+  "authors":
+  - "Gopal Prasad"
+  - "Andrei S. Rapinchuk"
+  "id": "https://arxiv.org/abs/0809.1622v2"
+  "type": "paper"
+  "location": >-
+    Collected works of John Milnor V (2010), 307–325, arXiv:0809.1622v2. §§2.1–2.2, 3.1–3.2, 3.4–3.6,
+    Theorems 2 and 3, §5.1. Numbering refers to the arXiv version
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    States the conjecture over global fields and singles out the quaternionic case. The definitions
+    of the completion and the kernel follow this survey. It records the identification of invariant
+    characters of the congruence kernel with the metaplectic kernel and the vanishing of the latter
+    for these sets S, which corresponds to the absence of central quotients proved here. Also
+    the source for the summary of Raghunathan's work on isotropic groups.
+- "title": "On the congruence subgroup problem"
+  "authors":
+  - "M. S. Raghunathan"
+  "id": "https://doi.org/10.1007/BF02684320"
+  "type": "paper"
+  "location": "Publications Mathématiques de l'IHÉS 46 (1976), 107–161. Lemma 6.2"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Settles the conjecture for isotropic groups, together with its sequel of 1986. The surjection
+    of congruence kernels of Lemma 6.2 lies behind the reduction to two places, which is proved
+    here directly in the finite-index form.
+- "title": "On the congruence subgroup problem. II"
+  "authors":
+  - "M. S. Raghunathan"
+  "id": "https://doi.org/10.1007/BF01388793"
+  "type": "paper"
+  "location": "Inventiones Mathematicae 85 (1986), 73–117. Main theorem, p. 74"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "Continues Raghunathan's work settling the conjecture for isotropic groups."
+- "title": "Congruence subgroup problem for anisotropic groups over semilocal rings"
+  "authors":
+  - "B. Sury"
+  "id": "https://doi.org/10.1007/BF02868019"
+  "type": "paper"
+  "location": >-
+    Proceedings of the Indian Academy of Sciences, Mathematical Sciences 101 (1991), 87–110. Theorem
+    2, Chapter I
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The congruence subgroup property over semilocal rings, that is, for cofinite S, over global
+    fields of characteristic different from 2. The Lean proof of the semilocal property follows
+    Chapter I.
+- "title": "On the congruence kernel for simple algebraic groups"
+  "authors":
+  - "Gopal Prasad"
+  - "Andrei S. Rapinchuk"
+  "id": "https://arxiv.org/abs/1503.03713v1"
+  "type": "paper"
+  "location": >-
+    Proceedings of the Steklov Institute of Mathematics 292 (2016), 216–246, doi:10.1134/S0081543816010144,
+    arXiv:1503.03713v1. Theorem B, Propositions 2.2, 2.5 and 2.9, Lemma 2.3, Theorem 3.1, Theorem
+    4.3 and Remark 4.4, §§2–5. Numbering refers to the arXiv version
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Theorem B gives triviality of the kernel when S contains almost all of a generalized arithmetic
+    progression. Its content for these groups, centrality of a quotient of the kernel on which
+    almost all places of a Frobenius class act trivially, is proved here in Lean following §§2,
+    3 and 5: the lifting statement of Proposition 2.2, the use of centralizers of torus elements
+    in Theorem 3.1 and almost strong approximation in tori in §5. The centrality criterion of
+    Proposition 2.5 and the case of Lemma 2.3 used here are also proved in Lean.
+- "title": "On almost strong approximation in reductive algebraic groups"
+  "authors":
+  - "Andrei S. Rapinchuk"
+  - "Wojciech Tralle"
+  "id": "https://arxiv.org/abs/2503.00696v7"
+  "type": "paper"
+  "location": "2025, revised 2026, arXiv:2503.00696v7. Theorem 1.5, §8.1"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Triviality of the kernel when S is a tractable set, and the assessment that the conjecture
+    remains completely open for anisotropic groups of types A_n.
+- "title": "Conjugacy width in higher-rank arithmetic groups"
+  "authors":
+  - "Nir Avni"
+  - "Chen Meiri"
+  "id": "https://epubs.siam.org/doi/full/10.1137/25M1804352"
+  "type": "paper"
+  "location": "Proceedings of the International Congress of Mathematicians 2026, vol. 3, 172–186.\
+    \ §4.1"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Describes anisotropic inner forms of type A_n as a main unresolved case of the congruence
+    subgroup problem.
+- "title": "Computation of the metaplectic kernel"
+  "authors":
+  - "Gopal Prasad"
+  - "Andrei S. Rapinchuk"
+  "id": "https://www.numdam.org/item/PMIHES_1996__84__91_0/"
+  "type": "paper"
+  "location": >-
+    Publications Mathématiques de l'IHÉS 84 (1996), 91–187, doi:10.1007/BF02698836. §§1, 3 and
+    Appendix B, Theorem 3.1 (p. 116)
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Computes the metaplectic kernel, which vanishes for groups of type A₁ when S contains a noncomplex
+    split place. The proof that the congruence kernel has no nontrivial central quotient follows
+    this paper and is carried out in Lean for SL₁(D).
+- "title": "On the multiplicative group of a quaternion algebra over a global field"
+  "authors":
+  - "G. A. Margulis"
+  "id": "https://www.mathnet.ru/eng/dan43603"
+  "type": "paper"
+  "location": "Soviet Mathematics Doklady 21 (1980), 780–784"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Proves the Margulis–Platonov conjecture for quaternion algebras. The argument is carried out
+    here in Lean in the form needed, following its presentation by Platonov and Rapinchuk.
+- "title": "Algebraic groups and number theory"
+  "authors":
+  - "V. P. Platonov"
+  - "A. S. Rapinchuk"
+  "type": "book"
+  "location": >-
+    Pure and Applied Mathematics 139, Academic Press, 1994. Theorem 9.2 (p. 512), §9.2 (Lemmas
+    9.11 and 9.13), p. 569
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Presents Margulis' theorem on normal subgroups of G(k) and its proof, which the Lean proof
+    of the semilocal property follows. Also records the lack of progress for groups of type A₁.
+- "title": "The Margulis–Platonov conjecture for SL_{1,D} and 2-generation of finite simple groups"
+  "authors":
+  - "Andrei S. Rapinchuk"
+  "id": "https://doi.org/10.1007/s00209-005-0854-1"
+  "type": "paper"
+  "location": "Mathematische Zeitschrift 252 (2006), 295–313"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The Margulis–Platonov conjecture for division algebras of any degree. Cited for context; the
+    Lean proof treats quaternion algebras directly.
+- "title": "On the congruence subgroup problem for anisotropic groups of inner type A_n"
+  "authors":
+  - "M. M. Radhika"
+  - "M. S. Raghunathan"
+  "id": "https://doi.org/10.1007/s00209-019-02373-y"
+  "type": "paper"
+  "location": "Mathematische Zeitschrift 295 (2020), 583–594. Theorem 1.6"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "Triviality of the kernel over number fields when S is d-amenable. Known here only secondhand."
+- "title": >-
+    The congruence subgroup property for S-arithmetic subgroups of simple algebraic groups when
+    S has positive Dirichlet density
+  "authors":
+  - "Andrei S. Rapinchuk"
+  "id": "https://arxiv.org/abs/2603.27472v1"
+  "type": "paper"
+  "location": "2026, arXiv:2603.27472v1. §1, Theorem 1.1"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Triviality of the kernel over number fields when S has positive Dirichlet density, and the
+    2026 assessment of the open cases.
+- "title": >-
+    Normal subgroups of free constructions of profinite groups and the congruence kernel in the
+    case of positive characteristic
+  "authors":
+  - "P. A. Zalesskii"
+  "id": "https://doi.org/10.1070/IM1995v059n03ABEH000022"
+  "type": "paper"
+  "location": "Izvestiya: Mathematics 59 (1995), no. 3, 499–516. Theorem 4.3"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "Describes the infinite congruence kernel of SL₂ over a function field when S has one\
+    \ place."
+- "title": "The congruence kernel of an arithmetic lattice in a rank one algebraic group over\
+    \ a local field"
+  "authors":
+  - "A. W. Mason"
+  - "A. Premet"
+  - "B. Sury"
+  - "P. A. Zalesskii"
+  "id": "https://arxiv.org/abs/0710.4009v1"
+  "type": "paper"
+  "location": >-
+    Journal für die reine und angewandte Mathematik 623 (2008), 43–72, doi:10.1515/CRELLE.2008.072,
+    arXiv:0710.4009v1. Theorem A
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    For a cocompact lattice in a rank-one group over a nonarchimedean local field, the congruence
+    kernel is free profinite of countable rank.
+- "title": "Subgroup growth and congruence subgroups"
+  "authors":
+  - "Alexander Lubotzky"
+  "id": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0119/LOG_0023.pdf"
+  "type": "paper"
+  "location": "Inventiones Mathematicae 119 (1995), 267–295, doi:10.1007/BF01245183. Theorem C,\
+    \ (2.6)"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": "Reduction to layers of the congruence kernel, and the implication from slow subgroup\
+    \ growth."
+- "title": "Subgroup growth"
+  "authors":
+  - "Alexander Lubotzky"
+  - "Dan Segal"
+  "type": "book"
+  "location": "Progress in Mathematics 212, Birkhäuser, 2003. Chapter 7, Propositions 7.1.2 and\
+    \ 7.1.3"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reduction to layers of the congruence kernel, and the implication from slow subgroup growth
+    in characteristic zero. The construction of nonabelian layers here is comparable to the proof
+    of Proposition 7.1.3.
+- "title": "Polynomial representation growth and the congruence subgroup problem"
+  "authors":
+  - "Alexander Lubotzky"
+  - "Benjamin Martin"
+  "id": >-
+    https://math.huji.ac.il/~alexlub/PAPERS/Polinomyal%20representation%20growth%20and%20the%20congruence%20subgroup%20problem/Polinomyal%20representation%20growth%20and%20the%20congruence%20subgroup%20problem.pdf
+  "type": "paper"
+  "location": >-
+    Israel Journal of Mathematics 144 (2004), 293–316, doi:10.1007/BF02916715. Theorems 1.2 and
+    1.3, §6. Numbering refers to the preprint of 1 September 2003
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The congruence subgroup property implies polynomial representation growth, and in characteristic
+    zero the converse holds. The argument for abelian layers of exponent p works only in characteristic
+    zero.
+- "title": "Conjugacy width in uniform higher rank arithmetic groups of orthogonal type"
+  "authors":
+  - "Nir Avni"
+  - "Chen Meiri"
+  "id": "https://arxiv.org/abs/2304.13173v3"
+  "type": "paper"
+  "location": "2023, revised 2025, arXiv:2304.13173v3. Theorem 1.1.3, Lemma 8.1.1"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reduction to layers of the congruence kernel, and the equivalence of the property with finite
+    conjugacy width.
+- "title": "On property (tau)"
+  "authors":
+  - "Alexander Lubotzky"
+  - "A. Żuk"
+  "id": >-
+    https://web.archive.org/web/2022id_/http://www.ma.huji.ac.il/~alexlub/BOOKS/On%20property/On%20property.pdf
+  "type": "other"
+  "location": "Preliminary version, 2003. Conjecture 4.9"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "Conjectures that the property is equivalent to property (τ)."
+- "title": "On the strong spectral gap conjecture"
+  "authors":
+  - "Uri Bader"
+  - "Alon Dogon"
+  - "Michael Glasner"
+  - "Yuval Gorfine"
+  "id": "https://arxiv.org/abs/2612.46985v1"
+  "type": "paper"
+  "location": "2026, arXiv:2612.46985v1. Theorems 1.8 and 4.4, Assumption 4.1, §1.4"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Property (τ) for higher-rank lattices, independently of the congruence subgroup property,
+    and Lubotzky's suggestion that it may help to establish new cases. The abstract strong spectral
+    gap theorem, Theorem 4.4, was assumed by the conditional route of the first written proof
+    (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": "Spectral transfer and rigidity of higher-rank lattices"
+  "authors":
+  - "Xuyang Peng"
+  "id": "https://hexagonmath.org/2612.03169v1"
+  "type": "paper"
+  "location": "2026, hexagon:2612.03169v1. Theorem 6.1"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    An unrefereed preprint claiming property (T;FD) for higher-rank lattices without a congruence
+    subgroup hypothesis.
+- "title": "Grothendieck pairs, profinite rigidity and splitting epimorphisms"
+  "authors":
+  - "Olga Kharlampovich"
+  - "Alina Vdovina"
+  "id": "https://arxiv.org/abs/2612.37872v1"
+  "type": "paper"
+  "location": "2026, arXiv:2612.37872v1. Theorem 5.2"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    For one family of quaternionic lattices over F_p(T) with odd p ≤ 31 and at least two places,
+    identifies the pro-p completion with the group of principal units at a ramified place.
+- "title": "The congruence subgroup problem"
+  "authors":
+  - "M. S. Raghunathan"
+  "id": "https://doi.org/10.1007/BF02829437"
+  "type": "paper"
+  "location": "Proceedings of the Indian Academy of Sciences, Mathematical Sciences 114 (2004),\
+    \ 299–308. p. 304"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "Survey recording the difficulty of groups of type A_n and the aim of handling finite\
+    \ S."
+- "title": "The Margulis–Platonov conjecture over global function fields"
+  "authors":
+  - "OpenAI"
+  "id": >-
+    https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Margulis-Platonov-conjecture-over-global-function-fields-October-5-2026/margulis-platonov-global-function-fields.pdf
+  "type": "paper"
+  "location": "Preprint, 5 October 2026"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    An unrefereed preprint on the Margulis–Platonov conjecture over function fields, which remarks
+    that the congruence subgroup problem needs additional information about congruence completions.
+- "title": "The abelian congruence subgroup property, Part I"
+  "authors":
+  - "Frank Calegari"
+  "id": "https://github.com/fcale75/1.5/blob/c5250e9787df30b60b9a9fd0762dd1c6cf778c88/acsp.tex"
+  "type": "paper"
+  "location": "Preprint, 2026. Lines 283–289, 1267–1268 and 2177–2179"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Announces and withholds an AI-produced proof of the congruence subgroup property for indefinite
+    quaternion algebras over ℚ with one inverted prime; the announced scope does not include function
+    fields. The manuscript also extends characters of the kernel and uses that a vector fixed
+    by a suitable torus element is fixed by the whole local group. The idea of building the completion
+    inside the adelic group times a permutation group, inherited from the earlier formalization
+    over number fields, follows this repository; the Lean code was written independently.
+- "title": "Strong approximation for semi-simple groups over function fields"
+  "authors":
+  - "Gopal Prasad"
+  "id": "https://doi.org/10.2307/1970924"
+  "type": "paper"
+  "location": "Annals of Mathematics 105 (1977), 553–572"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Strong approximation over function fields. The Lean proof shows it directly for SL₁(D) over
+    F_q(T). Cited as described by Voight, Remark 28.7.12.
+- "title": "Quaternion algebras"
+  "authors":
+  - "John Voight"
+  "id": "https://jvoight.github.io/quat-book.pdf"
+  "type": "book"
+  "location": >-
+    Graduate Texts in Mathematics 288, Springer, 2021, doi:10.1007/978-3-030-56694-4. Proposition
+    14.6.7, Theorem 26.8.23, Main Theorem 28.5.3, Remark 28.7.12
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reference for the embedding of quadratic extensions in a quaternion algebra, Hasse's norm
+    theorem and strong approximation, all proved again in Lean.
+- "title": "The problem of strong approximation and the Kneser–Tits conjecture for algebraic groups"
+  "authors":
+  - "V. P. Platonov"
+  "id": "https://www.mathnet.ru/eng/im2220"
+  "type": "paper"
+  "location": "Mathematics of the USSR-Izvestiya 3 (1969), 1139–1147, doi:10.1070/IM1969v003n06ABEH000838"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Strong approximation for algebraic groups. Cited for comparison; the proof formalized here
+    is direct.
+- "title": "Number theory in function fields"
+  "authors":
+  - "Michael Rosen"
+  "id": "https://doi.org/10.1007/978-1-4757-6046-0"
+  "type": "book"
+  "location": "Graduate Texts in Mathematics 210, Springer, 2002"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reference for Dirichlet densities and class field theory over function fields, proved again
+    in Lean in the form needed.
+- "title": "Combinatorial theory of arithmetic groups"
+  "authors":
+  - "Andrei S. Rapinchuk"
+  "id": "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/comb_th_arith_gr1990.pdf"
+  "type": "paper"
+  "location": "Preprint 20(420), Institute of Mathematics, Minsk, 1990"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": "One of the origins of the reduction to layers of the congruence kernel."
+- "title": "Abstract properties of S-arithmetic groups and the congruence problem"
+  "authors":
+  - "V. P. Platonov"
+  - "A. S. Rapinchuk"
+  "id": "https://uva.theopenscholar.com/files/andrei-rapinchuk/files/izvbg.pdf"
+  "type": "paper"
+  "location": >-
+    Russian Academy of Sciences Izvestiya Mathematics 40 (1993), 455–476, doi:10.1070/IM1993v040n03ABEH002173.
+    §§4–5
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Origin of the module spanned by translates of one character under one local group and of the
+    counting of simple factors fixed by congruence subgroups.
+- "title": "On the diameter of permutation groups"
+  "authors":
+  - "László Babai"
+  - "Ákos Seress"
+  "id": "https://doi.org/10.1016/S0195-6698(05)80029-0"
+  "type": "paper"
+  "location": "European Journal of Combinatorics 13 (1992), 231–243"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Isolating factors of a product of simple groups by commutators. Cited as described by Eberhard,
+    Maini, Sabatini and Tracey.
+- "title": "The diameter of products of finite simple groups"
+  "authors":
+  - "Daniele Dona"
+  "id": "https://doi.org/10.26493/1855-3974.2614.44c"
+  "type": "paper"
+  "location": "Ars Mathematica Contemporanea 22 (2022), #P4.06"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": "Isolating factors of a product of simple groups by commutators."
+- "title": "Diameter bounds for arbitrary finite groups and applications"
+  "authors":
+  - "S. Eberhard"
+  - "E. Maini"
+  - "L. Sabatini"
+  - "G. Tracey"
+  "id": "https://arxiv.org/abs/2604.15303v3"
+  "type": "paper"
+  "location": "2026, arXiv:2604.15303v3. Theorems 5.5 and 5.8"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reference for isolating factors of a product of simple groups and for a diameter bound for
+    groups with trivial soluble radical.
+- "title": "On some exponential sums"
+  "authors":
+  - "André Weil"
+  "id": "https://doi.org/10.1073/pnas.34.5.204"
+  "type": "paper"
+  "location": "Proceedings of the National Academy of Sciences 34 (1948), 204–207"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": "Weil's bound for character sums over finite fields, proved again in Lean for quadratic\
+    \ characters."
+- "title": "Counting points on curves over finite fields (d'après S. A. Stepanov)"
+  "authors":
+  - "Enrico Bombieri"
+  "id": "https://doi.org/10.1007/BFb0057311"
+  "type": "paper"
+  "location": "Séminaire Bourbaki 1972/73, Exposé 430, Lecture Notes in Mathematics 383, Springer,\
+    \ 1974, 234–241"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Stepanov's method for bounding the number of points on curves over finite fields, in Bombieri's
+    form. The Lean proof uses it through modules taken from AxiomMath/Stacks.
+- "title": "Distribution of periodic torus orbits and Duke's theorem for cubic fields"
+  "authors":
+  - "Manfred Einsiedler"
+  - "Elon Lindenstrauss"
+  - "Philippe Michel"
+  - "Akshay Venkatesh"
+  "id": "https://arxiv.org/abs/0708.1113v2"
+  "type": "paper"
+  "location": "Annals of Mathematics 173 (2011), 815–885, doi:10.4007/annals.2011.173.2.5, arXiv:0708.1113v2"
+  "relationship": "other"
+  "author_endorsement": "not-contacted"
+  "note": "Cited for comparison: measuring packets of torus orbits by class numbers and regulators."
+- "title": "Algebraic function fields and codes"
+  "authors":
+  - "Henning Stichtenoth"
+  "id": "https://doi.org/10.1007/978-3-540-76878-4"
+  "type": "book"
+  "location": "2nd ed., Graduate Texts in Mathematics 254, Springer, 2009"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reference for places, divisors and the Riemann–Roch theorem, which the proof takes from the
+    TauCeti library.
+- "title": "Sieve methods in group theory I: Powers in linear groups"
+  "authors":
+  - "Alexander Lubotzky"
+  - "Chen Meiri"
+  "id": "https://arxiv.org/abs/1107.3666"
+  "type": "paper"
+  "location": >-
+    Journal of the American Mathematical Society 25 (2012), 1119–1148, doi:10.1090/S0894-0347-2012-00736-X,
+    arXiv:1107.3666
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    A related method: the group sieve tests a random walk in many small quotients, assuming a
+    uniform spectral gap.
+- "title": "On the Chowla and twin primes conjectures over F_q[T]"
+  "authors":
+  - "Will Sawin"
+  - "Mark Shusterman"
+  "id": "https://arxiv.org/abs/1808.04001v2"
+  "type": "paper"
+  "location": >-
+    Annals of Mathematics 196 (2022), 457–506, doi:10.4007/annals.2022.196.2.1, arXiv:1808.04001v2.
+    Theorems 4.5 and 6.3. Numbering refers to the arXiv version
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The method for counting pairs of irreducible polynomials. Used only by the conditional route
+    of the first written proof (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": "Square-root cancellation for sums of factorization functions over squarefree progressions\
+    \ in F_q[t]"
+  "authors":
+  - "Will Sawin"
+  "id": "https://arxiv.org/abs/2102.09730"
+  "type": "paper"
+  "location": >-
+    Acta Mathematica 233 (2024), 285–418, doi:10.4310/ACTA.2024.v233.n2.a3, arXiv:2102.09730.
+    Theorem 1.2
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    A bound for primes in arithmetic progressions over F_q[T]. Used only by the conditional route
+    of the first written proof (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": >-
+    Asymmetric divisor switching, twin primes, binary Goldbach, and prime clusters across all
+    characteristics over F_q[T]
+  "authors":
+  - "Tinuviel"
+  "id": "https://zenodo.org/records/24860219"
+  "type": "paper"
+  "location": "2026. Theorem 1.2"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    An unrefereed preprint extending counts of prime pairs over F_q[T] to linear forms of unequal
+    degree, for coefficients of sublinear degree. Related to the conditional route of the first
+    written proof; the Lean proof does not use it.
+- "title": "A uniform Bateman–Horn formula and Möbius correlations over F_q[T]"
+  "authors":
+  - "Huixi Li"
+  - "Junfeng Li"
+  "id": "https://hexagonmath.org/2612.02487"
+  "type": "paper"
+  "location": "2026, hexagon:2612.02487"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    An unrefereed preprint giving a Bateman–Horn asymptotic over F_q[T] for fixed polynomials.
+    Related to the conditional route of the first written proof; the Lean proof does not use it.
+- "title": "Automorphic forms on GL(2)"
+  "authors":
+  - "Hervé Jacquet"
+  - "Robert P. Langlands"
+  "id": "https://doi.org/10.1007/BFb0058988"
+  "type": "book"
+  "location": "Lecture Notes in Mathematics 114, Springer, 1970"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The Jacquet–Langlands correspondence. Used only by the conditional route of the first written
+    proof (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": "Global Jacquet–Langlands correspondence for division algebras in characteristic p"
+  "authors":
+  - "Alexandru Ioan Badulescu"
+  - "Philippe Roche"
+  "id": "https://arxiv.org/abs/1302.5289v2"
+  "type": "paper"
+  "location": >-
+    International Mathematics Research Notices 2017, no. 7, 2172–2206, doi:10.1093/imrn/rnw094,
+    arXiv:1302.5289v2. Theorem 3.2
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The Jacquet–Langlands correspondence in positive characteristic. Used only by the conditional
+    route of the first written proof (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": "The proof of Peterson's conjecture for GL(2) over a global field of characteristic\
+    \ p"
+  "authors":
+  - "V. G. Drinfel'd"
+  "id": "https://doi.org/10.1007/BF01077720"
+  "type": "paper"
+  "location": "Functional Analysis and Its Applications 22 (1988), 28–43"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The Ramanujan conjecture for GL(2) over function fields. Used only by the conditional route
+    of the first written proof (Section 11 of PROOF.md); the Lean proof does not use it.
+- "title": "Chtoucas de Drinfeld et correspondance de Langlands"
+  "authors":
+  - "Laurent Lafforgue"
+  "id": "https://doi.org/10.1007/s002220100174"
+  "type": "paper"
+  "location": "Inventiones Mathematicae 147 (2002), 1–241"
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    The Langlands correspondence and the Ramanujan conjecture over function fields. Used only
+    by the conditional route of the first written proof (Section 11 of PROOF.md); the Lean proof
+    does not use it.
+- "title": "Ramanujan complexes of type Ã_d"
+  "authors":
+  - "Alexander Lubotzky"
+  - "Beth Samuels"
+  - "Uzi Vishne"
+  "id": "https://arxiv.org/abs/math/0406208v2"
+  "type": "paper"
+  "location": >-
+    Israel Journal of Mathematics 149 (2005), 267–299, doi:10.1007/BF02772543, arXiv:math/0406208v2.
+    §3.2, Theorem 4.1. Numbering refers to the arXiv version
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": >-
+    Reference for lattices from division algebras over function fields and for the Ramanujan conjecture.
+    Used only by the conditional route of the first written proof (Section 11 of PROOF.md); the
+    Lean proof does not use it.
+- "title": "Simply transitive quaternionic lattices of rank 2 over F_q(t) and a non-classical\
+    \ fake quadric"
+  "authors":
+  - "Jakob Stix"
+  - "Alina Vdovina"
+  "id": "https://arxiv.org/abs/1304.5549"
+  "type": "paper"
+  "location": >-
+    Mathematical Proceedings of the Cambridge Philosophical Society 163 (2017), 453–498, doi:10.1017/S0305004117000056,
+    arXiv:1304.5549. §3.1
+  "relationship": "background"
+  "author_endorsement": "not-contacted"
+  "note": "The algebra (c, T(T−1)) of §3.1 is used as an example in the unselected sanity checks."
+"related_formalizations":
+- "id": "https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4"
+  "relationship": "adapts"
+  "note": >-
+    An earlier formalization over number fields (Apache-2.0), produced by AI agents in the same
+    proof search. Much of the Lean code is adapted from it, including most of the modules on the
+    sieve, clean pairs, trees, the counting criterion, the tests on characters, the nonabelian
+    layers, the centrality criterion, central quotients, local covers, the completion, centrality
+    from a Frobenius class and the semilocal property.
+- "id": "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+  "relationship": "builds-on"
+  "note": >-
+    The Tau Ceti library (Apache-2.0), used unmodified as a dependency for places and divisors
+    of function fields, the Riemann–Roch theorem and norms in field extensions.
+- "id": "https://github.com/AxiomMath/Stacks/tree/f56a316ddf7a930906d88b78d6f9a2668cffd0cf"
+  "relationship": "adapts"
+  "note": >-
+    AxiomMath/Stacks (Apache-2.0). The nine modules in FunctionFieldKernel/Stepanov/, on Stepanov's
+    bound for points on plane curves, are copied from it with small changes. Each file names its
+    original and the changes made.
+- "id": "https://github.com/constantterm/gln"
+  "relationship": "adapts"
+  "note": >-
+    constantterm/gln (Apache-2.0). The modules Euler, NB, Herb and HerbPerm in FunctionFieldKernel/ClassField/,
+    on Euler products, normal bases and Herbrand quotients, are adapted from it. Each file names
+    its originals and the changes made.
+- "id": "https://github.com/fcale75/1.5/tree/c5250e9787df30b60b9a9fd0762dd1c6cf778c88"
+  "relationship": "other"
+  "note": >-
+    Frank Calegari's repository on the abelian congruence subgroup property, which includes Lean
+    code. The idea of building the completion inside the adelic group times a permutation group,
+    inherited from the earlier formalization over number fields, follows it. No code was taken
+    from it.
+"status":
+  "scope": >-
+    One theorem is selected, with no hypothesis. Its first conjunct says that for every odd prime
+    p there is Q₀ such that for every finite field F_q of characteristic p with q > Q₀ and q ≡
+    1 mod 4 the following holds. For every quaternion division algebra D over F_q(T) split at
+    infinity, every maximal order and every finite nonempty set of finite places at which D splits,
+    the congruence kernel of every completion for S consisting of infinity and those places is
+    trivial, and every finite-index subgroup of Γ contains a principal congruence subgroup of
+    some nonzero level prime to S. The same conjunct shows that the definitions are not degenerate
+    over each such field, and the second conjunct shows that arbitrarily large such fields exist.
+    The proof takes Q₀ = 0. Characteristic 2, q ≡ 3 mod 4, function fields of positive genus,
+    number fields, sets S without the place at infinity, division algebras of higher degree and
+    S-rank one are not covered. The statement concerns maximal orders and subgroups of finite
+    index, and gives no rate for the abelian window and no bound on the detecting places or on
+    the level. The auxiliary results of the conditional route of the first written proof, listed
+    in Section 11 of PROOF.md, including the extension to any two places of S one of which has
+    degree one, are not formalized. The unselected module FunctionFieldKernel.Sanity holds checks
+    on the meaning of the definitions.
+  "sorry_count": 0
+  "sorry_in_definitions": 0
+  "axioms":
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+  "main_results":
+  - "declaration": "FunctionFieldKernel.congruence_subgroup_property"
+    "file": "Solution.lean"
+    "sorry_count": 0
+    "axioms":
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+    "comparator_config": "comparator-full-kernel-two-places-function-field.json"
+    "literature_dependencies": []
+"automation":
+  "methods":
+  - "method": "autonomous"
+    "models":
+    - "Grok"
+    "tool_setup": >-
+      The proof and the formalization were produced autonomously by AI agents running on Grok,
+      in a multi-agent proof search set up by Brandon Barker. On 30 December 2026 one AI agent
+      found the proof and wrote it up, in a form conditional on a spectral gap theorem. Several
+      steps were worked out in other unpublished internal drafts by AI agents in the same proof
+      search: the square-class witnesses, the walk, the count of embeddings, the exclusion of
+      nonabelian layers, the abelian window and its test quotient, the transport of characters
+      and the growth of their orbits, the count at finite level, and the unconditional form of
+      the argument. On 1 January 2027 a team of five AI agents wrote the present Lean proof, which
+      assumes nothing and adapts the method and much of the Lean code of the earlier formalization
+      over number fields cited above, produced by AI agents in the same proof search. The Lean
+      code for classical class field theory over function fields, including Dirichlet densities,
+      Hasse's norm theorem for cyclic extensions and the one-place norm theorem for Kummer extensions,
+      comes from a companion Lean development for division algebras of odd degree over function
+      fields, written by AI agents in the same proof search. The agents worked in Lean 4 with
+      Mathlib and TauCeti.
+  - "method": "autonomous"
+    "models":
+    - "Grok"
+    "tool_setup": >-
+      Further AI agents, running on Grok, packaged this repository on 1 January 2027. They split
+      the proof into modules, renamed namespaces, added module headers, dropped unused modules
+      and forwarding aliases, made small edits needed for that conversion, assembled the sanity
+      checks and wrote the documentation and metadata.
+  "notes": >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon Barker set
+    up the proof search and is the responsible human author and maintainer. No human mathematical
+    contribution is claimed.
+"fidelity":
+  "divergences": |-
+    (1) Serre asks for a finite kernel. Here the kernel is shown to be trivial, which for these groups is equivalent by arXiv:0809.1622v2, Theorems 2–3.
+    (2) The result covers only F_q(T) with q ≡ 1 mod 4 and sets S containing the place at infinity. Serre's question for S-rank one is not treated.
+    (3) The statement asserts only that some threshold Q₀ exists. The proof takes Q₀ = 0, and Sanity.Meaning.threshold_zero shows that the internal statements give the conclusion without a threshold.
+    (4) The algebra is given by a presentation (a, b)_k, and splitting is defined by isotropy of the reduced norm. FunctionFieldKernel.WitnessAt shows that every four-dimensional central division algebra has this form, and Sanity.Meaning.not_ram_iff identifies splitting at a finite place with D_v ≅ M₂(k_v).
+    (5) The Lean field S holds only the finite places of S. The full set is that field together with the place at infinity.
+    (6) Membership in O_S is expressed by clearing denominators supported on S (FunctionFieldKernel.InOS). For S consisting of infinity and one finite place P this is membership in O[1/P] (Sanity.Meaning.inOS_iff_away).
+    (7) The adelic group and the completion are characterized by their properties in FunctionFieldKernel.Completion. Lean proves that such structures exist and that any two are isomorphic. Sanity.Meaning.induces_arithmetic shows that the topology induced on G(k) is the S-arithmetic topology.
+    (8) Where the unpublished draft cites the vanishing of the metaplectic kernel and Theorem B of arXiv:1503.03713v1, the Lean proof shows directly, for S with two places, that the kernel has no nontrivial central quotient and that a quotient is central when almost all places of one Frobenius class of a multiquadratic extension act trivially on it. The metaplectic kernel itself is not defined.
+    (9) The draft assumes the strong spectral gap theorem of arXiv:2612.46985v1 and needs q large for a count of prime pairs. The Lean proof assumes nothing and replaces that route by sifted clean pairs, a polynomial mass bound and tests on small quotients. Section 11 of PROOF.md compares the two routes.
+"review":
+  "status": "agent-reviewed"
+  "reviewers":
+  - "AI reviewer for fidelity"
+  - "AI reviewer for novelty"
+  - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+  - "Two AI reviewers of this repository"
+  "notes": >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five independent AI auditors
+    each examined one of fidelity, vacuity, soundness, generality and style, and all accepted
+    the proof on 1 January 2027. They audited the proof in its original form, before packaging.
+    Two further AI agents checked this repository's citations, provenance and metadata against
+    the sources. No human expert has reviewed this work.
+"alignment":
+  "namespace": "FunctionFieldKernel"
+  "statements":
+  - "source": "Serre (1970), p. 489, footnote 1"
+    "lean": "FunctionFieldKernel.congruence_subgroup_property"
+    "module": "Solution"
+    "status": "proved"
+    "note": >-
+      Answers the question for SL₁(D) over F_q(T) in S-rank at least two, in the conjunct FunctionFieldKernel.Conclusion.
+      Limited to q ≡ 1 mod 4 and sets S containing the place at infinity; the formal statement
+      allows a threshold for q, which the proof takes to be zero.
+  - "source": "arXiv:0809.1622v2, §§3.1 and 5.1"
+    "lean": "FunctionFieldKernel.congruence_subgroup_property"
+    "module": "Solution"
+    "status": "proved"
+    "note": "The same statement, for the quaternionic case singled out there."
+  - "source": "Prasad and Rapinchuk (1996), Theorem 3.1; arXiv:0809.1622v2, Theorems 2–3"
+    "lean": "Metaplectic.noCentral"
+    "module": "FunctionFieldKernel.Metaplectic.Main"
+    "status": "proved"
+    "note": "Absence of nontrivial central quotients of the congruence kernel for S with two places."
+  - "source": "arXiv:1503.03713v1, Theorems B and 3.1"
+    "lean": "Centrality.main"
+    "module": "FunctionFieldKernel.Centrality.Main"
+    "status": "proved"
+    "note": >-
+      Centrality of a quotient of the kernel on which almost all places of a Frobenius class of
+      a multiquadratic extension act trivially, proved inside the completion for S.
+  - "source": "arXiv:1503.03713v1, Proposition 2.2"
+    "lean": "Centrality.exists_lift_of_good"
+    "module": "FunctionFieldKernel.Centrality.Crit"
+    "status": "proved"
+    "note": "The lifting statement in the form used here."
+  - "source": "arXiv:1503.03713v1, §5"
+    "lean": "Tori.torusApprox"
+    "module": "FunctionFieldKernel.Tori.Main"
+    "status": "proved"
+    "note": "Almost strong approximation in norm-one tori of quadratic extensions."
+  - "source": "Sury (1991), Chapter I"
+    "lean": "Semilocal.semiAb"
+    "module": "FunctionFieldKernel.Semilocal.Ab"
+    "status": "proved"
+    "note": "The abelian form of the semilocal congruence subgroup property."
+  - "source": "Sury (1991), Theorem 2; Margulis (1980); Platonov and Rapinchuk (1994), Theorem\
+      \ 9.2"
+    "lean": "Semilocal.Dn.semi"
+    "module": "FunctionFieldKernel.Semilocal.Main"
+    "status": "proved"
+    "note": >-
+      The congruence subgroup property when every split finite place is inverted, for normal subgroups
+      of finite index.
+  - "source": "Platonov and Rapinchuk (1994), §9.2"
+    "lean": "Margulis.margulis"
+    "module": "FunctionFieldKernel.Metaplectic.Margulis"
+    "status": "proved"
+    "note": "The group-theoretic end of Margulis' argument."
+  - "source": "arXiv:0809.1622v2, definitions of the completion and the kernel"
+    "lean": "FunctionFieldKernel.Completion"
+    "module": "Challenge"
+    "status": "defined"
+    "note": "Characterized by its properties."
+  - "source": "arXiv:1503.03713v1, Proposition 2.5"
+    "lean": "KernelCore.Detect.prop25"
+    "module": "FunctionFieldKernel.Detect.Adelic"
+    "status": "proved"
+    "note": "The centrality criterion for SL₁(D)."
+  - "source": "arXiv:1503.03713v1, Lemma 2.3"
+    "lean": "NonabelianLayer.Socle.exists_centralizing_lift"
+    "module": "FunctionFieldKernel.Layer.Central"
+    "status": "proved"
+    "note": "The case used here."
+  - "source": "Prasad (1977); Voight, Main Theorem 28.5.3"
+    "lean": "StrongApproximation.approx"
+    "module": "FunctionFieldKernel.StrongApprox.Core"
+    "status": "proved"
+    "note": "Strong approximation for S with two places."
+  - "source": "Voight, Proposition 14.6.7"
+    "lean": "Inputs.Quadratic.rep_crit"
+    "module": "FunctionFieldKernel.Quadratic.QE"
+    "status": "proved"
+    "note": "Embedding of quadratic extensions in D."
+  - "source": "Voight, Theorem 26.8.23"
+    "lean": "Inputs.Quadratic.hasse_nrms"
+    "module": "FunctionFieldKernel.Quadratic.QE"
+    "status": "proved"
+    "note": "Hasse's norm theorem for quadratic extensions."
+  - "source": "Weil (1948); Bombieri (1974)"
+    "lean": "ClassNumber.abs_csum_le_weil"
+    "module": "FunctionFieldKernel.ClassNumber.Weil"
+    "status": "proved"
+    "note": "Weil's bound for quadratic character sums, with a constant polynomial in the degree."
+  - "source": "Raghunathan (1976), Lemma 6.2"
+    "lean": "KernelCore.Group.csp_of_subset"
+    "module": "FunctionFieldKernel.Group.Reduction"
+    "status": "proved"
+    "note": "The reduction to two places, proved directly in finite-index form."
+"acknowledgements": >-
+  We thank Jean-Pierre Serre for posing the question, Gopal Prasad and Andrei Rapinchuk for the
+  theorems and methods on which this work builds, the authors of AxiomMath/Stacks and constantterm/gln
+  for the Lean code adapted here, and the Lean, Mathlib and TauCeti communities for the proof
+  assistant and libraries.
