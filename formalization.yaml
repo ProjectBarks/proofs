@@ -1,0 +1,760 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "The congruence subgroup property for cubic division algebras over Q"
+  description: 'Let D be a central division algebra of degree 3 over ℚ and G = SL₁(D) the group of its elements of reduced norm one. Let S be a finite set of places of ℚ that contains the archimedean place and no finite place at which D ramifies. We prove that the congruence kernel C^S(G) is trivial. In particular, for every maximal order O of D and Γ the group of elements of O of reduced norm one, every subgroup of finite index in Γ contains the elements g of Γ with g − 1 in nO for some integer n ≥ 1. Jean-Pierre Serre asked in 1970 (Annals of Mathematics 92, p. 489, footnote 1) whether the congruence kernel of a simply connected simple group is finite whenever the sum of its relative ranks at the places of S is at least two. Here G(ℝ) ≅ SL₃(ℝ) has rank two. Raghunathan (1976, 1986) settled the conjecture for isotropic groups and Kneser (1979) for spin groups. For SL₁(D) the known results that assume no further hypothesis on the group concern infinite sets S: cofinite sets (Prasad and Rapinchuk, 1996), sets containing almost all of a generalized arithmetic progression (Prasad and Rapinchuk, 2016), d-amenable sets (Radhika and Raghunathan, 2020), tractable sets (Rapinchuk and Tralle) and sets of positive Dirichlet density (Rapinchuk, 2026). Rapinchuk and Tralle wrote that the conjecture remains completely open for anisotropic groups of type A_n, and Avni and Meiri (ICM 2026) called SL₁(D) a main unresolved case. For cubic algebras over ℚ in particular, the property was recorded as unknown by Gelander and Meiri (2015) and by Kammeyer (2026). The proof reduces to S = {∞}. Following Prasad and Rapinchuk (1996, 2016), no nontrivial quotient of the kernel C is central in the arithmetic completion, and every nontrivial quotient is moved by the local groups at infinitely many places. The proof then produces many elements t of Γ, each commuting with some s in Γ that is visibly noncentral modulo one of finitely many fixed primes. These pairs come from a family of totally real cubic fields whose units are, for most members, nonsquares at one of those primes. The members without such a unit are bounded by counting pairs of integral ternary quadratic forms, after Shankar, Siad and Swaminathan (2025). A measure on Γ that equidistributes in finite quotients gives the elements t a mass that decays only polylogarithmically. A nontrivial abelian or nonabelian quotient of C would confine them to an exponentially rare event in a finite quotient of controlled size. This excludes both kinds of quotient. Every step is proved in Lean, and the theorem has no hypothesis. The overall scheme, the counting criterion and part of the Lean code come from a formalization for quaternion division algebras produced by AI agents in the same proof search. The Lean proof includes strong approximation, the description of finite quotients of G(ℚ), the exclusion of central quotients through local symbols and reciprocity, the centrality criterion, the upper bound for pairs of forms, uniform decay of matrix coefficients of SL₃(ℝ), and a lower bound for class number times regulator of non-Galois cubic fields. Class field theory, the Brauer group and Bochner''s theorem come from the TauCeti library. The same theorem also proves that such an algebra exists and that each has a splitting and a maximal order. To our knowledge no proof of this statement was public before.'
+  authors:
+  - Brandon Barker
+  license: Apache-2.0
+  responsible_maintainers:
+  - Brandon Barker
+classification:
+  arxiv:
+  - math.GR
+  - math.NT
+  msc2020:
+  - 20G30
+  - 11R52
+sources:
+- title: Proof that the congruence kernel of SL₁(D) is trivial for cubic division algebras over ℚ and finite S
+  type: original-proof
+  location: CubicKernel/ in this repository; informal account in PROOF.md
+  relationship: other
+  note: This entry covers the theorem that the congruence kernel is trivial for cubic division algebras over ℚ and finite S in the stated range. The overall scheme comes from the formalization for quaternion algebras credited next. What is new here is this theorem, the supply of commuting pairs from the statistics of square classes of units in a family of totally real cubic fields with the upper bound for pairs of ternary quadratic forms, the measure matched to that family, and tests on finite quotients that work when the counted element itself moves the window on the kernel. Two auxiliary modules, on bounds for divisor sums and on counting lattice points in a box, come from a companion Lean development for higher odd degree, written by AI agents in the same proof search. The known ingredients are credited in the other entries. To our knowledge this formalization is the first presentation of the result. Literature searches on 31 December 2026 and 1 January 2027 (UTC), covering arXiv, citing works, Zenodo, Hexagon, the Palomar registry, repositories of AI-produced proofs, GitHub and the web, found no earlier public proof or disproof. Unpublished work cannot be excluded. Coverage and limits are described in README.md. The proof was found by AI agents, as described under automation, so no bibliographic author is listed.
+- title: The congruence subgroup property for quaternion division algebras over number fields in S-rank at least two
+  authors:
+  - Brandon Barker
+  id: https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4
+  type: paper
+  location: Lean 4 project. the statement and Sections 1–10 of its PROOF.md
+  relationship: other
+  author_endorsement: participated
+  note: 'A result from the same proof search, found and formalized by AI agents. It proves that the congruence kernel of SL₁(D) is trivial for quaternion division algebras over number fields in S-rank at least two. The present work takes from it the overall scheme: reduction to a smallest set S, absence of central quotients, many moving places, a counting criterion on finite quotients of controlled size, witnesses that are square classes detected at a fixed set of places, the count of embeddings through the class group and of conjugates through the regulator, the lower bound for class number times regulator, and the design of the windows on abelian and nonabelian layers. What is new here is the theorem for cubic division algebras over ℚ, the supply of commuting pairs from the statistics of square classes of units in a family of totally real cubic fields with the upper bound for pairs of ternary quadratic forms, the measure matched to that family, and tests that work when the counted element itself moves the window.'
+- title: Le problème des groupes de congruence pour SL₂
+  authors:
+  - Jean-Pierre Serre
+  contributors:
+  - name: Jean-Pierre Serre
+    role: problem-proposer
+  id: https://doi.org/10.2307/1970630
+  type: paper
+  location: Annals of Mathematics 92 (1970), 489–527. p. 489, footnote 1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses the question whether the congruence kernel of every simply connected simple algebraic group is finite when the sum of its relative ranks at the places of S is at least two, and infinite when it is one. This work answers the first half for SL₁(D), where D is a cubic division algebra over ℚ.
+- title: On the congruence subgroup problem
+  authors:
+  - M. S. Raghunathan
+  id: https://doi.org/10.1007/BF02684320
+  type: paper
+  location: Publications Mathématiques de l'IHÉS 46 (1976), 107–161. Lemma 6.2
+  relationship: other
+  author_endorsement: not-contacted
+  note: Settles the conjecture for isotropic groups, together with its sequel of 1986. The surjection of congruence kernels of Lemma 6.2 lies behind the reduction to S = {∞}, which is proved here directly in the finite-index form.
+- title: On the congruence subgroup problem. II
+  authors:
+  - M. S. Raghunathan
+  id: https://doi.org/10.1007/BF01388793
+  type: paper
+  location: Inventiones Mathematicae 85 (1986), 73–117
+  relationship: background
+  author_endorsement: not-contacted
+  note: Continues Raghunathan's work settling the conjecture for isotropic groups. Cited as described in arXiv:0809.1622v2, §5.1.
+- title: Developments on the congruence subgroup problem after the work of Bass, Milnor and Serre
+  authors:
+  - Gopal Prasad
+  - Andrei S. Rapinchuk
+  id: https://arxiv.org/abs/0809.1622v2
+  type: paper
+  location: Collected works of John Milnor V (2010), 307–325, arXiv:0809.1622v2. §§3.2–3.6, Theorems 2 and 3, §5.1. Numbering refers to the arXiv version
+  relationship: other
+  author_endorsement: not-contacted
+  note: The definitions of the completion and the kernel follow this survey. It records that centrality of the kernel in the higher-rank case was not known for any anisotropic inner form of type A_n, and that a finite kernel is central and vanishes for these groups. Also the source for the summary of Raghunathan's work on isotropic groups.
+- title: Normalteiler ganzzahliger Spingruppen
+  authors:
+  - M. Kneser
+  id: https://doi.org/10.1515/crll.1979.311-312.191
+  type: paper
+  location: Journal für die reine und angewandte Mathematik 311/312 (1979), 191–214
+  relationship: background
+  author_endorsement: not-contacted
+  note: Centrality of the congruence kernel for spin groups. Cited as described by Avni and Meiri (ICM 2026).
+- title: Computation of the metaplectic kernel
+  authors:
+  - Gopal Prasad
+  - Andrei S. Rapinchuk
+  id: https://www.numdam.org/item/PMIHES_1996__84__91_0/
+  type: paper
+  location: Publications Mathématiques de l'IHÉS 84 (1996), 91–187, doi:10.1007/BF02698836. Theorem 4.1, §9, Appendix B
+  relationship: other
+  author_endorsement: not-contacted
+  note: Theorem 4.1 shows that the metaplectic kernel vanishes for inner forms of type A_n when S contains a real place at which the group is not compact. The proof that the congruence kernel has no nontrivial central quotient follows this paper and is carried out in Lean for cubic division algebras over ℚ. §9 treats cofinite S, as cited in arXiv:1503.03713v1.
+- title: On the congruence kernel for simple algebraic groups
+  authors:
+  - Gopal Prasad
+  - Andrei S. Rapinchuk
+  id: https://arxiv.org/abs/1503.03713v1
+  type: paper
+  location: Proceedings of the Steklov Institute of Mathematics 292 (2016), 216–246, doi:10.1134/S0081543816010144, arXiv:1503.03713v1. Theorem B, Propositions 2.2 and 2.5, Lemmas 2.3 and 2.6, Theorem 3.1, §4, Theorem 4.3. Numbering refers to the arXiv version
+  relationship: other
+  author_endorsement: not-contacted
+  note: The proof that a noncentral quotient of the kernel is moved by infinitely many places follows the argument of this paper for cofinite S (Theorem 4.3), using Propositions 2.2 and 2.5, Lemma 2.6 and the limit step of Theorem 3.1. A case of Lemma 2.3 is used for nonabelian layers. Theorem B gives triviality of the kernel when S contains almost all of a generalized arithmetic progression, and §4 observes that for finite S the quotient of an adelic torus by the closure of its rational points has infinite exponent.
+- title: On the congruence subgroup problem for anisotropic groups of inner type A_n
+  authors:
+  - M. M. Radhika
+  - M. S. Raghunathan
+  id: https://doi.org/10.1007/s00209-019-02373-y
+  type: paper
+  location: Mathematische Zeitschrift 295 (2020), 583–594. Theorem 1.6
+  relationship: background
+  author_endorsement: not-contacted
+  note: Triviality of the kernel when S is d-amenable. The authors know no examples other than cofinite sets and arithmetic progressions with a set of Dirichlet density zero removed.
+- title: On almost strong approximation in reductive algebraic groups
+  authors:
+  - Andrei S. Rapinchuk
+  - Wojciech Tralle
+  id: https://arxiv.org/abs/2503.00696v7
+  type: paper
+  location: 2025, revised 2026, arXiv:2503.00696v7. Theorem 1.5, §8.1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Triviality of the kernel when S is a tractable set. Records that the conjecture remains completely open for anisotropic groups of type A_n.
+- title: The congruence subgroup property for S-arithmetic subgroups of simple algebraic groups when S has positive Dirichlet density
+  authors:
+  - Andrei S. Rapinchuk
+  id: https://arxiv.org/abs/2603.27472v1
+  type: paper
+  location: 2026, arXiv:2603.27472v1. Theorem 1.1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Triviality of the kernel when S has positive Dirichlet density.
+- title: Conjugacy width in higher-rank arithmetic groups
+  authors:
+  - Nir Avni
+  - Chen Meiri
+  id: https://epubs.siam.org/doi/full/10.1137/25M1804352
+  type: paper
+  location: Proceedings of the International Congress of Mathematicians 2026, vol. §1.4, Conjecture 1.11, §4.1
+  relationship: background
+  author_endorsement: not-contacted
+  note: States Serre's conjecture and calls SL₁(D) a main unresolved case of the congruence subgroup problem. Also the source for the summary of Kneser (1979).
+- title: Higher rank arithmetic groups which are not invariably generated
+  authors:
+  - Tsachik Gelander
+  - Chen Meiri
+  id: https://arxiv.org/abs/1505.06881v4
+  type: paper
+  location: 2015, revised 2021, arXiv:1505.06881v4. Discussion before Theorem 0.1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Considers the norm-one elements of an order in a cubic division algebra over ℚ and records that the congruence subgroup property is expected but unknown for this group.
+- title: Profinite recognition of uniformity
+  authors:
+  - Holger Kammeyer
+  id: https://arxiv.org/abs/2610.17041v1
+  type: paper
+  location: 2026, arXiv:2610.17041v1. §1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records that Serre's conjecture is open for the norm-one group of a cubic division algebra over ℚ.
+- title: Counting integral points on symmetric varieties with applications to arithmetic statistics
+  authors:
+  - Arul Shankar
+  - Artane Siad
+  - Ashvin A. Swaminathan
+  id: https://arxiv.org/abs/2304.01050v2
+  type: paper
+  location: Proceedings of the London Mathematical Society 130 (2025), e70039, doi:10.1112/plms.70039, arXiv:2304.01050v2. Definition 2.3, §§3–4, §4.2, Theorem 4.4. Numbering refers to the arXiv version
+  relationship: other
+  author_endorsement: not-contacted
+  note: 'Counts integral orbits of pairs of ternary quadratic forms with fixed determinants. The draft from which this was formalized applied Theorem 4.4. The Lean proof gives its own upper bound for a different family and follows the scheme of §§3–4: exclusion of distinguished and Δ-distinguished orbits, counting in the bulk by mixing, and a separate bound in the cusp.'
+- title: Multiplicative arithmetic of division algebras over number fields, and the metaplectic problem
+  authors:
+  - A. S. Rapinchuk
+  id: https://www.mathnet.ru/eng/im1330
+  type: paper
+  location: Mathematics of the USSR-Izvestiya 31 (1988), 349–379, doi:10.1070/IM1988v031n02ABEH001078. Corollary, p. 350
+  relationship: other
+  author_endorsement: not-contacted
+  note: For division algebras of odd index the metaplectic kernel vanishes when S contains a noncomplex place at which the algebra splits. The absence of central quotients of the congruence kernel, proved here in Lean, corresponds to this.
+- title: Normal subgroups of SL_{1,D} and the classification of finite simple groups
+  authors:
+  - Andrei Rapinchuk
+  - Alexander Potapchik
+  id: https://doi.org/10.1007/BF02837693
+  type: paper
+  location: Proceedings of the Indian Academy of Sciences, Mathematical Sciences 106 (1996), 329–368
+  relationship: other
+  author_endorsement: not-contacted
+  note: Proves the Margulis–Platonov conjecture for cubic division algebras, using the classification of finite simple groups. The Lean proof establishes the case of finite quotients by another route. Cited as described by Rapinchuk (1999), p. 180.
+- title: The congruence subgroup problem
+  authors:
+  - Andrei S. Rapinchuk
+  id: https://uva.theopenscholar.com/files/andrei-rapinchuk/files/bass_conf_01.pdf
+  type: paper
+  location: Algebra, K-theory, Groups, and Education, Contemporary Mathematics 243, American Mathematical Society, 1999, 175–188, doi:10.1090/conm/243/03693. Theorem 5, p. 180
+  relationship: background
+  author_endorsement: not-contacted
+  note: Bounded generation implies finiteness of the kernel. Page 180 describes the proof of the Margulis–Platonov conjecture for cubic division algebras by Rapinchuk and Potapchik.
+- title: Finite quotients of the multiplicative group of a finite dimensional division algebra are solvable
+  authors:
+  - Andrei Rapinchuk
+  - Yoav Segev
+  - Gary Seitz
+  id: https://doi.org/10.1090/S0894-0347-02-00393-4
+  type: paper
+  location: Journal of the American Mathematical Society 15 (2002), 929–978
+  relationship: background
+  author_endorsement: not-contacted
+  note: Shows, using the classification of finite simple groups, that finite quotients of the multiplicative group of a finite-dimensional division algebra are solvable.
+- title: Anisotropic groups of type A_n and the commuting graph of finite simple groups
+  authors:
+  - Yoav Segev
+  - Gary M. Seitz
+  id: https://doi.org/10.2140/pjm.2002.202.125
+  type: paper
+  location: Pacific Journal of Mathematics 202 (2002), 125–225
+  relationship: background
+  author_endorsement: not-contacted
+  note: Supplies properties of finite simple groups used in the proof of the Margulis–Platonov conjecture for inner forms of type A_n.
+- title: The Margulis-Platonov conjecture over number fields
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Margulis-Platonov-conjecture-over-number-fields-September-23-2026
+  type: paper
+  location: Preprint, 23 September 2026. §1, Corollary 1.2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Claims a proof of the Margulis–Platonov conjecture over number fields and deduces triviality of the congruence kernel when S has positive Dirichlet density. States that this does not address Serre's conjecture for finite S.
+- title: Non-virtually abelian anisotropic linear groups are not boundedly generated
+  authors:
+  - Pietro Corvaja
+  - Andrei S. Rapinchuk
+  - Jinbo Ren
+  - Umberto Zannier
+  id: https://arxiv.org/abs/2101.09386v3
+  type: paper
+  location: Inventiones Mathematicae 227 (2022), 1–26, doi:10.1007/s00222-021-01064-y, arXiv:2101.09386v3. Theorem 1.3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Infinite S-arithmetic subgroups of absolutely almost simple anisotropic groups are never boundedly generated.
+- title: Abstract properties of S-arithmetic groups and the congruence problem
+  authors:
+  - V. P. Platonov
+  - A. S. Rapinchuk
+  id: https://uva.theopenscholar.com/files/andrei-rapinchuk/files/izvbg.pdf
+  type: paper
+  location: Russian Academy of Sciences Izvestiya Mathematics 40 (1993), 455–476, doi:10.1070/IM1993v040n03ABEH002173. Theorem 1, §§4–5
+  relationship: other
+  author_endorsement: not-contacted
+  note: Origin of the module spanned by translates of one character under one local group and of the counting of simple factors fixed by congruence subgroups. Also shows that slow growth implies the congruence subgroup property.
+- title: Subgroup growth and congruence subgroups
+  authors:
+  - Alexander Lubotzky
+  id: https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0119/LOG_0023.pdf
+  type: paper
+  location: Inventiones Mathematicae 119 (1995), 267–295, doi:10.1007/BF01245183. Theorem C, (2.4)
+  relationship: other
+  author_endorsement: not-contacted
+  note: Reduction to layers of the congruence kernel, and the implication from slow subgroup growth.
+- title: Subgroup growth
+  authors:
+  - Alexander Lubotzky
+  - Dan Segal
+  type: book
+  location: Progress in Mathematics 212, Birkhäuser, 2003. Chapter 7, Propositions 7.1.2 and 7.1.3
+  relationship: other
+  author_endorsement: not-contacted
+  note: Reduction to layers of the congruence kernel. The proof of Proposition 7.1.3 uses the joint surjectivity of surjections onto a nonabelian simple group.
+- title: Conjugacy width in uniform higher rank arithmetic groups of orthogonal type
+  authors:
+  - Nir Avni
+  - Chen Meiri
+  id: https://arxiv.org/abs/2304.13173v3
+  type: paper
+  location: 2023, revised 2025, arXiv:2304.13173v3. Theorem 1.1.3, Lemma 8.1.1
+  relationship: other
+  author_endorsement: not-contacted
+  note: Reduction to layers of the congruence kernel, and the equivalence of the property with finite conjugacy width.
+- title: On property (tau)
+  authors:
+  - Alexander Lubotzky
+  - A. Żuk
+  id: https://web.archive.org/web/2022id_/http://www.ma.huji.ac.il/~alexlub/BOOKS/On%20property/On%20property.pdf
+  type: other
+  location: Preliminary version, 2003. Conjecture 4.9
+  relationship: background
+  author_endorsement: not-contacted
+  note: Conjectures that the property is equivalent to property (τ).
+- title: On the strong spectral gap conjecture
+  authors:
+  - Uri Bader
+  - Alon Dogon
+  - Michael Glasner
+  - Yuval Gorfine
+  id: https://arxiv.org/abs/2612.46985v1
+  type: paper
+  location: 2026, arXiv:2612.46985v1. Theorem 1.8
+  relationship: background
+  author_endorsement: not-contacted
+  note: Property (τ) for higher-rank lattices, independently of the congruence subgroup property.
+- title: 'Congruence subgroup problem for algebraic groups: old and new'
+  authors:
+  - Andrei S. Rapinchuk
+  id: https://www.numdam.org/item/AST_1992__209__73_0/
+  type: paper
+  location: Astérisque 209 (1992), 73–84. p. 79
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records that the known methods fail for groups SL₁(D).
+- title: Algebraic groups and number theory
+  authors:
+  - V. P. Platonov
+  - A. S. Rapinchuk
+  type: book
+  location: Pure and Applied Mathematics 139, Academic Press, 1994. Theorem 9.3, §9.2, p. 569
+  relationship: other
+  author_endorsement: not-contacted
+  note: The treatment of abelian quotients of congruence subgroups of G(ℚ) follows Theorem 9.3 and §9.2. Page 569 records that nothing was known about the congruence subgroup problem for anisotropic inner forms of type A_n.
+- title: The congruence subgroup problem
+  authors:
+  - M. S. Raghunathan
+  id: https://arxiv.org/abs/math/0503088
+  type: paper
+  location: Proceedings of the Indian Academy of Sciences, Mathematical Sciences 114 (2004), 299–308, doi:10.1007/BF02829437, arXiv:math/0503088. p. 304
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records that groups of type A_n pose the greatest challenge.
+- title: The abelian congruence subgroup property, Part I
+  authors:
+  - Frank Calegari
+  id: https://github.com/fcale75/1.5/blob/c5250e9787df30b60b9a9fd0762dd1c6cf778c88/acsp.tex
+  type: paper
+  location: Preprint, 2026. Lines 283–289, §§3.3 and 4.3
+  relationship: other
+  author_endorsement: not-contacted
+  note: Announces and withholds an AI-produced proof of the congruence subgroup property for indefinite quaternion algebras over ℚ with one inverted prime. Its stated scope does not include cubic algebras. The results in that manuscript concern the finiteness of the abelianization of the congruence kernel for lattices in the real rank-one groups Sp(n,1), n ≥ 2, and F_4(-20). The manuscript also extends characters of the kernel and decomposes modules under unipotent characters. The idea of building the completion inside the adelic group times a permutation group, which reached this work through the formalization for quaternion algebras, follows this repository. No code was taken from it.
+- title: The problem of strong approximation and the Kneser–Tits conjecture for algebraic groups
+  authors:
+  - V. P. Platonov
+  id: https://www.mathnet.ru/eng/im2220
+  type: paper
+  location: Mathematics of the USSR-Izvestiya 3 (1969), 1139–1147, doi:10.1070/IM1969v003n06ABEH000838
+  relationship: other
+  author_endorsement: not-contacted
+  note: The proof of strong approximation formalized here follows Platonov's scheme.
+- title: On the commutator group of a simple algebra
+  authors:
+  - Shianghaw Wang
+  id: https://doi.org/10.2307/2372036
+  type: paper
+  location: American Journal of Mathematics 72 (1950), 323–334
+  relationship: other
+  author_endorsement: not-contacted
+  note: Elements of reduced norm one are products of commutators. Proved in Lean for the completions of cubic division algebras at ramified places.
+- title: On finite homomorphic images of the multiplicative group of a division algebra
+  authors:
+  - Yoav Segev
+  id: https://doi.org/10.2307/121024
+  type: paper
+  location: Annals of Mathematics 149 (1999), 219–251
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies finite quotients of the multiplicative group of a division algebra.
+- title: On graphs and valuations
+  authors:
+  - Ido Efrat
+  - Andrei S. Rapinchuk
+  - Yoav Segev
+  id: https://arxiv.org/abs/1401.8213v2
+  type: paper
+  location: Manuscripta Mathematica 146 (2015), 395–432, doi:10.1007/s00229-014-0699-1, arXiv:1401.8213v2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Recovers valuations from commuting graphs. The construction of a V-topology from a finite quotient used here is in this line of work.
+- title: The Elementary Type Conjecture is True
+  authors:
+  - Piotr Pstrągowski
+  id: https://arxiv.org/abs/2612.34634v1
+  type: paper
+  location: 2026, arXiv:2612.34634v1. §2
+  relationship: other
+  author_endorsement: not-contacted
+  note: The construction of a V-topology on D from a finite quotient of its multiplicative group follows the obstruction-group argument of §2, which produces a valuation from a finite summand of Milnor K-theory.
+- title: Multiplicative subgroups of finite index in a division ring
+  authors:
+  - Gerhard Turnwald
+  id: https://doi.org/10.1090/S0002-9939-1994-1215206-9
+  type: paper
+  location: Proceedings of the American Mathematical Society 120 (1994), 377–381
+  relationship: other
+  author_endorsement: not-contacted
+  note: The theorem that the topology induced by a finite-index subgroup of the multiplicative group of a division ring is not discrete. Proved in Lean.
+- title: The simplest cubic fields
+  authors:
+  - Daniel Shanks
+  id: https://doi.org/10.1090/S0025-5718-1974-0352049-8
+  type: paper
+  location: Mathematics of Computation 28 (1974), 1137–1152
+  relationship: other
+  author_endorsement: not-contacted
+  note: The cyclic cubic fields used in the Lean proof to kill the local symbols are cut out by these cubics.
+- title: 'Higher composition laws II: On cubic analogues of Gauss composition'
+  authors:
+  - Manjul Bhargava
+  id: https://doi.org/10.4007/annals.2004.159.865
+  type: paper
+  location: Annals of Mathematics 159 (2004), 865–886. Theorems 4 and 9
+  relationship: other
+  author_endorsement: not-contacted
+  note: Correspondence between orbits of pairs of ternary quadratic forms and cubic rings with 2-torsion ideal classes. The encoding of square classes by pairs of forms goes back to it.
+- title: The average size of the 2-Selmer group of Jacobians of hyperelliptic curves having a rational Weierstrass point
+  authors:
+  - Manjul Bhargava
+  - Benedict H. Gross
+  id: https://arxiv.org/abs/1208.1007v2
+  type: paper
+  location: Automorphic Representations and L-functions, Tata Institute of Fundamental Research Studies in Mathematics 22, 2013, 23–91, arXiv:1208.1007v2
+  relationship: other
+  author_endorsement: not-contacted
+  note: Parametrizes square classes in the algebra defined by a monic polynomial by orbits of pairs of quadratic forms. The encoding of units by pairs of unimodular forms follows this parametrization.
+- title: The mean number of 2-torsion elements in the class groups of n-monogenized cubic fields
+  authors:
+  - Manjul Bhargava
+  - Jonathan Hanke
+  - Arul Shankar
+  id: https://arxiv.org/abs/2010.15744v1
+  type: paper
+  location: 2020, arXiv:2010.15744v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Develops the parametrization by pairs of ternary quadratic forms for monogenized cubic fields.
+- title: Number fields of given degree and bounded discriminant
+  authors:
+  - Wolfgang M. Schmidt
+  id: https://www.numdam.org/item/AST_1995__228__189_0/
+  type: paper
+  location: Astérisque 228 (1995), 189–195
+  relationship: other
+  author_endorsement: not-contacted
+  note: Upper bound for the number of number fields of bounded discriminant. Proved in Lean for cubic fields.
+- title: atlas-lean
+  authors:
+  - Meta Platforms, Inc. and affiliates
+  id: https://github.com/facebookresearch/atlas-lean
+  type: other
+  location: Lean library
+  relationship: other
+  license: Apache-2.0
+  author_endorsement: not-contacted
+  note: Lean library from which the thirteen files in CubicKernel/HasseMinkowski/, on Hilbert symbols and the Hasse–Minkowski theorem for ternary forms, are adapted.
+- title: Class Field Theory
+  authors:
+  - J. S. Milne
+  id: https://www.jmilne.org/math/CourseNotes/CFT.pdf
+  type: other
+  location: Course notes, version 4.03. Chapter III, Aside 4.2, p. 111
+  relationship: other
+  author_endorsement: not-contacted
+  note: The adapted code for the Hilbert product formula cites Serre's theorem as stated in these notes.
+- title: Sur les coefficients des représentations unitaires des groupes de Lie simples
+  authors:
+  - Michael Cowling
+  id: https://doi.org/10.1007/BFb0062491
+  type: paper
+  location: Analyse harmonique sur les groupes de Lie II, Lecture Notes in Mathematics 739, Springer, 1979, 132–178
+  relationship: other
+  author_endorsement: not-contacted
+  note: Uniform decay of matrix coefficients for simple Lie groups of higher rank. The Lean proof establishes the decay it needs for SL₃(ℝ) by averaging over shears.
+- title: Uniform pointwise bounds for matrix coefficients of unitary representations and applications to Kazhdan constants
+  authors:
+  - Hee Oh
+  id: https://doi.org/10.1215/S0012-7094-02-11314-3
+  type: paper
+  location: Duke Mathematical Journal 113 (2002), 133–192
+  relationship: other
+  author_endorsement: not-contacted
+  note: Explicit uniform bounds for matrix coefficients. The Lean proof establishes a bound of this kind for SL₃(ℝ).
+- title: Combinatorial theory of arithmetic groups
+  authors:
+  - Andrei S. Rapinchuk
+  id: https://uva.theopenscholar.com/files/andrei-rapinchuk/files/comb_th_arith_gr1990.pdf
+  type: paper
+  location: Preprint 20(420), Institute of Mathematics, Minsk, 1990
+  relationship: other
+  author_endorsement: not-contacted
+  note: One of the origins of the reduction to layers of the congruence kernel.
+- title: On Landau–Siegel zeros
+  authors:
+  - B. Green
+  id: https://hexagonmath.org/2610.00311v2
+  type: paper
+  location: 2026, hexagon:2610.00311v2
+  relationship: other
+  author_endorsement: not-contacted
+  note: The derivative determinant behind the lower bound for class number times regulator. Attribution taken from Murphy's repository.
+- title: 'An experimental AI-math challenge: using tenth discriminant bounds to explore arguments ruling out Siegel zeroes'
+  authors:
+  - Terence Tao
+  id: https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/
+  type: web discussion
+  location: What's new, 20 October 2026. Comments on the post
+  relationship: other
+  author_endorsement: not-contacted
+  note: The auxiliary inert prime suggested by Pratt and a comment of Silberman in this thread. Attributions taken from Murphy's repository.
+- title: A Frobenius determinant proof of the non-existence of Landau–Siegel zeros
+  authors:
+  - R. van Dijk
+  id: https://hexagonmath.org/2610.00409v1
+  type: paper
+  location: 2026, hexagon:2610.00409v1
+  relationship: other
+  author_endorsement: not-contacted
+  note: Finite-field proof of nonvanishing used in the determinant method. Attribution taken from Murphy's repository.
+- title: An elementary determinant bound for the tenth discriminant
+  id: https://github.com/twinheterodox/tenth-discriminant
+  type: other
+  location: Note, 2026
+  relationship: other
+  author_endorsement: not-contacted
+  note: Note on the determinant method that the Lean development follows. Attribution taken from Murphy's repository.
+- title: The Boundaries of Class
+  authors:
+  - Peter W. Murphy
+  id: https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106
+  type: other
+  location: '2026'
+  relationship: other
+  license: Apache-2.0
+  author_endorsement: not-contacted
+  note: Lean development from which the fourteen files in CubicKernel/Zeta/Det/ are adapted, by way of the formalization for quaternion algebras.
+- title: Small algebraic integers and Frobenius prime sums
+  authors:
+  - Scott Kominers
+  id: https://hexagonmath.org/2610.00451
+  type: paper
+  location: 2026, hexagon:2610.00451
+  relationship: background
+  author_endorsement: not-contacted
+  note: Extended the determinant method to Galois extensions of ℚ. Attribution taken from Banks.
+- title: Landau–Siegel zeros over a base field and effective Brauer–Siegel
+  authors:
+  - W. D. Banks
+  id: https://arxiv.org/abs/2610.31402v2
+  type: paper
+  location: 2026, arXiv:2610.31402v2. §7, Remark 7.1
+  relationship: other
+  author_endorsement: not-contacted
+  note: Observes that the determinant method also runs over a general base field, and excludes Landau–Siegel zeros for quadratic characters of a number field by a related method.
+- title: Exceptional zeros of Hecke L-functions
+  authors:
+  - C. Frei
+  - W. Kai
+  id: https://hexagonmath.org/2610.00466v1
+  type: paper
+  location: 2026, hexagon:2610.00466v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Excludes Landau–Siegel zeros for quadratic characters of a number field by a related method. Attribution taken from Banks.
+- title: Some effective cases of the Brauer–Siegel theorem
+  authors:
+  - H. M. Stark
+  id: https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/LOG_0016.pdf
+  type: paper
+  location: Inventiones Mathematicae 23 (1974), 135–152, doi:10.1007/BF01405166. Theorem 1, Lemmas 2–4 and 8
+  relationship: background
+  author_endorsement: not-contacted
+  note: Lower bound for the residue of the zeta function of a number field without quadratic subfields. The draft from which this was formalized used it. The Lean proof replaces it by a lower bound for class number times regulator obtained by the determinant method.
+- title: Distribution of periodic torus orbits and Duke's theorem for cubic fields
+  authors:
+  - Manfred Einsiedler
+  - Elon Lindenstrauss
+  - Philippe Michel
+  - Akshay Venkatesh
+  id: https://arxiv.org/abs/0708.1113v2
+  type: paper
+  location: Annals of Mathematics 173 (2011), 815–885, doi:10.4007/annals.2011.173.2.5, arXiv:0708.1113v2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies packets of periodic torus orbits attached to cubic fields, whose volume is governed by class number times regulator.
+related_formalizations:
+- id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+  relationship: "builds-on"
+  note: >-
+    The Tau Ceti library (Apache-2.0). The modules in TauCeti/ are copied from this
+    commit with their module names and copyright headers unchanged, and the proof builds
+    on them. One file,
+    TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean, is modified:
+    the proof of one step in the private theorem exists_relBrInfl_eq_layerInv_eq was
+    replaced on 2027-01-01, following a suggestion in Tau Ceti issue 75050, so that
+    Lean's kernel can check the proof again from an export. That file carries a
+    modification notice. No statement or definition was changed, and every other file is
+    unmodified.
+- id: https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4
+  relationship: adapts
+  note: The Lean 4 proof for quaternion division algebras over number fields, produced by AI agents in the same proof search. Code in CubicKernel/Group/, Approx/, Quotients/, Metaplectic/, Moving/, Orbits/, Shell/, Zeta/, Windows/, Abelian/ and Nonabelian/ is adapted from it, for the completion, Kummer reciprocity and central covers, the centrality criterion, the counting of embeddings, the lower bound for class number times regulator and the layers of the kernel. Nothing is imported from it.
+- id: https://github.com/facebookresearch/atlas-lean
+  relationship: adapts
+  note: 'The atlas-lean library, copyright Meta Platforms, Inc. and affiliates (Apache-2.0). The thirteen files in CubicKernel/HasseMinkowski/, on Hilbert symbols and the Hasse–Minkowski theorem for ternary forms, are adapted from its library MathlibExt. Each file keeps the copyright notice and names its original and the changes made: module and namespace names, imports, open clauses and linter options were changed, and private imports were made public.'
+- id: https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+  relationship: adapts
+  note: Anonymous Lean repository (Apache-2.0). CubicKernel/Algebra/Example.lean (a cyclic algebra, with another cubic and parameter), CubicKernel/Algebra/Norm.lean and CubicKernel/Approx/Wang.lean (both rewritten for cubic division algebras over ℚ) are adapted from it. Each file names its original and the changes made.
+- id: https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106
+  relationship: adapts
+  note: Peter W. Murphy, The Boundaries of Class (Apache-2.0). The fourteen files in CubicKernel/Zeta/Det/ are adapted from it by way of the formalization for quaternion algebras, and Rows.lean, Minor.lean and Mertens.lean in CubicKernel/Zeta/ build on them. Each file names its original and the changes made.
+- id: https://github.com/fcale75/1.5/tree/c5250e9787df30b60b9a9fd0762dd1c6cf778c88
+  relationship: other
+  note: Frank Calegari's repository on the abelian congruence subgroup property, which includes Lean code. The idea of building the completion inside the adelic group times a permutation group, which reached this work through the formalization for quaternion algebras, follows it. No code was taken from it.
+status:
+  scope: One theorem is selected, with no hypothesis. It asserts that a nine-dimensional central division algebra over ℚ exists and that each such algebra D has a splitting and a maximal order. For every splitting, every maximal order O and every finite set S of finite places at which D does not ramify (the archimedean place always being included), the completion induces the S-arithmetic topology on G(ℚ) and maps onto G(𝔸_S) with trivial kernel, and every finite-index subgroup of the norm-one group of O contains a principal congruence subgroup. Other number fields, function fields, other degrees and sets S containing a ramified finite place are not covered. The remarks of Section 10 of the written proof, including that a weaker orbit count of the same shape would suffice and that the rest of the argument is insensitive to the degree, are not formalized. The statement concerns maximal orders and gives no value for the number of test primes and no bound on the level. The unselected module CubicKernel.Sanity holds checks on the meaning of the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CubicKernel.congruence_subgroup_property
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator-full-kernel-cubic.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: 'The proof and the formalization were produced autonomously by AI agents running on Grok, in a multi-agent proof search set up by Brandon Barker. On 30 December 2026 one AI agent found the proof and wrote it up. Some steps were worked out in unpublished working drafts written by AI agents in the same proof search: the design of the window on abelian layers, the counting criterion at finite level, the modified family of cubic fields with its direct upper bound and cusp count, and the transfer of the obstruction-group argument to finite quotients of the multiplicative group of D. A team of four AI agents then wrote the Lean formalization in Lean 4 with Mathlib and TauCeti, adapting code from the formalization for quaternion algebras credited under sources. The Lean proof takes other routes than the draft in several places.'
+  - method: autonomous
+    models:
+    - Grok
+    tool_setup: A further AI agent packaged this repository on 1 January 2027. It split the proof into modules and renamed namespaces, added module headers, made small edits needed for that conversion, assembled the sanity checks and wrote the documentation and metadata.
+  notes: The proof and the formalization were produced autonomously by AI agents. Brandon Barker set up the proof search and is the responsible human author and maintainer. No human mathematical contribution is claimed.
+fidelity:
+  divergences: |-
+    (1) Serre asks for a finite kernel. Here the kernel is shown to be trivial, which for these groups is equivalent by arXiv:0809.1622v2, Theorems 2–3. Serre's question for S-rank one is not treated.
+
+    (2) The finite-index form is stated for the norm-one group of a maximal order. For larger S the conclusion is stated through the kernel. Gelander and Meiri consider the norm-one group of an order, while the statement here concerns maximal orders.
+
+    (3) The Lean argument S holds only the finite places of S. The archimedean place always belongs to the full set, because the adeles are built from finite places only.
+
+    (4) The reduced norm is the determinant under a splitting over an algebraic closure of ℚ. CubicKernel.Sanity.G_indep and CubicKernel.Sanity.GA_indep show that the groups do not depend on the splitting, and CubicKernel.Sanity.nrd_field that the norm agrees with the field norm on cubic subfields.
+
+    (5) Membership in O ⊗ ℤ_S is expressed by clearing denominators supported on S (CubicKernel.Defs.InOS). The completion is realized as the closure of the diagonal image of G(ℚ) in the product of the adelic group with the permutations of the cosets of finite-index subgroups. The theorem asserts that it induces the arithmetic topology, and CubicKernel.Sanity.kernel_iff identifies triviality of its kernel with the finite-index form.
+
+    (6) Where the unpublished draft cites the vanishing of the metaplectic kernel and the theorem of Prasad and Rapinchuk for infinite S, the Lean proof shows directly that the kernel has no nontrivial central quotient and that a noncentral quotient is moved by infinitely many places. The metaplectic kernel itself is not defined.
+
+    (7) The draft applied the asymptotic formula of arXiv:2304.01050v2, Theorem 4.4. The Lean proof uses another family of cubic fields and proves its own upper bound, with a factor 1/2 per prime.
+
+    (8) The Lean proof takes other routes than the draft in further places, without changing the conclusion. Among them, finite quotients of G(ℚ) are controlled through V-topologies, the decay of matrix coefficients comes from averaging over shears, Eichler's theorem is replaced by the finiteness of the class set of right ideals, and Stark's bound is replaced by a determinant bound.
+review:
+  status: agent-reviewed
+  reviewers:
+  - AI reviewer for fidelity
+  - AI reviewer for novelty
+  - Five independent AI auditors (fidelity, vacuity, soundness, generality, style)
+  - Two AI reviewers of this repository
+  notes: Separate AI reviewers checked fidelity to the sources and novelty. Five independent AI auditors each examined one of fidelity, vacuity, soundness, generality and style, and all accepted the proof on 1 January 2027. They audited the proof in its original form, before packaging. On 1 January 2027 two further AI agents checked this repository's citations, provenance and metadata against the sources. No human expert has reviewed this work.
+alignment:
+  namespace: CubicKernel
+  statements:
+  - source: Serre (1970), p. 489, footnote 1
+    lean: CubicKernel.congruence_subgroup_property
+    module: Solution
+    status: proved
+    note: Answers the question for SL₁(D), D a cubic division algebra over ℚ.
+  - source: Avni and Meiri (ICM 2026), Conjecture 1.11
+    lean: CubicKernel.congruence_subgroup_property
+    module: Solution
+    status: proved
+    note: For these groups and maximal orders.
+  - source: arXiv:1505.06881v4, before Theorem 0.1; arXiv:2610.17041v1, §1
+    lean: CubicKernel.Defs.CongruenceSubgroupProperty
+    module: Challenge
+    status: proved
+    note: The finite-index form for the norm-one group of a maximal order.
+  - source: arXiv:0809.1622v2, definitions of the completion and the kernel
+    lean: CubicKernel.Defs.Ghat
+    module: Challenge
+    status: defined
+    note: Realized inside the product of the adelic group with a permutation group.
+  - source: Raghunathan (1976), Lemma 6.2
+    lean: CubicKernel.Layers.Abs.Sys.cspW_of_csp
+    module: CubicKernel.Group.Abs.Reduce
+    status: proved
+    note: The reduction to S = {∞}, proved directly in finite-index form.
+  - source: Platonov (1969)
+    lean: CubicKernel.Arith.approx
+    module: CubicKernel.Approx.Approx
+    status: proved
+    note: Strong approximation for these groups.
+  - source: Wang (1950)
+    lean: CubicKernel.Arith.exists_comm_of_ram
+    module: CubicKernel.Approx.Wang
+    status: proved
+    note: Elements of reduced norm one at ramified places are commutators.
+  - source: Platonov and Rapinchuk (1994), Theorem 9.3
+    lean: CubicKernel.Core.AM.abelian_open
+    module: CubicKernel.AbelianQuotients.Main
+    status: proved
+    note: The abelian case for finite quotients of congruence subgroups.
+  - source: Rapinchuk and Potapchik (1996)
+    lean: CubicKernel.Core.MPf.mp
+    module: CubicKernel.Quotients.Gen
+    status: proved
+    note: The Margulis–Platonov theorem for finite quotients of G(ℚ), by another route.
+  - source: Turnwald (1994)
+    lean: CubicKernel.Core.MPf.QM.exists_ua_ne
+    module: CubicKernel.Quotients.QM
+    status: proved
+    note: The induced topology is not discrete.
+  - source: Prasad and Rapinchuk (1996), Theorem 4.1; Rapinchuk (1988), Corollary, p. 350
+    lean: CubicKernel.Layers.noCentral
+    module: CubicKernel.Metaplectic.Emb
+    status: proved
+    note: Absence of nontrivial central quotients of the congruence kernel.
+  - source: Prasad and Rapinchuk (1996), Appendix B
+    lean: CubicKernel.Layers.NC.Kum.kummerPair
+    module: CubicKernel.Metaplectic.Kummer
+    status: proved
+    note: Two-place exactness for a Kummer extension.
+  - source: arXiv:1503.03713v1, Theorem 4.3
+    lean: CubicKernel.Core.Mv.moving
+    module: CubicKernel.Moving.Main
+    status: proved
+    note: Centrality of a quotient of the kernel on which almost all places act trivially, proved inside the completion for S = {∞}.
+  - source: arXiv:1503.03713v1, Proposition 2.2
+    lean: CubicKernel.Core.Mv.exists_lift_of_good
+    module: CubicKernel.Moving.Crit
+    status: proved
+    note: The lifting statement in the form used here.
+  - source: arXiv:1503.03713v1, Proposition 2.5
+    lean: CubicKernel.Core.Mv.central_of_inZ
+    module: CubicKernel.Moving.Adelic
+    status: proved
+    note: The centrality criterion for these groups.
+  - source: arXiv:1503.03713v1, Lemma 2.3
+    lean: CubicKernel.Layers.NL.Socle.exists_centralizing_lift
+    module: CubicKernel.Nonabelian.Central
+    status: proved
+    note: The case used here.
+  - source: Schmidt (1995)
+    lean: CubicKernel.Arith.Sv.card_small_le
+    module: CubicKernel.Sieve.Tail
+    status: proved
+    note: Bound for the number of cubic fields of small discriminant, in the form used in the tail of the sieve.
+  - source: arXiv:2304.01050v2, §§3–4
+    lean: CubicKernel.Forms.badOf
+    module: CubicKernel.BadBound.Main
+    status: proved
+    note: An upper bound of the same shape as Theorem 4.4, for another family.
+  - source: Cowling (1979); Oh (2002)
+    lean: CubicKernel.Core.Sh.Rep.decay
+    module: CubicKernel.Shell.Decay
+    status: proved
+    note: Decay of matrix coefficients of SL₃(ℝ) in the form needed here.
+acknowledgements: We thank Jean-Pierre Serre for posing the question, Gopal Prasad and Andrei Rapinchuk for the theorems and methods on which this work builds, Arul Shankar, Artane Siad and Ashvin Swaminathan for the orbit count that inspired it, the authors of atlas-lean, constantterm/gln and The Boundaries of Class for the Lean code adapted here, and the Lean, Mathlib and TauCeti communities for the proof assistant and libraries.
