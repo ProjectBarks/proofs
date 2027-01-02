@@ -1,0 +1,848 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The super-approximation conjecture over ℚ"
+  description: >-
+    Let q₀ ≥ 1 and let Ω be a finite symmetric subset of GL_d(ℤ[1/q₀]) generating an
+    infinite group Γ. Let G be the Zariski closure of Γ in GL_d over ℚ and G⁰ its identity
+    component. We prove that the Cayley graphs of the reductions π_q(Γ) with generators
+    π_q(Ω), as q runs over all positive integers prime to q₀, form a family of expanders if
+    and only if G⁰ is perfect, that is [G⁰, G⁰] = G⁰. In that case the random walk driven by
+    Ω has a one-sided spectral gap on L² of the closure of Γ in the product of GL_d(ℤ_p)
+    over the primes p not dividing q₀, and the lazy walk has a two-sided gap. In particular,
+    expansion holds whenever G⁰ is semisimple or absolutely almost simple. Alexander
+    Lubotzky asked in 1995 whether the expansion of congruence quotients is an algebraic or
+    an arithmetic phenomenon. Alireza Salehi Golsefidy and Péter Varjú settled the case of
+    square-free moduli and posed the general question in 2011 (Question 2 of "Expansion in
+    perfect groups", Geometric and Functional Analysis 22, 2012). Salehi Golsefidy and Xin
+    Zhang stated the equivalence in the present form as Conjecture 5 of "Inducing
+    super-approximation" (2018) and called it "the main conjecture on this subject"; it is
+    also Conjecture 3 of Longo and Salehi Golsefidy. For general perfect groups the result
+    was known for square-free moduli (Salehi Golsefidy and Varjú) and for moduli with
+    bounded exponents (Salehi Golsefidy, 2019). For unrestricted moduli it was known only
+    for particular groups: Zariski dense subgroups of SL_d(ℤ) (Bourgain and Varjú, 2012),
+    integral subgroups with absolutely simple closure (He and de Saxcé, 2022 and 2024),
+    integral subgroups with closure SL₂³ (C. Zhang, 2024), groups containing a suitable
+    subgroup with a gap (Salehi Golsefidy and Zhang), and groups with closure SL₂, SL₂ × SL₂
+    or ASL₂, with denominators allowed (Tang and Zhang). In 2026 Tang and Zhang wrote: "If
+    we require no restriction on moduli, all known results have restrictions on the Zariski
+    closure." The proof carries out the program that Salehi Golsefidy proposed in 2016
+    through the sum-product theorem of Tang and Zhang in quotients of rings of integers
+    (2023), and follows the plan of the same authors of covering one piece of the modulus
+    and gluing others to it. For semisimple groups, a multilinear central polynomial
+    evaluated on conjugation operators produces scalars in the centroid of a simple factor.
+    The sum-product theorem turns these scalars into a progression, which is used to fill a
+    window of the congruence filtration on some local components. Further components are
+    added in rounds. In each round a section of the covered group is examined, and one
+    element is extracted that is trivial on the covered components and shallow on many new
+    ones. For perfect groups with unipotent radical, vectors are extracted iteratively over
+    many primes at once, using a quantitative bound on cocycles obtained from the Casimir
+    element. Every step is proved in Lean, and the theorem assumes no result from the
+    literature. The development includes the Bourgain–Gamburd machine, strong approximation
+    after Nori, Varjú's multi-scale growth theorem, the product theorem of Breuillard, Green
+    and Tao, and a cardinality form of the sum-product theorem of Tang and Zhang. To our
+    knowledge no proof of this statement was public before. In 2024 and 2025 Srivatsa
+    Srinivas announced overlapping joint work with Salehi Golsefidy, for which no manuscript
+    is public. The size of the gap depends on the generating set, and the result concerns
+    rational matrices and integer moduli only.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "22E40"
+    - "20G35"
+    - "05C25"
+
+sources:
+  - title: >-
+      Proof of the super-approximation conjecture over ℚ for all finitely generated groups
+      of rational matrices and all moduli
+    type: "original-proof"
+    location: "SuperApproximation/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the unconditional theorem for every perfect group over ℚ, allowing
+      denominators, any number of simple factors, any centroid and any unipotent radical,
+      and the new tools of its proof: scalars in the centroid of a simple factor obtained by
+      evaluating a multilinear central polynomial on conjugation operators; the choice of at
+      most one local component per prime so that a cyclic progression fills a full window; a
+      gluing step between components over one prime that linearizes an arbitrary
+      homomorphism and breaks it by a single conjugation; a quantitative classification of
+      cocycles on deep congruence subgroups by contraction against the Casimir element; and
+      iterative extraction of vectors over many primes at once. The known half of the
+      equivalence, the known special cases and the known ingredients are credited in the
+      other entries. To our knowledge no proof of this result and no account of these tools
+      was public before. Part of the argument for semisimple groups and the extension to
+      perfect groups first appeared in unpublished working drafts on paper by the same AI
+      agent. The theorem proved here covers their results. Literature searches on 31
+      December 2026 and on 1 and 2 January 2027 (UTC), covering arXiv, citing works, Zenodo,
+      Hexagon, the Palomar registry, repositories of AI-produced proofs, GitHub and the web,
+      found no earlier public proof or disproof. Unpublished work cannot be excluded, in
+      particular the work announced by Srinivas. Coverage and limits are described in
+      README.md. The proof was found by an AI agent, as described under automation, so no
+      bibliographic author is listed.
+  - title: "Expansion in perfect groups"
+    authors:
+      - "Alireza Salehi Golsefidy"
+      - "Péter P. Varjú"
+    contributors:
+      - name: "Alireza Salehi Golsefidy"
+        role: "problem-proposer"
+      - name: "Péter P. Varjú"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1007/s00039-012-0190-7"
+    type: "paper"
+    location: >-
+      Geom. Funct. Anal. 22 (2012), 1832–1891, arXiv:1108.4900v3. Question 2, pp. 2–3;
+      Theorem 1; §5.1
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses in 2011 the question whether the Cayley graphs modulo all positive integers with
+      large prime factors form expanders when the identity component of the Zariski closure
+      is perfect. This work answers it affirmatively. The paper proves the equivalence for
+      square-free moduli, including the necessity of perfectness in that case.
+  - title: "Inducing super-approximation"
+    authors:
+      - "Alireza Salehi Golsefidy"
+      - "Xin Zhang"
+    contributors:
+      - name: "Alireza Salehi Golsefidy"
+        role: "problem-proposer"
+      - name: "Xin Zhang"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1093/imrn/rnz115"
+    type: "paper"
+    location: >-
+      Int. Math. Res. Not. IMRN 2021, 10442–10468, arXiv:1802.03561v1. Definition 4 and
+      Conjecture 5, p. 2; Theorem 1; Corollaries 6 and 7
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the equivalence proved here, over all positive integers prime to q₀, and calls
+      it the main conjecture on the subject. The paper transfers the spectral gap from a
+      subgroup to a larger group when the identity component of the subgroup's closure
+      normally generates that of the larger one.
+  - title: "Toward super-approximation in positive characteristic"
+    authors:
+      - "Brian Longo"
+      - "Alireza Salehi Golsefidy"
+    contributors:
+      - name: "Brian Longo"
+        role: "problem-proposer"
+      - name: "Alireza Salehi Golsefidy"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1112/jlms.12535"
+    type: "paper"
+    location: >-
+      J. London Math. Soc. (2) 105 (2022), 1200–1261, arXiv:1908.07014v2. Definition 2 and
+      Conjecture 3, p. 4
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Restates the equivalence as the super-approximation conjecture over ℚ. It is proved
+      here in the combinatorial sense that the authors regard as equivalent to their
+      spectral definition; see fidelity.divergences.
+  - title: "Cayley graphs: eigenvalues, expanders and random walks"
+    authors:
+      - "Alexander Lubotzky"
+    contributors:
+      - name: "Alexander Lubotzky"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1017/CBO9780511662096.008"
+    type: "paper"
+    location: >-
+      Surveys in Combinatorics, 1995 (P. Rowlinson, ed.), London Math. Soc. Lecture Note
+      Ser. 218, Cambridge Univ. Press, 1995, 155–190
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Asked whether the expansion of congruence quotients is an algebraic or an arithmetic
+      phenomenon, as recounted in §1.2.5 of arXiv:1602.00403v2.
+  - title: "Super-approximation, II: the p-adic case and the case of bounded powers of square-free integers"
+    authors:
+      - "Alireza Salehi Golsefidy"
+    id: "https://doi.org/10.4171/JEMS/883"
+    type: "paper"
+    location: >-
+      J. Eur. Math. Soc. 21 (2019), 2163–2232, arXiv:1602.00409v2. Theorem 1; Propositions
+      10, 18 and 21; Lemmas 25 and 33; §§2–4
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The necessity of perfectness, one half of the equivalence proved here, is Proposition
+      10. The paper also proves the theorem for moduli with bounded exponents. The reduction
+      to bounded generation, the multiplicity bound for arbitrary moduli, the passage from
+      growth to a spectral gap, propagation down the unipotent radical and bounded
+      commutator width follow this paper and are proved again in Lean.
+  - title: "Sum-product phenomena: p-adic case"
+    authors:
+      - "Alireza Salehi Golsefidy"
+    id: "https://doi.org/10.1007/s11854-020-0139-y"
+    type: "paper"
+    location: "J. Anal. Math. 142 (2020), 349–419, arXiv:1602.00400v2. §1.3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjectures a sum-product theorem in quotients of rings of integers and proposes to
+      use it to prove super-approximation for semisimple groups. This work carries out that
+      program.
+  - title: "Sum-product phenomenon in quotients of rings of algebraic integers"
+    authors:
+      - "Jincheng Tang"
+      - "Xin Zhang"
+    id: "https://arxiv.org/abs/2308.08867v3"
+    type: "paper"
+    location: >-
+      Preprint, 2023; to appear in J. Anal. Math., arXiv:2308.08867v3. Theorem 1.3; Appendix
+      A
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the sum-product conjecture of Salehi Golsefidy. A cardinality form of this
+      theorem, for finitely many p-adic fields, is proved in Lean and used in the local
+      construction. The bilinear covering estimate is modelled on Appendix A.
+  - title: "Super approximation for SL_2 × SL_2 and ASL_2"
+    authors:
+      - "Jincheng Tang"
+      - "Xin Zhang"
+    id: "https://arxiv.org/abs/2308.09982v5"
+    type: "paper"
+    location: >-
+      Preprint, 2023 (version 5, 2026), arXiv:2308.09982v5. Theorems 1.2 and 1.3; Remarks
+      2.8 and 2.11; Proposition 3.1; §§6 and 8
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the theorem for SL₂ × SL₂ and ASL₂ with denominators allowed. The plan of
+      covering one piece of the modulus and gluing others to it, the dichotomy for almost
+      homomorphisms and the plan for groups with unipotent radical come from this paper. The
+      gluing step and the extraction of vectors used here are new.
+  - title: "Expansion in SL_d(Z/qZ), q arbitrary"
+    authors:
+      - "Jean Bourgain"
+      - "Péter P. Varjú"
+    id: "https://doi.org/10.1007/s00222-011-0345-4"
+    type: "paper"
+    location: "Invent. Math. 188 (2012), 151–173, arXiv:1006.3365v1. §§3–5"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the theorem for Zariski dense subgroups of SL_d(ℤ). The scheme that treats
+      small and large exponents separately and combines them follows this paper.
+  - title: "Uniform expansion bounds for Cayley graphs of SL_2(F_p)"
+    authors:
+      - "Jean Bourgain"
+      - "Alex Gamburd"
+    id: "https://doi.org/10.4007/annals.2008.167.625"
+    type: "paper"
+    location: "Ann. of Math. (2) 167 (2008), 625–642"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the method that derives expansion from growth of sets, high multiplicity of
+      representations and non-concentration. It is formalized here for families of finite
+      quotients.
+  - title: "Trou spectral dans les groupes simples"
+    authors:
+      - "Weikun He"
+      - "Nicolas de Saxcé"
+    id: "https://doi.org/10.4171/lem/1078"
+    type: "paper"
+    location: >-
+      Enseign. Math. 70 (2024), 425–477. Theorem 2; remark after Theorem 4; Lemma 24 (Lemma
+      3.6 of arXiv:2103.06679v1)
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the theorem for integral subgroups with absolutely simple closure. The fixed
+      word whose logarithm is a multiple of the sum of the logarithms of its arguments
+      follows Lemma 24. The remark after Theorem 4 records the obstruction to a two-sided
+      gap.
+  - title: "Linear random walks on the torus"
+    authors:
+      - "Weikun He"
+      - "Nicolas de Saxcé"
+    id: "https://doi.org/10.1215/00127094-2021-0045"
+    type: "paper"
+    location: "Duke Math. J. 171 (2022), 1061–1133, arXiv:1910.13421v2. §6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Obtains the theorem for integral subgroups with absolutely simple closure from
+      equidistribution on the torus.
+  - title: "Diophantine properties of nilpotent Lie groups"
+    authors:
+      - "Menny Aka"
+      - "Emmanuel Breuillard"
+      - "Lior Rosenzweig"
+      - "Nicolas de Saxcé"
+    id: "https://doi.org/10.1112/S0010437X14007854"
+    type: "paper"
+    location: "Compos. Math. 151 (2015), 1157–1188, arXiv:1307.1489v2. Lemma 3.5"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The earlier source of the word that adds logarithms."
+  - title: "Central polynomials for matrix rings"
+    authors:
+      - "Edward Formanek"
+    id: "https://doi.org/10.1016/0021-8693(72)90050-6"
+    type: "paper"
+    location: "J. Algebra 23 (1972), 129–132"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Discovery of central polynomials for matrix algebras."
+  - title: "On a problem of Kaplansky"
+    authors:
+      - "Yu. P. Razmyslov"
+    id: "https://doi.org/10.1070/IM1973v007n03ABEH001952"
+    type: "paper"
+    location: "Math. USSR-Izv. 7 (1973), 479–496"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The multilinear central polynomial used here is obtained by Razmyslov's method from a
+      Capelli polynomial.
+  - title: "On subgroups of GL_n(F_p)"
+    authors:
+      - "Madhav V. Nori"
+    id: "https://doi.org/10.1007/BF01388909"
+    type: "paper"
+    location: "Invent. Math. 88 (1987), 257–275. Theorem 5.4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Strong approximation. A form of Nori's theorem is proved in Lean for the adjoint
+      model.
+  - title: "Expansion in SL_d(O_K/I), I square-free"
+    authors:
+      - "Péter P. Varjú"
+    id: "https://doi.org/10.4171/JEMS/302"
+    type: "paper"
+    location: "J. Eur. Math. Soc. 14 (2012), 273–305"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Varjú's multi-scale growth theorem, proved in Lean and used at bounded exponents.
+  - title: "Approximate subgroups of linear groups"
+    authors:
+      - "Emmanuel Breuillard"
+      - "Ben Green"
+      - "Terence Tao"
+    id: "https://doi.org/10.1007/s00039-011-0122-y"
+    type: "paper"
+    location: "Geom. Funct. Anal. 21 (2011), 774–819, arXiv:1005.1881"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The product theorem for approximate subgroups of linear groups, proved in Lean in the
+      form needed here.
+  - title: "Finite subgroups of algebraic groups"
+    authors:
+      - "Michael J. Larsen"
+      - "Richard Pink"
+    id: "https://doi.org/10.1090/S0894-0347-2011-00695-4"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 24 (2011), 1105–1158"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The Larsen–Pink inequality, proved in Lean for approximate subgroups."
+  - title: "Quasirandom groups"
+    authors:
+      - "W. T. Gowers"
+    id: "https://doi.org/10.1017/S0963548307008826"
+    type: "paper"
+    location: "Combin. Probab. Comput. 17 (2008), 363–387"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Gowers' mixing lemma, proved in Lean."
+  - title: "Product set estimates for non-commutative groups"
+    authors:
+      - "Terence Tao"
+    id: "https://doi.org/10.1007/s00493-008-2271-7"
+    type: "paper"
+    location: "Combinatorica 28 (2008), 547–594, arXiv:math/0601431"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The noncommutative Balog–Szemerédi–Gowers theorem, proved in Lean."
+  - title: "Bounds for multiplicities of automorphic representations"
+    authors:
+      - "Peter Sarnak"
+      - "Xiaoxi Xue"
+    id: "https://doi.org/10.1215/S0012-7094-91-06410-0"
+    type: "paper"
+    location: "Duke Math. J. 64 (1991), 207–227"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The multiplicity argument that turns a lower bound on dimensions of representations
+      into a spectral bound, proved in Lean.
+  - title: "Dynamical properties of profinite actions"
+    authors:
+      - "Miklós Abért"
+      - "Gábor Elek"
+    id: "https://doi.org/10.1017/S0143385711000654"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 32 (2012), 1805–1835, arXiv:1005.3188"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The argument by which expansion passes to finite index subgroups, proved in Lean.
+  - title: "Growth in linear groups"
+    authors:
+      - "Sean Eberhard"
+      - "Brendan Murphy"
+      - "László Pyber"
+      - "Endre Szabó"
+    id: "https://doi.org/10.1215/00127094-2024-0031"
+    type: "paper"
+    location: "Duke Math. J. 174 (2025), 403–448, arXiv:2107.06674"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The affine conjugating trick for filling a module, proved in Lean."
+  - title: "A note on Borel's density theorem"
+    authors:
+      - "Harry Furstenberg"
+    id: "https://doi.org/10.1090/S0002-9939-1976-0422497-X"
+    type: "paper"
+    location: "Proc. Amer. Math. Soc. 55 (1976), 209–212"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Furstenberg's argument on invariant measures in projective space, used here for escape
+      from subvarieties.
+  - title: "Super-approximation, I: p-adic semisimple case"
+    authors:
+      - "Alireza Salehi Golsefidy"
+    id: "https://doi.org/10.1093/imrn/rnw208"
+    type: "paper"
+    location: "Int. Math. Res. Not. IMRN 2017, 7190–7263, arXiv:1602.00403v2. §1.2.5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Treats the prime power case for semisimple groups and recounts Lubotzky's question.
+      Remark 2.8 of arXiv:2308.09982v5 reports an issue in this argument when there are
+      several simple factors; the present proof does not rely on it.
+  - title: "The super approximation property of SL_2(Z/qZ) × SL_2(Z/qZ) × SL_2(Z/qZ)"
+    authors:
+      - "Chong Zhang"
+    id: "https://arxiv.org/abs/2402.08612v1"
+    type: "paper"
+    location: "Preprint, 2024, arXiv:2402.08612v1. Theorem 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Proves the theorem for integral subgroups with closure SL₂³."
+  - title: "Spectral independence"
+    authors:
+      - "Alireza Salehi Golsefidy"
+      - "Keivan Mallahi-Karai"
+      - "Amir Mohammadi"
+    id: "https://arxiv.org/abs/2404.10873v1"
+    type: "paper"
+    location: "Preprint, 2024, arXiv:2404.10873v1. Theorem 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves a gap uniform over pairs of places for absolutely almost simple groups defined
+      over ℚ.
+  - title: "Random walk on group extensions"
+    authors:
+      - "Alireza Salehi Golsefidy"
+      - "Srivatsa Srinivas"
+    id: "https://doi.org/10.1090/tran/9309"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 378 (2025), 2363–2428. Theorems D and E"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Bounds the gap on finite quotients of a perfect group in terms of the gaps on its
+      simple factors, with constants depending on the number of prime factors and on their
+      exponent.
+  - title: "Semisimple random walks on the torus"
+    authors:
+      - "Weikun He"
+      - "Nicolas de Saxcé"
+    id: "https://doi.org/10.1017/etds.2025.3"
+    type: "paper"
+    location: "Ergodic Theory Dynam. Systems 45 (2025), 3090–3147, arXiv:2204.11453v2. p. 5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Mentions the hope of generalizing the result of He and de Saxcé in a forthcoming
+      paper.
+  - title: "Generalization of Selberg's 3/16 theorem for geometrically finite thin subgroups of SO(n, 1)"
+    authors:
+      - "Pratyush Sarkar"
+    id: "https://arxiv.org/abs/2606.18674v1"
+    type: "paper"
+    location: "Preprint, 2026, arXiv:2606.18674v1. Remark 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Keeps a square-free restriction for SO(3,1) until the theorem of He and de Saxcé is
+      proved for semisimple groups.
+  - title: "Uniform expansion in finite groups of Lie type"
+    authors:
+      - "Oren Becker"
+      - "Emmanuel Breuillard"
+    id: "https://arxiv.org/abs/2608.00755v1"
+    type: "paper"
+    location: "Preprint, 2026, arXiv:2608.00755v1. Remark 3.12"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Reaches perfect groups only for a bounded number of distinct primes."
+  - title: "Research Statement"
+    authors:
+      - "Srivatsa Srinivas"
+    id: "https://srivatsasrinivasmath.github.io/documents/research_statement.pdf"
+    type: "other"
+    location: "Undated, about late 2024, on the author's website. §3.2.1, Theorem 4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Announces joint work with Salehi Golsefidy: a proposed theorem bounding the gap on
+      G(ℤ/nℤ) in terms of the gaps on its simple factors, which may help prove the
+      conjecture. No manuscript was public on 2 January 2027.
+  - title: "Random Walks on SL_2(F_p) × SL_2(F_p)"
+    authors:
+      - "Srivatsa Srinivas"
+    id: "https://srivatsasrinivasmath.github.io/documents/talk_Dec_2_2024.pdf"
+    type: "other"
+    location: "Slides of a talk at the UCSD CS Theory Seminar, 2 December 2024. slide 24"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A slide saying that, together with the work of He and de Saxcé, the authors have
+      hopefully solved the conjecture as a corollary. No proof is given.
+  - title: "Random Walks on Group Extensions"
+    authors:
+      - "Srivatsa Srinivas"
+    id: "https://srivatsasrinivasmath.github.io/documents/defense.pdf"
+    type: "other"
+    location: "Slides of a thesis defense at UCSD, 12 June 2025. slide 48"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lists the analogous result for perfect groups over ℤ_p under future directions and
+      calls it under completion.
+  - title: "Thresholds and Arithmetic in Finite Weighted Averaging"
+    authors:
+      - "L. Ye"
+    id: "https://doi.org/10.5281/zenodo.25295235"
+    type: "paper"
+    location: "Collection of preprints on Zenodo, 16 December 2026. note V08, §§4–5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An unrefereed collection that extracts scalars from adjoint operators on sl₂ and feeds
+      them to the sum-product theorem of Tang and Zhang, for one group of 2×2 matrices at
+      the primes 2, 3 and 7.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti library (Apache-2.0), fetched by Lake as a dependency at this commit. The
+      proof imports a few auxiliary results from it. These concern the logarithm of
+      nilpotent elements, the Jacobson–Morozov theorem and representations of sl₂, partial
+      derivatives of polynomials, the extension of derivations along formally étale maps,
+      nilpotence criteria through traces, and the separation of points of algebras of finite
+      type.
+  - id: "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185"
+    relationship: "adapts"
+    note: >-
+      Code under Apache-2.0 from lean/OAI/Probability/CriticalPercolation.
+      SuperApproximation/Escape/Projective.lean adapts projective space over a local field,
+      and SuperApproximation/Escape/Furstenberg.lean adapts the concentration step of
+      Furstenberg's lemma. Each file names its originals and the changes made.
+  - id: "https://github.com/constantterm/gln"
+    relationship: "adapts"
+    note: >-
+      Code under Apache-2.0. Under SuperApproximation/, Nori/Jordan.lean copies Jordan's
+      theorem on finite linear groups; Dimension/Geometry.lean, Dimension/Ultraproduct.lean
+      and Product/Layer.lean copy or adapt the Larsen–Pink inequality;
+      Product/Matrices.lean, Product/Escape.lean and Product/Lie.lean follow parts of the
+      geometry of matrix groups; and Local/Central.lean follows a trace identity used for
+      the central polynomial. Each file names its original and the changes made.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Lie/CartanExists.lean"
+    relationship: "adapts"
+    note: >-
+      Mathlib (Apache-2.0). SuperApproximation/Product/Cartan.lean copies Johan Commelin's
+      proof that the Engel subalgebra of a regular element is a Cartan subalgebra.
+
+status:
+  scope: >-
+    One compared theorem. For a finite symmetric subset Ω of GL_d(ℤ[1/q₀]) generating an
+    infinite group Γ with Zariski closure G over ℚ, the Cayley graphs of the reductions of Γ
+    modulo all positive integers prime to q₀ form a family of expanders if and only if the
+    identity component G⁰ of G is perfect; in that case the random walk driven by Ω has a
+    one-sided spectral gap on L² of the closure of Γ in the product of GL_d(ℤ_p) over primes
+    p not dividing q₀, and the lazy walk has a two-sided gap. In particular, for every
+    finite symmetric Ω in GL_d(ℤ[1/q₀]), these Cayley graphs form a family of expanders
+    whenever G⁰ is semisimple or absolutely almost simple. Nothing is assumed from the
+    literature. The size of the gap depends on the generating set, and the constants are
+    astronomically weak. Only rational matrices and integer moduli are covered, so arbitrary
+    ideals of number fields are not. The gap of the walk itself is one-sided, and only the
+    lazy walk has a two-sided gap. The consequences drawn in the unpublished written proof,
+    namely analogues of Corollaries 3–6 of arXiv:1602.00409v2 for the lazy walk, and a
+    remark on a pointwise bound for the random walk are not formalized. The unselected
+    module SuperApproximation.Sanity holds checks on the meaning of the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SuperApproximation.super_approximation_iff_isPerfect"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-super-approximation-semisimple-without.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by AI agents running on
+        Grok, in a multi-agent proof search set up by Brandon Barker. On 31 December 2026
+        one AI agent found the proof and wrote it up. Part of the argument for semisimple
+        groups and the extension to perfect groups first appeared in unpublished working
+        drafts on paper by the same AI agent. The theorem proved here covers their results.
+        A team of seven AI agents then wrote the Lean proof. The agents worked in Lean 4
+        with Mathlib and TauCeti.
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        A further AI agent packaged this repository on 2 January 2027. It split the proof
+        into modules, renamed namespaces and a few declarations, removed a few unused and
+        unproved early formulations of intermediate statements, added module headers,
+        removed references to the unpublished draft from comments, assembled the sanity
+        checks and wrote the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon Barker
+    set up the proof search and is the responsible human author and maintainer. No human
+    mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) The equivalence assumes that Γ is infinite, as in Theorem 1 of arXiv:1602.00409v2. The definitions of a family of expanders in arXiv:1802.03561v1 and arXiv:1908.07014v2 require the number of vertices to tend to infinity. The semisimple and absolutely almost simple cases omit this hypothesis; for finite Γ the graphs have bounded size and expansion holds trivially. The hypothesis 1 ≤ d follows from infiniteness (SuperApproximation.Sanity.one_le_d).
+    (2) Question 2 of arXiv:1108.4900v3 asks only for sufficiency and only for moduli with large prime factors. The statement here contains that range (SuperApproximation.Sanity.large_prime_factors).
+    (3) Some sources, among them §1.3.1 of arXiv:1602.00409v2, p. 1 of arXiv:1802.03561v1 and Definition 2 of arXiv:1908.07014v2, define the gap through absolute values of eigenvalues. Read literally, that fails when the Cayley graph is bipartite, as for SL₂(ℤ) modulo 2 generated by the matrices (0, −1; 1, 0), (1, 1; 0, 1) and their inverses. The proof of Proposition 21 of arXiv:1602.00409v2 reads the quantity as the second largest eigenvalue, and arXiv:2308.09982v5 defines the gap one-sidedly. Here the walk itself has a one-sided gap (SuperApproximation.Sanity.sup_lt_one) and the lazy walk a two-sided one (SuperApproximation.Sanity.lazy_eigen). Conjecture 3 of arXiv:1908.07014v2 is proved in the combinatorial sense that its authors regard as equivalent.
+    (4) The Zariski closure is taken over an algebraic closure of ℚ, using polynomials in the matrix entries. For a set of rational points this agrees with the closure over ℚ. Perfectness is expressed by density of the subgroup generated by commutators (SuperApproximation.Sanity.isPerfect_iff).
+    (5) Expansion is stated as c|A| ≤ |∂A|, which is the lower bound on the Cheeger ratio of §1 of arXiv:1108.4900v3 (SuperApproximation.Sanity.superApprox_iff_ratio, SuperApproximation.Sanity.mem_boundary). The generators modulo q form a set, so coinciding reductions count once.
+    (6) The Lean proof takes other routes than the unpublished draft from which it was formalized, with the same conclusion. It works on Γ itself, without a simply connected cover or a free generating set; it has its own non-concentration argument in place of square-free expansion and the Lang–Weil bound; it obtains the section over the Levi factor by taking a fixed power; and it uses a cardinality form of the sum-product theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two AI reviewers of this repository"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five independent AI
+    auditors each examined one of fidelity, vacuity, soundness, generality and style, and
+    all accepted the proof on 2 January 2027 (UTC). They audited the proof in its original
+    form, before packaging. On 2 January 2027 two further AI agents checked this
+    repository's citations, provenance and metadata against the sources. No human expert has
+    reviewed this work.
+
+    Revised during the audit. Revised after an earlier audit; the revision passed every
+    check.
+
+alignment:
+  namespace: "SuperApproximation"
+  statements:
+    - source: "Salehi Golsefidy and Zhang, arXiv:1802.03561v1, Conjecture 5"
+      lean: "SuperApproximation.super_approximation_iff_isPerfect"
+      module: "Solution"
+      status: "proved"
+      note: "The equivalence over all positive integers prime to q₀."
+    - source: "Salehi Golsefidy and Varjú, arXiv:1108.4900v3, Question 2"
+      lean: "SuperApproximation.super_approximation_iff_isPerfect"
+      module: "Solution"
+      status: "proved"
+      note: "Answered affirmatively by the sufficiency half of the equivalence."
+    - source: "Longo and Salehi Golsefidy, arXiv:1908.07014v2, Conjecture 3"
+      lean: "SuperApproximation.super_approximation_iff_isPerfect"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proved in the combinatorial sense, with a one-sided gap for the walk and a two-sided
+        gap for the lazy walk.
+    - source: "Salehi Golsefidy and Zhang, arXiv:1802.03561v1, Definition 4"
+      lean: "SuperApproximation.SuperApprox"
+      module: "Challenge"
+      status: "defined"
+      note: "Super-approximation as expansion over all positive integers prime to q₀."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, Proposition 10"
+      lean: "ModelSetup.necessity"
+      module: "SuperApproximation.Algebraic.Necessity"
+      status: "proved"
+      note: "Expansion implies that G⁰ is perfect."
+    - source: "Abért and Elek, arXiv:1005.3188"
+      lean: "Expansion.transferDown"
+      module: "SuperApproximation.Expansion.Down"
+      status: "proved"
+      note: "Expansion passes to finite index subgroups."
+    - source: "Bourgain and Gamburd (2008); Salehi Golsefidy, arXiv:1602.00409v2, Proposition 21"
+      lean: "Expansion.Tower.gap_of_growth"
+      module: "SuperApproximation.Expansion.Tower"
+      status: "proved"
+      note: "From growth of heavy sets to a uniform spectral gap over a family of quotients."
+    - source: "Bourgain and Gamburd (2008)"
+      lean: "Expansion.flattening"
+      module: "SuperApproximation.Expansion.Flatten"
+      status: "proved"
+      note: "The flattening lemma."
+    - source: "Tao (2008)"
+      lean: "Expansion.bsg"
+      module: "SuperApproximation.Expansion.Growth"
+      status: "proved"
+      note: "The noncommutative Balog–Szemerédi–Gowers theorem."
+    - source: "Sarnak and Xue (1991)"
+      lean: "Expansion.bound_of_mult"
+      module: "SuperApproximation.Expansion.Multiplicity"
+      status: "proved"
+      note: "The multiplicity argument."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, Proposition 18"
+      lean: "StrongApprox.mult"
+      module: "SuperApproximation.Multiplicity.Main"
+      status: "proved"
+      note: "The multiplicity bound in the adjoint model."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, Proposition 18"
+      lean: "SumProduct.affMult'"
+      module: "SuperApproximation.PerfectMult.Closed"
+      status: "proved"
+      note: "The multiplicity bound for perfect groups in the given embedding."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, §4"
+      lean: "Expansion.bounded"
+      module: "SuperApproximation.Bounded.Bounded"
+      status: "proved"
+      note: "Growth at bounded exponents in the adjoint model."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, Lemma 33"
+      lean: "Expansion.commWidth"
+      module: "SuperApproximation.Bounded.Width"
+      status: "proved"
+      note: "Bounded commutator width."
+    - source: "Salehi Golsefidy, arXiv:1602.00409v2, Lemma 25"
+      lean: "ProductTheory.Ret.NilTower.prop"
+      module: "SuperApproximation.Return.Propagation"
+      status: "proved"
+      note: "Propagation down the unipotent radical, in abstract form."
+    - source: "Varjú (2012)"
+      lean: "Expansion.varju"
+      module: "SuperApproximation.Multiscale.Varju"
+      status: "proved"
+      note: "The multi-scale growth theorem."
+    - source: "Gowers (2008)"
+      lean: "Expansion.gowers"
+      module: "SuperApproximation.Multiscale.Gowers"
+      status: "proved"
+      note: "The mixing lemma."
+    - source: "Breuillard, Green and Tao (2011)"
+      lean: "ProductTheory.product"
+      module: "SuperApproximation.Product.Main"
+      status: "proved"
+      note: "The product theorem."
+    - source: "Larsen and Pink (2011)"
+      lean: "ProductTheory.Rep.lp"
+      module: "SuperApproximation.Product.LarsenPink"
+      status: "proved"
+      note: "The Larsen–Pink inequality for approximate subgroups."
+    - source: "Nori (1987), Theorem 5.4"
+      lean: "StrongApprox.strong"
+      module: "SuperApproximation.Nori.Strong"
+      status: "proved"
+      note: "Strong approximation for the adjoint model."
+    - source: "Furstenberg (1976)"
+      lean: "Calculus.Esc.Proj.no_invariant_measure"
+      module: "SuperApproximation.Escape.Furstenberg"
+      status: "proved"
+      note: >-
+        Absence of invariant measures on projective space, used for escape from
+        subvarieties.
+    - source: "He and de Saxcé (2024), Lemma 24"
+      lean: "Calculus.exactSum"
+      module: "SuperApproximation.Calculus.PadicExp"
+      status: "proved"
+      note: "A fixed word adding logarithms."
+    - source: "Razmyslov (1973)"
+      lean: "Shared.central"
+      module: "SuperApproximation.Local.Central"
+      status: "proved"
+      note: "A multilinear central polynomial for matrices."
+    - source: "Tang and Zhang, arXiv:2308.08867v3, Theorem 1.3"
+      lean: "SumProduct.sumProdCard"
+      module: "SuperApproximation.SumProduct.Main"
+      status: "proved"
+      note: "A cardinality form of the sum-product theorem."
+    - source: "Tang and Zhang, arXiv:2308.08867v3, Appendix A"
+      lean: "Calculus.bilin_cover"
+      module: "SuperApproximation.Bilinear.BilinearCover"
+      status: "proved"
+      note: "A bilinear covering estimate modelled on that appendix."
+    - source: "Tang and Zhang, arXiv:2308.09982v5, Proposition 3.1"
+      lean: "Calculus.almostHom_dichotomy"
+      module: "SuperApproximation.Bilinear.AlmostHom"
+      status: "proved"
+      note: "The dichotomy for almost homomorphisms."
+    - source: "This work, PROOF.md §8"
+      lean: "StrongApprox.Lc.locGen"
+      module: "SuperApproximation.Local.Main"
+      status: "proved"
+      note: "The local construction through central-polynomial scalars."
+    - source: "This work, PROOF.md §8, after Tang and Zhang, arXiv:2308.09982v5, §6"
+      lean: "StrongApprox.Gl.GlIn.glue"
+      module: "SuperApproximation.Gluing.Glue"
+      status: "proved"
+      note: "Gluing of components."
+    - source: "Bourgain and Varjú, arXiv:1006.3365v1, §5"
+      lean: "Shared.ladder"
+      module: "SuperApproximation.Shared.Ladder"
+      status: "proved"
+      note: "Combination of bounded and large exponents."
+    - source: "This work, PROOF.md §9"
+      lean: "Shared.CChart.exists_cob"
+      module: "SuperApproximation.Affine.Coboundary"
+      status: "proved"
+      note: "Cocycles on deep congruence subgroups are approximately coboundaries."
+    - source: "This work, PROOF.md §9"
+      lean: "Shared.XSys.seeds"
+      module: "SuperApproximation.Extraction.System"
+      status: "proved"
+      note: "Iterative extraction of vectors over many primes."
+    - source: "Eberhard, Murphy, Pyber and Szabó, arXiv:2107.06674"
+      lean: "Expansion.GAct.exists_fill"
+      module: "SuperApproximation.Tools.Orbit"
+      status: "proved"
+      note: "Filling a module by the affine conjugating trick."
+    - source: "This work, PROOF.md §3"
+      lean: "Expansion.ProfiniteGap.spectralGap_of_superApprox"
+      module: "SuperApproximation.Gap.Profinite"
+      status: "proved"
+      note: "From expansion to the spectral gap on the profinite closure."
+
+acknowledgements: >-
+  We thank Alexander Lubotzky, Alireza Salehi Golsefidy, Péter Varjú, Xin Zhang and Brian
+  Longo for posing the question; Alireza Salehi Golsefidy, Jincheng Tang, Xin Zhang, Jean
+  Bourgain, Alex Gamburd and Péter Varjú for the theorems and methods on which this work
+  builds; the authors of openai/math and constantterm/gln for the Lean code adapted here;
+  and the Lean, Mathlib and TauCeti communities for the proof assistant and libraries.
