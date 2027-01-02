@@ -1,0 +1,48 @@
+{
+ "format": "live-3d-1",
+ "title": "Ranking distances with a circle and two poles",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 359.17,
+ "chapters": [
+  {
+   "title": "Ranking distances",
+   "time": 0
+  },
+  {
+   "title": "Who asked, who proved",
+   "time": 32.44
+  },
+  {
+   "title": "Starting from a tie",
+   "time": 65.68
+  },
+  {
+   "title": "What one point can change",
+   "time": 134.18
+  },
+  {
+   "title": "The total that stays fixed",
+   "time": 161.63
+  },
+  {
+   "title": "Building the ranking",
+   "time": 235.71
+  },
+  {
+   "title": "The general rule",
+   "time": 267.87
+  },
+  {
+   "title": "Every ranking",
+   "time": 295.79
+  },
+  {
+   "title": "One dimension fewer",
+   "time": 335.07
+  }
+ ]
+}

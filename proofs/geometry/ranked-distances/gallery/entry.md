@@ -26,7 +26,7 @@ sound:
   finale: "So every size +0.7"  # n-1 dimensions suffice for every size
 ---
 
-Yes. Take two groups of $n\ge2$ points and rank all $n^2$ distances from one group to the other in any way you like. Some placement of the points in $\gold{n-1}$ dimensions has exactly this ranking. It was already known that some rankings need at least $n-1$ dimensions, so this is the exact answer.
+Yes. Take two groups of $n\ge2$ points and rank all $n^2$ distances from one group to the other in any way you like. Some placement of the points in $\gold{n-1}$ dimensions has exactly this ranking. It was already known that some rankings need at least $n-1$ dimensions, so this is the exact answer. An [earlier proof](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899) by other AI agents appeared in November 2026. This is a different proof, checked in Lean.
 
 ## Background
 
@@ -571,6 +571,8 @@ put $P_i'=\tfrac12\bigl(u_i(A_i+B_i),\,B_i-A_i\bigr)$ and $Q_j'=\tfrac12\bigl(D_
 Let $n=3$ and let $W$ be a matrix such that $(i,j)\prec(k,l)$ implies $W_{ij}\le W_{kl}$. Let $v(W)$ be the cross product of column $2$ minus column $1$ and column $3$ minus column $1$. If each $|v_i|$ is less than the sum of the other two, then the order is realizable in the plane.
 
 #### Proof
+This is the case $n=3$ of the criterion in the [earlier proof](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899) posted on Diderot.
+
 Let $M$ have the order. For small $\varepsilon>0$ the matrix $N=W+\varepsilon M$ has it too, and $(a,b,c)=v(N)$ still has the property. So $|a|,|b|,|c|$ are the sides of a triangle, and there are unit vectors in the plane with
 $$aP_1+bP_2+cP_3=0,$$
 where $P_1$ and $P_2$ are not parallel. Since $v(N)$ is orthogonal to the differences of the columns, $g=aN_{1j}+bN_{2j}+cN_{3j}$ does not depend on $j$.

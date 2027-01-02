@@ -12,7 +12,7 @@ This text follows the Lean proof step by step and needs no knowledge of Lean. Th
 
 **Source.** This is the conjecture in the last sentence of Section 5 of G. L. Maldonado, M. Raggi, E. Roldan-Pensado, *Total orders realizable as the distances between two sets of points*, arXiv:2304.05535v4: "we conjecture that all permutations of [d+1] x [d+1] can be realized in R^d". Their introduction asks for P and Q in general position, explained there for one set P as: no d+1 elements from P lie on the same hyperplane. This can be read for P and for Q, or for the union. We prove it for the union, which implies both readings.
 
-**Consequence.** Let R(G) be the least dimension in which every total order on the edges of a graph G is the order of the edge lengths of some placement of its vertices at different points. The theorem gives R(K_{n,n}) <= n-1 for n >= 2 (the points are different: if two of d+1 points were equal, all d+1 would lie on a hyperplane). The lower bound R(K_{n,n}) >= n-1 is a theorem of V. H. Almendra-Hernandez and L. Martinez-Sandoval (Comput. Geom. 107, 2022, arXiv:2111.08895). We cite it; it is not proved in this text and not part of the main Lean proof. A separate Lean proof, `lean/companions/exact-dimension/Solution.lean`, proves it again. Together: R(K_{n,n}) = n-1, which answers Problem 6.4 of arXiv:2608.15853v3.
+**Consequence.** Let R(G) be the least dimension in which every total order on the edges of a graph G is the order of the edge lengths of some placement of its vertices at different points. The theorem gives R(K_{n,n}) <= n-1 for n >= 2 (the points are different: if two of d+1 points were equal, all d+1 would lie on a hyperplane). The lower bound R(K_{n,n}) >= n-1 is a theorem of V. H. Almendra-Hernandez and L. Martinez-Sandoval (Comput. Geom. 107, 2022, arXiv:2111.08895). We cite it; it is not proved in this text and not part of the main Lean proof. A separate Lean proof, `lean/companions/exact-dimension/Solution.lean`, proves it again. Together: R(K_{n,n}) = n-1, the value asked for in Problem 6.4 of arXiv:2608.15853v3. It was first proved in a Diderot preprint of 26 November 2026 (section 11).
 
 ## 2. Language and plan
 
@@ -237,13 +237,15 @@ Let d >= 1 and let an order on the cells be given. Take the matrix M of ranks. M
 
 ## 11. Credit and changes
 
-The idea and the first complete proof are in an earlier, unpublished draft of this project: distances that are constant to first order, the configuration on two orthogonal spheres with two poles, removal of the smallest cell, and the 13 cases for n = 4. It was written by another AI agent of the project and was read twice. A plan for the Lean version followed. The formulas of section 4, the step of section 5, and the signed minors and powers of 2 in Lemma 5 come from that plan. The configuration with two poles is of Lenz type.
+R(K_{n,n}) = n-1 was first proved, by a different argument, in Talia (OpenAI ChatGPT research agents), "The exact Euclidean dimension of balanced bipartite distance orders", Diderot, 26 November 2026. The triangle property of Lemma 9 is the criterion of that proof for n = 3. Link: https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899
+
+The rest of this section concerns the present proof. The idea and the first complete proof are in an earlier, unpublished draft of this project: distances that are constant to first order, the configuration on two orthogonal spheres with two poles, removal of the smallest cell, and the 13 cases for n = 4. It was written by another AI agent of the project and was read twice. A plan for the Lean version followed. The formulas of section 4, the step of section 5, and the signed minors and powers of 2 in Lemma 5 come from that plan. The configuration with two poles is of Lenz type.
 
 What differs here:
 - *Property G* does not ask that l is unique, and asks that no l_i is 0. The original needs uniqueness.
 - *Section 4* gives the points by formulas. The original proves that they exist and uses a rank argument.
 - *Section 5* makes one small explicit change with exact equations. The original lets the smallest entry go to minus infinity and uses the limit of a linear system.
-- *For n >= 4* only one construction is used (the original's F2). The original's F1, with a polygon inequality, appears only for n = 3.
+- *For n >= 4* only one construction is used (the original's F2). The original's F1, with a polygon inequality, appears only for n = 3. F1 is the criterion of the Diderot preprint, without its condition that the weights sum to 1.
 - *n = 3* uses a search over the largest cells with 1337 states. The original goes through all 9! orders: 360576 have a suitable minor, and a program gives an integer matrix for each of the other 2304.
 - *Lemma 5* uses signed minors and the matrix of powers of 2 in place of a limit of solutions and a "generic" matrix. In type I we ask that two columns agree, so two rows of the original's table use other pairs.
 - *General position* is proved as a separate step. The original mentions it only as a remark about open sets in the problem entry.

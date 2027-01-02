@@ -1,0 +1,1266 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 359.17,
+ "chapters": [
+  {
+   "title": "Ranking distances",
+   "time": 0
+  },
+  {
+   "title": "Who asked, who proved",
+   "time": 32.44
+  },
+  {
+   "title": "Starting from a tie",
+   "time": 65.68
+  },
+  {
+   "title": "What one point can change",
+   "time": 134.18
+  },
+  {
+   "title": "The total that stays fixed",
+   "time": 161.63
+  },
+  {
+   "title": "Building the ranking",
+   "time": 235.71
+  },
+  {
+   "title": "The general rule",
+   "time": 267.87
+  },
+  {
+   "title": "Every ranking",
+   "time": 295.79
+  },
+  {
+   "title": "One dimension fewer",
+   "time": 335.07
+  }
+ ],
+ "lines": [
+  {
+   "text": "Here are four white points and four gold points, joined by sixteen lines, one from each white point to each gold point.",
+   "time": 0.3,
+   "end": 7.43,
+   "marks": [
+    [
+     20,
+     1.22
+    ],
+    [
+     41,
+     2.58
+    ],
+    [
+     67,
+     4.26
+    ],
+    [
+     88,
+     5.7
+    ],
+    [
+     108,
+     6.82
+    ]
+   ]
+  },
+  {
+   "text": "You rank those lines however you like, from shortest to longest, and I have to place the eight points so that the lengths come out in exactly your order.",
+   "time": 8.05,
+   "end": 15.84,
+   "marks": [
+    [
+     21,
+     9.06
+    ],
+    [
+     44,
+     10.1
+    ],
+    [
+     65,
+     11.7
+    ],
+    [
+     85,
+     12.54
+    ],
+    [
+     105,
+     13.62
+    ],
+    [
+     127,
+     14.42
+    ]
+   ]
+  },
+  {
+   "text": "There are about twenty-one trillion possible rankings. How many dimensions do I need so that I can handle every single one?",
+   "time": 16.6,
+   "end": 23.7,
+   "marks": [
+    [
+     27,
+     18.1
+    ],
+    [
+     55,
+     20.34
+    ],
+    [
+     75,
+     21.22
+    ],
+    [
+     95,
+     22.1
+    ]
+   ]
+  },
+  {
+   "text": "Try it by hand on a flat page and you'll see the trouble. I drag one point to fix a comparison, and that same move spoils another.",
+   "time": 24.52,
+   "end": 31.7,
+   "marks": [
+    [
+     20,
+     25.46
+    ],
+    [
+     41,
+     26.42
+    ],
+    [
+     65,
+     28.18
+    ],
+    [
+     96,
+     29.9
+    ]
+   ]
+  },
+  {
+   "text": "Almendra-Hernández and Martínez-Sandoval, who introduced this question, proved that some rankings can't be done on a flat page, while four dimensions always work.",
+   "time": 32.44,
+   "end": 41.43,
+   "marks": [
+    [
+     23,
+     33.78
+    ],
+    [
+     46,
+     35.06
+    ],
+    [
+     72,
+     36.5
+    ],
+    [
+     98,
+     37.78
+    ],
+    [
+     122,
+     38.82
+    ],
+    [
+     150,
+     40.66
+    ]
+   ]
+  },
+  {
+   "text": "Maldonado, Raggi and Roldán-Pensado conjectured that three would be enough.",
+   "time": 42.19,
+   "end": 46.71,
+   "marks": [
+    [
+     21,
+     43.62
+    ],
+    [
+     48,
+     45.38
+    ]
+   ]
+  },
+  {
+   "text": "The theorem that the answer is exactly one fewer dimension than the number of points in each group was first proved in a preprint posted on Diderot in November 2026, made by AI agents.",
+   "time": 47.46,
+   "end": 58.24,
+   "marks": [
+    [
+     21,
+     48.18
+    ],
+    [
+     43,
+     49.62
+    ],
+    [
+     64,
+     50.54
+    ],
+    [
+     85,
+     51.34
+    ],
+    [
+     109,
+     52.74
+    ],
+    [
+     130,
+     53.94
+    ],
+    [
+     151,
+     54.98
+    ],
+    [
+     171,
+     57.1
+    ]
+   ]
+  },
+  {
+   "text": "This video shows a different proof, which has been checked in Lean, a language where a computer verifies each step.",
+   "time": 58.93,
+   "end": 64.78,
+   "marks": [
+    [
+     29,
+     60.18
+    ],
+    [
+     51,
+     61.3
+    ],
+    [
+     79,
+     62.82
+    ]
+   ]
+  },
+  {
+   "text": "I'll keep your ranking in a table, with a row for each white point and a column for each gold point.",
+   "time": 65.68,
+   "end": 70.5,
+   "marks": [
+    [
+     23,
+     66.54
+    ],
+    [
+     46,
+     67.86
+    ],
+    [
+     67,
+     68.9
+    ],
+    [
+     89,
+     69.86
+    ]
+   ]
+  },
+  {
+   "text": "The plan is to begin with a tie, a familiar device that the first proof also uses.",
+   "time": 71.22,
+   "end": 75.83,
+   "marks": [
+    [
+     21,
+     72.22
+    ],
+    [
+     44,
+     73.7
+    ],
+    [
+     66,
+     74.66
+    ]
+   ]
+  },
+  {
+   "text": "We start where all sixteen distances are equal, and then we nudge the points very slightly so they spread apart.",
+   "time": 76.55,
+   "end": 82.5,
+   "marks": [
+    [
+     27,
+     78.02
+    ],
+    [
+     48,
+     79.42
+    ],
+    [
+     70,
+     80.26
+    ],
+    [
+     91,
+     81.46
+    ]
+   ]
+  },
+  {
+   "text": "If the nudges are small enough, the ranking of those small changes becomes the ranking of the distances themselves.",
+   "time": 83.3,
+   "end": 89.12,
+   "marks": [
+    [
+     24,
+     84.34
+    ],
+    [
+     44,
+     85.42
+    ],
+    [
+     67,
+     86.74
+    ],
+    [
+     87,
+     87.58
+    ]
+   ]
+  },
+  {
+   "text": "So how do we get a tie in three dimensions? Put the white points around a flat circle.",
+   "time": 90.12,
+   "end": 95.6,
+   "marks": [
+    [
+     23,
+     91.42
+    ],
+    [
+     44,
+     93.46
+    ],
+    [
+     65,
+     94.42
+    ]
+   ]
+  },
+  {
+   "text": "Run an axis straight through its center, at right angles to the circle.",
+   "time": 96.34,
+   "end": 99.69,
+   "marks": [
+    [
+     21,
+     97.46
+    ],
+    [
+     41,
+     98.34
+    ]
+   ]
+  },
+  {
+   "text": "Each gold point goes on that axis, either above the circle or the same distance below it, and for now they can share a spot.",
+   "time": 100.58,
+   "end": 107.51,
+   "marks": [
+    [
+     21,
+     101.78
+    ],
+    [
+     42,
+     103.14
+    ],
+    [
+     62,
+     104.18
+    ],
+    [
+     86,
+     105.3
+    ],
+    [
+     107,
+     106.58
+    ]
+   ]
+  },
+  {
+   "text": "I'll call those two spots the poles. Every line from either pole to the circle has the same length.",
+   "time": 108.23,
+   "end": 114.34,
+   "marks": [
+    [
+     20,
+     109.22
+    ],
+    [
+     43,
+     111.46
+    ],
+    [
+     65,
+     112.54
+    ],
+    [
+     87,
+     113.74
+    ]
+   ]
+  },
+  {
+   "text": "Wu and Peng used a similar setup to handle nearly ninety-nine percent of the rankings for groups of four.",
+   "time": 115.22,
+   "end": 120.29,
+   "marks": [
+    [
+     27,
+     116.7
+    ],
+    [
+     50,
+     117.78
+    ],
+    [
+     70,
+     118.74
+    ],
+    [
+     90,
+     119.54
+    ]
+   ]
+  },
+  {
+   "text": "From now on, read each number in the table as the growth we want for that distance.",
+   "time": 121.14,
+   "end": 125.38,
+   "marks": [
+    [
+     23,
+     122.42
+    ],
+    [
+     43,
+     123.38
+    ],
+    [
+     65,
+     124.42
+    ]
+   ]
+  },
+  {
+   "text": "The proof actually measures growth in squared distance, which keeps the same order, and I'm drawing every nudge much larger than it really is.",
+   "time": 126.1,
+   "end": 133.2,
+   "marks": [
+    [
+     28,
+     127.38
+    ],
+    [
+     56,
+     128.9
+    ],
+    [
+     77,
+     129.7
+    ],
+    [
+     100,
+     130.98
+    ],
+    [
+     124,
+     132.34
+    ]
+   ]
+  },
+  {
+   "text": "Take one gold point at the top pole. Slide it sideways toward a white point, and that distance shrinks while the distance to the opposite point grows by just as much.",
+   "time": 134.18,
+   "end": 143.66,
+   "marks": [
+    [
+     20,
+     135.3
+    ],
+    [
+     43,
+     137.1
+    ],
+    [
+     64,
+     138.18
+    ],
+    [
+     86,
+     139.38
+    ],
+    [
+     109,
+     140.7
+    ],
+    [
+     129,
+     141.46
+    ],
+    [
+     150,
+     142.66
+    ]
+   ]
+  },
+  {
+   "text": "Slide it crosswise and the other pair trades in the same way.",
+   "time": 144.5,
+   "end": 147.62,
+   "marks": [
+    [
+     23,
+     145.82
+    ],
+    [
+     45,
+     146.86
+    ]
+   ]
+  },
+  {
+   "text": "Lift it straight up, and all four distances grow equally.",
+   "time": 148.52,
+   "end": 151.82,
+   "marks": [
+    [
+     21,
+     149.82
+    ],
+    [
+     44,
+     151.06
+    ]
+   ]
+  },
+  {
+   "text": "That's three controls for four numbers, so something must be out of reach. What do you think stays fixed no matter how I move this gold point?",
+   "time": 152.15,
+   "end": 160.48,
+   "marks": [
+    [
+     22,
+     153.43
+    ],
+    [
+     43,
+     154.95
+    ],
+    [
+     65,
+     155.87
+    ],
+    [
+     87,
+     157.59
+    ],
+    [
+     108,
+     158.83
+    ],
+    [
+     131,
+     159.91
+    ]
+   ]
+  },
+  {
+   "text": "To see it, let me color one opposite pair blue and the other orange.",
+   "time": 161.63,
+   "end": 165.47,
+   "marks": [
+    [
+     24,
+     162.99
+    ],
+    [
+     47,
+     164.43
+    ]
+   ]
+  },
+  {
+   "text": "Give each blue point a weight of plus one and each orange point minus one, so that the weights add up to zero.",
+   "time": 166.17,
+   "end": 172.18,
+   "marks": [
+    [
+     21,
+     167.27
+    ],
+    [
+     42,
+     168.59
+    ],
+    [
+     64,
+     169.79
+    ],
+    [
+     87,
+     170.99
+    ]
+   ]
+  },
+  {
+   "text": "Now multiply each change by its weight and add them up to get a weighted total.",
+   "time": 172.99,
+   "end": 176.95,
+   "marks": [
+    [
+     25,
+     174.35
+    ],
+    [
+     47,
+     175.55
+    ]
+   ]
+  },
+  {
+   "text": "Sideways moves only shift growth within a pair, and lifting adds equally to both pairs. So however you move that gold point, the total never budges.",
+   "time": 177.71,
+   "end": 186.75,
+   "marks": [
+    [
+     20,
+     178.99
+    ],
+    [
+     40,
+     179.95
+    ],
+    [
+     60,
+     181.51
+    ],
+    [
+     81,
+     182.51
+    ],
+    [
+     103,
+     184.03
+    ],
+    [
+     125,
+     185.31
+    ]
+   ]
+  },
+  {
+   "text": "To change that total, we have to move the points on the circle. In this example, it's enough to lower both blue points.",
+   "time": 187.51,
+   "end": 194.2,
+   "marks": [
+    [
+     22,
+     188.83
+    ],
+    [
+     42,
+     189.71
+    ],
+    [
+     64,
+     191.31
+    ],
+    [
+     86,
+     192.51
+    ],
+    [
+     107,
+     193.47
+    ]
+   ]
+  },
+  {
+   "text": "They get farther from the top pole and closer to the bottom one, so the total rises for the top and falls for the bottom.",
+   "time": 194.7,
+   "end": 201.12,
+   "marks": [
+    [
+     22,
+     195.51
+    ],
+    [
+     46,
+     196.95
+    ],
+    [
+     68,
+     198.19
+    ],
+    [
+     88,
+     199.23
+    ],
+    [
+     110,
+     200.63
+    ]
+   ]
+  },
+  {
+   "text": "But every gold point at the same pole feels exactly the same shift, however it moves on its own.",
+   "time": 201.87,
+   "end": 206.99,
+   "marks": [
+    [
+     21,
+     202.91
+    ],
+    [
+     44,
+     204.15
+    ],
+    [
+     68,
+     205.71
+    ]
+   ]
+  },
+  {
+   "text": "So in this arrangement, a column's weighted total can depend only on which pole it sits at. Across all four columns, that allows at most two different totals.",
+   "time": 207.73,
+   "end": 217.49,
+   "marks": [
+    [
+     24,
+     208.91
+    ],
+    [
+     44,
+     209.95
+    ],
+    [
+     66,
+     211.23
+    ],
+    [
+     88,
+     212.43
+    ],
+    [
+     108,
+     214.35
+    ],
+    [
+     129,
+     215.59
+    ]
+   ]
+  },
+  {
+   "text": "Check our table. In the first column, eighteen for blue minus ten for orange leaves a total of eight.",
+   "time": 218.39,
+   "end": 224.19,
+   "marks": [
+    [
+     20,
+     219.79
+    ],
+    [
+     47,
+     221.15
+    ],
+    [
+     70,
+     222.51
+    ]
+   ]
+  },
+  {
+   "text": "The second column also gives eight, and the other two both give minus eight.",
+   "time": 224.91,
+   "end": 228.75,
+   "marks": [
+    [
+     23,
+     226.03
+    ],
+    [
+     44,
+     227.07
+    ],
+    [
+     64,
+     228.11
+    ]
+   ]
+  },
+  {
+   "text": "So the first two gold points go to the top pole, and the last two, which I'll color pink, go to the bottom.",
+   "time": 229.41,
+   "end": 234.75,
+   "marks": [
+    [
+     22,
+     230.43
+    ],
+    [
+     43,
+     231.47
+    ],
+    [
+     67,
+     232.91
+    ],
+    [
+     90,
+     234.03
+    ]
+   ]
+  },
+  {
+   "text": "Now we can build the first column. Lowering the blue points gives each of them plus four.",
+   "time": 235.71,
+   "end": 240.48,
+   "marks": [
+    [
+     21,
+     236.51
+    ],
+    [
+     44,
+     238.27
+    ],
+    [
+     66,
+     239.23
+    ]
+   ]
+  },
+  {
+   "text": "Lifting the gold point adds five to all four entries.",
+   "time": 241.23,
+   "end": 244.35,
+   "marks": [
+    [
+     23,
+     242.35
+    ]
+   ]
+  },
+  {
+   "text": "Sliding it away from the first blue point splits that pair into eleven and seven, and sliding it crosswise splits the orange pair into eight and two.",
+   "time": 245.15,
+   "end": 253.71,
+   "marks": [
+    [
+     21,
+     246.07
+    ],
+    [
+     42,
+     247.15
+    ],
+    [
+     64,
+     248.27
+    ],
+    [
+     86,
+     250.11
+    ],
+    [
+     107,
+     251.31
+    ],
+    [
+     130,
+     252.51
+    ]
+   ]
+  },
+  {
+   "text": "The same three controls, one for the overall level and one inside each pair, fill in every other column.",
+   "time": 254.68,
+   "end": 260.7,
+   "marks": [
+    [
+     25,
+     256.27
+    ],
+    [
+     45,
+     257.07
+    ],
+    [
+     66,
+     258.35
+    ],
+    [
+     91,
+     260.11
+    ]
+   ]
+  },
+  {
+   "text": "So once the pole has settled the weighted total, you can reach everything else in the column with those three controls.",
+   "time": 261.4,
+   "end": 267.0,
+   "marks": [
+    [
+     21,
+     262.35
+    ],
+    [
+     42,
+     263.15
+    ],
+    [
+     63,
+     264.51
+    ],
+    [
+     86,
+     265.47
+    ]
+   ]
+  },
+  {
+   "text": "The same idea works with unequal weights, and with bigger groups, where the circle turns into a sphere.",
+   "time": 267.87,
+   "end": 272.84,
+   "marks": [
+    [
+     20,
+     268.83
+    ],
+    [
+     42,
+     270.11
+    ],
+    [
+     66,
+     271.19
+    ],
+    [
+     89,
+     272.11
+    ]
+   ]
+  },
+  {
+   "text": "The weights still add up to zero, none of them is zero itself, and at least two have each sign.",
+   "time": 273.55,
+   "end": 278.91,
+   "marks": [
+    [
+     22,
+     274.35
+    ],
+    [
+     42,
+     275.67
+    ],
+    [
+     63,
+     277.11
+    ]
+   ]
+  },
+  {
+   "text": "We arrange the positive points and the negative points so that the two groups balance around one shared center.",
+   "time": 279.69,
+   "end": 285.39,
+   "marks": [
+    [
+     24,
+     280.75
+    ],
+    [
+     48,
+     281.87
+    ],
+    [
+     71,
+     283.23
+    ],
+    [
+     93,
+     284.27
+    ]
+   ]
+  },
+  {
+   "text": "That shared center is why moving a point at a pole can't touch the weighted total. And whenever the columns have at most two such totals, we can build the nudges.",
+   "time": 286.2,
+   "end": 294.92,
+   "marks": [
+    [
+     22,
+     287.31
+    ],
+    [
+     44,
+     288.23
+    ],
+    [
+     67,
+     289.55
+    ],
+    [
+     87,
+     291.03
+    ],
+    [
+     108,
+     291.83
+    ],
+    [
+     130,
+     292.99
+    ],
+    [
+     151,
+     294.23
+    ]
+   ]
+  },
+  {
+   "text": "I picked our table because its plain ranks already fit. What about all the others?",
+   "time": 295.79,
+   "end": 300.36,
+   "marks": [
+    [
+     27,
+     296.99
+    ],
+    [
+     51,
+     298.27
+    ],
+    [
+     71,
+     299.79
+    ]
+   ]
+  },
+  {
+   "text": "We may need to adjust the numbers while keeping their order, use unequal weights, or swap the roles of the two groups.",
+   "time": 301.08,
+   "end": 307.22,
+   "marks": [
+    [
+     22,
+     301.99
+    ],
+    [
+     48,
+     302.99
+    ],
+    [
+     73,
+     304.67
+    ],
+    [
+     94,
+     305.95
+    ]
+   ]
+  },
+  {
+   "text": "With four points per group, the proof looks at where a few of the longest and shortest lines fall, and shows case by case that suitable numbers and weights always exist.",
+   "time": 307.55,
+   "end": 316.6,
+   "marks": [
+    [
+     21,
+     308.51
+    ],
+    [
+     44,
+     309.75
+    ],
+    [
+     66,
+     310.79
+    ],
+    [
+     87,
+     311.95
+    ],
+    [
+     109,
+     313.27
+    ],
+    [
+     136,
+     314.83
+    ],
+    [
+     156,
+     315.91
+    ]
+   ]
+  },
+  {
+   "text": "For bigger groups, it removes the row and column of the shortest line, solves what's left, and works the removed ones back in.",
+   "time": 317.23,
+   "end": 323.88,
+   "marks": [
+    [
+     22,
+     318.35
+    ],
+    [
+     42,
+     319.31
+    ],
+    [
+     65,
+     320.35
+    ],
+    [
+     85,
+     321.71
+    ],
+    [
+     105,
+     322.95
+    ]
+   ]
+  },
+  {
+   "text": "Repeating that step carries the result to every size above four.",
+   "time": 324.43,
+   "end": 327.73,
+   "marks": [
+    [
+     20,
+     325.47
+    ],
+    [
+     42,
+     326.51
+    ]
+   ]
+  },
+  {
+   "text": "Groups of two or three are handled separately, and Maldonado, Raggi and Roldán-Pensado had already settled those.",
+   "time": 328.35,
+   "end": 334.45,
+   "marks": [
+    [
+     23,
+     329.35
+    ],
+    [
+     47,
+     330.75
+    ],
+    [
+     68,
+     332.11
+    ],
+    [
+     91,
+     333.63
+    ]
+   ]
+  },
+  {
+   "text": "One final small nudge separates any points that still overlap, and makes sure that no four of our eight points share a flat plane.",
+   "time": 335.07,
+   "end": 342.56,
+   "marks": [
+    [
+     22,
+     336.75
+    ],
+    [
+     43,
+     337.87
+    ],
+    [
+     63,
+     339.15
+    ],
+    [
+     83,
+     339.95
+    ],
+    [
+     104,
+     341.15
+    ]
+   ]
+  },
+  {
+   "text": "So for two equal groups of at least two points, every ranking without ties fits in one dimension fewer than the size of a group.",
+   "time": 343.15,
+   "end": 350.36,
+   "marks": [
+    [
+     24,
+     344.51
+    ],
+    [
+     48,
+     346.19
+    ],
+    [
+     70,
+     347.15
+    ],
+    [
+     97,
+     348.91
+    ],
+    [
+     117,
+     349.91
+    ]
+   ]
+  },
+  {
+   "text": "And thanks to the lower bound proved by Almendra-Hernández and Martínez-Sandoval, we know that no smaller dimension will do.",
+   "time": 350.99,
+   "end": 357.37,
+   "marks": [
+    [
+     24,
+     351.87
+    ],
+    [
+     59,
+     353.75
+    ],
+    [
+     82,
+     355.31
+    ],
+    [
+     106,
+     356.67
+    ]
+   ]
+  }
+ ]
+}

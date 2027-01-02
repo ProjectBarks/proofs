@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.097
+Here are four white points
+and four gold points,
+
+2
+00:00:03.097 --> 00:00:07.430
+joined by sixteen lines,
+one from each white point to each gold point.
+
+3
+00:00:08.050 --> 00:00:12.162
+You rank those lines however you like,
+from shortest to longest, and I have
+
+4
+00:00:12.162 --> 00:00:15.840
+to place the eight points so that the
+lengths come out in exactly your order.
+
+5
+00:00:16.600 --> 00:00:20.340
+There are about twenty-one
+trillion possible rankings.
+
+6
+00:00:20.340 --> 00:00:23.700
+How many dimensions do I need
+so that I can handle every single one?
+
+7
+00:00:24.520 --> 00:00:27.667
+Try it by hand on a flat page
+and you'll see the trouble.
+
+8
+00:00:27.667 --> 00:00:31.700
+I drag one point to fix a comparison,
+and that same move spoils another.
+
+9
+00:00:32.440 --> 00:00:36.845
+Almendra-Hernández and Martínez-Sandoval,
+who introduced this question, proved
+
+10
+00:00:36.845 --> 00:00:41.430
+that some rankings can't be done on a flat page,
+while four dimensions always work.
+
+11
+00:00:42.190 --> 00:00:46.710
+Maldonado, Raggi and Roldán-Pensado
+conjectured that three would be enough.
+
+12
+00:00:47.460 --> 00:00:51.340
+The theorem that the answer is exactly one
+fewer dimension than the number of points
+
+13
+00:00:51.340 --> 00:00:56.570
+in each group was first proved in a preprint
+posted on Diderot in November 2026,
+
+14
+00:00:56.570 --> 00:00:58.240
+made by AI agents.
+
+15
+00:00:58.930 --> 00:01:02.223
+This video shows a different proof,
+which has been checked in Lean,
+
+16
+00:01:02.223 --> 00:01:04.780
+a language where a computer
+verifies each step.
+
+17
+00:01:05.680 --> 00:01:07.229
+I'll keep your ranking in a table,
+
+18
+00:01:07.229 --> 00:01:10.500
+with a row for each white point
+and a column for each gold point.
+
+19
+00:01:11.220 --> 00:01:15.830
+The plan is to begin with a tie,
+a familiar device that the first proof also uses.
+
+20
+00:01:16.550 --> 00:01:19.420
+We start where all sixteen
+distances are equal,
+
+21
+00:01:19.420 --> 00:01:22.500
+and then we nudge the points very
+slightly so they spread apart.
+
+22
+00:01:23.300 --> 00:01:24.772
+If the nudges are small enough,
+
+23
+00:01:24.772 --> 00:01:29.120
+the ranking of those small changes becomes
+the ranking of the distances themselves.
+
+24
+00:01:30.120 --> 00:01:33.460
+So how do we get a tie
+in three dimensions?
+
+25
+00:01:33.460 --> 00:01:35.600
+Put the white points around a flat circle.
+
+26
+00:01:36.340 --> 00:01:39.690
+Run an axis straight through its center,
+at right angles to the circle.
+
+27
+00:01:40.580 --> 00:01:44.024
+Each gold point goes on that axis,
+either above the circle
+
+28
+00:01:44.024 --> 00:01:47.510
+or the same distance below it,
+and for now they can share a spot.
+
+29
+00:01:48.230 --> 00:01:50.876
+I'll call those two spots the poles.
+
+30
+00:01:50.876 --> 00:01:54.340
+Every line from either pole
+to the circle has the same length.
+
+31
+00:01:55.220 --> 00:01:57.780
+Wu and Peng used a similar
+setup to handle nearly
+
+32
+00:01:57.780 --> 00:02:00.290
+ninety-nine percent of the
+rankings for groups of four.
+
+33
+00:02:01.140 --> 00:02:05.380
+From now on, read each number in the table
+as the growth we want for that distance.
+
+34
+00:02:06.100 --> 00:02:10.090
+The proof actually measures growth in squared
+distance, which keeps the same order,
+
+35
+00:02:10.090 --> 00:02:13.200
+and I'm drawing every nudge
+much larger than it really is.
+
+36
+00:02:14.180 --> 00:02:16.630
+Take one gold point at the top pole.
+
+37
+00:02:16.630 --> 00:02:20.356
+Slide it sideways toward a white point,
+and that distance shrinks
+
+38
+00:02:20.356 --> 00:02:23.660
+while the distance to the opposite
+point grows by just as much.
+
+39
+00:02:24.500 --> 00:02:27.620
+Slide it crosswise and the other
+pair trades in the same way.
+
+40
+00:02:28.520 --> 00:02:32.150
+Lift it straight up,
+and all four distances grow equally.
+
+41
+00:02:32.150 --> 00:02:36.652
+That's three controls for four numbers,
+so something must be out of reach.
+
+42
+00:02:36.652 --> 00:02:40.480
+What do you think stays fixed no
+matter how I move this gold point?
+
+43
+00:02:41.630 --> 00:02:45.470
+To see it, let me color one opposite
+pair blue and the other orange.
+
+44
+00:02:46.170 --> 00:02:50.364
+Give each blue point a weight of plus one
+and each orange point minus one,
+
+45
+00:02:50.364 --> 00:02:52.180
+so that the weights add up to zero.
+
+46
+00:02:52.990 --> 00:02:56.950
+Now multiply each change by its weight
+and add them up to get a weighted total.
+
+47
+00:02:57.710 --> 00:03:00.574
+Sideways moves only shift
+growth within a pair,
+
+48
+00:03:00.574 --> 00:03:02.994
+and lifting adds equally to both pairs.
+
+49
+00:03:02.994 --> 00:03:06.750
+So however you move that gold point,
+the total never budges.
+
+50
+00:03:07.510 --> 00:03:11.310
+To change that total,
+we have to move the points on the circle.
+
+51
+00:03:11.310 --> 00:03:14.700
+In this example, it's enough
+to lower both blue points.
+
+52
+00:03:14.700 --> 00:03:18.021
+They get farther from the top pole
+and closer to the bottom one,
+
+53
+00:03:18.021 --> 00:03:21.120
+so the total rises for the top
+and falls for the bottom.
+
+54
+00:03:21.870 --> 00:03:25.710
+But every gold point at the same
+pole feels exactly the same shift,
+
+55
+00:03:25.710 --> 00:03:26.990
+however it moves on its own.
+
+56
+00:03:27.730 --> 00:03:28.910
+So in this arrangement,
+
+57
+00:03:28.910 --> 00:03:32.814
+a column's weighted total can depend
+only on which pole it sits at.
+
+58
+00:03:32.814 --> 00:03:37.490
+Across all four columns,
+that allows at most two different totals.
+
+59
+00:03:38.390 --> 00:03:39.580
+Check our table.
+
+60
+00:03:39.580 --> 00:03:44.190
+In the first column, eighteen for blue minus
+ten for orange leaves a total of eight.
+
+61
+00:03:44.910 --> 00:03:48.750
+The second column also gives eight,
+and the other two both give minus eight.
+
+62
+00:03:49.410 --> 00:03:51.830
+So the first two gold
+points go to the top pole,
+
+63
+00:03:51.830 --> 00:03:54.750
+and the last two, which I'll
+color pink, go to the bottom.
+
+64
+00:03:55.710 --> 00:03:57.581
+Now we can build the first column.
+
+65
+00:03:57.581 --> 00:04:00.480
+Lowering the blue points
+gives each of them plus four.
+
+66
+00:04:01.230 --> 00:04:04.350
+Lifting the gold point adds
+five to all four entries.
+
+67
+00:04:05.150 --> 00:04:09.775
+Sliding it away from the first blue point
+splits that pair into eleven and seven,
+
+68
+00:04:09.775 --> 00:04:13.710
+and sliding it crosswise splits
+the orange pair into eight and two.
+
+69
+00:04:14.680 --> 00:04:17.436
+The same three controls,
+one for the overall level
+
+70
+00:04:17.436 --> 00:04:20.700
+and one inside each pair,
+fill in every other column.
+
+71
+00:04:21.400 --> 00:04:23.603
+So once the pole has
+settled the weighted total,
+
+72
+00:04:23.603 --> 00:04:27.000
+you can reach everything else
+in the column with those three controls.
+
+73
+00:04:27.870 --> 00:04:30.110
+The same idea works with unequal weights,
+
+74
+00:04:30.110 --> 00:04:32.840
+and with bigger groups,
+where the circle turns into a sphere.
+
+75
+00:04:33.550 --> 00:04:35.142
+The weights still add up to zero,
+
+76
+00:04:35.142 --> 00:04:38.910
+none of them is zero itself,
+and at least two have each sign.
+
+77
+00:04:39.690 --> 00:04:42.284
+We arrange the positive points
+and the negative points
+
+78
+00:04:42.284 --> 00:04:45.390
+so that the two groups balance
+around one shared center.
+
+79
+00:04:46.200 --> 00:04:50.734
+That shared center is why moving a point
+at a pole can't touch the weighted total.
+
+80
+00:04:50.734 --> 00:04:54.920
+And whenever the columns have at most
+two such totals, we can build the nudges.
+
+81
+00:04:55.790 --> 00:04:58.650
+I picked our table because
+its plain ranks already fit.
+
+82
+00:04:58.650 --> 00:05:00.360
+What about all the others?
+
+83
+00:05:01.080 --> 00:05:03.864
+We may need to adjust the numbers
+while keeping their order,
+
+84
+00:05:03.864 --> 00:05:07.550
+use unequal weights,
+or swap the roles of the two groups.
+
+85
+00:05:07.550 --> 00:05:08.887
+With four points per group,
+
+86
+00:05:08.887 --> 00:05:12.670
+the proof looks at where a few
+of the longest and shortest lines fall,
+
+87
+00:05:12.670 --> 00:05:16.600
+and shows case by case that suitable
+numbers and weights always exist.
+
+88
+00:05:17.230 --> 00:05:20.758
+For bigger groups, it removes the row
+and column of the shortest line,
+
+89
+00:05:20.758 --> 00:05:24.430
+solves what's left,
+and works the removed ones back in.
+
+90
+00:05:24.430 --> 00:05:27.730
+Repeating that step carries
+the result to every size above four.
+
+91
+00:05:28.350 --> 00:05:31.721
+Groups of two or three are
+handled separately, and Maldonado,
+
+92
+00:05:31.721 --> 00:05:34.450
+Raggi and Roldán-Pensado
+had already settled those.
+
+93
+00:05:35.070 --> 00:05:39.150
+One final small nudge separates
+any points that still overlap,
+
+94
+00:05:39.150 --> 00:05:43.150
+and makes sure that no four
+of our eight points share a flat plane.
+
+95
+00:05:43.150 --> 00:05:46.190
+So for two equal groups
+of at least two points,
+
+96
+00:05:46.190 --> 00:05:50.360
+every ranking without ties fits in one
+dimension fewer than the size of a group.
+
+97
+00:05:50.990 --> 00:05:55.310
+And thanks to the lower bound proved
+by Almendra-Hernández and Martínez-Sandoval,
+
+98
+00:05:55.310 --> 00:05:57.370
+we know that no smaller dimension will do.

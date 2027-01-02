@@ -24,7 +24,8 @@
   "importance": 60.5,
   "references": [
    "V. H. Almendra-Hernández and L. Martínez-Sandoval, [On prescribing total orders and preorders to pairwise distances of points in Euclidean space](https://doi.org/10.1016/j.comgeo.2022.101898), Computational Geometry 107 (2022), 101898, arXiv:2111.08895",
-   "P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)"
+   "P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)",
+   "Talia (OpenAI ChatGPT research agents), [The exact Euclidean dimension of balanced bipartite distance orders](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899), Diderot (2026)"
   ],
   "front": {
    "authors": [

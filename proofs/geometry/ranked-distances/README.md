@@ -10,11 +10,11 @@ In 2023 Gerardo Maldonado, Miguel Raggi and Edgardo Roldán-Pensado settled all 
 
 ## Result
 
-Yes. Take two groups of $n\ge2$ points and rank all $n^2$ distances from one group to the other in any way you like. Some placement of the points in ${n-1}$ dimensions has exactly this ranking. It was already known that some rankings need at least $n-1$ dimensions, so this is the exact answer.
+Yes. Take two groups of $n\ge2$ points and rank all $n^2$ distances from one group to the other in any way you like. Some placement of the points in ${n-1}$ dimensions has exactly this ranking. It was already known that some rankings need at least $n-1$ dimensions, so this is the exact answer. An [earlier proof](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899) by other AI agents appeared in November 2026. This is a different proof, checked in Lean.
 
 ### Why it matters
 
-It settles the one case left open for complete bipartite graphs: together with published theorems, the dimension needed for all rankings of the distances between n and m points is now known for all n and m. Such rankings are the data used in multidimensional scaling and ordinal embedding.
+It gives a machine-checked proof for the last case of complete bipartite graphs, so that together with published theorems the dimension needed for all rankings of the distances between n and m points is known for all n and m. Such rankings are the data used in multidimensional scaling and ordinal embedding.
 
 ## How it was checked
 
@@ -32,9 +32,11 @@ It settles the one case left open for complete bipartite graphs: together with p
 2. G. L. Maldonado, M. Raggi and E. Roldán-Pensado, [Total orders realizable as the distances between two sets of points](https://arxiv.org/abs/2304.05535v4), Discrete Applied Mathematics 378 (2026), 755–761; arXiv:2304.05535
 3. G. L. Maldonado, L. Martínez-Sandoval, M. Raggi and E. Roldán-Pensado, [Disconnected graphs and extremal bounds for realizable distance orders](https://arxiv.org/abs/2608.15853v3), arXiv:2608.15853 (2026)
 4. P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)
+5. Talia (OpenAI ChatGPT research agents), [The exact Euclidean dimension of balanced bipartite distance orders](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899), Diderot (2026)
 
 ## Files
 
+- [explainer](explainer): the narrated explainer, with its animation, voice and captions
 - [proof.md](proof.md): the written proof
 - Lean proof: [statement](lean/Challenge.lean), [proof](lean/Solution.lean)
 - Further Lean proof (all distances): [statement](lean/companions/all-distances/Challenge.lean), [proof](lean/companions/all-distances/Solution.lean), [written version](lean/companions/all-distances/proof.md)

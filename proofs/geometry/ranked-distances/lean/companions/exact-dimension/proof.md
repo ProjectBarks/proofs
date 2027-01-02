@@ -6,9 +6,9 @@ For points p_1, ..., p_n and q_1, ..., q_n of R^m, all 2n different, the distanc
 
 **Theorem.** R(K_{n,n}) = n-1 for every n >= 2.
 
-This answers Problem 6.4 of arXiv:2608.15853v3 ("For n >= 4, determine R(K_{n,n})"). The condition n >= 2 is needed: for n = 1 there is only one order, but p_1 and q_1 must be different, so R(K_{1,1}) = 1 and not 0.
+This is the value asked for in Problem 6.4 of arXiv:2608.15853v3 ("For n >= 4, determine R(K_{n,n})"). It was first proved in a Diderot preprint of 26 November 2026, https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899. The condition n >= 2 is needed: for n = 1 there is only one order, but p_1 and q_1 must be different, so R(K_{1,1}) = 1 and not 0.
 
-**What is new.** The upper half, R(K_{n,n}) <= n-1, follows from the conjecture of arXiv:2304.05535v4 in the form proved in this project (all 2n points together in general position). The lower half, R(K_{n,n}) >= n-1, is a published theorem of V. H. Almendra-Hernandez and L. Martinez-Sandoval (Comput. Geom. 107, 2022, arXiv:2111.08895, Theorem 2 and Proposition 10). We use their order. Only the proof that it cannot occur is different here: they use Helly's theorem, we use an affine relation and a sum of signs.
+**The two halves.** The upper half, R(K_{n,n}) <= n-1, follows from the conjecture of arXiv:2304.05535v4 in the form proved in this project (all 2n points together in general position). The lower half, R(K_{n,n}) >= n-1, is a published theorem of V. H. Almendra-Hernandez and L. Martinez-Sandoval (Comput. Geom. 107, 2022, arXiv:2111.08895, Theorem 2 and Proposition 10). We use their order. Only the proof that it cannot occur is different here: they use Helly's theorem, we use an affine relation and a sum of signs.
 
 ## 2. Upper half: dimension n-1 is enough
 
