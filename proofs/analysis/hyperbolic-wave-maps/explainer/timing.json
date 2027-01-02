@@ -2,7 +2,7 @@
  "audio": "audio.mp3",
  "captions": "captions.vtt",
  "chapters_track": "chapters.vtt",
- "duration": 395.56,
+ "duration": 399.98,
  "chapters": [
   {
    "title": "The question",
@@ -18,19 +18,19 @@
   },
   {
    "title": "A simple solution that fails",
-   "time": 159.71
+   "time": 164.13
   },
   {
    "title": "A spiral from the center",
-   "time": 213.4
+   "time": 217.82
   },
   {
    "title": "Joining two spirals",
-   "time": 252.55
+   "time": 256.97
   },
   {
    "title": "One example",
-   "time": 347.43
+   "time": 351.85
   }
  ],
  "lines": [
@@ -435,855 +435,863 @@
    ]
   },
   {
-   "text": "Now watch the gold point, which belongs to the center. The factor that shrinks the picture scales both its drawn speed and its height, so when you divide, that factor cancels. The true speed is just a constant divided by the time left.",
-   "time": 131.47,
-   "end": 145.39,
+   "text": "Now watch the gold point, which belongs to the center. The factor that shrinks the picture scales both its drawn speed and its height, and the drawn speed is also divided by the time left. So when you divide, that factor cancels. The true speed is just a constant divided by the time left.",
+   "time": 131.29,
+   "end": 149.5,
    "marks": [
     [
      26,
-     132.99
+     132.867
     ],
     [
      47,
-     133.71
+     134.16
     ],
     [
      71,
-     135.47
+     135.48
     ],
     [
      91,
-     136.43
+     136.64
     ],
     [
      113,
-     137.71
+     137.88
     ],
     [
      135,
-     139.39
+     139.773
     ],
     [
      155,
-     140.43
+     140.6
     ],
     [
-     176,
-     142.19
+     178,
+     141.96
     ],
     [
-     199,
-     143.35
+     201,
+     143.88
     ],
     [
      221,
-     144.59
+     144.88
+    ],
+    [
+     245,
+     146.92
+    ],
+    [
+     272,
+     148.52
     ]
    ]
   },
   {
    "text": "That means each halving of the time left doubles the true speed. With a quarter of the time left, it's four times the starting speed.",
-   "time": 146.11,
-   "end": 153.32,
+   "time": 150.53,
+   "end": 157.74,
    "marks": [
     [
      24,
-     147.23
+     151.65
     ],
     [
      49,
-     148.63
+     153.05
     ],
     [
      70,
-     150.15
+     154.57
     ],
     [
      92,
-     151.07
+     155.49
     ],
     [
      114,
-     152.43
+     156.85
     ]
    ]
   },
   {
    "text": "Near zero the speed grows without limit, and no smooth wave can continue past that moment.",
-   "time": 153.63,
-   "end": 158.96,
+   "time": 158.05,
+   "end": 163.38,
    "marks": [
     [
      20,
-     154.99
+     159.41
     ],
     [
      41,
-     156.43
+     160.85
     ],
     [
      64,
-     157.63
+     162.05
     ]
    ]
   },
   {
    "text": "The hard part is finding a profile that obeys the wave equation and is smooth at the center and at the light cone. The proof builds it out of three quantities at each distance, and we'll mostly watch two.",
-   "time": 159.71,
-   "end": 171.16,
+   "time": 164.13,
+   "end": 175.58,
    "marks": [
     [
      25,
-     160.95
+     165.37
     ],
     [
      46,
-     162.11
+     166.53
     ],
     [
      68,
-     163.23
+     167.65
     ],
     [
      92,
-     164.59
+     169.01
     ],
     [
      115,
-     166.75
+     171.17
     ],
     [
      135,
-     167.63
+     172.05
     ],
     [
      159,
-     168.79
+     173.21
     ],
     [
      181,
-     170.137
+     174.557
     ]
    ]
   },
   {
    "text": "I'll call the orange one the climb. It says how fast the profile's height grows as you head outward. The blue one I'll call the reach, loosely named, since it mixes the sideways position with the height and the distance.",
-   "time": 172.03,
-   "end": 185.04,
+   "time": 176.45,
+   "end": 189.46,
    "marks": [
     [
      21,
-     172.83
+     177.25
     ],
     [
      44,
-     174.75
+     179.17
     ],
     [
      67,
-     175.95
+     180.37
     ],
     [
      87,
-     176.91
+     181.33
     ],
     [
      110,
-     178.99
+     183.41
     ],
     [
      135,
-     180.63
+     185.05
     ],
     [
      156,
-     181.75
+     186.17
     ],
     [
      178,
-     182.91
+     187.33
     ],
     [
      203,
-     184.19
+     188.61
     ]
    ]
   },
   {
    "text": "When the exponent is exactly one, there's a simple solution in which reach and climb both stay at one. It gives a vertical profile whose height equals the distance from the center, so halfway out the height is one half.",
-   "time": 186.03,
-   "end": 198.72,
+   "time": 190.45,
+   "end": 203.14,
    "marks": [
     [
      21,
-     186.99
+     191.41
     ],
     [
      42,
-     188.31
+     192.73
     ],
     [
      63,
-     189.47
+     193.89
     ],
     [
      85,
-     190.67
+     195.09
     ],
     [
      106,
-     192.59
+     197.01
     ],
     [
      131,
-     193.87
+     198.29
     ],
     [
      151,
-     194.83
+     199.25
     ],
     [
      173,
-     195.63
+     200.05
     ],
     [
      196,
-     197.55
+     201.97
     ]
    ]
   },
   {
    "text": "What height do you expect at the center?",
-   "time": 199.79,
-   "end": 201.35,
+   "time": 204.21,
+   "end": 205.77,
    "marks": [
     [
      26,
-     200.79
+     205.21
     ]
    ]
   },
   {
    "text": "Zero. That lands right on the bottom edge, which is outside the hyperbolic plane. So we can build on this solution away from the center, but not at the center itself.",
-   "time": 202.65,
-   "end": 212.59,
+   "time": 207.07,
+   "end": 217.01,
    "marks": [
     [
      23,
-     204.45
+     208.87
     ],
     [
      43,
-     205.45
+     209.87
     ],
     [
      64,
-     206.41
+     210.83
     ],
     [
      85,
-     208.33
+     212.75
     ],
     [
      106,
-     209.13
+     213.55
     ],
     [
      129,
-     210.25
+     214.67
     ],
     [
      152,
-     211.69
+     216.11
     ]
    ]
   },
   {
    "text": "Instead, start at the center in a tiny region called the core, enlarged here. Near the center the equations get simpler.",
-   "time": 213.4,
-   "end": 221.08,
+   "time": 217.82,
+   "end": 225.5,
    "marks": [
     [
      22,
-     214.87
+     219.29
     ],
     [
      46,
-     216.55
+     220.97
     ],
     [
      72,
-     218.19
+     222.61
     ],
     [
      94,
-     219.75
+     224.17
     ]
    ]
   },
   {
    "text": "Reach above one pushes climb up, and climb above one pulls reach down, so the two keep chasing each other around.",
-   "time": 221.51,
-   "end": 228.25,
+   "time": 225.93,
+   "end": 232.67,
    "marks": [
     [
      23,
-     222.83
+     227.25
     ],
     [
      43,
-     224.23
+     228.65
     ],
     [
      65,
-     225.51
+     229.93
     ],
     [
      87,
-     226.95
+     231.37
     ]
    ]
   },
   {
    "text": "If you plot reach across and climb up and follow the pair outward, it starts near zero, overshoots, and then spirals in toward the point where both equal one. That's our simple solution again.",
-   "time": 228.86,
-   "end": 239.82,
+   "time": 233.28,
+   "end": 244.24,
    "marks": [
     [
      25,
-     230.23
+     234.65
     ],
     [
      49,
-     231.43
+     235.85
     ],
     [
      70,
-     232.79
+     237.21
     ],
     [
      100,
-     235.03
+     239.45
     ],
     [
      120,
-     236.15
+     240.57
     ],
     [
      143,
-     237.19
+     241.61
     ],
     [
      166,
-     238.63
+     243.05
     ]
    ]
   },
   {
    "text": "This kind of spiral goes back to Barenblatt, in an article by Gelfand, and to Joseph and Lundgren. Close to that point, each time you go four times farther from the center, the swings get half as big.",
-   "time": 240.47,
-   "end": 251.93,
+   "time": 244.89,
+   "end": 256.35,
    "marks": [
     [
      20,
-     241.39
+     245.81
     ],
     [
      45,
-     242.71
+     247.13
     ],
     [
      71,
-     244.23
+     248.65
     ],
     [
      99,
-     246.27
+     250.69
     ],
     [
      120,
-     247.47
+     251.89
     ],
     [
      142,
-     248.71
+     253.13
     ],
     [
      165,
-     249.59
+     254.01
     ],
     [
      188,
-     251.23
+     255.65
     ]
    ]
   },
   {
    "text": "Here's an illustration of that climb, stretched out along the distance. That simpler picture only holds near the center, though. How do you get from there to a smooth arrival at the light cone?",
-   "time": 252.55,
-   "end": 262.62,
+   "time": 256.97,
+   "end": 267.04,
    "marks": [
     [
      23,
-     253.39
+     257.81
     ],
     [
      48,
-     254.71
+     259.13
     ],
     [
      72,
-     256.47
+     260.89
     ],
     [
      93,
-     257.59
+     262.01
     ],
     [
      113,
-     258.47
+     262.89
     ],
     [
      133,
-     259.75
+     264.17
     ],
     [
      155,
-     260.83
+     265.25
     ],
     [
      175,
-     261.87
+     266.29
     ]
    ]
   },
   {
    "text": "The proof sends a second piece in from the light cone. Nudge the exponent slightly above one, and this piece oscillates around the simple solution. Inward its swings grow, in the same rhythm and at the same rate as the spiral.",
-   "time": 263.43,
-   "end": 276.56,
+   "time": 267.85,
+   "end": 280.98,
    "marks": [
     [
      25,
-     264.79
+     269.21
     ],
     [
      49,
-     265.79
+     270.21
     ],
     [
      74,
-     267.75
+     272.17
     ],
     [
      94,
-     269.03
+     273.45
     ],
     [
      120,
-     270.39
+     274.81
     ],
     [
      148,
-     272.23
+     276.65
     ],
     [
      172,
-     273.95
+     278.37
     ],
     [
      195,
-     274.99
+     279.41
     ],
     [
      215,
-     275.99
+     280.41
     ]
    ]
   },
   {
    "text": "But is that swing guaranteed? Suppose the nudge caused none. Then one curve in the calculation, sketched here, would have to be well behaved at both ends, and we can test that three quarters of the way out.",
-   "time": 277.23,
-   "end": 289.0,
+   "time": 281.65,
+   "end": 293.42,
    "marks": [
     [
      30,
-     279.27
+     283.69
     ],
     [
      55,
-     280.55
+     284.97
     ],
     [
      76,
-     282.27
+     286.69
     ],
     [
      96,
-     283.27
+     287.69
     ],
     [
      117,
-     284.39
+     288.81
     ],
     [
      141,
-     285.55
+     289.97
     ],
     [
      162,
-     287.03
+     291.45
     ],
     [
      182,
-     287.91
+     292.33
     ]
    ]
   },
   {
    "text": "Followed from the center, its value there is at most eleven hundredths. Followed from the light cone, it's at least fifteen hundredths. Those can't both be true, so the swing must exist.",
-   "time": 289.75,
-   "end": 300.55,
+   "time": 294.17,
+   "end": 304.97,
    "marks": [
     [
      26,
-     291.11
+     295.53
     ],
     [
      48,
-     292.15
+     296.57
     ],
     [
      72,
-     294.07
+     298.49
     ],
     [
      96,
-     294.87
+     299.29
     ],
     [
      116,
-     295.91
+     300.33
     ],
     [
      136,
-     297.43
+     301.85
     ],
     [
      156,
-     298.55
+     302.97
     ]
    ]
   },
   {
    "text": "Now compare the two pieces at a meeting point in between. In this illustration I've exaggerated the swings so that you can follow them.",
-   "time": 301.43,
-   "end": 308.07,
+   "time": 305.85,
+   "end": 312.49,
    "marks": [
     [
      20,
-     302.39
+     306.81
     ],
     [
      40,
-     303.35
+     307.77
     ],
     [
      61,
-     304.95
+     309.37
     ],
     [
      84,
-     305.95
+     310.37
     ],
     [
      107,
-     307.15
+     311.57
     ]
    ]
   },
   {
    "text": "There are three knobs to turn. The size of the core slides the inner spiral along, changing where in its swing it arrives. The size of the nudge scales the outer swings.",
-   "time": 308.75,
-   "end": 318.95,
+   "time": 313.17,
+   "end": 323.37,
    "marks": [
     [
      22,
-     309.67
+     314.09
     ],
     [
      43,
-     311.27
+     315.69
     ],
     [
      63,
-     312.39
+     316.81
     ],
     [
      83,
-     313.95
+     318.37
     ],
     [
      105,
-     314.79
+     319.21
     ],
     [
      127,
-     316.55
+     320.97
     ],
     [
      152,
-     318.03
+     322.45
     ]
    ]
   },
   {
    "text": "A third knob, at the light cone, adjusts the third quantity.",
-   "time": 319.59,
-   "end": 322.82,
+   "time": 324.01,
+   "end": 327.24,
    "marks": [
     [
      21,
-     320.63
+     325.05
     ],
     [
      41,
-     321.87
+     326.29
     ]
    ]
   },
   {
    "text": "To guarantee a match, the proof takes a small box of settings where each mismatch has one sign on one face and the opposite sign on the opposite face. You see two of its three directions here.",
-   "time": 323.64,
-   "end": 334.49,
+   "time": 328.06,
+   "end": 338.91,
    "marks": [
     [
      22,
-     324.91
+     329.33
     ],
     [
      46,
-     326.07
+     330.49
     ],
     [
      68,
-     327.55
+     331.97
     ],
     [
      90,
-     328.79
+     333.21
     ],
     [
      111,
-     330.15
+     334.57
     ],
     [
      132,
-     331.07
+     335.49
     ],
     [
      155,
-     332.71
+     337.13
     ],
     [
      176,
-     333.83
+     338.25
     ]
    ]
   },
   {
    "text": "The Poincaré-Miranda theorem then promises a point inside where all the mismatches vanish together.",
-   "time": 335.19,
-   "end": 340.3,
+   "time": 339.61,
+   "end": 344.72,
    "marks": [
     [
      21,
-     336.23
+     340.65
     ],
     [
      43,
-     337.31
+     341.73
     ],
     [
      64,
-     338.59
+     343.01
     ]
    ]
   },
   {
    "text": "At that setting the two pieces agree in all three quantities, so they join into a single solution.",
-   "time": 341.03,
-   "end": 346.63,
+   "time": 345.45,
+   "end": 351.05,
    "marks": [
     [
      20,
-     342.07
+     346.49
     ],
     [
      40,
-     343.27
+     347.69
     ],
     [
      62,
-     344.75
+     349.17
     ],
     [
      82,
-     345.75
+     350.17
     ]
    ]
   },
   {
    "text": "From that solution the proof recovers a profile that's smooth through the center and the light cone. Outside, it builds the rest of the wave so that far away everything is at rest.",
-   "time": 347.43,
-   "end": 357.55,
+   "time": 351.85,
+   "end": 361.97,
    "marks": [
     [
      23,
-     348.63
+     353.05
     ],
     [
      48,
-     349.91
+     354.33
     ],
     [
      70,
-     350.79
+     355.21
     ],
     [
      95,
-     351.99
+     356.41
     ],
     [
      120,
-     354.27
+     358.69
     ],
     [
      141,
-     355.35
+     359.77
     ],
     [
      169,
-     356.91
+     361.33
     ]
    ]
   },
   {
    "text": "It also proves that the same start can lead only to this wave, so the breakdown can't be avoided.",
-   "time": 358.27,
-   "end": 363.67,
+   "time": 362.69,
+   "end": 368.09,
    "marks": [
     [
      20,
-     359.19
+     363.61
     ],
     [
      44,
-     360.63
+     365.05
     ],
     [
      66,
-     362.11
+     366.53
     ],
     [
      86,
-     363.07
+     367.49
     ]
    ]
   },
   {
    "text": "So a smooth wave map from three-dimensional space into the hyperbolic plane can break down in finite time, as experts expected, and the proof has been checked by computer in Lean.",
-   "time": 364.0,
-   "end": 374.24,
+   "time": 368.42,
+   "end": 378.66,
    "marks": [
     [
      21,
-     365.4
+     369.82
     ],
     [
      44,
-     366.32
+     370.74
     ],
     [
      70,
-     368.08
+     372.5
     ],
     [
      91,
-     369.2
+     373.62
     ],
     [
      118,
-     371.32
+     375.74
     ],
     [
      142,
-     372.52
+     376.94
     ],
     [
      162,
-     373.48
+     377.9
     ]
    ]
   },
   {
    "text": "It proves that one example exists, with a small core, though it gives no explicit bound on how small. It says nothing about stability, that is, whether the breakdown survives a small disturbance.",
-   "time": 374.96,
-   "end": 386.21,
+   "time": 379.38,
+   "end": 390.63,
    "marks": [
     [
      27,
-     376.24
+     380.66
     ],
     [
      48,
-     377.68
+     382.1
     ],
     [
      70,
-     378.96
+     383.38
     ],
     [
      91,
-     380.08
+     384.5
     ],
     [
      118,
-     381.92
+     386.34
     ],
     [
      140,
-     383.36
+     387.78
     ],
     [
      166,
-     384.64
+     389.06
     ]
    ]
   },
   {
    "text": "The key is that the piece from the center and the piece from the light cone wind in the same spiral, and so they can be joined.",
-   "time": 386.96,
-   "end": 393.76,
+   "time": 391.38,
+   "end": 398.18,
    "marks": [
     [
      20,
-     387.92
+     392.34
     ],
     [
      42,
-     389.04
+     393.46
     ],
     [
      65,
-     389.84
+     394.26
     ],
     [
      88,
-     391.32
+     395.74
     ],
     [
      108,
-     393.04
+     397.46
     ]
    ]
   }

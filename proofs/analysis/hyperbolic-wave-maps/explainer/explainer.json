@@ -6,7 +6,7 @@
  "scene": "scene.json.gz",
  "poster": "poster.jpg",
  "voice": "timing.json",
- "duration": 395.56,
+ "duration": 399.98,
  "chapters": [
   {
    "title": "The question",
@@ -22,19 +22,19 @@
   },
   {
    "title": "A simple solution that fails",
-   "time": 159.71
+   "time": 164.13
   },
   {
    "title": "A spiral from the center",
-   "time": 213.4
+   "time": 217.82
   },
   {
    "title": "Joining two spirals",
-   "time": 252.55
+   "time": 256.97
   },
   {
    "title": "One example",
-   "time": 347.43
+   "time": 351.85
   }
  ]
 }
