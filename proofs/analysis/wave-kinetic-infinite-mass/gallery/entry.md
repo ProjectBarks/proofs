@@ -25,6 +25,8 @@ For initial data $g_0(x)\sim Kx^{-\rho}$ as $x\to\infty$, they predicted [11, Se
 
 ## Proof
 
+<!-- scene: Suppose you sort a -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 The equation and the question
@@ -43,6 +45,8 @@ extended by continuity to $[0,\infty)^3$. This symmetrized kernel and its contin
 
 Throughout, section, equation and theorem numbers of works with an arXiv version refer to the arXiv version listed in the bibliography; those of [9, 13] refer to the authors' manuscripts. Of the printed memoir [11] only the table of contents and the abstract were available to us; works citing the printed version indicate that several statements in its Sections 2.1–2.5 carry a number one higher than in arXiv:1305.5746v1. Chapter 2 of [11] uses the opposite sign for the exponent $\rho$. We follow the convention of its Chapter 5, in which $g$ decays like $x^{-\rho}$.
 
+<!-- scene: Now let that mass .. Escobedo and Velázquez posed -->
+
 Escobedo and Velázquez proved local existence of mild solutions for data decaying like $x^{-\rho}$ with $\rho>1/2$ [11, Theorem 2.16], a threshold they regard as optimal in a suitable sense [11, Remark 2.17], and global existence of weak solutions for data of finite mass with $1<\rho<2$ [11, Theorem 2.18]. Of the range $\rho>1/2$ in general they wrote that global weak solutions could likely be obtained, “but the proof would require a careful study of the transfer of mass taking place at the region $\omega\rightarrow\infty$” (their $\omega$ is our $x$), and that “due to the cubic nonlinearity of the problem a simple Gronwall argument does not allow to obtain global existence” [11, Section 2.5].
 
 For initial data $g_0(x)\sim Kx^{-\rho}$ as $x\to\infty$, they predicted [11, Section 5.1.2] that the number $M(t)$ of particles at small frequencies increases while a characteristic frequency scale $R(t)$ grows, and proposed the form $g(t,\cdot)=M(t)\delta_0+R^{-\rho}G(t,\cdot/R)$ [11, (5.10)]. For $1<\rho<2$, where the total mass is finite, the predicted law is $R=t^{1/\rho}$. For $1/2<\rho<1$, where it is infinite, the laws are $R=t^{1/(2\rho-1)}$ and $M=t^{(1-\rho)/(2\rho-1)}$, which are said to give “the characteristic rescaling for the self-similar solutions”. This range contains the exponent $\rho=2/3$ of the Kolmogorov–Zakharov spectrum for the inverse mass cascade. They added that “a rigorous construction of the self-similar solutions described in this and previous Sections is not currently available” [11, Section 5.1.3]. Their list of open problems [11, Section 5.2] includes “Prove of \[sic\] disprove global existence of weak solutions of the Wave Turbulence Equation without finite mass” and “Prove or disprove rigorously the asymptotic results conjectured for the transfer of mass and energy in Section 5.1”.
@@ -59,6 +63,8 @@ This paper addresses the first question for $1/2<\rho<1$ and the part of the sec
 
 *Later work on the cubic equation.* Global solutions with infinite mass have been constructed near specific spectra: for small perturbations of nonsingular Rayleigh–Jeans equilibria, with exponential relaxation [7], and of the Kolmogorov–Zakharov spectrum without condensate [28, Theorem 1.3]. Earlier work near the latter concerns the linearized equation [9, Theorem 2.2], local existence for data behaving like this spectrum near the origin [10, Theorem 2.1], and stationary perturbations [2]. In 2026 Escobedo and Menegaki summarized the global weak theory as having been constructed “for a large class of initial measures with total finite mass” [7, Section 1.5.2]. For data supported on the positive integers, Dolce and Grande [4, Theorem 1.1] obtained a $t^{-1/2}$ bound on the mass outside the lowest site, and they also studied a quadratic toy model. Condensation and energy transfer with finite mass are treated in [6], [25, Theorem 3] and [26], and for a product kernel in [20, Theorems 1.5 and 1.6]; forthcoming work on conservation and loss of energy for the solutions constructed there is announced in [20, Remark 1.7]. Costa, Krstulovic and Nazarenko [3] studied the inverse cascade with and without condensate by theoretical arguments supported by numerical simulation.
 
+<!-- scene: Choose a frequency, say .. Their total is what -->
+
 ##### 1.3 Setting
 
 Let $\mathcal M_+$ be the set of nonnegative Radon measures on $[0,\infty)$, that is, Borel measures that are finite on compact sets. We equip it with the vague topology, given by duality with the continuous compactly supported functions $C_c([0,\infty))$. For $g\in\mathcal M_+$ and $r>0$ put
@@ -67,11 +73,15 @@ $$W_g(r)=\int(r-x)_+\,dg(x),\qquad P_g(r)=\frac{W_g(r)}r,\qquad N_g(r)=g([0,r]).
 
 We call $W_g$ the *ramp transform* of $g$. The quantity $P_g(r)=\int(1-x/r)_+\,dg$ is a smoothed version of the mass below $r$.
 
+<!-- scene: Those laws depend on .. For such a tail -->
+
 Fix $1/2<\rho<1$ and set
 
 $$\begin{gathered}\beta=\frac1{2\rho-1},\qquad\gamma=(1-\rho)\beta,\\ \lVert g\rVert_\rho=\sup_{r\ge1}r^{\rho-2}W_g(r),\qquad\mathcal X_\rho=\{g\in\mathcal M_+:\lVert g\rVert_\rho<\infty\}.\end{gathered} \tag{1.4}$$
 
 For an amplitude $A\ge0$ and $t\ge0$ put $\Lambda(t)=(A^2t)^\beta$. The condition defining $\mathcal X_\rho$ constrains only radii $r\ge1$. If $\lVert g\rVert_\rho\le A$, then $N_g(r)\le4Ar^{1-\rho}$ for $r\ge1/2$, by (2.1) below. The class contains measures of infinite mass: the profile constructed in Theorem 1.4(i) satisfies $N_\Phi(r)\ge P_\Phi(r)\ge r^{1-\rho}$. For a curve $t\mapsto g_t$ we write $W(t,r)$ for $W_{g_t}(r)$, and likewise $P(t,r)$ and $N(t,r)$.
+
+<!-- scene: All this concerns weak -->
 
 ### Definition 1.1
 
@@ -82,6 +92,8 @@ $$\begin{gathered}\int\varphi\,dg_t-\int\varphi\,dg_s=\int_s^t\langle g_\tau^{\o
 ### Text
 
 Here $C_c^2([0,\infty))$ consists of the twice continuously differentiable functions on $[0,\infty)$ that vanish for large $x$. The collision integral converges absolutely for every measure in $\mathcal X_\rho$. Along every curve satisfying the other requirements of the definition, its expression through ramp functions is integrable on $[s,t]$; see Lemma 2.6 and its proof. We use only the intervals $I=[0,\infty)$ and $I=(0,\infty)$.
+
+<!-- scene: That quiet region begins .. Then the equation is -->
 
 ##### 1.4 Main results
 
@@ -101,6 +113,8 @@ $$R(t)=\sup\bigl(\{r\ge1:W(t,r)\ge2W(0,r)\}\cup\{1\}\bigr), \tag{1.8}$$
 
 the supremum of the radii at which the ramp transform has at least doubled.
 
+<!-- scene: For any exponent strictly .. These are the exponents -->
+
 ### Theorem 1.3 | Scaling laws
 
 Let $1/2<\rho<1$ and $0<\kappa\le1$. There are constants $c,C,\Lambda_*>0$ depending only on $\rho$ and $\kappa$ with the following property. Let $g$ be a weak solution on $[0,\infty)$ such that $\kappa Ar^{2-\rho}\le W(0,r)\le Ar^{2-\rho}$ for all $r\ge1$, and let $t>0$ satisfy $\Lambda=\Lambda(t)=(A^2t)^\beta\ge\Lambda_*$. Then
@@ -118,6 +132,8 @@ $$\int\psi\,dg_t=t^\gamma\int\psi(t^\beta x)\,d\Phi(x)\qquad\text{for all }\psi\
 
 Thus $g_t$ is $t^\gamma$ times the image of $\Phi$ under $x\mapsto t^\beta x$. A *self-similar profile*, or simply a *profile*, is a measure $\Phi\in\mathcal X_\rho$ for which $t\mapsto g_t$ is a weak solution on $(0,\infty)$.
 
+<!-- scene: There's also a self-similar -->
+
 ### Theorem 1.4 | Self-similar profiles
 
 Let $1/2<\rho<1$.
@@ -128,6 +144,8 @@ Let $1/2<\rho<1$.
 ### Text
 
 Since $3-3\rho<2-\rho$, the bounds in part (i) describe, in integrated form, a tail decaying like $x^{-\rho}$. Part (ii) is the measure-valued counterpart of the decomposition into a condensate and a rescaled density anticipated in [11, Section 5.1.2] and [16, Section 1].
+
+<!-- scene: From frequency one outward -->
 
 ##### 1.5 Relation to the questions as posed
 
@@ -147,19 +165,29 @@ The questions, the exponents and the form of the self-similar solutions were kno
 
 In method, the new elements are the use of the decay of the ramp kernel for distant triples to bound the influx from infinity, the bootstrap confined to frequencies beyond the front, the treatment of shell budgets when the mass itself grows in time, and the lattice fixed point inside barriers for $W$.
 
+<!-- scene: Choose a frequency, say .. Lu found this one-way -->
+
 ##### 1.7 Outline of the proofs
 
 Everything rests on the family $W(\cdot,r)$. Along solutions each $W(\cdot,r)$ is nondecreasing, and its derivative $D(\cdot,r)$ is the integral against $g^{\otimes3}$ of an explicit nonnegative kernel $k_r$. Every test function is a superposition of the ramps $(r-\cdot)_+$, so weak solutions are exactly the solutions of $\partial_tW=D$ (Section 2).
 
+<!-- scene: But isn't that endless .. Then the equation is -->
+
 Triples whose largest entry $c$ is much larger than $r$ contribute $O(r/c)$ to $k_r$. As a result $D(r)\le C_0A^3r^{3-3\rho}$ whenever $W(q)\le Aq^{2-\rho}$ for $q\ge r$. The relative drift $A^2t\,r^{1-2\rho}$ is small beyond the scale $\Lambda(t)$, and a bootstrap confined to that region replaces the Gronwall argument that fails for the cubic nonlinearity. Solutions are obtained as limits of explicit Euler schemes on lattices (Section 3).
+
+<!-- scene: That shows the change .. Call the front the -->
 
 Conversely, $k_r$ is bounded below when one entry lies below $r/4$ and the other two lie in $[r,5r/4)$. The growth of $W(\cdot,r)$ therefore pays for the mass in that shell. Summing such budgets over geometric shells, relative to the mass currently below a radius of order $\Lambda$, forces mass into $[0,8]$. The lower bound on the front follows directly from this accumulated mass, and the upper bound from (1.6) (Section 4).
 
 The profile is a limit of stationary solutions of a lattice scheme with upwind transport, found by Brouwer's fixed point theorem inside a polytope cut out by barriers for $W$. For every nonzero profile, the amplitude $r^{\rho-2}W_\Phi(r)$ is nonincreasing and bounded below by a positive constant, the profile equation gives absolute continuity, and shell budgets near the origin force an atom there (Section 5).
 
+<!-- scene: All this concerns weak .. From frequency one outward -->
+
 ##### 1.8 Limits
 
 We consider only isotropic data and the formulation with interacting condensate. The class of data is defined through $W$ for $r\ge1$. The laws hold up to multiplicative constants, with the accumulated mass measured on the fixed interval $[0,8]$ and the front defined through $W$. We do not address uniqueness of weak solutions or of profiles, convergence of general solutions to a profile, the borderline exponents $\rho=1$ and $\rho=2$, or solutions with non-interacting condensate.
+
+<!-- scene: Choose a frequency, say .. Their total is what -->
 
 ### Section 2 | The ramp transform
 
@@ -168,6 +196,8 @@ Throughout Sections 2–5 the exponent $\rho\in(1/2,1)$ is fixed. We use repeate
 $$P_g(r)\le N_g(r)\le \frac{W_g(2r)}{r}=2P_g(2r),\qquad P_g(r)\le P_g(r')\quad\text{for }0<r\le r', \tag{2.1}$$
 
 which hold because $(1-x/r)_+\le \mathbf 1_{[0,r]}(x)\le (2r-x)_+/r$ for $x\ge0$ and $(1-x/r)_+$ is nondecreasing in $r$. The function $W_g$ is continuous and nondecreasing, $W_g(r)=\int_0^r N_g(q)\,dq$ for $r\ge0$, and $(v-u)N_g(u)\le W_g(v)-W_g(u)\le(v-u)g([0,v))$ for $0\le u\le v$.
+
+<!-- scene: Why a ramp? Take .. Lu found this one-way -->
 
 ##### 2.1 The kernel
 
@@ -207,9 +237,13 @@ Let $r>0$.
 
 (i) We have $T_r\le d\le b\le\sqrt{bc}$. If $e>0$, then $\Pi_r\le l<b\le\sqrt{bc}$ and $e\le a$. Hence $3k_r\le2$. Both $T_r$ and $\Pi_r$ vanish for $r\ge c+d$, and $c+d\le2c$.
 
+<!-- scene: But isn't that endless .. To sum over the -->
+
 (ii) If $T_r>0$, then $c-b+a=c-d<r$, so $a<r$, $c<2b$ and $T_r\le r-(c-d)\le r$. If $\Pi_r>0$ and $e>0$, then $e<r$, $c<2b$, $\Pi_r\le r-e\le r$ and $\sqrt{e/a}\le\min\{1,\sqrt{r/a}\}=\theta_r(a)$. When $c<2b$ we have $1/\sqrt{bc}\le\sqrt2/c\le3/(2c)$. Each of the two terms in (2.3) is therefore at most $\frac32(r/c)\theta_r(a)$.
 
 (iii) If $c\le2r$, the right-hand side equals $1$. If $c>2r$ and $c<2b$, then $\theta_{2r}(b)\theta_{2r}(c)\ge\theta_{2r}(c)^2=2r/c$ and $\theta_{2r}(a)\ge\theta_r(a)$, so (ii) applies.
+
+<!-- scene: That shows the change .. If some mass lies -->
 
 (iv) Here $d\ge3r/4$ and $0\le c-r\le r/4$, so $T_r\ge r/2$ and $T_r/\sqrt{bc}\ge2/5$. The three sets in which exactly one coordinate lies in $[0,r/4]$ and the other two in $[r,5r/4)$ are disjoint.
 
@@ -226,6 +260,8 @@ and put $\sigma_u=0$ when $b=0$. Then $\lvert k_v-k_u\rvert\le\int_u^v\sigma_q\,
 As functions of $r$, $T_r$ and $\Pi_r$ are $1$-Lipschitz and vanish outside $(c-d,c+d)$ and $(e,c)$. Let $c<2R$. The first interval has length $2d\le2\sqrt{bc}$. If $e>0$, the second has length $c-e\le c$ and its weight is at most $1/\sqrt{bc}\le3/(2c)$. So three times the integral is at most $2+3/2$. Let $c\ge2R$. The first interval meets $[0,R]$ only if $c-d<R$, and the second only if $e<R$. The argument of Lemma 2.1(ii), with $r=R$ and the overlap bounded by $R$, bounds each term by $\frac32(R/c)\theta_R(a)$. The last claim follows as in Lemma 2.1(iii).
 
 ### Text
+
+<!-- scene: Since the mass grows .. Cubing that total, the -->
 
 ##### 2.2 Upper bounds on the drift
 
@@ -253,6 +289,8 @@ This is where the hypothesis $\rho>1/2$ is used.
 (iv) Let $\vartheta(x)=\mathbf 1_{x\ge T}\sqrt{r/x}\le\sqrt{r/T}\,\theta_T(x)$, so that $\int\vartheta\,dg\le c_\theta A\sqrt r\,T^{1/2-\rho}$ by (i). If $c\ge2T$ and $c<2b$, then $b>T$ and $k_r\le(r/c)\theta_r(a)\le\theta_r(a)\vartheta(b)\vartheta(c)$ by Lemma 2.1(ii). Summing over the three choices of the coordinate carrying $\theta_r$ gives a separable majorant on $\{c\ge2T\}$, whose integral is $3(\int\theta_r\,dg)(\int\vartheta\,dg)^2$. The first factor is bounded as in (iii).
 
 ### Text
+
+<!-- scene: Slide the end of .. Lu found this one-way -->
 
 ##### 2.3 Test functions and the ramp identity
 
@@ -300,11 +338,15 @@ Let $g\in\mathcal X_\rho$.
 
 In particular, for each $r>0$ the functions $t\mapsto W(t,r)$ and $t\mapsto P(t,r)$ are nondecreasing along every weak solution on $[0,\infty)$ or $(0,\infty)$.
 
+<!-- scene: You might try to .. Because of that cubic -->
+
 ### Section 3 | A priori bounds and global existence
 
 ##### 3.1 The bootstrap beyond the front
 
 As observed in [11, Section 2.5], a simple Gronwall argument does not give global existence because of the cubic nonlinearity. We instead control $W$ only beyond a radius that grows with time, using that Lemma 2.3(ii) bounds $D(r)$ from information on $W$ at radii $q\ge r$ alone. The lemma is stated so that it also covers the Euler scheme of Section 3.2.
+
+<!-- scene: Now compare. The starting .. Inside, we can ignore -->
 
 ### Lemma 3.1
 
@@ -331,6 +373,8 @@ $$N(T,r)\le N(T,q)\le\frac{W(T,2q)}q\le\frac{2A(2q)^{2-\rho}}q\le8Aq^{1-\rho}\le
 Replacing $C_1$ by the larger constant $C$ weakens (1.6).
 
 ### Text
+
+<!-- scene: Then the equation is -->
 
 ##### 3.2 The lattice approximation
 
@@ -382,6 +426,8 @@ Since $0\le W^j(t,r)-W_{\tilde g^j_t}(r)\le\delta D_{\tilde g^j_t}(r)$ and $\del
 
 Finally, for any weak solution on $[0,\infty)$, Lemma 2.6(iii) and Lemma 3.1 with $\tilde g=g$ give (1.6) and (1.7).
 
+<!-- scene: That shows the change .. So the score's growth -->
+
 ### Section 4 | The scaling laws
 
 The lower bound on the accumulated mass rests on the following principle. By Lemma 2.1(iv), mass sitting in a shell $[r,5r/4)$ drives the growth of $W(\cdot,r)$ at a rate proportional to its square, so the total growth of $W(\cdot,r)$ is a budget for the time integral of the squared shell mass. Combining such budgets over geometric shells by a weighted Cauchy–Schwarz inequality is adapted from the analysis of the quadratic limit equation in [15, Section 3.2, Lemmas 3.11–3.13]; a weighted combination of shell estimates is also used for the Nordheim equation in [19, Section 5]. There the total mass is fixed. Here the mass below a given radius grows in time, and we compare the shell masses with the current value of $P(\cdot,R)$ through a doubling argument.
@@ -419,6 +465,8 @@ $$c_r\int_a^b\tilde m(s,r)^2\,ds=W(b,r)-W(a,r).$$
 
 Let $r_j=4(5/4)^j$ and $G=(5/4)^{\rho/2}/\bigl((5/4)^{\rho/2}-1\bigr)$.
 
+<!-- scene: Here the mass keeps -->
+
 ### Lemma 4.3
 
 Let $R\ge8$ and $t>0$. If $320\,G^2R^{2\rho-1}<\kappa^2A^2t$, then $P(t,8)\ge\frac14\kappa AR^{1-\rho}$.
@@ -435,6 +483,8 @@ $$16\Bigl(\sum_{j<n}w_j\Bigr)^2\le\frac{160\,G^2R^\rho}{\kappa A}<\kappa AR^{1-\
 
 At the time $s\in[0,t/2]$ given by the corollary, (4.1) yields $2P(s,8)\ge F(s)/2\ge\frac12\kappa AR^{1-\rho}$, and $P(t,8)\ge P(s,8)$.
 
+<!-- scene: It therefore grows like .. These are the exponents -->
+
 ### Proof of Theorem 1.3
 
 Let $C_E$ be the constant of Theorem 1.2. Choose $\eta\in(0,1]$ with $640\,G^2\eta^{2\rho-1}\le\kappa^2$, put $c_0=\frac14\kappa\eta^{1-\rho}$, choose $c_1\in(0,1]$ with $c_1^{1-\rho}\le c_0/2$ and $c_2\ge1$ with $c_2^{2\rho-1}>C_E/\kappa+C_E$. Set $c=\min\{c_0,c_1\}$, $C=\max\{c_2,C_E\}$ and $\Lambda_*=\max\{8/\eta,8/c_1\}$. Let $t>0$ with $\Lambda=\Lambda(t)\ge\Lambda_*$; then $A>0$, $\Lambda\ge8$ and $\Lambda^{2\rho-1}=A^2t$.
@@ -442,6 +492,8 @@ Let $C_E$ be the constant of Theorem 1.2. Choose $\eta\in(0,1]$ with $640\,G^2\e
 Lemma 4.3 with $R=\eta\Lambda$ gives $P(t,8)\ge c_0A\Lambda^{1-\rho}$. The inequality $P(t,8)\le N(t,8)$ is in (2.1), and (1.7) gives $N(t,8)\le C_EA\Lambda^{1-\rho}$.
 
 For the lower bound on the front take $r=c_1\Lambda\ge8$. Then $W(t,r)=rP(t,r)\ge rP(t,8)\ge c_0A\Lambda^{1-\rho}r\ge2Ar^{2-\rho}\ge2W(0,r)$. Thus this lower bound is a direct consequence of the accumulated mass. For the upper bound let $r>c_2\Lambda$. Then $r^{2\rho-1}>c_2^{2\rho-1}A^2t$, so (1.6) applies and $W(t,r)-W(0,r)\le C_EA^3t\,r^{3-3\rho}<\kappa Ar^{2-\rho}\le W(0,r)$. Hence the set defining $R(t)$ is bounded above by $c_2\Lambda$ and contains $c_1\Lambda$.
+
+<!-- scene: There's also a self-similar -->
 
 ### Section 5 | Self-similar profiles
 
@@ -568,6 +620,8 @@ A finite measure on $(r_1,r_2]$ dominated on all intervals $(u,v]$ by an absolut
 $$\begin{gathered}\frac A{10}r^{1-\rho}\,\Phi([r,5r/4))^2\le\gamma rP(R),\\ \text{so}\quad\Phi([r,5r/4))\le\sqrt{10\gamma/A}\,\sqrt{P(R)}\,r^{\rho/2}.\end{gathered}$$
 
 Summing over $r=R(4/5)^{j+1}$, $j\ge0$, we obtain $\Phi((0,R))\le K'\sqrt{P(R)}\,R^{\rho/2}$ with $K'$ independent of $R$. If $\Phi(\{0\})=0$, then $P(R)\le\Phi((0,R))$, whence $AR^{1-\rho}\le P(R)\le K'^2R^\rho$. This is impossible for small $R$ because $\rho>1/2$.
+
+<!-- scene: Global infinite-mass solutions were -->
 
 ### Section A | Correspondence with the Lean formalization
 

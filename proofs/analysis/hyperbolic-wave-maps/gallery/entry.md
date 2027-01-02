@@ -31,6 +31,8 @@ In 2025 Glogić, Hofmanová and Luongo wrote that for targets of constant negati
 
 ## Proof
 
+<!-- scene: Here's a ball of .. An arrow one unit -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 The question
@@ -44,6 +46,8 @@ where the contraction is complex bilinear. In components, $\Box X=2\,\partial X\
 The wave map equation is invariant under the rescaling $Z(t,x)\mapsto Z(\ell t,\ell x)$, and in three space dimensions the conserved energy is supercritical with respect to this rescaling [26, Section 1]. In two space dimensions the energy is invariant, and wave maps into $\mathbb{H}^2$ with smooth data of arbitrary size remain smooth for all time; see Sterbenz and Tataru [33, Corollary 1.4], Krieger and Schlag [26, Theorem 1.1] and the series begun by Tao [35]. In three space dimensions Krieger proved that smooth data of small critical norm $\dot H^{3/2}$ lead to global smooth solutions [23]. Since strong well-posedness fails at the critical regularity when the dimension is at least three, he described small-data regularity as “the best result to be hoped for” [23, Section 1].
 
 In 2005 Krieger stated the following conjecture [24, Section 1, p. 2]: “Let $n=3$. There exist (large) smooth initial data $(x,y),(\partial_tx,\partial_ty)\colon\mathbb{R}^3\times\{0\}\to\mathbb{H}^2\times T\mathbb{H}^2$, which lead to breakdown in finite time.” He expected breakdown for large data because the energy does not control the critical norm, and he added that breakdown in $3+1$ dimensions was known “only for special targets \[3\] not including the hyperbolic plane”, his reference \[3\] being [6]. Singularities in supercritical dimensions were widely expected. Tao notes that “in super-critical dimensions $d>2$, singularities are expected to form” [35, Remark 1.6]. Tataru had asked for blowup examples in dimension at least three and observed that “for negatively curved manifolds the current counterexamples apply only to dimensions $n\ge7$” [36, Problem 4, p. 189]. Krieger's later survey records strictly self-similar blowup for a limited list of targets and concludes that “No other types of blow up solutions are known in the supercritical regime” [25, Section 7]. In 2025 Glogić, Hofmanová and Luongo wrote that for targets of constant negative curvature “the existence of blowup remains a major open problem” [16, Section 1.4].
+
+<!-- scene: Here's the kind of .. As the ball shrinks -->
 
 ##### 1.2 Main result
 
@@ -81,17 +85,23 @@ Self-similar blowup in $3+1$ dimensions goes back to Shatah's construction for t
 
 For the radial case $Z=f(r/(-t))$, obtained from (1.2) in the limit $w\to0$, Antonelli and Hatefi argue in the setting of the axion–dilaton system that the only solutions regular at the center are constant [4, Section 4.1.3]. Without symmetry, an unreviewed AI-written note [11, Sections 4.1–4.2, Theorem B] and an unreviewed AI-written research archive [32, note N, (6b)], both of December 2026, argue that in three dimensions every strictly self-similar map into a complete, simply connected, nonpositively curved target that is regular up to the light cone is constant. Inside the cone their argument uses that the map is annihilated by the timelike scaling vector field, so that the contraction of its differential is nonnegative [11, Section 4.2]. The note [11] observes that this sign argument fails when scaling is compensated by an isometry of the target, because the motion along the isometry contributes a term of the opposite sign [11, Section 4.3]. Its examples are gravitating: it recomputes the rotating family of [19] up to $\kappa=11.52$ and leaves the hyperbolic class out [11, Section 5]. A related reversal of sign between spacelike and timelike gradients appears in [32, note of the third seat in round 3, Sections 0 and 1.4; note R2/Chen 6, Section 1] for the hyperbolic target arising in reductions of the vacuum Einstein equations. Maps of the form (1.2) with $w>0$ are of this compensated kind.
 
+<!-- scene: This form of wave -->
+
 ##### 1.5 Critical collapse
 
 The ansatz (1.2) comes from the study of critical gravitational collapse. Hirschmann and Eardley studied a complex scalar field coupled to gravity whose target has constant curvature proportional to $-\kappa$, so that for $\kappa>0$ the target is the hyperbolic plane [19, Section III]. After normalizing the curvature, $\kappa\to\infty$ is the limit of vanishing coupling to gravity [17, Section IV.A.3]. They computed solutions in which scaling is compensated by a rotation of the target [19, (20)], up to $\kappa=15$, and wrote that these “seem likely to extend all the way to $\kappa=\infty$” [19, Section IV]. Their Table 1 marks the stability at $\kappa=\infty$ with a question mark. Hirschmann and Wang mention in general that self-similarity may be accompanied by a symmetry of the target [20, section “The model and the spacetime solution”]. In his 1998 doctoral thesis Liebling reports numerical evolutions suggesting singularity formation for the hyperboloid target and says that it is hard to establish firmly that the continuum equations do so [28, Section 5.6]. Gundlach, Hilditch and Martín-García remark that “for $\eta=0$, that is on Minkowski spacetime, the equations admit CSS blowup solutions” [17, Section IV.A.3], referring to their section on spherical wave maps, which treats corotational maps [17, Section VI.D].
 
 For the Einstein–axion–dilaton system, which is the case $\kappa=1$, Álvarez-Gaumé and Hatefi distinguished elliptic, hyperbolic and parabolic classes of solutions that are self-similar up to an isometry of $\mathbb{H}^2$ [1, p. 2 and (9)], and computed a hyperbolic-class solution [2, (14)]. Antonelli and Hatefi wrote the ansatz in the form (1.2) [4, (15)], normalized $f(0)=1+i\operatorname{Im}f(0)$ [4, (45)], and found numerically “several solutions of very rapidly decreasing $\operatorname{Im}f(0)$” [4, Section 4.2.3]. Critical exponents for such solutions were computed in [3, 18]. All of these solutions are numerical and coupled to gravity.
 
+<!-- scene: This kind of spiral -->
+
 ##### 1.6 A scalar analogue and the spiral
 
 Suárez Fernández, Vicente and Hilditch introduced deformations of the wave equation with discretely self-similar threshold solutions [34, Section III]. For one such model, an equation for maps into $S^1$, Glogić, Hilditch and Wallauch constructed in every dimension a countable family of explicit discretely self-similar solutions with velocity blowup at the origin, and analyzed their stability [15, Theorems 1.2 and 1.3]. In these solutions the angle contains a term linear in $\log(-t)$. The underlying self-similar functions solve the linear wave equation [15, Remark 1.8]. In three dimensions their profile equation [15, after (1.14)] corresponds, under the change of variable $\varsigma=z^2$, to the linear part of our profile equation (2.1). For wave maps, Krieger calls geodesic those of the form $\gamma\circ v$, where $\gamma$ is a geodesic of $\mathbb{H}^2$ and $v$ solves the linear wave equation [24, p. 3].
 
 The spiral in the phase plane of the radial Gelfand equation, and the accumulation of solutions it produces, go back to Section 15 of Gelfand's article, written by G. I. Barenblatt [13, (15.16)–(15.17)], and to Joseph and Lundgren [21], whose work we know through [22, p. 3 and (3.5)]. This oscillation is classical for isothermal spheres [7, (24)] and also occurs, with accumulation ratio $e^{2\pi/\sqrt7}$, for the countable family of equivariant self-similar wave maps into $S^3$ found by Bizoń [5, Theorem 1, (22), (28)].
+
+<!-- scene: So a smooth wave .. The key is that -->
 
 ##### 1.7 What is new
 
@@ -101,9 +111,13 @@ To our knowledge, Theorem 1.1 is the first proof of finite-time blowup of smooth
 
 Theorem 1.1 asserts existence only. The single profile constructed in its proof comes from an asymptotic regime in which the core size $\varepsilon$ of Section 3 is small, and the proof gives no explicit bound on how small. We prove no stability result. The solution is self-similar only up to an isometry of $\mathbb{H}^2$, and the questions for equivariant maps and for strictly self-similar maps are untouched. The theorem concerns three space dimensions and the target $\mathbb{H}^2$.
 
+<!-- scene: The hard part is .. At that setting the -->
+
 ##### 1.9 Outline of the proof
 
 Write $z=r/(-t)$. We work with a reduced first-order system for three quantities $(G,q,p)$ from which a profile can be recovered (Section 2). When the core around the center is small, this system is close, near the center, to a planar system whose solutions spiral into an equilibrium with exponent $\lambda=-\frac12+i\sqrt7/2$, as for the radial Gelfand equation in three dimensions (Section 3). Away from the center the solution is close to the constant solution $(G,q,p)=(1,1,0)$ at $w=1$, which is singular at the center. Solutions regular at the light cone form a two-parameter family (Section 4). Moving $w$ away from $1$ excites, in the linearization about this constant solution, an oscillation with the same exponent $\lambda$ (Section 5). That its amplitude $K$ is nonzero follows by comparing a hypothetical solution regular at both ends with two explicit polynomial test functions (Section 6). Solutions shot from the center and from the light cone are matched at an intermediate point by varying three parameters, and the Poincaré–Miranda theorem gives a match. The matched solution yields a profile that is smooth through the center and across the light cone (Section 7). Outside the light cone the solution is obtained from a global solver for the radial equation in characteristic form, and uniqueness follows from a weighted energy estimate (Section 8).
+
+<!-- scene: The hard part is .. I'll call the orange -->
 
 ### Section 2 | The profile equations
 
@@ -126,6 +140,8 @@ We construct profiles through three real functions $(G,q,p)$ on $(0,1)$. In Sect
 $$\begin{aligned} G_s&=G(1-q)+wzp,\\ \Lambda q_s&=G^2-wz^2-2zGp-\Lambda(p^2+q),\\ \Lambda p_s&=-\Lambda(1-q)p+zG(2q-w-1). \end{aligned} \tag{2.2}$$
 
 A *solution* of (2.2) on a set $I\subset(-\infty,0)$ of values of $s$ is a triple of functions that is differentiable at each point of $I$ with the derivatives prescribed by (2.2). The triple is *regular at the center* if $G/z$, $q/z^2$ and $p/z^2$ converge as $s\to-\infty$. It is *regular at the light cone* if there are $G_1>0$, $c_1$ and $M$ such that $\lvert G-G_1\rvert+\lvert q-(1+w)/2\rvert+\lvert p-c_1\rvert\le M(1-z)$ for $-1\le s<0$.
+
+<!-- scene: When the exponent is .. Zero. That lands right -->
 
 ##### 2.2 The outer solution and amplitude coordinates
 
@@ -150,6 +166,8 @@ $$N(\xi,h)=\xi^2-\tfrac12\xi h+\tfrac12h^2=\tfrac74\lvert \beta(\xi,h)\rvert^2$$
 measures the size of $(\xi,h)$, so that $\lvert \alpha\rvert^2=\frac47e^sN(\xi,h)$.
 
 Throughout, $C$ denotes a positive constant that may change from line to line and does not depend on the small parameters under consideration.
+
+<!-- scene: Instead, start at the -->
 
 ### Section 3 | The center and the inner spiral
 
@@ -177,6 +195,8 @@ We solve the integral form $v_j(\zeta)=\zeta\int_0^1\theta^{k_j}\mathcal F_j(\th
 
 Smoothness of the profile at the center is recovered in Section 7.
 
+<!-- scene: Reach above one pushes .. This kind of spiral -->
+
 ##### 3.2 The spiral
 
 At $e=0$ the first two equations of (3.1) decouple from the third and become
@@ -194,6 +214,8 @@ For all $a,q_0\in\mathbb{R}$ and $G_0>0$ there is a solution of (3.2) on $[a,\in
 The energy $E=\frac12G^2-\log G-\frac12+\frac12(q-1)^2$ has derivative $E_\sigma=-(q-1)^2$. On a sublevel set $\{E\le E_0\}$ in $\{G>0\}$ one has $e^{-(E_0+1)}\le G\le E_0+2$ and $\lvert q-1\rvert\le E_0+1$, so a global solution with $G>0$ exists. On such a set, with $\epsilon=1/(4(E_0+2))$, the function $\mathcal L=E-\epsilon(q-1)(G-1)$ satisfies $E/2\le\mathcal L\le2E$ and $\mathcal L_\sigma\le-c_0\mathcal L$ with $c_0=\epsilon/(4(1+e^{E_0+1}))$. Indeed the correction contributes the damping term $-\epsilon(G+1)(G-1)^2$, and $E$ is comparable to $(G-1)^2+(q-1)^2$ on the sublevel set. Hence $E$ decays exponentially.
 
 Now let $\xi=G-1$ and $h=q-1$, so that $\xi_\sigma=-h-\xi h$ and $h_\sigma=2\xi-h+\xi^2$. Then $N_\sigma=-N+\xi(-\frac12\xi^2-\xi h+\frac12h^2)$, and the cubic term is at most $6\lvert \xi\rvert N$ in absolute value. Since $\lvert \xi\rvert$ decays exponentially, integrating $\lvert (e^\sigma N)_\sigma\rvert\le6\lvert \xi\rvert e^\sigma N$ shows that $e^\sigma N$ stays between two positive multiples of its value at $\sigma=a$. Finally $\partial_\sigma\alpha_{\mathrm{in}}=e^{-\lambda\sigma}\beta(-\xi h,\xi^2)$ has modulus $O(e^{\sigma/2}N)=O(e^{-\sigma/2})$. Thus $\alpha_{\mathrm{in}}$ converges at this rate, and the limit is nonzero because $\lvert \alpha_{\mathrm{in}}\rvert^2=\frac47e^\sigma N$ is bounded below.
+
+<!-- scene: The proof sends a -->
 
 ### Section 4 | The light cone
 
@@ -235,6 +257,8 @@ $$\begin{aligned}m(\ell)\mathcal G_0(\ell)&=\tfrac{2-\ell}2(1,-1,0),\\ m(\ell)\m
 
 where $B(z;V,V',d')=\bigl(-(1+z^2)\xi h'+z^2\xi d'-zc(2h'-d'),\ \xi\xi'-cc',\ z\xi(2h'-d')+c((1+z^2)h'-z^2d')\bigr)$. Thus the contribution of $Q$ to the linearization is absorbed into the perturbation $\rho\mathcal N$. We use the kernel of $J_0$ throughout. For small $\ell_0$ and $\rho_0$ the hypotheses of the fixed point argument hold uniformly in the parameters. The function $du_0$, where $u_0$ is the solution for $d=1$ and $\rho=0$, is an approximate fixed point with defect $O(\rho)$, so $\lvert u-du_0\rvert\le C\rho$. The same stability estimate gives continuous dependence on the parameters. Since $\lvert V_\rho-(d/2,d/2,c)\rvert\le C\rho$, the claim follows with $s_c=\log(1-\ell_0/2)$.
 
+<!-- scene: But is that swing -->
+
 ### Section 5 | Linear theory
 
 Solutions of (2.3) and of its scaled version are continued backward on compact intervals $[a,b]\subset(-\infty,0)$ by the global flow of a globally Lipschitz extension of the vector field. To remove the factor $1/\Lambda$ we use the clock $s-\frac12\log(1-z^2)$, in which the equation becomes $\partial V=LV+dF+\rho Q$. The flow depends continuously on $d$ and on the initial value, and it solves the equation as long as the state and $d$ stay inside a prescribed ball.
@@ -263,6 +287,8 @@ Let $s_c<0$, $C\in\mathbb{R}$, and let $U_0$ solve $\Lambda U_s=LU+F$ on $[s_c,0
 
 The Gronwall estimate with $d=1$ and $\mathcal N=0$ gives a bound on $\mathcal C(s,U)$ independent of the left endpoint, hence global continuation and boundedness. By (5.1) the derivative of $\mathcal C(s,U)$ is $O(e^{s/2})$, so the limit $(K,\kappa)$ exists and is approached at that rate. Suppose $K=0$. The first inequality in (5.1) and the boundedness of $\alpha$ give $\lvert \partial_s\alpha\rvert\le Ce^{2s}$, hence $\lvert \alpha\rvert\le Cz^2$ and $\lvert \xi\rvert+\lvert h\rvert\le Cz^{3/2}$. The first two components of $U$ would then tend to $(0,0)$ as $z\to0$ and to $(\frac12,\frac12)$ as $z\to1$, which Proposition 6.1 excludes.
 
+<!-- scene: But is that swing .. Followed from the center -->
+
 ### Section 6 | The coefficient $K$ is nonzero
 
 ### Proposition 6.1
@@ -287,6 +313,8 @@ As $z\to1$ we have $\psi\to\frac12$ and $\varpi\to0$, so $E_2\to0$. Hence $E_2(3
 
 The two bounds on $\psi(3/4)$ are incompatible. The functions $I_1$ and $I_2$ are polynomials with rational coefficients, and the identities and inequalities above can be verified in exact rational arithmetic.
 
+<!-- scene: The proof sends a -->
+
 ### Section 7 | Matching and smoothness of the profile
 
 ##### 7.1 Shooting from the light cone
@@ -306,6 +334,8 @@ Apply Lemma 5.1 to the solution of Lemma 4.1 and take the resulting $U$, $K$ and
 Now take $\rho=2C_0\mu$, $d=\delta/\rho$, $c=c_1/\rho$ and $a=-\tau_0/2$, so that $\rho e^{-a/2}=2C_0e^{-\tau_0/4}$. The triple corresponding to $\rho V$ solves (2.2). Its coordinates at $a$ differ from $\mathcal C(a,\delta U+c_1e_3)$ by $O(\mu e^{-\tau_0/4})$, and $\mathcal C(a,\delta U+c_1e_3)$ differs from $(K\delta,c_1+\kappa\delta)$ by $O(\mu e^{-\tau_0/4})$ by Lemma 5.1. Regularity at the light cone holds with $G_1=\rho c+\sqrt{1+\rho d+\rho^2c^2}$, the bound on $[-1,s_c]$ following from boundedness.
 
 ### Text
+
+<!-- scene: Here's an illustration of -->
 
 ##### 7.2 Shooting from the center
 
@@ -335,6 +365,8 @@ Let $(G_{\mathrm{in}},q_{\mathrm{in}})$ be the solution of (3.2) continued from 
 
 ### Text
 
+<!-- scene: Now compare the two .. At that setting the -->
+
 ##### 7.3 Closing the shooting
 
 ### Proposition 7.4
@@ -350,6 +382,8 @@ $$\mathcal D=\frac{\alpha_b-\alpha_f}{uK}=(1+b)-e^{\lambda a}+\mathcal R_1,\qqua
 The choice of $\eta$ gives $\lvert \mathcal R_1\rvert\le1/10$ and $\lvert \mathcal R_2\rvert\le1/2$. On the box, $0.85\le\operatorname{Re}e^{\lambda a}\le1.15$, and $\operatorname{Im}e^{\lambda a}$ has the sign of $a$ with modulus at least $0.12$ at $\lvert a\rvert=1/5$. Hence each component of the continuous map $(a,b,\theta)\mapsto(-\operatorname{Im}\mathcal D,\operatorname{Re}\mathcal D,\mathcal G)$ is nonpositive on the lower face and nonnegative on the upper face in the corresponding variable. By the Poincaré–Miranda theorem [12, Theorem 1], which follows from Brouwer's fixed point theorem, the map has a zero in the box. There the two solutions have the same amplitude and the same $p$, hence the same $(G,q,p)$. Gluing them at $s=-\tau_0/2$ gives the required solution, with $w=1+\delta>1$.
 
 ### Text
+
+<!-- scene: From that solution the -->
 
 ##### 7.4 Smoothness of the profile
 
@@ -370,6 +404,8 @@ At the center the zeros are $(a,(a^2-w)/3,-(w+1)a/3)$, and the derivative $J$ of
 Two solutions that approach the same zero $V_0$ at rate $O(\ell)$ coincide near $\ell=0$. Their difference $\Delta$ satisfies $\ell\Delta'=J\Delta+O(\ell\lvert \Delta\rvert)$. In the coordinates $(\Delta_1,\Delta_2-\frac23a\Delta_1,\Delta_3+\frac{w+1}3\Delta_1)$ at the center and $(\Delta_1,(1-c_1/G_1)\Delta_1-\Delta_3,\Delta_2)$ at the light cone, $J$ does not increase the Euclidean norm. The squared norm $E$ of $\Delta$ in these coordinates therefore satisfies $E'\le CE$ and tends to $0$, so $E=0$. At the light cone the linear rate is part of the definition of regularity. At the center it follows from convergence: $A'$ is bounded, and each of the other two coordinates $v$ satisfies $\ell v'+\frac32v=O(\ell)$, which implies $v=O(\ell)$.
 
 Thus the solution coincides near each endpoint with an analytic solution, and the one at the light cone continues beyond $\varsigma=1$. Gluing the pieces gives a $C^\infty$ solution of (7.1) on $[0,1+\eta]$ for some $\eta>0$. Put $y(\varsigma)=\exp\int_0^\varsigma\frac12B$ and $g=(A/w+i)y$. Then $g$ is $C^\infty$ with positive imaginary part, the first equation of (7.1) gives $g'=\frac12(C+iB)y$, and substituting the other two shows that $g$ solves (2.1). Thus $(w,\eta,g)$ is a smooth profile.
+
+<!-- scene: Now watch the gold .. Near zero the speed -->
 
 ### Section 8 | The Cauchy problem
 
@@ -420,6 +456,8 @@ For the system of the proposition, multiply the right side by a smooth compactly
 
 ### Text
 
+<!-- scene: From that solution the -->
+
 ##### 8.3 The exterior field
 
 ### Proposition 8.3
@@ -440,6 +478,8 @@ The modified problems for different $n$ coincide on their common time interval, 
 
 ### Text
 
+<!-- scene: It also proves that -->
+
 ##### 8.4 Uniqueness
 
 ### Proposition 8.4
@@ -458,6 +498,8 @@ The second integrand equals $-2\psi'\bigl((A-t)\mathfrak e-2\sum_j(x-x_0)_j\lang
 
 ### Text
 
+<!-- scene: Now watch the gold .. Near zero the speed -->
+
 ##### 8.5 Proof of Theorem 1.1
 
 ### Lemma 8.5
@@ -468,11 +510,15 @@ Let $g_0>0$ and let $Z$ satisfy $\lvert \partial_tZ(t,0)\rvert_h=g_0/(-t)$ for $
 
 For such a map $W$ the function $t\mapsto\lvert \partial_tW(t,0)\rvert_h$ is continuous at $t=0$, hence bounded near $0$. For $-1<t<0$ it equals $g_0/(-t)$, which is unbounded near $0$.
 
+<!-- scene: So a smooth wave -->
+
 ### Proof of Theorem 1.1
 
 Propositions 7.4 and 7.5 give a smooth profile $(w,\eta,g)$, and Proposition 8.3 gives the exterior field $W$. Define $Z(t,x)=(-t)^wg(\lvert x\rvert^2/t^2)$ for $\lvert x\rvert<\frac12(k_0+k_1)(-t)$ and $Z(t,x)=W(t,\lvert x\rvert)$ otherwise. The two expressions agree on a neighborhood of the interface, so $Z$ is smooth on $(t_0,0)\times\mathbb{R}^3$. Written as a function $V(t,\lvert x\rvert^2)$, the inner expression satisfies $-\partial_t^2V+6\partial_\varsigma V+4\varsigma\partial_\varsigma^2V=-i\bigl(-(\partial_tV)^2+4\varsigma(\partial_\varsigma V)^2\bigr)/\operatorname{Im}V$, which is (1.1) for the radial field, including on the axis. Outside, (1.1) follows from the radial equation for $W$.
 
 Put $Z_0=Z(-1,\cdot)$ and $Z_1=\partial_tZ(-1,\cdot)$. These are smooth and radial, and $Z_0=c_\infty$, $Z_1=0$ for $\lvert x\rvert>\max\{R,k_1\}$. At the origin $\partial_tZ=(w/t)(-t)^wf(0)$, so $\lvert \partial_tZ(t,0)\rvert_h=g_0/(-t)$ with $g_0=w\lvert f(0)\rvert/\operatorname{Im}f(0)>0$. This proves (a), (b) and (e). Restricting both maps to $[-1,\min\{T,0\})$ and applying Proposition 8.4 gives (c). The second half of (d) is Lemma 8.5. For the first half, a smooth wave map on $[-1,T)\times\mathbb{R}^3$ with $T>0$ and data $(Z_0,Z_1)$ would agree with $Z$ on $[-1,0)\times\mathbb{R}^3$ by (c).
+
+<!-- scene: The key is that -->
 
 ### Section A | Correspondence with the Lean formalization
 

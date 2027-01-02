@@ -1,21 +1,72 @@
-"""Adds narrated explainers to a built gallery. Each explainer takes the place of its entry's animation, and a switch
-under it brings the animation back. The gallery's own code stays as it is."""
-import hashlib, html, json, os, re, shutil
+"""Adds narrated explainers to a gallery. Before the build, `prepare` takes the earlier animation out of each
+entry that has an explainer and fits the player into the staged copy of the gallery's code, so that explainers
+share its progress bar, chapter list and pin. After the build, `embed` adds the engine and the files."""
+import hashlib, html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ("scene.json.gz", "poster.jpg", "audio.mp3", "timing.json", "captions.vtt", "chapters.vtt", "explainer.json")
+SHOWN = tuple(f for f in FILES if f != "poster.jpg")  # the first frame is drawn live
 ENGINE, LICENSES = "explainer-3d.js", "LICENSES.txt"
-INDEX = re.compile(r'(<script type="application/json" id="index">)(.*?)(</script>)', re.S)
-TAG = re.compile(r"<(/?)([a-zA-Z][\w-]*)([^>]*)>")
-VOID = {"br", "hr", "img", "input", "meta", "link", "wbr", "col", "source", "track"}
-# What follows the place of an animation in an entry that has none.
-AFTER = ("facts", "row", "disclose", "more", "under", "sec", "checks")
-TALL = 290  # pixels a player adds beside its picture
+BACKDROP = "transparent-1"  # marks an engine that can do what the player asks
+HOLD = 0.6  # seconds a caption stays through a short pause, so the band does not flicker
+TALL = 120  # pixels a player adds beside its picture
 
-icon = lambda d: f'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">{d}</svg>'
-PLAY = icon('<path d="M6 3.5v13l11-6.5z" fill="currentColor"/>')
-SOUND = icon('<path d="M3 7.5h3l4.5-4v13L6 12.5H3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M16 4.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>')
-FULL = icon('<path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+SCENE = re.compile(r"^```manim\n[\s\S]*?^```\s*$", re.M)
+FIGURE = re.compile(r"^## Figure[ \t]*\n.*?(?=^## |\Z)", re.S | re.M)
+MARK = re.compile(r"^<!--\s*scene:.*?-->[ \t]*\n\n?", re.M)
+SOUND = re.compile(r"^sound:.*(?:\n(?:[ \t].*|-(?: .*)?|(?=\n[ \t])))*\n", re.M)
+CUE = re.compile(r"([\d:.]+) --> ([\d:.]+)[^\n]*\n([\s\S]+)")
+
+# Changes to the staged gallery: file -> [(old, new)].
+EDITS = {
+    "scripts/compile.mjs": [
+        (re.compile(r"\A"), "import { adopt, filmOf, paperScenes } from './films.mjs';\n"),
+        ("return combine(all, held)", "return adopt(combine(all, held))"),
+    ],
+    "scripts/page.mjs": [
+        (re.compile(r"\A"), "import { filmFigure, isFilm } from './films.mjs';\n"),
+        ("function figure(p) {\n", "function figure(p) {\n  if (isFilm(p)) return filmFigure(p);\n"),
+        ("+ disclose({ ...m, open: false }", "+ (isFilm(m) ? filmFigure(m) : '') + disclose({ ...m, open: false }"),
+        ("({ ...m, open: false, animation: null }", "({ ...m, open: false, animation: isFilm(m) ? m.animation : null }"),
+        ("  if (p.animation) {\n", f"  fixed += {TALL + 450} * members.filter(isFilm).length;\n  if (isFilm(p)) fixed += {TALL};\n  else if (p.animation) {{\n"),
+    ],
+    "src/controls.js": [
+        (re.compile(r"\A"), "import { film } from './film.js';\n"),
+        ("let active = null;\n", "let active = null;\nconst claim = (stop) => { if (active && active !== stop) active(); active = stop; };\n"),
+        (re.compile(r"export function player\(fig, title, raw, PACE(, beside = null)?\) \{\n"),
+         "export function player(fig, title, raw, PACE, beside = null) {\n  if (raw.film) return film(fig, raw, beside, claim);\n"),
+    ],
+    "src/scrubber.js": [
+        ("function settled(scene, from, to) {\n", "function settled(scene, from, to) {\n  if (scene.settled) return scene.settled(from, to);\n"),
+        ("thumb = (c) => createStage(", "thumb = (c) => stage.thumb?.(c) || createStage("),
+        ("peek.style.left = `${Math.min(W - w, Math.max(0, (v / D) * W - w / 2))}px`;",
+         "const [lo, hi] = stage.room?.(bar, w) || [0, W - w];\n    peek.style.left = `${Math.min(hi, Math.max(lo, (v / D) * W - w / 2))}px`;"),
+    ],
+    "src/main.js": [
+        ("{ scene } = p;", "scene = (fig.closest('.sec') && p.parts?.find((q) => q.id === fig.dataset.film)?.scene) || p.scene;"),
+    ],
+}
+# Only where the gallery can keep an animation in view.
+PINNED = {
+    "scripts/compile.mjs": [
+        ("takeScenes(parts.Proof || '', anim)", "takeScenes(parts.Proof || '', filmOf(id) || anim)"),
+        ("paperBody(parts.Proof || '', r, where)", "paperScenes(scenes, r, where, paperBody)"),
+    ],
+    "scripts/page.mjs": [
+        ("filmFigure(p);", "filmFigure(p, keep);"),
+        ("filmFigure(m)", "filmFigure(m, keep)"),
+        ("const marked = (p) => p.body.includes(' data-scene=\"');", "const marked = (p) => isFilm(p) || p.body.includes(' data-scene=\"');"),
+    ],
+    "src/main.js": [
+        ("[...p.el.querySelectorAll('.disclose[data-scenes]')]", "[...(fig.closest('.sec') || p.el).querySelectorAll('.disclose[data-scenes]')]"),
+    ],
+    "src/dock.js": [
+        ("[...kept.entry.querySelectorAll('.more:not([hidden]) .paper')]",
+         "[...(kept.fig.closest('.sec') || kept.entry).querySelectorAll('.more:not([hidden]) .paper')].filter((p) => (p.closest('.sec')?.querySelector('figure') || kept.fig) === kept.fig)"),
+        ("    open();\n    film.stop();\n", "    open();\n    mine.side.take?.(film);\n    film.stop();\n"),
+        ("!papers().some((p) => p.querySelector('[data-scene]'))", "!papers().some((p) => kept.side.take || p.querySelector('[data-scene]'))"),
+    ],
+}
 
 
 def read(p):
@@ -26,165 +77,97 @@ def write(p, s):
     with open(p, "w", encoding="utf-8") as f: f.write(s)
 
 
-def esc(s): return html.escape(str(s), quote=True)
-
-
 def clock(s): return f"{int(s // 60)}:{int(s % 60):02}"
 
 
 def digest(b): return hashlib.sha256(b).hexdigest()[:10]
 
 
-def blocks(h, start=0, end=None):
-    """[(start, end, tag, classes, id)] of the elements directly inside h[start:end]."""
-    end = len(h) if end is None else end
-    out, depth, cur, skip = [], 0, None, 0
-    for m in TAG.finditer(h, start, end):
-        if m.start() < skip: continue
-        close, tag, attrs = m[1], m[2].lower(), m[3]
-        # Formulas and drawings may leave their inner tags open.
-        if tag in ("math", "svg") and not close and depth:
-            skip = h.index(f"</{tag}>", m.end()) + len(tag) + 3; continue
-        if close:
-            depth -= 1
-            if depth == 0: out.append((cur[0], m.end(), *cur[1:]))
-            if depth < 0: break
-            continue
-        if depth == 0:
-            cls, i = re.search(r'\bclass="([^"]*)"', attrs), re.search(r'\bid="([^"]*)"', attrs)
-            cur = (m.start(), tag, set(cls[1].split()) if cls else set(), i[1] if i else "")
-        if tag in VOID or attrs.endswith("/"):
-            if depth == 0: out.append((m.start(), m.end(), *cur[1:]))
-        else: depth += 1
-    return out
+def secs(t):
+    v = 0.0
+    for x in t.split(":"): v = v * 60 + float(x)
+    return v
 
 
-def markup(i, e, base, title):
-    D, ch = e["duration"], e.get("chapters") or []
-    starts = [c["time"] for c in ch] or [0]
-    pct = lambda v: f"{v / D * 100:.2f}%"
-    segs = "".join(f'<div class="seg" data-at="{a}" style="left:{pct(a)};width:{pct(b - a)}"><div><i class="ahead"></i><i class="done"></i></div></div>'
-                   for a, b in zip(starts, starts[1:] + [D]))
-    now = ""
-    if len(ch) > 1:
-        rows = "".join(f'<button type="button" data-at="{c["time"]}"><span>{esc(c["title"])}</span><small>{clock(c["time"])}</small></button>' for c in ch)
-        now = (f'<button type="button" class="now-name" aria-expanded="false"><span>{esc(ch[0]["title"])}</span></button>'
-               f'<div class="now-list" role="group" aria-label="Chapters" hidden>{rows}</div>')
-    name = esc(e.get("title") or title)
-    return (f'<div class="film" role="region" aria-label="Explainer: {name}" data-film="{i}" data-length="{D}" data-src="{base}/">'
-            f'<div class="screen"><img src="{base}/poster.jpg" alt="" loading="lazy" width="1280" height="720"><div role="img" aria-label="Explainer: {name}"></div></div>'
-            f'<div class="subs"><div class="subs-idle on"><button type="button" class="big" aria-label="Play explainer: {name}">{PLAY}Watch the explanation</button></div></div>'
-            f'<div class="scrub" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="{D}" aria-valuenow="0" aria-valuetext="0:00 of {clock(D)}">'
-            f'<div class="segs">{segs}</div><i class="knob"></i><div class="peek" aria-hidden="true"><div class="peek-name"><span></span><b></b></div></div></div>'
-            f'<div class="controls"><button type="button" class="play" aria-label="Play">{PLAY}</button>'
-            f'<button type="button" class="sound" aria-label="Sound" aria-pressed="true" title="Turn sound off">{SOUND}</button>'
-            f'<span class="time">0:00 / {clock(D)}</span><div class="now">{now}</div>'
-            '<button type="button" class="cc" aria-label="Captions" aria-pressed="true" title="Turn captions off"><span>CC</span></button>'
-            '<button type="button" class="speed" aria-label="Playback speed">1×</button>'
-            f'<button type="button" class="full" aria-label="Full screen" title="Full screen">{FULL}</button></div></div>')
+def strip(entry):
+    """An entry without its earlier animation, the caption of that animation and its sound marks."""
+    head, sep, body = entry[4:].partition("\n---\n")
+    if entry.startswith("---\n") and sep: entry = "---\n" + SOUND.sub("", head + "\n").rstrip("\n") + sep + body
+    return FIGURE.sub("", SCENE.sub("", entry))
 
 
-def place(h, film, start=0, end=None, logged=False):
-    """h with the player put where the animation of the entry in h[start:end] is, or would be."""
-    end = len(h) if end is None else end
-    top = blocks(h, start, end)
-    if logged:
-        more = next((b for b in top if "more" in b[3]), None)
-        if more:
-            a, b = h.index(">", more[0]) + 1, more[1] - len("</div>")
-            inner = blocks(h, a, b)
-            fig = next((x for x in inner if x[2] == "figure"), None)
-            if fig: return swap(h, fig, film)
-            at = next((x[1] for x in reversed(inner) if "part" in x[2] and 'class="paper"' not in h[x[0]:x[1]]), a)
-            return h[:at] + film + h[at:]
-    fig = next((b for b in top if b[2] == "figure"), None)
-    if fig: return swap(h, fig, film)
-    # The checks of an entry may open it, so only what follows its text counts.
-    seen = max((k for k, b in enumerate(top) if b[3] & {"part", "summary", "sec-head", "secs"}), default=0)
-    at = next((b[0] for b in top[seen + 1:] if b[3] & set(AFTER)), end)
-    return h[:at] + film + h[at:]
+def motor():
+    js = "/*!\n" + read(f"{HERE}/{LICENSES}").replace("*/", "* /") + "*/\n" + read(f"{HERE}/{ENGINE}")
+    return f"engine.{digest(js.encode())}.js", js
 
 
-def swap(h, fig, film):
-    a, b = fig[:2]
-    return (h[:a] + film + "<figure hidden" + h[a + len("<figure"):b]
-            + '<div class="film-switch"><button type="button">Show the earlier animation</button></div>' + h[b:])
+def folder(i, d):
+    tag = hashlib.sha256()
+    for f in SHOWN:
+        with open(f"{d}/{f}", "rb") as fh: tag.update(fh.read())
+    return f"{i}.{tag.hexdigest()[:10]}"
+
+
+def describe(i, d, engine):
+    v = json.loads(read(f"{d}/timing.json"))
+    cs = [(secs(m[1]), secs(m[2]), html.unescape(" ".join(m[3].split()))) for b in re.split(r"\n\s*\n", read(f"{d}/captions.vtt")) if (m := CUE.search(b))]
+    ends = [n[0] if n[0] - c[1] < HOLD else c[1] for c, n in zip(cs, cs[1:] + [(1e9,)])]
+    lines = [{"time": l["time"], "text": l["text"]} for l in v["lines"]]
+    return {"duration": v["duration"], "chapters": v.get("chapters") or [], "lines": lines, "cues": [c[2] for c in cs],
+            "scene": {"film": i, "src": f"{folder(i, d)}/", "engine": engine, "duration": v["duration"], "chapters": v.get("chapters") or [],
+                      "cues": [[round(c[0], 3), round(e, 3)] for c, e in zip(cs, ends)], "spoken": [round(l["end"], 3) for l in v["lines"]]}}
+
+
+def prepare(stage, found):
+    """Fit the explainers in `found` ({id: folder}) into the copy of the gallery staged for building."""
+    found = {i: d for i, d in found.items() if os.path.isfile(f"{stage}/proofs/{i}.md")}
+    if not found: return
+    for i in found:
+        p, old = f"{stage}/proofs/{i}.md", f"{stage}/animations/{i}.json"
+        s = read(p).replace("\r\n", "\n")
+        # Markers beside an earlier animation belong to it.
+        write(p, strip(MARK.sub("", s) if SCENE.search(s) else s))
+        if os.path.isfile(old): os.remove(old)
+    engine = motor()[0]
+    write(f"{stage}/films.json", json.dumps({i: describe(i, d, engine) for i, d in found.items()}, ensure_ascii=False))
+    shutil.copyfile(f"{HERE}/films.mjs", f"{stage}/scripts/films.mjs")
+    shutil.copyfile(f"{HERE}/player.js", f"{stage}/src/film.js")
+    write(f"{stage}/src/style.css", read(f"{stage}/src/style.css") + "\n" + read(f"{HERE}/player.css"))
+    pinned = os.path.isfile(f"{stage}/src/dock.js")
+    for f, edits in [*EDITS.items(), *(PINNED.items() if pinned else [])]:
+        s = read(f"{stage}/{f}")
+        for old, new in edits:
+            s, n = old.subn(new, s) if hasattr(old, "subn") else (s.replace(old, new), s.count(old))
+            if not n: sys.exit(f"{f} no longer fits the explainer player: {getattr(old, 'pattern', old)!r} is missing")
+        write(f"{stage}/{f}", s)
 
 
 def embed(out, found):
-    """Put the explainers in `found` ({id: folder}) into the gallery built in `out`. Returns the ids shown."""
-    if not found: return []
-    assets, shown, info = f"{out}/assets", set(), {}
-    for i, d in found.items():
-        e = json.loads(read(f"{d}/explainer.json"))
-        tag = hashlib.sha256()
-        for f in FILES:
-            with open(f"{d}/{f}", "rb") as fh: tag.update(fh.read())
-        info[i] = (e, f"{i}.{tag.hexdigest()[:10]}")
-
-    def fill(i, e, h, up, logged):
-        film = lambda k: markup(k, info[k][0], f"{up}/assets/{info[k][1]}", e.get("title", k))
-        for p in e.get("parts") or []:
-            k = p["id"]
-            if k not in info: continue
-            sec = next((b for b in blocks(h) if b[4] == k and "sec" in b[3]), None)
-            if sec:
-                h = place(h, film(k), h.index(">", sec[0]) + 1, sec[1] - len("</section>")); shown.add(k)
-        if i in info: h = place(h, film(i), logged=logged); shown.add(i)
-        return h
-
-    has = lambda e: e["id"] in info or any(p["id"] in info for p in e.get("parts") or [])
-    css = re.sub(r"\s*\n\s*", " ", re.sub(r"/\*[\s\S]*?\*/", "", read(f"{HERE}/player.css"))).strip()
-    engine = "/*!\n" + read(f"{HERE}/{LICENSES}").replace("*/", "* /") + "*/\n" + read(f"{HERE}/{ENGINE}")
-    motor = f"engine.{digest(engine.encode())}.js"
-    js = read(f"{HERE}/player.js").replace(f"./{ENGINE}", f"./{motor}")
-    script = f"film.{digest(js.encode())}.js"
-    pages = [(f"{out}/index.html", ".")] + [(f"{out}/{n}/index.html", "..") for n in sorted(os.listdir(out)) if os.path.isfile(f"{out}/{n}/index.html")]
-    moved = {}
-    for path, up in pages:
-        page = read(path)
-        m = INDEX.search(page)
-        if not m: continue
-        data = json.loads(m[2])
-        if not any(map(has, data["entries"])): continue
-        head, tail = page[:m.start()], page[m.end():]
-        for n, e in enumerate(data["entries"]):
-            if not has(e): continue
-            logged = n >= data.get("novel", 0)
-            if e.get("chunk"):
-                c = e["chunk"]
-                if c not in moved:
-                    by = {x["id"]: (k, x) for k, x in enumerate(data["entries"])}
-                    chunk = json.loads(read(f"{assets}/{c}.json"))
-                    for k, h in chunk.items():
-                        if k in by and has(by[k][1]): chunk[k] = fill(k, by[k][1], h, up, by[k][0] >= data.get("novel", 0))
-                    s = json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
-                    moved[c] = digest(s.encode())
-                    write(f"{assets}/{moved[c]}.json", s)
-                    os.remove(f"{assets}/{c}.json")
-                if not logged: e["size"][0] += 40 if e.get("scene") else TALL + 450
-            else:
-                a = re.search(rf'<article class="entry[^"]*" id="{re.escape(e["id"])}">', head)
-                if not a: continue
-                b = head.index("</article>", a.end())
-                head = head[:a.end()] + fill(e["id"], e, head[a.end():b], up, logged) + head[b:]
-        for e in data["entries"]:
-            if e.get("chunk") in moved: e["chunk"] = moved[e["chunk"]]
-        head = head.replace("</head>", f"<style>{css}</style></head>", 1)
-        tail = tail.replace("</body>", f'<script type="module" src="{up}/assets/{script}"></script></body>', 1)
-        write(path, head + m[1] + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + m[3] + tail)
+    """Add the files of the explainers that the gallery built in `out` shows. Returns their ids."""
+    assets, shown = f"{out}/assets", set()
+    if not found or not os.path.isdir(assets): return []
+    for f in os.listdir(assets):
+        if not f.endswith(".json"): continue
+        with open(f"{assets}/{f}", encoding="utf-8") as fh: head = fh.read(200)
+        if m := re.match(r'\{"film":"([^"]+)"', head): shown.add(m[1])
     if shown:
-        write(f"{assets}/{script}", js)
-        write(f"{assets}/{motor}", engine)
+        name, js = motor()
+        write(f"{assets}/{name}", js)
     for i in shown:
-        os.makedirs(f"{assets}/{info[i][1]}", exist_ok=True)
-        for f in FILES: shutil.copyfile(f"{found[i]}/{f}", f"{assets}/{info[i][1]}/{f}")
+        to = f"{assets}/{folder(i, found[i])}"
+        os.makedirs(to, exist_ok=True)
+        for f in SHOWN: shutil.copyfile(f"{found[i]}/{f}", f"{to}/{f}")
     return sorted(shown)
 
 
-def site(root, out):
+def published(root):
     """The explainers published beside the proofs in ROOT."""
     base = f"{root}/proofs"
-    found = {i: f"{base}/{f}/{i}/explainer" for f in os.listdir(base) if os.path.isdir(f"{base}/{f}")
-             for i in os.listdir(f"{base}/{f}") if os.path.isfile(f"{base}/{f}/{i}/explainer/explainer.json")} if os.path.isdir(base) else {}
-    return embed(out, found)
+    return {i: f"{base}/{f}/{i}/explainer" for f in os.listdir(base) if os.path.isdir(f"{base}/{f}")
+            for i in os.listdir(f"{base}/{f}") if os.path.isfile(f"{base}/{f}/{i}/explainer/explainer.json")} if os.path.isdir(base) else {}
+
+
+def stage(root, work): prepare(work, published(root))
+
+
+def site(root, out): return embed(out, published(root))

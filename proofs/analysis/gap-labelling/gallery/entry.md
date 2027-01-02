@@ -33,6 +33,8 @@ Bellissard proved the equality for $n=1$ [4, Theorem 15]. Van Elst proved it for
 
 ## Proof
 
+<!-- scene: Mathematicians bundle the regions .. With Herrmann and Zarrouati -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 The question
@@ -47,6 +49,8 @@ $$\tau_\mu(K_0(C(X)\rtimes\mathbb{Z}^n))=\mu(C(X,\mathbb{Z})).$$
 
 The conjecture arose in the mathematical physics of aperiodic solids. The observables of such a solid lie in a C\*-algebra of this kind, and the value of the integrated density of states of a Hamiltonian in a gap of its spectrum is the trace of a spectral projection. The range of the trace on $K_0$ therefore contains all possible labels of gaps. This approach goes back to Bellissard [3, 4]. Liu, Rosenberg and Treviño [24, Sections 1 and 2.4] cite [3], which we know only through such accounts, as the source of the conjecture, while Benameur and Mathai [9, Section 1] date it to the late 1980s and cite [4]. In [4, Theorem 19] Bellissard recalls a formula of Connes for free smooth actions of $\mathbb{R}^n$ on manifolds, and at the end of [4, Section 6.1] he conjectures that related formulae remain valid when the underlying space is merely compact. Bellissard, Herrmann and Zarrouati asked to “prove or disprove” the corresponding equality for hulls of point sets with totally disconnected canonical transversal [6, Problem 1.15], and this is the source cited in [22]. The formulation for actions of $\mathbb{Z}^n$ on Cantor sets appears in [7, Section 1], [11, Conjecture 1], [10, Conjecture 1.1], [22, Conjecture 1.1] and [26, Section 1.2].
 
+<!-- scene: He proved it when .. Liu, Rosenberg and Treviño -->
+
 ##### 1.2 History
 
 Bellissard proved the equality for $n=1$ [4, Theorem 15]. Van Elst proved it for a class of actions of $\mathbb{Z}^2$ [15], as reported in [6, Theorem 1.16 and Section 6.3, Theorem 6.13], and Bellissard, Kellendonk and Legrand proved it for $n\le3$ [7, Theorem 2 and the remark following it].
@@ -56,6 +60,8 @@ From 2001 on, three groups independently proposed proofs in every dimension: Ben
 The last step of these arguments requires that the top component of the Chern character take values in integral cohomology. In [12, Proposition 7] this step relies on a claimed homogeneity of the image of the Chern character due to Forrest and Hunton [16], which we know only as quoted in [12, Theorem 9], and the authors record that “the referee of the present paper pointed out that there might be a mistake in the proof of this homogeneity” [12, Introduction]. Gähler, Hunton and Kellendonk observed that torsion in integral cohomology may cause problems for some of the arguments [18, Section 1]; compare [26, Section 1.2]. Akkermans, Don, Rosenberg and Schochet explained that the Chern character need not be integral above dimension three [2, Remark 9.4], that its integrality “is used in all of the proofs” [2, Remark 9.7], and that the two groups agree at least up to the factor $\lceil n/2\rceil!$ [2, Remark 9.6]. The general case has since been treated as open [23, Section 3.3], [27, Remark 4.3]. In July 2026 Matui wrote that “the general integral problem should not be regarded as completely settled” [26, Section 1.2], and in December 2026 Shmalo listed a question on pairings of codegree at least four, adding that in the case $J=\emptyset$ “this is the question of gap labelling in dimension at least four” [32, Section 8, Problem 1].
 
 Several authors looked for a counterexample along this route. Liu, Rosenberg and Treviño found a four-dimensional substitution tiling whose Chern character is not integral [24, Section 4.1]. The failure there comes from torsion, which the Ruelle–Sullivan current does not detect [24, Section 4.2]. They also gave counterexamples to an equivariant variant of the conjecture [24, Theorem 2.1 and Section 4.3] and for rotational tiling spaces [24, Corollary 2.1], neither of which concerns free actions of $\mathbb{Z}^n$. Of the original conjecture they wrote: “Unfortunately we are not able with the present techniques to produce a counterexample to the gap-labeling conjecture in high dimensions, though we would not be surprised if such a counterexample exists” [24, Section 1]. Finding one through a non-cubical substitution, they added, “seems out of reach at the moment” [24, Section 4.2]. Drawing on Rosenberg's note on the $K$-theory of 4-complexes [31, Section 1 and Theorem 1], they linked non-integrality in dimension four to cup squares of classes in $H^2$ that are not divisible by two [24, Section 4]. Matui proved gap labelling up to a factor of two for free actions of $\mathbb{Z}^4$ and $\mathbb{Z}^5$ and formulated a version for ample groupoids [26, Sections 1.2 and 1.3]; see also [25, Remark 3.8]. For ample groupoids with torsion-free stabilizers that satisfy the rational Baum–Connes conjecture, Proietti and Yamashita [30, Theorem B] identify the rationalized $K$-groups of the groupoid C\*-algebra with rational groupoid homology. An older counterexample of Bellissard and Scoppola [8], which we know only as recalled in [9, Appendix B], concerns a different statement about the Fourier frequency module of an almost periodic potential.
+
+<!-- scene: And thanks to the -->
 
 ##### 1.3 Main result
 
@@ -73,13 +79,21 @@ With the crossed product and the range of the trace understood in this way, the 
 
 The formulations in [6, Problem 1.15] and [5, Theorem 1.16] concern hulls of point sets and tilings. The literature connects these with the Cantor form [6, Section 3.4 and Theorem 6.1], [22, Section 5], [2, Remark 9.7]. Theorem 1.1 is in the Cantor form. The construction of our system resembles the description of cut-and-project hulls in [6, Section 3.4], but we do not identify it with the hull of a point set.
 
+<!-- scene: The tile comes from .. With those ten you -->
+
 ##### 1.4 Outline of the proof
 
 **The system (Section 2).** Let $\mathcal{O}=\mathbb{Z}[s,\sqrt2]$ with $s^3=s+1$, a real order of rank six, and let $\Lambda=\mathcal{O}^2\cong\mathbb{Z}^{12}$, embedded densely in the plane. The plane carries nine families of parallel lines. Translation by $\Lambda$ permutes the lines of each family, and the offsets of the families are chosen so that no three lines meet. Cutting the plane along all these lines and dividing by a subgroup of $\Lambda$ of rank two gives a Cantor set $X$ on which a complementary subgroup $G\cong\mathbb{Z}^{10}$ acts. The measure $\mu$ comes from Lebesgue measure, and $\mu(C(X,\mathbb{Z}))$ is contained in the group $\Gamma$ generated by the integrals of compactly supported integer-valued functions that are constant on the cells cut out by finitely many of the lines.
 
+<!-- scene: How could you prove .. In other words, half -->
+
 **A functional on areas (Section 3).** We write such areas as combinations of contributions from the crossings of pairs of lines, with coefficients forming an integer flow. An explicit functional $\varphi$ with integer values on a group $\Delta\supseteq\Gamma$ then agrees, on determinants of pairs of vectors in $\Lambda$, with an odd multiple of an alternating form $u_0\colon\Lambda\times\Lambda\to\mathbb{Z}$. If $\varphi(\chi)$ is odd, then $\chi/2\notin\Gamma$.
 
+<!-- scene: We'll get it from .. So a closed family -->
+
 **A family of surfaces (Sections 4 and 5).** We look for an equivariant family $S$ of closed oriented combinatorial surfaces, parametrized by points of the plane, whose integrated Euler characteristic $\chi(S)$ lies in $\Delta$ and has $\varphi(\chi(S))$ odd. Rather than write $S$ down, we introduce a cobordism group $Q$ generated by systems of paths, with relations coming from triangulated pieces bounded by such systems. The group $Q$ has a distinguished element $\varepsilon$ of order at most two, and $\varepsilon=0$ means that a suitable $S$ exists. Three elementary pieces, a pair of pants, a ladder and an exchange strip, give enough relations to expand classes attached to seven of the nine families in a basis adapted to the other two. In a fixed integer combination of $126$ such expansions all classes cancel and the coefficient of $\varepsilon$ is odd.
+
+<!-- scene: How does half its .. Since the index of -->
 
 **Half the Euler characteristic is a trace (Sections 6–8).** Theorem 6.1 states that $\chi(S)/2\in\tau_\mu(K_0(C(X)\rtimes\mathbb{Z}^n))$ for every such family $S$. We cover each surface by a mesh of squares and build a de Rham complex of Sobolev spaces on it. A Čech–de Rham double complex shows that this complex is homotopy equivalent to a complex of finite type whose alternating trace is $\chi(S)$. The folded operator therefore has measured index $\chi(S)$. It intertwines the rotation of one-forms with a rotation on two copies of the functions, and its restriction to one eigenspace has index $\chi(S)/2$. The measured index of a Fredholm operator over the crossed product lies in the range of the trace, which completes the proof.
 
@@ -97,6 +111,8 @@ To our knowledge the following are new: a counterexample to the conjecture for a
 
 The example was first found by an informal argument through the Chern character and a Steenrod square on the mapping torus, recorded in the documentation of [33]. We do not rely on that argument. The proof given here follows the route of the Lean formalization, which assumes nothing from the literature. Remark 5.5 describes the connection between the two.
 
+<!-- scene: This is a single .. Nor does the proof -->
+
 ##### 1.6 Limits
 
 We give a single example, in dimension ten, and make no claim about ergodicity of its measure. The cases $4\le n\le9$ remain open. The theorem for $n\le3$ and the bounds up to denominators, such as [2, Remark 9.6] and [26, Section 1.3], are unaffected. The witness is a value of the trace, and we do not realize it as a spectral projection of an explicit Hamiltonian or other operator. The offsets of the lines are powers of one real number chosen to avoid countably many algebraic relations, and the surface family is obtained by an existence argument. The agreement of the formal encodings of the crossed product and of the range of the trace with their usual definitions rests on the literature cited in Appendix B.
@@ -106,6 +122,8 @@ We give a single example, in dimension ten, and make no claim about ergodicity o
 Theorem 1.1, all other numbered results and their proofs have been formalized in Lean 4 with Mathlib [33]. The development has about 32,000 lines. This paper gives the ideas and the nonstandard arguments in full and summarizes routine verifications, pointing to the files that contain them. Appendix B matches the statements with the Lean declarations and explains how the crossed product, its trace and the range of the trace on $K_0$ are encoded, and records that the agreement of these encodings with the usual definitions lies outside the formal proof. The result, the formalization and this text were produced by AI systems, as described in the statement on the use of AI before the references.
 
 For works listed with an arXiv version, section, theorem and equation numbers refer to that version, except where the published version is named. For [4, 6, 7, 12] they refer to author manuscripts, in the last case hal-00483066, and for [13] to the retypeset version on the author's website.
+
+<!-- scene: The hops are built .. Six across and six -->
 
 ### Section 2 | The dynamical system
 
@@ -124,6 +142,8 @@ Fix the eight slopes
 $$\begin{array}{ll} t_0=(1+s)r, & t_1=1+r,\\ t_2=s+(1+s+s^2)r, & t_3=1+s,\\ t_4=s^2+(s+s^2)r, & t_5=1+s^2+(s+s^2)r,\\ t_6=s+s^2, & t_7=(1+s+s^2)(1+r). \end{array}$$
 
 For $0\le i\le 7$ let $\ell_i(x,y)=y-t_ix$ and $v_i=(1,t_i)$, and let $\ell_8(x,y)=x$ and $v_8=(0,1)$. We regard $\ell_i$ both as a map $\Lambda\to\mathcal{O}$ and as a linear form on $\mathbb{R}^2$, and write $D_{ij}=\det(\ell_i,\ell_j)$ for the determinant of the coefficient vectors. All $D_{ij}$ with $i\ne j$ are nonzero. Write $\Lambda_i=\ker(\ell_i\colon\Lambda\to\mathcal{O})$; it contains $\mathcal{O} v_i$.
+
+<!-- scene: The tile comes from .. The families are shifted -->
 
 ##### 2.2 Lines, offsets and cut functions
 
@@ -155,6 +175,8 @@ At least one of $i,j,k$ is at least $2$, and the coefficient of the correspondin
 
 ### Text
 
+<!-- scene: We set two hops .. Those two wrap the -->
+
 ##### 2.3 The cut torus
 
 Split $\Lambda=\Lambda'\oplus G$, where $\Lambda'=\mathbb{Z}(1,t_0)+\mathbb{Z}(0,1)$ and $G\cong\mathbb{Z}^{10}$ is spanned by $(e_k,0)$ and $(0,e_k)$ for $1\le k\le 5$. For $m=(m_1,m_2)\in\mathbb{Z}^2$ write $[m]=m_1(1,t_0)+m_2(0,1)\in\Lambda'$, and for $h\in\Lambda$ write $h_G$ for its component in $G$. The translates of the parallelogram
@@ -162,6 +184,8 @@ Split $\Lambda=\Lambda'\oplus G$, where $\Lambda'=\mathbb{Z}(1,t_0)+\mathbb{Z}(0
 $$F_0=\{p\in\mathbb{R}^2:0\le\ell_8(p)-o_8<1,\ 0\le\ell_0(p)-o_0<1\}$$
 
 by $\pi(\Lambda')$ tile the plane. This parallelogram is bounded by four lines and has area one. For $p\in\mathbb{R}^2$ let $m(p)\in\mathbb{Z}^2$ be the index with $p-\pi[m(p)]\in F_0$ and put $\bar p=p-\pi[m(p)]$.
+
+<!-- scene: We record each point -->
 
 Let $\mathcal L$ be the countable set of all lines. The *code* $\kappa(p)\in\{0,1\}^{\mathcal L}$ records, for each line, whether $p$ lies on its upper side. Define
 
@@ -174,6 +198,8 @@ For $h\in\Lambda$ and $p\in F_0$, the index $m(p+\pi h)$ takes at most four valu
 $$h\cdot x=\bigl(p+\pi h',\ (l\mapsto\kappa(l-h'))\bigr),$$
 
 where $l-h'$ is the translate of the line $l$ by $-\pi h'$. This continuous map sends $\iota(p)$ to $\iota(p+\pi h)$ and therefore preserves $X$. By continuity it defines an action of $\Lambda$ on $X$ in which $\Lambda'$ acts trivially. We restrict it to $G$.
+
+<!-- scene: With those ten you .. Every area on the -->
 
 ### Proposition 2.3
 
@@ -197,6 +223,8 @@ The inclusion $\mu(C(X,\mathbb{Z}))\subseteq\tau_\mu(K_0(C(X)\rtimes G))$ is cla
 
 The construction resembles the description of hulls of cut-and-project patterns as cut tori in [6, Section 3.4] and their identification with mapping tori of Cantor systems in [17, Corollary I.10.10]. We do not establish such an identification for $X$.
 
+<!-- scene: How could you prove .. In other words, half -->
+
 ### Section 3 | An integer-valued functional on areas
 
 The aim of this section is the following bound.
@@ -214,6 +242,8 @@ If $\chi\in\Delta$ and $\varphi(\chi)$ is odd, then $\chi/2\notin\Gamma$.
 Otherwise $\varphi(\chi)=2\varphi(\chi/2)$ would be even.
 
 ### Text
+
+<!-- scene: You may wonder about -->
 
 ##### 3.1 Areas as flows
 
@@ -241,6 +271,8 @@ If $\xi_l$ is the abscissa of $b_l$, a direct computation gives $\mathrm{pot}_l(
 
 The details of this computation are in `Arith/Step`, `Arith/Sweep`, `Arith/Flow` and `Arith/Area`.
 
+<!-- scene: For an area made .. If you double the -->
+
 ##### 3.2 The functional
 
 Define weights $\tau_q,\omega_q\in\mathcal{O}$ by
@@ -254,6 +286,8 @@ $$\Phi(S)=\lambda(x)+\tfrac12\sum_{q=2}^{8}\lambda(\tau_qy_q)\in\tfrac12\mathbb{
 ignoring the quadratic terms. By the choice of $\theta$, $\Phi$ is a well-defined homomorphism on the group of values of symbolic expressions.
 
 Let $\Delta$ be the group of real numbers $t$ such that $2M^2t$ is the value of a symbolic expression $S$ for which $\frac12\Phi(S)$ is an integer, and put $\varphi(t)=\frac12\Phi(S)$ in that case. Thus $\varphi=M^2\Phi$ wherever both are defined. For $x\in\mathcal{O}$ we have $x\in\Delta$ and $\varphi(x)=M^2\lambda(x)$.
+
+<!-- scene: The nine directions were -->
 
 ##### 3.3 Corner values
 
@@ -293,9 +327,13 @@ $$\kappa_{lm}=\lambda\bigl(D(Ae^2+2eg+Bg^2)\bigr)+M\bigl[\lambda(\tau_i(Ae+g))+\
 
 Modulo $2$ the terms involving $e$ contribute $\lambda((\rho(DA)+\tau_iA+\tau_j)e)$, which by Lemma 3.4 is $\lambda(D\omega_ie)=\lambda(M\omega_ia)\equiv\lambda(\omega_ia)$. The terms involving $g$ are treated in the same way with $i$ and $j$ exchanged, since $D_{ji}=-D_{ij}$ and signs do not matter modulo $2$.
 
+<!-- scene: Along every line those -->
+
 ### Proof of Proposition 3.1
 
 Let $f$ be an integer-valued cut function and $n$ as in Lemma 3.3. By antisymmetry, $\int f=\sum n(l,m)K_{lm}$, the sum running over pairs in which the family of $l$ precedes that of $m$. Hence $2M^2\Phi(\int f)=\sum n(l,m)\kappa_{lm}$ is an integer. Modulo $2$, Lemma 3.5 turns this into $\sum_{l,m}n(l,m)\lambda(\omega_ia)$ over all ordered pairs, where $l=(i,a)$, and this vanishes because $\sum_m n(l,m)=0$. So $\int f\in\Delta$ and $\Gamma\subseteq\Delta$. The formula for $\varphi\circ\det$ was noted above.
+
+<!-- scene: We'll get it from .. Really these surfaces just -->
 
 ### Section 4 | Surface families and a cobordism group
 
@@ -304,6 +342,8 @@ We now prepare the construction of an equivariant family of surfaces whose integ
 ##### 4.1 Surface families
 
 A *rotation system* on a set of darts consists of a permutation $\nu$ (the next dart along a face) and a fixed-point-free involution $\iota_0$ (the opposite dart). Faces are the cycles of $\nu$, edges the cycles of $\iota_0$, and vertices the cycles of $\sigma=\nu\circ\iota_0$, which rotates around the initial vertex. We say that a function of $p\in\mathbb{R}^2$ is *local* if it is constant on the cells cut out by finitely many lines.
+
+<!-- scene: Give each side of .. Weight that by the -->
 
 ### Definition 4.1
 
@@ -323,6 +363,8 @@ where the integral runs over the set where $(t,0)$ is present, and $v(t,p)$, $f(
 
 The integrand charges each dart with a share of its vertex, face and edge, and $\chi(S)$ integrates these shares over one representative of each orbit of darts. Loops and vertices of degree one are allowed.
 
+<!-- scene: Their edges follow paths -->
+
 ##### 4.2 Path systems
 
 Write $h_i(p)=\ell_i(p)-o_i$. The comparison $h_i(p)\ge\ell_i(g)$ for $g\in\Lambda$ is the side of $p$ relative to the line $(i,\ell_i(g))$. For $\ell_i(w)\ne0$, say that $g$ lies in the *slab* of $(i,w)$ at $p$ if $0\le h_i(p)-\ell_i(g)<\lvert \ell_i(w)\rvert$. Each coset $g+\mathbb{Z} w$ has exactly one element in this slab.
@@ -338,6 +380,8 @@ A *path system* is given by a base $(x,c)$ and a step $y\in\Lambda$ outside the 
 $$\begin{aligned} \langle x,c,y+mx+nc\rangle&=\langle x,c,y\rangle\quad(m,n\in\mathbb{Z}),\qquad \langle x,c,-y\rangle=-\langle x,c,y\rangle,\\ \langle c,x,y\rangle&=-\langle x,c,y\rangle\quad\text{if }(c,x)\text{ is also a base}. \end{aligned} \tag{4.1}$$
 
 For the last identity, the two bases have the same present vectors and opposite signs of the determinant.
+
+<!-- scene: We're after a closed -->
 
 ##### 4.3 Pieces
 
@@ -373,6 +417,8 @@ All faces are triangles, so $1/\deg f-1/2=-1/6$. For the vertex term, let each d
 
 ### Text
 
+<!-- scene: Its edges are open .. That closes it, but -->
+
 Disjoint unions of pieces add boundaries and charges. Reversing the orientation of all triangles and slots negates the boundary and preserves $\varphi(\chi(\Pi))$; the reversed fans are traversed in the opposite order. Consequently the set $\mathcal R$ of pairs $(\partial\Pi,\text{charge of }\Pi)$ is a subgroup of $\mathcal C\times\mathbb{Z}/2$. Put
 
 $$Q=(\mathcal C\times\mathbb{Z}/2)/\mathcal R,$$
@@ -390,6 +436,8 @@ Some piece has zero boundary and odd charge. Apply Lemma 4.3.
 ### Text
 
 The next three constructions produce relations in $Q$. In each we describe the triangles for one choice of global orientation. If the resulting boundary is the negative of the one required, we reverse the piece. The routine verification of equivariance, locality and the pairing conditions is carried out in the Lean files cited.
+
+<!-- scene: The key piece, a .. So the piece gives -->
 
 ##### 4.4 The pair of pants
 
@@ -412,6 +460,8 @@ $$\begin{array}{ll} (0,0)\leftrightarrow(4,2), & (0,2)\leftrightarrow(3,2),\\ (1
 For instance, side $(4,1)$ at the shifted anchor runs from $C_{1,1}$ to $A_{0,0}$. Since sides are paired by type and anchor, the construction is valid even when $a$ and $b$ are dependent modulo $\langle x,c\rangle$. Around $A_{0,0}$ the rotation runs through $(0,2)$, $(3,0)$, $(1,0)$ at $g$ and then $(4,2)$, $(0,1)$ at $\operatorname{rep}(g+a)$. The other two fans are obtained by cyclic symmetry. Each triangle is present over a set of area $\lvert \det(x,c)\rvert$. Triangles $3$ and $4$ have no boundary side and the others have one, so $\chi(\Pi)=-\lvert \det(x,c)\rvert$ and the charge is $u_0(x,c)$ modulo $2$ by Proposition 3.1. See `Shared/Pants`.
 
 ### Text
+
+<!-- scene: To get further we -->
 
 ##### 4.5 The ladder
 
@@ -455,9 +505,13 @@ Call $(g,h)$ a *rung* if $-\alpha\le E(g,h)<\beta$. Above a rung with value $E$ 
 
 This is the standard triangulation of the strip between two interleaved sequences. Around a vertex of $A$ one passes through triangles of the second kind, each raising $E$ by $\alpha$, and around a vertex of $B$ through triangles of the first kind, each lowering $E$ by $\beta$. The fans therefore have length bounded in terms of $\alpha/\beta$. Each triangle has one boundary side and $\chi(\Pi)=0$. See `Shared/SwapGeo` and `Shared/Swap`.
 
+<!-- scene: Combining all three pieces -->
+
 ### Proposition 4.8
 
 There exist an abelian group $Q$, an element $\varepsilon\in Q$ with $2\varepsilon=0$, and classes $T(x,c,y)\in Q$ for all path systems, satisfying (4.1) and the relations of Lemmas 4.5, 4.6 and 4.7, such that $\varepsilon=0$ implies the existence of a surface family $S$ with $\chi(S)\in\Delta$ and $\varphi(\chi(S))$ odd.
+
+<!-- scene: Start with three hops -->
 
 ### Section 5 | Vanishing of the odd class
 
@@ -477,6 +531,8 @@ Let $H\subset\Lambda$ be the set of vectors in the rational span of $x$ and $c$,
 
 ### Text
 
+<!-- scene: Now expand that term -->
+
 ##### 5.2 The frame
 
 Let $f_k=e_k(1,t_0)\in\Lambda_0$ and $f_{6+k}=(0,e_k)\in\Lambda_8$ for $0\le k\le5$. This is a basis of $\Lambda$, split into two halves. A direct computation gives $u_0(f_k,f_l)\equiv1\pmod 2$ if and only if $l=k^*$, where $(0^*,\dots,5^*)=(9,11,10,6,8,7)$ and $k^{**}=k$. For $v\in\Lambda$ write $v=\sum_kv_kf_k$ and $\lVert v\rVert=\sum_kv_k$.
@@ -494,6 +550,8 @@ For $o$ alone in its half, $[o,j,i]=-[o,i,j]$. Moreover $[k,l,m]=T(f_k,f_l,f_m)$
 The first assertion is Lemma 4.7. For the second, $k$ and $l$ lie in different halves. If $m$ lies in the half of $l$ there is nothing to prove. If $m$ lies in the half of $k$, then $[k,l,m]=[l,m,k]=-[l,k,m]=-T(f_l,f_k,f_m)$, which equals $T(f_k,f_l,f_m)$ by (4.1).
 
 ### Text
+
+<!-- scene: Start with three hops .. Now expand that term -->
 
 ##### 5.3 The relation attached to a triple
 
@@ -525,6 +583,8 @@ If $f_l$ lies in the same half as $f_k$, then $T(f_k,b,f_l)=L_{f_k,f_l}(b)$, whi
 
 ### Text
 
+<!-- scene: One list leaves edges .. So a closed family -->
+
 ##### 5.4 The cycle
 
 ### Proposition 5.4
@@ -538,6 +598,8 @@ Table 1 in Appendix A assigns an integer weight $W_i(j_1,j_2,j_3)$ to each famil
 ### Remark 5.5
 
 The example was first found by a different, informal argument, recorded in the documentation accompanying [33]. The present proof does not use it, and we recall its plan only as historical background. That argument follows the reduction of the range of the trace to the Chern character on the mapping torus used in [22], and looks for a half-integral top Chern character governed by a cup square, in the spirit of [24, Section 4]. It assigns integer coefficients to triples of basis vectors in each $\Lambda_i$, intended as coefficients of $3$-cycles. The weights in Table 1 coincide with the coefficients it assigns to seven of the families. In the present proof these weights cancel the symbols $[k,l,m]$.
+
+<!-- scene: How does half its .. Since the index of -->
 
 ### Section 6 | Measured index theory over the crossed product
 
@@ -577,6 +639,8 @@ Approximate $P$ by a self-adjoint operator $a$ supported on finitely many copies
 
 ### Text
 
+<!-- scene: An operator like this -->
+
 ##### 6.3 The measured index
 
 From now on subspaces of $\mathcal E$ are identified with their orthogonal projections, always assumed to lie in $\mathcal M$, and an operator $D\colon p\to q$ is an element of $\mathcal M$ with $D=qDp$.
@@ -592,6 +656,8 @@ for any $N\ge1$ for which both powers are trace class.
 ### Text
 
 Replacing $R$ by $R\sum_{k<N}(q-DR)^k$ gives a parametrix for which $N=1$ works. Two such parametrices differ by a trace class operator, and the index is independent of the choices. It vanishes on invertible operators, is additive under composition and orthogonal sums, changes sign under adjoints, and is invariant under trace class perturbations and under small norm perturbations. See `Oper/Index`.
+
+<!-- scene: Since the index of -->
 
 ### Proposition 6.4
 
@@ -614,6 +680,8 @@ $$e=q+s_0^2+s_0(R+s_0R)+s_1D-s_1^2,$$
 for which $e-q$ is trace class with trace $\operatorname{ind}(D)$. Replace $e$ by the Kaplansky projection $f=ee^*(1+(e-e^*)(e^*-e))^{-1}$ onto its range. Since $f-e=f(e^*-e)$ and $e^*-e$ is trace class, $f-q$ is trace class and has the same trace.
 
 Finally let $W$ be the partial isometry carrying the complement $1-q$ in the third copy onto $1-q$ in the second. Adding $W^*W$ to both $f$ and $q$ and conjugating by the symmetry exchanging the two ends of $W$ preserves the relative trace and turns $q+W^*W$ into the identity on the second copy, which commutes with every $e_F$. The first case applies. See `Oper/IndexTrace`.
+
+<!-- scene: It lets us split .. An operation like a -->
 
 ### Lemma 6.5
 
@@ -665,6 +733,8 @@ For $p\in F_0$ and $\xi\in\mathcal E$ define the slice $\xi_p(t,g)=\xi_{(t,m(q))
 
 If $K$ takes values in finitely many coordinates, $\widehat K$ is supported on finitely many copies of $\mathcal H$. The vector $\Omega$ in copy $(t,m,i)$ has slices supported at the site $(t,-[m])$, so its contribution to the trace is the integral of the diagonal coefficient over $F_0+\pi[m]$. Summing over $m$ gives the integral over $\mathbb{R}^2$. See `Oper/Transfer`.
 
+<!-- scene: How does half its -->
+
 ### Section 7 | The de Rham complex of a surface family
 
 To obtain a local and equivariant complex structure on one-forms, we use infinite-dimensional Sobolev spaces on a mesh of squares. We then compare the resulting de Rham complex with a Čech complex of finite type. Throughout this section $S$ is a fixed surface family. Most constructions are made on one rotation system $S_p$ at a time.
@@ -701,6 +771,8 @@ The block carries $1/\deg v(d)+1/2+1/\deg f(d)$ from the patches, $3$ from the p
 ### Text
 
 Assign each grid point $(x,y)\in\{0,\dots,4\}^2$ of a block to the vertex family if $\max(x,y)\le2$, to the edge family if otherwise $\min(x,y)\le1$, and to the face family in the remaining cases. This assignment is compatible with the gluings. The *cutoff* $\psi_U$ of a patch $U$ is the sum of the bilinear hat functions of the grid points of $U$ assigned to its family. No grid point on the boundary of $U$ is assigned to its family, so $\psi_U$ vanishes on $\partial U$, and the cutoffs of all patches sum to one.
+
+<!-- scene: Now for the clue .. So the operator respects -->
 
 ##### 7.2 Sobolev spaces on a square
 
@@ -757,6 +829,8 @@ Let $\mathrm{av}_U(f)=\langle \mathbf 1,f\rangle/\langle \mathbf 1,\mathbf 1\ran
 
 ### Text
 
+<!-- scene: Then you build an .. An operator like this -->
+
 ##### 7.4 The double complex
 
 We now assemble kernels. The sites are indexed by a dart, a square of its block and one of three slots. In the global layer only one slot is used. In layer $0$ the slots hold the patches of the three families containing the square, in layer $1$ the three kinds of pairwise intersection, and in layer $2$ the triple intersection. Thus every cochain is stored on the squares themselves, and restriction maps act inside single squares. All spaces below are ranges of idempotent kernels, regarded as separate spaces. To fit functions and vector fields into one fibre $\mathcal F=\ell^2(\mathbb N)$ we fix isometric identifications respecting complex conjugation (`Sobolev/RealIso`, `Sobolev/Trans`).
@@ -783,6 +857,8 @@ $$\operatorname{tr}(C_0)-\operatorname{tr}(C_1)+\operatorname{tr}(C_2)=\chi(S).$
 
 All identities are verified on each rotation system separately. Every entry at a dart depends only on the rotation system within a bounded distance, determined by the bound on degrees, so entries are local in $p$ and have finite propagation. Naturality in Lemma 7.3 gives equivariance. The diagonal coefficient of the averaging projection defining $C_i$ at each square of a piece with $k$ squares is $1/k$, and Lemma 7.1 gives the formula for the trace. The bookkeeping occupies `Arith/DatComb`, `Arith/DatCell`, `Arith/DatSem`, `Arith/DatSurf`, `Arith/DatNav`, `Arith/DatKer`, `Arith/DatOp`, `Arith/DatMain` and `Arith/DatTrace`.
 
+<!-- scene: An operator like this -->
+
 ### Section 8 | Conclusion of the proof
 
 ### Lemma 8.1
@@ -794,6 +870,8 @@ Let $K_\bullet$, $B_{\bullet,\bullet}$ and $C_\bullet$ be given by operators in 
 Place the spaces in separate summands and give the total complex $\operatorname{Tot}B$ the differential formed from the horizontal and vertical differentials with the usual signs. Both $K_\bullet$ and $C_\bullet$ map into $\operatorname{Tot}B$.
 
 Consider the mapping cone of either map, with differential $\Delta_1+\Delta_2$, where $\Delta_1$ runs in the contracted direction and $\Delta_2$ across it. Let $H$ be the contraction of $\Delta_1$. The defect $N=1-(\Delta_1+\Delta_2)H-H(\Delta_1+\Delta_2)=-(\Delta_2H+H\Delta_2)$ moves one step back in the contracted direction, so $N^4=0$. As $N$ commutes with $\Delta_1+\Delta_2$, the operator $H(1+N+N^2+N^3)$ contracts the cone. The blocks of a contraction of a mapping cone provide a homotopy inverse of the map. Composing the map $C_\bullet\to\operatorname{Tot}B$ with the inverse of $K_\bullet\to\operatorname{Tot}B$ gives the homotopy equivalence. The forward components of this equivalence are polynomials in the given operators. See `Oper/Perturb`, `Oper/Grid`, `Oper/Dbl` and `Oper/Zig`.
+
+<!-- scene: Now for the clue .. Since the index of -->
 
 ### Proof of Theorem 6.1
 
@@ -811,9 +889,13 @@ $$DJ_0(f,g)=Ag+JAf=JD(f,g).$$
 
 All data are real, so Lemma 6.5 gives a Fredholm operator of index $\chi(S)/2$, and Proposition 6.4 concludes. See `Oper/Half` and `Oper/DatumIdx`.
 
+<!-- scene: And thanks to the -->
+
 ### Proof of Theorem 1.1
 
 Take $n=10$ and the system $(X,G,\mu)$ of Section 2.3, which satisfies the hypotheses by Proposition 2.3. Proposition 5.4 provides a surface family $S$ with $\chi(S)\in\Delta$ and $\varphi(\chi(S))$ odd. By Theorem 6.1, $\chi(S)/2\in\tau_\mu(K_0(C(X)\rtimes G))$. By Corollary 3.2 this number lies outside $\Gamma$, hence outside $\mu(C(X,\mathbb{Z}))$. Since $\mu(C(X,\mathbb{Z}))$ is contained in $\tau_\mu(K_0(C(X)\rtimes G))$ (`frequencyModule_le_traceRange`), the inclusion is strict.
+
+<!-- scene: One list leaves edges .. Keep adding them. By -->
 
 ### Section A | Weights of the cycle
 
@@ -833,6 +915,8 @@ Table 1 lists the integers $W_i(j_1,j_2,j_3)$ used in the proof of Proposition 5
 | $(0,3,4)$ | $-4$ | $13$ | $-18$ | $-21$ | $17$ | $7$ | $46$ | $(2,3,5)$ | $2$ | $8$ | $-10$ | $-16$ | $32$ | $9$ | $3$ |
 | $(0,3,5)$ | $13$ | $3$ | $10$ | $-28$ | $9$ | $7$ | $-25$ | $(2,4,5)$ | $-16$ | $8$ | $10$ | $-27$ | $36$ | $1$ | $-1$ |
 | $(0,4,5)$ | $-5$ | $3$ | $-1$ | $-11$ | $3$ | $-8$ | $11$ | $(3,4,5)$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+
+<!-- scene: Still, an odd score -->
 
 ### Section B | Correspondence with the Lean formalization
 

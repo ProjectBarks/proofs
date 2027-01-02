@@ -33,6 +33,8 @@ Christiansen, Simon and Zinchenko revived the question. They called it “one of
 
 ## Proof
 
+<!-- scene: Here's a game played .. Spread them out to -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 The question
@@ -47,11 +49,15 @@ $$W_n(K)=\frac{t_n(K)}{\operatorname{cap}(K)^n}$$
 
 is the $n$-th *Widom factor* of $K$. Classical theorems of Faber, Fekete and Szegő say that $W_n(K)\ge 1$ and $W_n(K)^{1/n}\to 1$ as $n\to\infty$ [27, Theorems 3.10 and 3.11]; see [25, Theorem 5.5.4 and Corollary 5.5.5] as cited in [3, Section 1]. The disc has $W_n=1$ and an interval has $W_n=2$ for all $n$, while for some Cantor-type sets the Widom factors are unbounded [21, Section 1.3]. This paper concerns the question whether they stay bounded when $K$ is connected.
 
+<!-- scene: In 1970 Pommerenke asked .. Christiansen, Simon and Zinchenko -->
+
 At a meeting on function theory in Oberwolfach in February 1970, Pommerenke posed the following problem [23, Problem 4.4, p. 4]: given a plane continuum $E$ with $\operatorname{cap}(E)=1$, find an example for which the Chebyshev minima $t_n(E)$ are unbounded. He added: “The proof of the non-existence of such an example would be preferable, of course.” The problem was reprinted in 1972 [24, Problem 4.4, p. 365]. We know that reprint only through later accounts [3, Section 1], [1, pp. 392–393], [27, Section 3.4 and Section 5]. According to [3, Section 1], it reports that “D. Wrase in Karlsruhe has shown that an example constructed by J. Clunie for a different purpose has the required property”; the construction is in [16]. This claim was apparently never published. Andrievskii [3, Section 1] found no proof of it and Alpan [1, p. 392] found no concrete example, and Rubin [27, Section 3.4] writes that Andrievskii's result on quasidisks shows that the example does not provide the counterexample. Alpan conjectured that the Widom factors are unbounded for the Julia set of $z^2+1/4$ [1, Conjecture 1].
 
 Christiansen, Simon and Zinchenko revived the question. They called it “one of the most important open questions in the theory of Chebyshev polynomials” and suggested candidate counterexamples such as Koch antennae, the cauliflower Julia set and sets whose boundaries have inaccessible points [14, Section 5]. They later extended the question to compact sets with finitely many components [15, Open Problem 3.1]. Rubin's survey opens its list of open problems with the question for connected sets [27, Problem 5.1]. In 2026 the question was still treated as open by Lahiry [21, Section 1.3] and Bayraktar [7, Section 7.4], and in a talk Christiansen also asked whether there is an absolute upper bound within the class of continua [11].
 
 ##### 1.2 Main result
+
+<!-- scene: The same constant works -->
 
 ### Theorem 1.1
 
@@ -69,11 +75,15 @@ No assumption is made on the boundary of $K$. The theorem answers Pommerenke's q
 
 Theorem 1.1 has been formalized in Lean 4 [34]; see Appendix A.
 
+<!-- scene: Christiansen, Simon and Zinchenko -->
+
 ##### 1.3 Earlier results
 
 Boundedness of the Widom factors was known for several classes of sets with controlled boundaries. Widom [32, Sections 8 and 11] treated finite unions of smooth curves and arcs (see [15, (3.5) and (3.6)]), and Totik [30, Theorem 1.3] treated finite unions of disjoint $C^{1+\alpha}$ Jordan curves and arcs. For convex sets $W_n\le 2$ by a theorem of Kövari and Pommerenke [20]; see [27, Theorem 3.7]. Totik and Varga [31, Theorem 2.1] covered boundaries made of finitely many Dini-smooth arcs without external cusps. Andrievskii proved boundedness for quasismooth arcs and domains [2, Theorem 2], for quasiconformal arcs and quasidisks [3, Theorem 2], and for piecewise quasiconformal boundaries whose exteriors are John domains [3, Theorem 4]. For quasidisks Andrievskii and Nazarov [5, Section 1] obtained the bound even with all zeros of the polynomials on the set. On the real line Christiansen, Simon and Zinchenko [13, Theorem 1.4] proved $W_n(K)\le 2\exp(\mathrm{PW}(K))$ for every regular Parreau–Widom set $K$, where $\mathrm{PW}(K)$ is the sum of the values of the Green function at its critical points.
 
 For an arbitrary finite union of continua Andrievskii proved $W_n(K)=O(\log n)$ [2, Theorem 1], [3, Theorem 1], passing from one component to several by means of polynomial cutoffs [3, (2.8)]. Faber polynomials, a classical source of upper bounds, can grow much faster: Kövari and Pommerenke [20, Theorem 1(ii)] gave an example in which they exceed $n^{0.138}$ for infinitely many $n$, and according to [3, Section 1] Gaier [18, Theorem 2] found growth like a power of $n$ along a subsequence for a quasidisk built from Clunie's example. On symmetric stars the Widom factors approach $4$ as the number of rays grows [12, Theorem 2], [27, (104)].
+
+<!-- scene: We follow Andrievskii and .. Bounding the total error -->
 
 ##### 1.4 Outline of the proof
 
@@ -89,6 +99,8 @@ the integral running over the level line [3, Lemma 1]. Andrievskii bounds this b
 
 We carry out all estimates on a connected filled lemniscate $L=\{\lvert P\rvert\le 1\}$, where $P$ is a monic polynomial. For each $n$ we enclose a rescaled copy of $K$ in such a set, defined by a polynomial whose roots are rescaled Fekete points of $K$ (Lemma 2.2). This costs at most a factor of $2$ in the final bound. The exterior map of $L$ and its Green function $G$ are obtained directly from $P$.
 
+<!-- scene: Suppose every placement of .. You may suspect we've -->
+
 We then insert a positive weight and work in dual form. If every monic polynomial of degree $n$ exceeds $A>0$ somewhere on $L$, there is a finitely supported complex measure $\nu$ on $L$ of total variation at most $1$ that annihilates polynomials of degree less than $n$ and satisfies $\lvert \int z^n\,d\nu\rvert\ge A$ (Lemma 6.1). The logarithm of $A$ is then at most the average over the level line, with respect to harmonic measure, of the logarithm of a weighted Cauchy transform of $\nu$. The kernel of Lemma 3.4 enters this transform pointwise. It therefore suffices to find a positive weight $y$ on the level line with two properties: its average over the level line is bounded, and an integral of the form (1.1), with the integrand divided by $y$, is bounded uniformly in $z\in L$.
 
 The weight (5.1) is the sum of the terms $(d(\zeta)/r)^2\,U(\zeta,r)^{1/2}$ over dyadic scales $r\ge d(\zeta)$. Here $s\approx 1/n$ is the height of the level line and $sU(\zeta,r)$ is a smoothed mass near the disc of radius $r$ about $\zeta$ of a finitely supported measure $\mu$ on $L$. This measure takes the place of the equilibrium measure of $L$ and is obtained by sampling the harmonic measure on a much lower level line. Two facts make the weight work. First, if the level line is measured in units for which one unit occupies area about $d^2$, then its part inside a disc of radius $r$ satisfies $\int d^2\lesssim r^2$ (Lemma 5.1). Second, the maximum of $G$ on concentric discs about a point of $L$ grows at least like a power of the radius (Lemma 4.1). The second fact makes the contributions of successive annuli decay geometrically, and it also ensures that the cost of $y$, charged to $\mu$, is summable over scales. Smoothing $\mu$ allows costs at nearby centers to be compared without any doubling assumption.
@@ -101,6 +113,8 @@ Duality for Chebyshev polynomials goes back to Rivlin and Shapiro [26]; see [27,
 
 To our knowledge the following is new. The Widom factors of every plane continuum are bounded, by one absolute constant independent of the set and the degree. In method, only two things are new: combining the geometric mean over the level line, through duality, with the error of Andrievskii's localized kernel, and the multiscale weight together with its two estimates (Proposition 5.2).
 
+<!-- scene: That constant is unspecified -->
+
 ##### 1.6 Limits
 
 - The absolute constant is unspecified and very large. The Lean proof produces a value above $10^{1700}$, while known examples reach only about $4$.
@@ -112,6 +126,8 @@ To our knowledge the following is new. The Widom factors of every plane continuu
 Section 2 encloses $K$ in a lemniscate. Section 3 gives distortion estimates and constructs the localized kernel. Section 4 relates the growth of the Green function to the mass of $\mu$, Section 5 constructs the weight, and Section 6 gives the duality argument and completes the proof of Theorem 1.1. Appendix A describes the Lean formalization. The result, the formalization and this text were produced by AI systems, as described in the statement on the use of AI before the references.
 
 Theorem, section and equation numbers of cited papers follow the arXiv versions listed in the bibliography, and for [30, 31] the author manuscripts.
+
+<!-- scene: To compare shapes we .. Divide the best score -->
 
 ### Section 2 | Reduction to a lemniscate
 
@@ -136,6 +152,8 @@ For the converse we may assume $\kappa>0$. Let $\sigma_k$ be the uniform probabi
 ### Text
 
 If $E$ has a single point, then $d_2(E)=0$ and so $\operatorname{cap}(E)=0$.
+
+<!-- scene: The proof first wraps .. Now imagine circles around -->
 
 ##### 2.2 Enclosure
 
@@ -172,6 +190,8 @@ From now until the final proof of Theorem 1.1 at the end of Section 6, $L$ denot
 $$\frac{1}{\psi(w)-z}=\frac{\xi}{g_z(\xi)}\qquad(\xi=1/w,\ \lvert w\rvert>1). \tag{2.1}$$
 
 We write $B(x,r)=\{v\in\mathbb{C}:\lvert v-x\rvert\le r\}$, $d(\zeta)=\operatorname{dist}(\zeta,L)$ and $S(x,r)=\max_{B(x,r)}G$. The constants $c,C$ are positive, independent of $L$, $N$ and all other parameters, and may change from line to line; $a\lesssim b$ means $a\le Cb$.
+
+<!-- scene: We follow Andrievskii and -->
 
 ### Section 3 | Distortion and a localized polynomial kernel
 
@@ -231,6 +251,8 @@ Let $k\ge 0$ be the least integer such that the height $u_k=s(9/8)^k$ satisfies 
 
 ### Text
 
+<!-- scene: Each piece contributes an .. In this proof's version -->
+
 ##### 3.2 The kernel
 
 With $b$ from Lemma 3.3, fix the integer $\ell=3b+1$. For an integer $m\ge 2$ let
@@ -265,6 +287,8 @@ $$e(z)=\frac{1}{2\pi}\int_{-\pi}^{\pi}J_m(t)\,\frac{\zeta_t-\zeta}{\zeta_t-z}\,d
 
 Fix $z\in L$ and write $d=d(\zeta)$, $\rho=\lvert \zeta-z\rvert\ge d$, $\Delta=\lvert \zeta_t-\zeta\rvert$, $d_t=d(\zeta_t)$ and $M=\max(C,1)\tau^{b}$ with $C,\tau,b$ from Lemma 3.3. If $\Delta\le\rho/2$, then $\Delta/\lvert \zeta_t-z\rvert\le 2\Delta/\rho$. Otherwise $\Delta/\lvert \zeta_t-z\rvert\le\Delta/d_t\le 2\Delta^2/(\rho d_t)$. In both cases the quotient is at most $2M^3d/\rho$. By (3.3), $\lvert e(z)\rvert\lesssim d/\rho$. Take $Q_\zeta=e^3$.
 
+<!-- scene: Here's what prevents that -->
+
 ### Section 4 | Growth of the Green function and mass
 
 ##### 4.1 Growth
@@ -284,6 +308,8 @@ $$\lvert \gamma'(t)\rvert=e^{t}\lvert \psi'(e^{t+i\varphi})\rvert\le \frac{4e^{t
 Gronwall's inequality gives $\lvert \gamma(2u)-x\rvert\le e^{12}\lvert z-x\rvert\le 2^{20}r$. Since $G(\gamma(2u))=2u$, the claim follows.
 
 ### Text
+
+<!-- scene: Look at this. On .. The proof uses many -->
 
 ##### 4.2 Harmonic measure on a low level line
 
@@ -333,6 +359,8 @@ and the claim follows from $\mathcal{A}(R)-\mathcal{A}(t_0)\ge(\tfrac13-\tfrac18
 
 ### Text
 
+<!-- scene: In my sped up .. Halving forever like this -->
+
 ##### 4.3 A discrete substitute for the equilibrium measure
 
 For $0<s\le\tfrac12$ and $\theta\in\mathbb{R}$ put $\zeta(\theta)=\psi(e^{s+i\theta})$ and $d(\theta)=d(\zeta(\theta))$. For a finitely supported measure $\mu=\sum_i\omega_i\delta_{v_i}$ with $\omega_i\ge 0$ define
@@ -359,6 +387,8 @@ Fix $x\in L$. If $r$ is active at $x$, then $S(x,r)\ge s\ge 8\varepsilon$. For $
 
 There are $J$ scales with $1<2^j\le 2^J$. For the scales $r\le 1$ with $S(x,r)\ge s$, Lemma 4.1 gives $\beta(x,2^{40}r)\le\tfrac12\beta(x,r)$ whenever $2^{40}r\le 1$. Splitting these scales into $40$ classes according to $j$ modulo $40$, we see that each class contributes at most $2c^{-1/2}$.
 
+<!-- scene: Draw a circle around .. Each piece needs an -->
+
 ### Section 5 | The weight
 
 In this section $0<s\le\tfrac12$, and $\zeta(\theta)$ and $d(\theta)$ are as in Section 4. Let $d\lambda=d\theta/s$ on $[0,2\pi]$, so that $\lambda$ has total mass $2\pi/s$, and put
@@ -375,6 +405,8 @@ $$\int_{\{\theta:\ \zeta(\theta)\in B(c,R),\ d(\theta)\le R\}}d(\theta)^2\,d\lam
 
 The map $(u,\theta)\mapsto\psi(e^{u+i\theta})$ is injective on the strip $(s,s+s/8)\times(0,2\pi)$, and its Jacobian is $e^{2u}\lvert \psi'(e^{u+i\theta})\rvert^2$. Since $e^s-1\le 2s$, on this strip (3.1) and Lemma 3.2 give $d(\theta)\le 8s\lvert \psi'(e^{s+i\theta})\rvert\le 56s\,e^{u}\lvert \psi'(e^{u+i\theta})\rvert$ and $\lvert \psi(e^{u+i\theta})-\zeta(\theta)\rvert\le 8\,d(\theta)$. Restricted to the set of $\theta$ in the statement, the image of the strip therefore has area at least a constant times $\int s\,(d(\theta)/s)^2\,d\theta=\int d(\theta)^2\,d\lambda$ and lies in $B(c,9R)$.
 
+<!-- scene: Now hand this circle .. Because errors come from -->
+
 ### Text
 
 Let $\mu$ and $\beta$ be given by Lemma 4.4, and let $\mathcal{R}$ be the finite set of dyadic scales $2^j$, $j_0\le j\le J$, where $2^{j_0}\le\min_\theta d(\theta)$. Define the weight
@@ -384,6 +416,8 @@ $$y(\theta)=\sum_{r\in\mathcal{R},\ r\ge d(\theta)}\Bigl(\frac{d(\theta)}{r}\Big
 The function $U(c,r)$ is nondecreasing in $r$. For $t\ge r>0$ we have $1+\lvert c-v\rvert/r\le (t/r)(1+\lvert c-v\rvert/t)$. Integrating this and (4.2),
 
 $$U(c,t)\le (t/r)^6\,U(c,r)\ \ (t\ge r),\qquad U(c,r)\le 2^6\,U(c',r)\ \ (\lvert c-c'\rvert\le r). \tag{5.2}$$
+
+<!-- scene: Summing over the dots -->
 
 ### Proposition 5.2
 
@@ -423,6 +457,8 @@ $$D(\theta,v)\lesssim\Bigl(\frac dt\Bigr)^{2}\beta(v,t)\le\Lambda(\theta,v).$$
 
 By (5.3), $\int y\,d\lambda\lesssim s^{-1}\mu(L)\le 1/s$.
 
+<!-- scene: Suppose every placement of -->
+
 ### Section 6 | Proof of Theorem 1.1
 
 ##### 6.1 Duality
@@ -442,6 +478,8 @@ This is a weak form of the criterion of Rivlin and Shapiro [27, Theorem 2.4].
 Identify a monic polynomial $p_a(z)=z^n+\sum_{j<n}a_jz^j$ with its coefficient vector $a\in\mathbb{C}^n$. Fix $n$ distinct points of $E$. Evaluation at these points is an invertible linear map on polynomials of degree less than $n$, so the set of $a$ with $\lvert p_a\rvert\le A$ at these points is compact. The sets $\{a:\lvert p_a(z)\rvert\le A\}$, $z\in E$, are closed and have empty total intersection. Hence finitely many of them, for points $z_i\in E$, have empty intersection. In the space of complex vectors indexed by $i$ with the supremum norm, the vector $(z_i^n)_i$ is therefore at distance at least $A$ from the subspace spanned by the vectors $(z_i^j)_i$, $j<n$. The Hahn–Banach theorem in the quotient space gives a linear functional $(f_i)\mapsto\sum_i c_if_i$ of norm at most $1$ with the stated properties.
 
 ### Text
+
+<!-- scene: The proof reads this -->
 
 For such a measure $\nu$ and $\zeta$ outside its support put $\mathcal{C}(\zeta)=\int(\zeta-z)^{-1}\,d\nu(z)$. If $Q$ is a polynomial of degree at most $n$ with $Q(\zeta)=1$, then $(1-Q(z))/(\zeta-z)$ is a polynomial in $z$ of degree less than $n$, and consequently
 
@@ -479,6 +517,8 @@ Apply (6.2) with the polynomial $Q_{\zeta(\theta)}$ of Lemma 3.4. Since $s\le e^
 
 $$\lvert H(e^{-s-i\theta})\rvert\lesssim e^{(n+1)s}\,\frac{d(\theta)}{s}\int\frac{d(\theta)^3}{\lvert \zeta(\theta)-z\rvert^4}\,d\lvert \nu\rvert(z)\lesssim\frac1s\int a(\theta,z)\,d\lvert \nu\rvert(z).$$
 
+<!-- scene: Why does that help .. A geometric mean never -->
+
 Put $Y(\theta)=s^{-1}\int a(\theta,z)\,y(\theta)^{-1}\,d\lvert \nu\rvert(z)$. Then $\lvert H(e^{-s-i\theta})\rvert\le C_0\,y(\theta)Y(\theta)$ with an absolute $C_0\ge 1$. As $\log\tau\le\tau$ for $\tau\ge 0$,
 
 $$\log\lvert H(e^{-s-i\theta})\rvert\le\log C_0+y(\theta)+Y(\theta).$$
@@ -490,6 +530,8 @@ $$\log A\le\log C_0+\frac{s}{2\pi}\int y\,d\lambda+\frac{1}{2\pi}\int_L\int\frac
 with an absolute constant $C'$. Choosing $A>e^{C'}$ shows that some monic polynomial of degree $n$ is bounded by $A$ on $L$.
 
 ### Text
+
+<!-- scene: One ceiling -->
 
 ##### 6.3 Conclusion
 

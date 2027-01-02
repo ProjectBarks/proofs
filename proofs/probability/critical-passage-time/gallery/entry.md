@@ -21,6 +21,8 @@ Much less is known in higher dimensions. Chayes [12, Theorem B] proved, by an ar
 
 ## Proof
 
+<!-- scene: This model, introduced by .. Auffinger, Damron and Hanson -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 Background
@@ -34,6 +36,8 @@ Much less is known in higher dimensions. Chayes [12, Theorem B] proved, by an ar
 Our main result is an inequality on arbitrary finite graphs with independent Bernoulli or Poisson edge weights: the expected passage time is at most $-\log g$, where $g$ is the probability that the passage time vanishes, and the generating function and the tail obey bounds of Poisson type (Theorem 1.2). On $\mathbb{Z}^d$ this yields $\mathbb{E} T(0,\partial B(n))=O(\log n)$ in every dimension $d\ge 2$, with coefficient $(d-1)/2$, and a logarithmic upper bound on $T(0,x)$ (Theorem 1.1). The latter improves the bound in Kesten's problem for bond percolation. Our method gives no lower bound and no limit theorem.
 
 For $d=3$, other recent work answers the question of Auffinger, Damron and Hanson by a separate route. In December 2026 Damböck [13] derived $\mathbb{E} T(0,\partial B(n))\asymp\log n$ from hypotheses on critical percolation. A preprint of Guo, Li and Zeng [23, Theorem 1.1], submitted after our proof was found, establishes these hypotheses, using an estimate proved in their companion manuscript [24, Theorem 0.2]. Together these works give logarithmic upper and lower bounds in mean and almost surely, with an exponential upper tail, and a short deduction from the same ingredients gives a logarithmic upper bound on $T(0,x)$. Section 1.5 gives the details. Compared with that route, our argument applies in every $d\ge 2$, including $d\ge 4$, and rests on an inequality for general graphs. For $d=3$ it adds the comparison with $-\log\pi(n)$, the explicit coefficient $1$ and the Poisson tail. It needs only the connection probability at the scale in question, and the proof is self-contained.
+
+<!-- scene: Suppose you're in the .. Push the border out -->
 
 ##### 1.2 The lattice result
 
@@ -52,6 +56,8 @@ be the one-arm probability and the two-point function at criticality. All logari
 $$\Phi_\mu(k)=e^{-\mu}\Bigl(\frac{e\mu}{k}\Bigr)^k\,, \tag{1.1}$$
 
 with the convention $\Phi_0(k)=0$. This is the expression in the usual Chernoff bound for the probability that a Poisson variable of mean $\mu$ is at least $k$.
+
+<!-- scene: Combining the two, the .. from two up gets -->
 
 ### Theorem 1.1
 
@@ -85,6 +91,8 @@ For $d=3$, part (a) reads $\mathbb{E} T_n\le\log n+C$, and for each $\varepsilon
 
 The inequality $-\log\pi(n)\le((d-1)/2)\log n+C$ is the classical lower bound $\pi(n)\ge c\,n^{-(d-1)/2}$. Grimmett, Holroyd and Kozma [20, after (4.5)] note that an argument of the kind used by Kesten [31, Section 5] on $\mathbb{Z}^2$ extends to give this bound for $d\ge 2$. As Feng [17, Section 5] shows, it also follows from an observation of Hammersley [25, Theorems 1 and 2]. The contribution of Theorem 1.1 is the comparison of passage times with $-\log\pi(n)$ and $-\log\tau(x)$. Any stronger lower bound on $\pi(n)$ improves the coefficient. For instance, the bound $\pi(n)\ge c\,n^{-d/3}$ claimed in the preprint [22, Theorem 0.1] would give $\mathbb{E} T_n\le (d/3)\log n+C$ and $\Lambda\le d/3$, which is smaller than $(d-1)/2$ when $d\ge 4$. For $d=3$, the bound $\pi(n)\ge c\,n^{-1+\varepsilon_0}$ with some $\varepsilon_0>0$ from [24, Theorem 0.1] gives $\mathbb{E} T_n\le (1-\varepsilon_0)\log n+C$. The proof assumes nothing about the value of $\theta(p_c)$.
 
+<!-- scene: So let's measure rarity .. The claim is that -->
+
 ##### 1.3 An inequality on finite graphs
 
 Let $G=(V,E)$ be a finite multigraph, which may have loops and parallel edges. Either every edge is directed, or every edge is undirected. A weighting assigns an integer $w(e)\ge 0$ to each edge $e$. For $S,A\subseteq V$, the passage time $T=T_w(S,A)$ is the least total weight of a finite walk from a vertex of $S$ to a vertex of $A$, respecting directions if $G$ is directed. Walks of length zero are allowed, so $T=0$ if $S\cap A\neq\emptyset$.
@@ -107,15 +115,21 @@ The hypothesis $g>0$ is taken from the formal statement. Under the other hypothe
 
 Since $g^{1-z}=e^{(z-1)\mu}$, the right side of (ii) is the generating function of a Poisson variable of mean $\mu$, which vanishes with the same probability as $T$. Parts (i) and (iii) follow from (ii).
 
+<!-- scene: The key to a .. Watch both numbers as -->
+
 ### Example 1.3
 
 Consider the Bernoulli model with $p_e=1/2$ for every edge. If $G$ consists of a single edge joining $S$ to $A$, then $g=1/2$ and $\mathbb{E} T=1/2< \log 2\approx 0.693$. If $G$ consists of two parallel edges, then $g=3/4$ and $\mathbb{E} T=1/4< \log(4/3)\approx 0.288$.
 
 ### Text
 
+<!-- scene: To answer that, explore .. You keep your progress -->
+
 ##### 1.4 Outline of the proof
 
 We first work with weights in $\{0,1\}$, calling edges of weight $0$ open and the others closed, and explore the graph in layers. Starting from a set $K$, reveal the set $R$ of vertices reachable from $K$ along open edges. If $R$ misses $A$, every edge leaving $R$ is closed, and the passage time from $K$ exceeds by one the passage time from $R$ together with its outer boundary. The edges beyond this boundary have not been examined.
+
+<!-- scene: That means we should .. In between, the penalty -->
 
 The set from which the next layer starts is random and is determined by the edges that stopped the current layer. A bound on the next layer must therefore be compatible with the way the current layer failed. To achieve this we reveal the edges one at a time and keep track of two probabilities: the probability $a$ that the current layer still reaches $A$, given the edges already found closed, and the probability $b$ that a fresh start from the explored set $K$ reaches $A$ at cost zero. For fixed $z>0$ with $z\neq 1$ we compare the generating function with the potential
 
@@ -123,9 +137,13 @@ $$\Psi_z(a,b)=z\,b^{1-z}+(1-z)\,a\,b^{-z}\,.$$
 
 This function equals $b^{1-z}$ when $a=b$ and $z\,b^{1-z}$ when $a=0$, so it interpolates linearly in $a$ between the desired bound at the start of a layer and the same bound multiplied by $z$, which accounts for one closed edge. Because the dependence on $a$ is linear, the change in $a$ caused by revealing an edge averages out. The only remaining change comes from the increase of $b$ when the edge is open. The derivative of $\Psi_z$ in $b$ vanishes at $b=a$, and if the edge is closed with probability $q$, this change moves the potential in the unfavorable direction by a relative amount of at most order $q^2$.
 
+<!-- scene: To make that happen .. Several pieces of one -->
+
 To remove this error we replace each edge by a chain of $N$ edges, each closed with probability at most of order $1/N$. The total error is then at most of order $1/N$. The number of closed edges in a chain is binomial, which gives the Poisson model in the limit $N\to\infty$, and replacing each positive count by $1$ gives the Bernoulli model.
 
 On the lattice we apply the inequality inside large boxes and pass to the limit. We then combine it with lower bounds on $\pi(n)$ and $\tau(x)$, which we prove from Hammersley's observation that at $p_c$ the cluster of the origin inside a box has, on average, at least one open edge leaving the box. The almost sure bounds follow from the exponential moment bound and the Borel–Cantelli lemma.
+
+<!-- scene: This method proves upper .. Our inequality, meanwhile, holds -->
 
 ##### 1.5 Related work
 
@@ -153,6 +171,8 @@ Theorems 1.1 and 1.2 have been proved in Lean 4 with Mathlib [3], including the 
 
 Section 2 sets up the exploration and the induction over its states. Section 3 introduces the potential and proves an approximate form of the generating function bound. Section 4 removes the error and completes the proof of Theorem 1.2. Section 5 collects the lower bounds on connection probabilities, and Section 6 proves Theorem 1.1.
 
+<!-- scene: To answer that, explore .. If you're stuck short -->
+
 ### Section 2 | Layered exploration
 
 We decompose the passage time into successive layers and record how the generating function changes when one edge is revealed or one layer is exhausted. In this section and the next, $G=(V,E)$ is a finite directed or undirected multigraph and $A\subseteq V$ is a fixed target. Each edge $e$ is independently open, with weight $0$, with probability $r_e\in(0,1]$ and closed, with weight $1$, with probability $q_e=1-r_e$. We say that $e$ may be traversed from $x$ to $y$ if $e$ is directed from $x$ to $y$, or if $G$ is undirected and $x,y$ are the endpoints of $e$.
@@ -177,6 +197,8 @@ The first claim follows from the definitions. Suppose $R\cap A=\emptyset$, and t
 
 ### Text
 
+<!-- scene: That means we should .. Now imagine flipping that -->
+
 Fix $z>0$. For $K\subseteq V$ and $F\subseteq E$, define the random variable
 
 $$D(K,F)=\begin{cases} 0 & \text{if } R(K,F)\cap A\neq\emptyset,\\ T\bigl(R(K,F)^+\bigr)+1 & \text{otherwise,}\end{cases}$$
@@ -192,6 +214,8 @@ One may think of $K$ as the set of vertices explored so far in the current layer
 ### Definition 2.2
 
 A *state* is a pair $(K,F)$ with $K\subseteq V$ and $F\subseteq E$ such that some walk leads from $K$ to $A$, $b(K)>0$, and every edge of $F\cap E(K)$ leaves $K$.
+
+<!-- scene: Why straight? Before we -->
 
 ### Lemma 2.3
 
@@ -221,6 +245,8 @@ $$m(K,F)=\lvert E(K)\rvert+\lvert E(K)\setminus F\rvert\,. \tag{2.1}$$
 
 This allows us to prove statements about all states by induction on $m(K,F)$.
 
+<!-- scene: Our score starts from .. In between, the penalty -->
+
 ### Section 3 | The potential
 
 We now compare $Q(K,F)$ in every state with an explicit function of $a(K,F)$ and $b(K)$. The comparison loses a small factor at each revealed edge.
@@ -247,6 +273,8 @@ This derivative vanishes at $y=a$. In the proof of Lemma 3.1 below, the factor $
 
 To treat the cases $z>1$ and $z<1$ together, let $s=1$ if $z>1$ and $s=-1$ if $z<1$, so that $s(z-1)=\lvert z-1\rvert$. We will bound $s\,Q(K,F)$ from above. The function $b\mapsto s\,b^{1-z}$ is nonincreasing on $(0,\infty)$.
 
+<!-- scene: Holding the fresh start .. But the score is -->
+
 ##### 3.2 The drift in one step
 
 When an edge is revealed, the potential moves from $(a,b)$ to $(a_1,b_1)$ if the edge is open and to $(a_0,b)$ if it is closed. The following lemma bounds the expected increase of the signed potential. For $r\in(0,1]$ put
@@ -272,6 +300,8 @@ $$y^{-z-1}\,(a_1-y)\,r\,(b_1-b)\le y^{-z-1}\,\frac{q^2}{r}\,b^2\le \frac{q^2}{r}
 Finally $\lvert z-1\rvert\,z\le (1+z)^2\min(1,z)$, and the claim follows from (3.3).
 
 ### Text
+
+<!-- scene: Working backward from the -->
 
 ##### 3.3 An approximate bound
 
@@ -304,6 +334,8 @@ $$s\,Q\le z\,s\,e^{s\sigma'}b(K^+)^{1-z}\le z\,s\,e^{s\sigma'}b^{1-z}\le z\,s\,e
 $$\begin{aligned}s\,Q&=r\,s\,Q(K_1,F)+q\,s\,Q(K,F_0)\\ &\le e^{s\sigma'}\,s\bigl(r\Psi_z(a_1,b_1)+q\Psi_z(a_0,b)\bigr)\\ &\le e^{s\sigma'}\,(s+\delta)\,\Psi_z(a,b)\,.\end{aligned}$$
 
 The reserved slack absorbs the factor $1\pm\delta$, that is, $e^{s\sigma'}(s+\delta)\le s\,e^{s\sigma}$. For $s=1$ this is $1+\delta\le e^{2\delta}$. For $s=-1$ it is $1-\delta\ge e^{-2\delta}$, which follows from $e^{2\delta}\ge 1+2\delta$ and $(1-\delta)(1+2\delta)=1+\delta(1-2\delta)\ge 1$ for $0\le\delta\le 1/2$.
+
+<!-- scene: To make that happen .. Each piece then allows -->
 
 ### Section 4 | Proof of the graph inequality
 
@@ -347,6 +379,8 @@ For large $N$ this is at most $1/2$ for every $e$. Summing over the $N$ edges of
 
 ### Text
 
+<!-- scene: Several pieces of one -->
+
 ##### 4.2 The generating function in both models
 
 We pass to the limit $N\to\infty$ in Lemma 4.2.
@@ -367,6 +401,8 @@ are dominated by the summable function $w\mapsto\prod_e(\max(1,z)\lambda_e)^{w(e
 
 ### Text
 
+<!-- scene: I've simplified by scoring -->
+
 ##### 4.3 Mean and tail
 
 The remaining parts of Theorem 1.2 are consequences of the generating function bound alone. We record this for later use on the lattice.
@@ -384,6 +420,8 @@ For $z>1$, Markov's inequality gives $\mathbb{P}(T\ge k)\le z^{-k}e^{(z-1)\mu}$.
 ### Proof of Theorem 1.2
 
 Proposition 4.3 gives (ii), and Lemma 4.4 deduces (i) and (iii) from it.
+
+<!-- scene: That rests on an -->
 
 ### Section 5 | Connection probabilities on the lattice
 
@@ -441,6 +479,8 @@ By Lemma 5.1, every $p\in[0,1]$ with $\theta(p)>0$ satisfies $\varphi_p(n)\ge 1$
 
 ### Text
 
+<!-- scene: From this the proof -->
+
 ##### 5.3 Lower bounds at criticality
 
 From here on $p=p_c$, so that $u_{p_c}(n)=\pi(n)$.
@@ -471,6 +511,8 @@ $$-\log\tau(x)\le d\bigl(-\log p_c+2\log(2d\cdot 3^d)\bigr)+2d^2\log n\,,$$
 
 and the first term is at most twice itself times $\log n$, because $\log n\ge 1/2$.
 
+<!-- scene: The ceiling carries over -->
+
 ### Section 6 | Proof of Theorem 1.1
 
 We extend the graph inequality to the lattice and combine it with the lower bounds of Section 5.
@@ -497,6 +539,8 @@ We apply this at $p=p_c$. For the almost sure bounds we use the following conseq
 
 $$\mathbb{P}(T\ge k)\le\exp\bigl((z-1)\mu-k\log z\bigr)\,. \tag{6.1}$$
 
+<!-- scene: Combining the two, the .. from two up gets -->
+
 ##### 6.2 Conclusion
 
 We choose the constants and deduce each part of the theorem from the estimates above.
@@ -520,6 +564,8 @@ $$T_n\le T_{2^{j+1}}<\beta(j+1)\log 2\le(L+\varepsilon)\,j\log 2\le(L+\varepsilo
 $$\mathbb{P}\bigl(T(0,x)\ge C'\log n\bigr)\le\exp\bigl(((e-1)C-C')\log n\bigr)\le n^{-d-2}\,.$$
 
 There are at most $(3n)^d$ vertices in $\partial B(n)$, so the probability that some $x\in\partial B(n)$ violates the bound is at most $3^d n^{-2}$. The Borel–Cantelli lemma completes the proof.
+
+<!-- scene: Our inequality, meanwhile, holds .. So however far away -->
 
 ### Section A | Correspondence with the Lean formalization
 

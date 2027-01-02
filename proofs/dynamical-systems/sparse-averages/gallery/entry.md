@@ -31,6 +31,8 @@ also converge in $L^2(\mu)$ and whether, when $c$ is not an integer, their limit
 
 ## Proof
 
+<!-- scene: Here's a board that .. Do that for one -->
+
 ### Section 1 | Introduction
 
 ##### 1.1 The question
@@ -41,11 +43,15 @@ $$\mathbb{E}_{n\le N}\,T_1^nf_1\cdots T_\ell^nf_\ell$$
 
 converge in $L^2(\mu)$ as $N\to\infty$. This was proved for $\ell=2$ by Conze and Lesigne [6, p. 144] and in general by Tao [26, Theorem 1.1]; ergodic-theoretic proofs were given by Austin [1, Theorem 1.1] and Host [19, Section 1]. The study of commuting transformations in this context goes back to Furstenberg and Katznelson [17, Theorems A and B], who proved multiple recurrence along $n$ and deduced the multidimensional Szemerédi theorem.
 
+<!-- scene: Now skip ahead instead .. In 2009 Frantzikinakis asked -->
+
 In a paper first posted in February 2009, Frantzikinakis [12, Section 2.3.5, Problem 5] asked whether, for every positive real number $c$, the averages
 
 $$\mathbb{E}_{n\le N}\,T_1^{\lfloor n^c\rfloor}f_1\cdots T_\ell^{\lfloor n^c\rfloor}f_\ell \tag{1.1}$$
 
 also converge in $L^2(\mu)$ and whether, when $c$ is not an integer, their limit equals that of the linear averages above. He noted that the case $0<c<1$ reduces easily to $c=1$. In his survey of open problems Frantzikinakis [14, Section 6.2, Problem 29] restated the question for non-integer $c>1$, asking for convergence and the identity of limits together with multiple recurrence along $\lfloor n^c\rfloor$. He also asked it for Hardy field functions $a$ of polynomial growth such that $\lvert a(t)-cp(t)\rvert/\log t\to\infty$ for all $c\in\mathbb R$ and $p\in\mathbb{Z}[t]$ [13, Section 2.6, Problem 2]. Frantzikinakis and Kuca [15, Conjecture 1] state the identity for positive non-integer $c$ in weak form, after integrating against a further function $f_0\in L^\infty(\mu)$. Kuca [22, Definition 6.1(iii)] calls a sequence well-behaved along $\ell$-corners if the difference between the averages along it and the linear averages tends to $0$ in $L^2$ on every system. In the same survey [22, Section 6.1.3] he asks this for Hardy sequences (Problem 29), asks for the $L^2$ form of the identity for two transformations (Problem 30), and asks whether the weak identities known for two transformations, one for Hardy sequences and one for polynomials, extend to three transformations (Problem 31).
+
+<!-- scene: The new proof covers .. Both averages reach the -->
 
 ##### 1.2 Main result
 
@@ -60,6 +66,8 @@ $$\lim_{N\to\infty}\mathbb{E}_{n\le N}\prod_{i=1}^\ell T_i^{\lfloor n^c\rfloor}f
 This is a partial answer to the question. It gives the existence of the limit and the identity asked for in [12, Problem 5] for exponents between $1$ and $2$. In the same range it gives the convergence and the identity asked for in [14, Problem 29]; we do not treat the multiple recurrence part of that problem. No ergodicity is assumed, the functions are complex valued as in [14, Section 1.2], and the existence of the linear limit is included in the statement. Several sources work on a Lebesgue or standard probability space [14, Section 1.2], [15, Section 1]; Theorem 1.1 allows any probability space.
 
 The other formulations compare with Theorem 1.1 as follows. The conjecture [15, Conjecture 1] asserts the same identity for weak limits, and Frantzikinakis and Kuca count the $L^2$ result of Daskalakis described below as settling it for $\ell=2$ and $1<c<23/22$ [15, p. 2]. That strong convergence implies weak convergence is a standard fact, used for instance in [10, Section 5, p. 26]. Kuca [22, Theorem 6.12] likewise records the $L^2$ result of Daskalakis as showing that $\lfloor n^c\rfloor$ is well-behaved along $2$-corners in that range. In this sense Theorem 1.1 answers, for the functions $a(t)=t^c$ with $1<c<2$, part of [13, Problem 2] and of [22, Problems 29 and 30], and part of the half of [22, Problem 31] that concerns Hardy sequences.
+
+<!-- scene: Above one, parts of .. For two markers on -->
 
 ##### 1.3 Earlier work
 
@@ -84,17 +92,27 @@ To our knowledge, the following are new.
 
 The tools are classical: the van der Corput inequality, the second derivative test for exponential sums [23, Chapter 1, Theorem 2.7] and Fejér kernels. Differencing with fixed shifts and holding slowly varying iterates or rounding errors fixed is familiar for sequences of at most linear growth [12, proof of Proposition 5.3], [13, Section 4.7]. Box measures and box seminorms, the control of linear averages, the uniformity estimate over boxes in arbitrary positions, and the reduction to products of invariant functions on an extension come from Host [19].
 
+<!-- scene: That answers one part .. For powers above two -->
+
 ##### 1.5 Limits
 
 Theorem 1.1 covers only the iterates $\lfloor n^c\rfloor$ with $1<c<2$. Non-integer exponents $c>2$ are not covered. The method is designed for $c<2$, where the second differences of $n^c$ tend to $0$, and it does not apply for $c>2$, where consecutive indices have distinct lags. Other Hardy field functions, among them concave functions and $t\log t$, and the polynomial half of [22, Problem 31] are not covered either. For $\ell=2$ parts of these ranges were known: $n\log n$ in $L^2$ [7, Theorem 1.5], and $c>2$ and concave Hardy field functions weakly [15, Theorem 1.1]. The result is qualitative. It gives no rate of convergence and no bound on the size of sets of lattice points without configurations of the kind studied in [15, Section 1.2]. It treats only Cesàro averages over $1\le n\le N$.
+
+<!-- scene: We measure the size .. And the blue pairs -->
 
 ##### 1.6 Outline of the proof
 
 Write $a(t)=t^c$ and $m_n=\lfloor a(n)\rfloor$, and consider indices $n$ in a block $[N,2N)$. We bound the squared $L^2$ norm of the average by the van der Corput inequality, using shifts $k$ from a fixed finite set. The correlation between the terms at $n$ and $n+k$ involves the integer lag $E_k(n)=m_{n+k}-m_n$. This lag is about $k\,a'(n)$ and changes slowly, because $a''(N)$ is of order $N^{c-2}$. We group the indices by the exact value of $E_k(n)$. Inside a group, one of the $\ell$ factors no longer depends on $n$ and can be removed by the Cauchy–Schwarz inequality. After $\ell-1$ such steps a single transformation remains.
 
+<!-- scene: With one direction left .. So a single score -->
+
 For a single transformation, the curvature of $a$ cancels the frequencies away from zero of the exponential sum along the indices of a group. What remains is dominated by a fixed Fejér kernel, the same for every group. Each group is normalized by a length comparable to $1/a''(N)$, which is much larger than the error $a''(N)^{-1/2}$ in the second derivative test. This comparison uses $c<2$.
 
+<!-- scene: Grouping pays off a .. Repeating this with hops -->
+
 The difficulty for $\ell\ge 3$ is that all lags are proportional to $a'(n)$, so that pairs of lags $(E_{k_1}(n),E_{k_2}(n))$ lie near a line. We choose the second shift much larger than the first. Then, while the first lag is frozen, the second runs through many consecutive integers. To produce only large shifts we difference along a progression $\{0,\sigma,2\sigma,\dots\}$. The resulting groups form a tree in which every node has a long interval of children whose position depends on the parent. Since the Fejér bound is nonnegative, we may fill each node up to a full interval. Averages over such intervals are controlled by the box quantity whatever their positions, by the iterated Cauchy–Schwarz argument behind Host's uniformity lemma [19, Lemma 2]. All shifts are bounded independently of $N$.
+
+<!-- scene: The rest follows a .. The other piece, seen -->
 
 The outcome is that the averages tend to $0$ whenever one of the functions has small box quantity along the $\ell$ directions $T_1,T_1T_2^{-1},\dots,T_1T_\ell^{-1}$. We then follow Host's scheme [19]. Each function is split approximately into a part with small box quantity and a part that, on an extension of the system, is a combination of products of functions invariant under these directions. For such a product the average reduces to one with fewer factors, and induction on $\ell$ concludes.
 
@@ -103,6 +121,8 @@ The outcome is that the averages tend to $0$ whenever one of the functions has s
 Theorem 1.1, including the existence of the linear limit, and all other results of this paper have been proved in Lean 4 with Mathlib [27]. The formal proof assumes no result from the literature and uses only the standard axioms of Lean. Sections 2–6 follow the formal argument, and Appendix A matches the statements of this paper with the Lean declarations. An earlier Lean formalization, described by van Doorn, Durcik, Roos, Slavíková and Thiele [11, Theorem 1.2], proves norm-variation estimates for linear averages, which include Tao's theorem. It does not treat sparse sequences, and no code from it is used here. The results, the formalization and this text were produced by AI systems, as described in the statement on the use of AI before the references. For works listed with an arXiv version, all section, theorem, problem and page numbers refer to that version. Numbers in [2, 5] refer to the authors' preprints.
 
 Section 2 introduces the finite box quantity and treats linear averages. Section 3 collects estimates for exponential sums and their transfer to correlations. Section 4 proves control of the averages along $\lfloor n^c\rfloor$. Section 5 constructs the decomposition, and Section 6 completes the proof of Theorem 1.1.
+
+<!-- scene: So how would you .. To see that, read -->
 
 ### Section 2 | The finite box quantity and linear averages
 
@@ -113,6 +133,8 @@ Throughout Sections 2–6 we work with an action of the free abelian group $G=\b
 We write $\langle f,g\rangle=\int fg\,d\mu$, $\lVert f\rVert=\langle f,f\rangle^{1/2}$, $\Delta_h^g f=f\cdot T_g^h f$, $e(x)=e^{2\pi ix}$, $\{x\}=x-\lfloor x\rfloor$ and $\operatorname{dist}(x)$ for the distance from $x$ to the nearest integer. An interval is a finite set of consecutive integers, and $\mathbb{E}_{m\in J}$ denotes the average over a finite set $J$. We often use Young's inequality
 
 $$\langle f,g\rangle\le \tfrac12\bigl(u\lVert f\rVert^2+u^{-1}\lVert g\rVert^2\bigr)\qquad(u>0). \tag{2.1}$$
+
+<!-- scene: So a single score -->
 
 ##### 2.2 The box quantity
 
@@ -140,6 +162,8 @@ because $\langle T_a^j f,T_a^i f\rangle=\langle f,T_a^{i-j}f\rangle$. By inducti
 
 The recursion is modeled on the one satisfied by Host's box seminorm [19, Section 2.3, (11)], in which the $2^d$-th power of the seminorm for $d$ transformations is the limit of averages of the $2^{d-1}$-th powers of the seminorms of the functions $f\cdot T_d^nf$ for $d-1$ transformations. Our proof works with fixed finite widths and does not use the seminorm itself.
 
+<!-- scene: Now take a few .. And the blue pairs -->
+
 ##### 2.3 Factors and the differencing identity
 
 A *family of factors* consists of a distinguished pair $(t,f)$ and further pairs $(s_1,g_1),\dots,(s_d,g_d)$, where $t,s_i\in G$ and $f,g_i$ are bounded functions. Its term at $m\in\mathbb{Z}$ is
@@ -162,6 +186,8 @@ For each pair $(a,g)$ we have $T_a^m g\cdot T_a^{m+k}g=T_{s_1}^m\bigl(T_{a-s_1}^
 
 ### Text
 
+<!-- scene: So how would you .. To see that, read -->
+
 ##### 2.4 Control statements
 
 We say that a sequence $b:\mathbb N\to\mathbb{Z}$ *admits box control* if for every $d\ge 0$ and $\eta>0$ there is $\delta>0$ such that for every system, every family of $1$-bounded factors with $d$ further pairs and all widths $\mathbf M$ with $\Gamma_{\mathbf M}(f)<\delta$,
@@ -175,6 +201,8 @@ $$\Bigl\|\mathbb{E}_{n\le N}w(b(n))\Bigr\|^2\le \eta+B\,\Gamma_{\mathbf M}(f)\qq
 Indeed, given $d$ and $\eta>0$, take the constant $B$ for $\eta/2$ and put $\delta=(\eta/2)/(B+1)$. If $\Gamma_{\mathbf M}(f)<\delta$, then $B\,\Gamma_{\mathbf M}(f)\le\eta/2$ because $\Gamma_{\mathbf M}(f)\ge 0$.
 
 If $b$ admits box control, the functions are merely bounded and $f$ has small box quantity along the directions of the family, then $\mathbb{E}_{n\le N}w(b(n))\to 0$ in $L^2$: divide all functions by a common bound and choose widths making the box quantity small.
+
+<!-- scene: With ordinary steps and -->
 
 ##### 2.5 Linear averages
 
@@ -201,6 +229,8 @@ Let $d\ge 1$ and $\mathbf M=(M,\mathbf M')$. Put $u=\eta/4$ and let $B'$ be give
 $$\Bigl\langle \Delta_k^{s_1}g_1,\mathbb{E}_{i<N}w_k(m+r+i)\Bigr\rangle\le \frac u2+\frac1{2u}\bigl(\eta'+B'\,\Gamma_{\mathbf M'}(\Delta_k^t f)\bigr)=\frac\eta4+\frac{B'}{2u}\,\Gamma_{\mathbf M'}(\Delta_k^t f)$$
 
 for all large $N$, uniformly in $m$ and in the finitely many $k$. Averaging over $r,r'$ and taking $N$ so large that $2(2M/N)^2\le\eta/2$ gives the claim with $B=B'/u$. Taking $m=1$ gives (2.4) for $b(n)=n$, and hence box control.
+
+<!-- scene: With one direction left .. If the spacing were -->
 
 ### Section 3 | Exponential sums and transfer to correlations
 
@@ -280,6 +310,8 @@ The coefficient of $\lvert J\rvert$ is $(1/16+4(q+1)+1/8)/M<\varepsilon$. Summin
 
 ### Text
 
+<!-- scene: I've simplified that picture .. So a single score -->
+
 ##### 3.4 From characters to correlations
 
 ### Lemma 3.3
@@ -314,6 +346,8 @@ The trigonometric polynomial $\varepsilon+2\Phi_M-\lvert W\rvert^2$ is nonnegati
 
 The following estimate is one level of the argument behind Host's uniformity lemma [19, Lemma 2]. What matters is that the position of the interval is arbitrary.
 
+<!-- scene: Grouping pays off a .. So averaging across a -->
+
 ### Lemma 3.5
 
 Let $L$ be a list of directions with widths, $a\in G$, $M\ge 1$, $f$ $1$-bounded, $0<\varepsilon\le 1$, $v>0$, and let $J$ be an interval with $\lvert J\rvert\ge 16M/\varepsilon$. Then
@@ -328,6 +362,8 @@ If $L=((b,M'),L')$, then $\Gamma_L(\Delta_k^af)=\mathbb{F}_{M'}\bigl(h\mapsto\Ga
 
 ### Text
 
+<!-- scene: We measure the size .. A standard bound cuts -->
+
 ##### 3.5 Differencing with spaced shifts
 
 ### Lemma 3.6
@@ -340,6 +376,8 @@ $$\Bigl\|\sum_{n<\ell_0}z_n\Bigr\|^2\le(\ell_0+R\sigma)\Bigl(\frac{\ell_0}R+\bet
 
 Put $z_n=0$ for $n<0$. The functions $y_n=\mathbb{E}_{0\le r<R}z_{n+r\sigma}$, for $-R\sigma\le n<\ell_0$, have the same sum as the $z_n$. By the Cauchy–Schwarz inequality $\lVert \sum_ny_n\rVert^2\le(\ell_0+R\sigma)\sum_n\lVert y_n\rVert^2$. Expanding $\sum_n\lVert y_n\rVert^2$ over pairs $(r,r')$, each of the $R$ diagonal pairs contributes at most $\ell_0/R^2$ and each of the other $R(R-1)$ pairs at most $\beta/R^2$. So $\sum_n\lVert y_n\rVert^2\le\ell_0/R+\beta$.
 
+<!-- scene: In symbols, it's the .. With ordinary steps and -->
+
 ### Section 4 | Control of the averages along $\lfloor n^c\rfloor$
 
 Fix $1<c<2$ and write $a(n)=n^c$ and $m_n=\lfloor a(n)\rfloor$. For integers $o,n\ge 0$ let
@@ -347,6 +385,8 @@ Fix $1<c<2$ and write $a(n)=n^c$ and $m_n=\lfloor a(n)\rfloor$. For integers $o,
 $$D_o(n)=a(n+o)-a(n),\qquad E_o(n)=m_{n+o}-m_n$$
 
 be the real and the integer *lag* at shift $o$. By the definition of the integer part, $\lvert D_o(n)-E_o(n)\rvert<1$.
+
+<!-- scene: But jump out to .. Only about two hundredths -->
 
 ##### 4.1 Curvature on a block
 
@@ -367,6 +407,8 @@ $$\Bigl|\sum_{n\in J}e(\xi a(n))\Bigr|\le S(\theta_0,K,\ell_0):=20(4K\lambda\ell
 The mean value theorem, applied first to $t\mapsto a(t+1)-a(t)$ on $[n,n+1]$ and then to $t\mapsto t^{c-1}$, gives $\kappa(n)=c(c-1)t^{c-2}$ for some $t\in(n,n+2)\subset[N,4N]$. As $-1<c-2<0$, we have $\tfrac14N^{c-2}\le t^{c-2}\le N^{c-2}$. The difference in (4.1) is the sum of $\kappa(n+i+i')$ over $i<o$ and $i'<j$. The limits follow from $c-2<0<c-1$. For $\xi>0$, (4.2) is Lemma 3.1 with thresholds $\theta_0\lambda$ and $4K\lambda$; for $\xi<0$ apply this to $-\xi$ and take complex conjugates.
 
 ### Text
+
+<!-- scene: Now suppose you add .. So inside the group -->
 
 ##### 4.2 Nodes
 
@@ -394,6 +436,8 @@ For every $d\ge 0$ and $\eta>0$ there is $B\ge 0$ such that nodes with $d$ furth
 
 The proof is by induction on $d$ and occupies the next two subsections.
 
+<!-- scene: With one direction left .. So a single score -->
+
 ##### 4.3 Leaves
 
 ### Lemma 4.4
@@ -412,6 +456,8 @@ uniformly in $\nu$. For large $N$ we get $\lvert W(\theta)\rvert\le\varepsilon$,
 
 ### Text
 
+<!-- scene: Rounding makes the lag .. And the blue pairs -->
+
 ##### 4.4 One differencing step
 
 Let $d\ge 1$ and fix a family of $1$-bounded factors with further pairs $(s_1,g_1),\dots,(s_d,g_d)$ and widths $\mathbf M=(M,\mathbf M')$. Let $N\ge 2$ and $V\ge 0$, let $\nu=(I,P,\mathcal O,\chi)$ with $P>0$ be $(q,\mu_0,V)$-admissible in block $N$, and let $k\ge 1$ be a shift with $k\lambda\le 1$ and $Q_k:=k\lambda P\ge 1$.
@@ -426,6 +472,8 @@ $$\sum_n\langle z_n,z_{n+k}\rangle=\sum_{E\in J}\langle\Delta_E^{s_1}g_1,\,Z_{\n
 
 where $Z_{\nu_E}$ is formed with the family of Lemma 2.2 for the lag $E$.
 
+<!-- scene: Grouping pays off a .. So averaging across a -->
+
 ### Lemma 4.5
 
 In this situation, suppose that nodes with $d-1$ further factors satisfy the bound in the definition of control, for all systems and all families of $1$-bounded factors, with constants $\eta',B'\ge 0$, widths $\mathbf M'$ and parameters $(2q+1,\mu_0',4(V+1))$ in block $N$, where $\mu_0'\le 4/k$. Let $u,v>0$, $0<\varepsilon\le 1$ and $Q_k\ge 16M/\varepsilon$. Then
@@ -435,6 +483,8 @@ $$\sum_n\langle z_n,z_{n+k}\rangle\le 18P\gamma,\qquad \gamma=u+\frac{\eta'}u+\f
 #### Proof
 
 By (2.1) with parameter $uP'$, the term for $E$ is at most $\tfrac12P'(u+(\eta'+B'Y_E)/u)$, where $Y_E=\Gamma_{\mathbf M'}(\Delta_E^tf)$. By Lemma 3.5, $\mathbb{E}_{E\in J}Y_E\le v+v^{-1}(\varepsilon+2\Gamma_{\mathbf M}(f))$. Summing over $E$ gives at most $\tfrac12\Lambda P'\gamma\le\tfrac92Q_kP'\gamma=18P\gamma$.
+
+<!-- scene: Here's the snag. Both .. Repeating this with hops -->
 
 ### Proof of Proposition 4.3
 
@@ -452,6 +502,8 @@ $$\lVert Z_\nu\rVert^2\le(\lvert I\rvert+R\sigma)\Bigl(\frac{\lvert I\rvert}R+18
 
 The choice of $\sigma$ separates the scales. At a child obtained with shift $k$, we have $\lambda P'=4/k$, so the spacing chosen there by the same rule, with its own value $Q'$ of $Q$, is $\lceil Q'k/4\rceil$.
 
+<!-- scene: So a single score -->
+
 ##### 4.5 From blocks to averages
 
 ### Proposition 4.6
@@ -467,6 +519,8 @@ We claim that $\lVert \sum_{n=1}^{N'}w(m_n)\rVert\le 2\alpha N'+2N_0$ for all $N
 $$\Bigl\|\mathbb{E}_{n\le N'}w(m_n)\Bigr\|^2\le\Bigl(2\alpha+\frac{2N_0}{N'}\Bigr)^2\le 8\alpha^2+2\Bigl(\frac{2N_0}{N'}\Bigr)^2\le\eta+8B\,\Gamma_{\mathbf M}(f)$$
 
 for large $N'$. This is (2.4) with constant $8B$.
+
+<!-- scene: The rest follows a .. The other piece, seen -->
 
 ### Section 5 | Decomposition through Host's box system
 
@@ -546,6 +600,8 @@ Now apply (v).
 
 Suppose $\lvert f\rvert\le C$ and let $\zeta$ be the function $\zeta(x)=\max\{-C,\min\{C,x\}\}$. The space $\mathcal A$ is stable under composition with $\zeta$: for a structured function $h$, the continuous function $\zeta$ is a uniform limit of polynomials on the range of $h$, and $\zeta$ is $1$-Lipschitz. So $\mathcal W$ is stable under $\zeta$ as well. Let $g$ be the orthogonal projection of $f$ onto $\mathcal W$. Pointwise $(f-\zeta\circ g)^2+(g-\zeta\circ g)^2\le(f-g)^2$. Integrating and using $\lVert f-g\rVert\le\lVert f-\zeta\circ g\rVert$, we get $g=\zeta\circ g$, so $g$ is bounded. Take $f_0=f-g$, which has small box quantity by Lemma 5.4, and choose a structured $h$ close to $g\circ\pi$.
 
+<!-- scene: The jumbled piece has .. The other piece, seen -->
+
 ### Section 6 | Proof of Theorem 1.1
 
 We say that two sequences $(U_N)$ and $(U'_N)$ of bounded functions on a system *have a common limit* if $\lVert U_N-U'_{N'}\rVert\to 0$ as $N,N'\to\infty$. By completeness of $L^2$, both sequences then converge in $L^2$ to the same limit. The property is preserved under sums, under multiplication by a fixed bounded function and under approximation: it holds if for every $\varepsilon>0$ there are sequences with a common limit that are eventually within $\varepsilon$ of $U_N$ and of $U'_N$ respectively.
@@ -566,6 +622,8 @@ $$T_t^mh\cdot\prod_{i=1}^dT_{s_i}^mg_i=u_0\prod_{i=1}^dT_{s_i}^m(g_iu_i)\qquad\t
 
 If $d=0$ this is constant. If $d\ge 1$, the product on the right is the term of a family with $d-1$ further factors, to which the induction hypothesis applies, and multiplication by $u_0$ is bounded on $L^2$.
 
+<!-- scene: So for every power .. Here, settling means that -->
+
 ### Proof of Theorem 1.1
 
 Replace each $f_i$ by a bounded measurable representative; this changes the averages only on a null set. Writing each $f_i$ in terms of its real and imaginary parts expands both averages into the same combination of $2^\ell$ averages of real functions, so we may assume that the $f_i$ are real and bounded by some $C$.
@@ -573,6 +631,8 @@ Replace each $f_i$ by a bounded measurable representative; this changes the aver
 Let $G$ act on $X$ by sending $e_i$ to $T_i$ for $i\le\ell$ and to the identity otherwise. Consider the space $\Omega=(\mathbb R^\ell)^G$ with the shift action $(T_gy)(g')=y(g+g')$, and the map $\Psi:X\to\Omega$ given by $\Psi(x)(g)=(f_i(T_gx))_{i\le\ell}$. Then $\Omega$ with the image measure $\Psi_*\mu$ is a standard Borel system and $\Psi$ intertwines the actions. Let $\tilde f_i(y)$ be the $i$-th coordinate of $y(0)$, truncated to $[-C,C]$. The averages formed from the $\tilde f_i$ along $e_1,\dots,e_\ell$ pull back under $\Psi$ to the averages on $X$.
 
 By Propositions 2.3, 4.6 and 6.1, the two sequences of averages on $\Omega$ have a common limit. Hence they converge in $L^2$ to the same limit. Pulling back along $\Psi$ and passing to complex values is continuous on $L^2$, so the same holds on $X$.
+
+<!-- scene: That answers one part .. For powers above two -->
 
 ### Section A | Correspondence with the Lean formalization
 

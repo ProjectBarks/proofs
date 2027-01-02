@@ -104,6 +104,7 @@ def main():
     if plain:
         tree.write(f"{stage}/fallback.json", json.dumps(plain))
         run("node", "scripts/fallback.mjs", "fallback.json")
+    embed.stage(root, stage)
     run("npm", "run", "--silent", "check")
     run("npm", "run", "--silent", "build", "--", "--outDir", out, "--emptyOutDir", "--logLevel", "warn")
     embed.site(root, out)
