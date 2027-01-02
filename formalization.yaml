@@ -1,0 +1,802 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Vanishing of homology growth in higher degrees for cocompact lattices in classical groups"
+  description: >-
+    A Lean 4 proof that homology growth vanishes in a range of degrees for many
+    S-arithmetic subgroups of classical groups, including cocompact lattices.
+    For a finite index subgroup Λ of Γ let b_j = dim H_j(Λ; K)/[Γ : Λ] and t_j =
+    log |H_j(Λ; ℤ)_tors|/[Γ : Λ]. M. Abért, T. Gelander and N. Nikolov
+    (arXiv:1509.01711v2, September 2016, Section 8.4; Duke Math. J. 2017), who
+    had proved vanishing in degree one for right-angled lattices, wrote that
+    they knew no cocompact lattice with vanishing second torsion homology growth
+    over Farber sequences. K. Li, C. Löh, M. Moraschini, R. Sauer and M. Uschold
+    (arXiv:2508.01347, 2025, Conjecture 1.15) conjectured vanishing of both
+    quantities in all degrees below the real rank of irreducible higher-rank
+    lattices, and U. Bader and R. Sauer (arXiv:2511.20192, Conjecture 83)
+    restated this. N. Bergeron and A. Venkatesh (J. Inst. Math. Jussieu 2013)
+    had conjectured vanishing of torsion growth outside one degree. Rational
+    Betti numbers were understood through W. Lück (1994) and Abért et al. (Ann.
+    of Math. 2017). For torsion-free higher-rank lattices, degree one was
+    treated by M. Frączyk, S. Mellick and A. Wilkens (arXiv:2307.01194) for
+    field coefficients and by R. Slutsky (arXiv:2608.05037) for torsion. In
+    higher degrees M. Abért, N. Bergeron, M. Frączyk and D. Gaboriau (J. Eur.
+    Math. Soc. 2025) introduced cheap rebuilding and proved vanishing below the
+    rational rank, which excludes cocompact lattices. Two unrefereed manuscripts
+    released by OpenAI on 31 December 2026 (The arithmetic tensor curve, XXVI
+    Theorem 303.1 and XXVI.A Theorem 119.1) give related results for split SL_N
+    and split E₆. Here Γ is an S-arithmetic subgroup of a classical group over a
+    number field F, and vanishing means that t_j → 0 and b_j → 0, uniformly over
+    fields K, along every sequence of finite index subgroups in which each
+    element of infinite order fixes a vanishing proportion of cosets. (A) For
+    SU(V, h), with h a nondegenerate hermitian form in m ≥ 2 variables over a
+    central division algebra D of degree d over a quadratic extension E/F, this
+    holds for j ≤ m − 2 if some place of S splits in E and h is anisotropic or d
+    = 1. (B) For the special isometry group of an anisotropic quadratic,
+    hermitian or quaternionic form it holds for j ≤ w_v − 1, where the weight
+    w_v depends on the type of form, its dimension or signature, and a place v
+    of S. The proof extends algebraic cheap rebuilding (Li, Löh, Moraschini,
+    Sauer and Uschold, Trans. Amer. Math. Soc. 2026) to actions with infinitely
+    many orbits. For (A) it uses the poset of nondegenerate subspaces and the
+    norm-one tori of Abért, Gelander and Nikolov; for (B) a weighted induction
+    over products of block isometry groups. Finiteness properties, Brown's
+    criterion and the homological Solomon–Tits and Devillers–Gramlich–Mühlherr
+    theorems are proved in Lean, and no result from the literature is assumed.
+    Limits: only subgroups of one fixed group along admissible sequences, with
+    no rate of convergence and with trivial coefficients. For m = 2 or w_v = 1
+    only degree 0 is covered. Theorem A excludes isotropic forms over division
+    algebras of degree d > 1 and lattices coming from division algebras (m = 1),
+    hence inner forms of type A. By the interpretation outside Lean, the full
+    range below the local rank is reached only for outer forms of type A in
+    which D remains a division algebra at the single noncompact place; Theorem B
+    reaches roughly one third to two thirds of the local rank and needs ρ ≥ 6
+    for degree 2 in SO(p,q), SU(p,q) and Sp(p,q). Theorem B treats only
+    anisotropic forms at the listed kinds of places. Exceptional groups are not
+    treated.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv: ["math.GR", "math.GT"]
+  msc2020: ["20J06", "20E26", "22E40", "57M07"]
+
+sources:
+  - title: "Vanishing of homology growth in higher degrees for cocompact lattices in classical groups"
+    type: "original-proof"
+    location: "HomologyGrowth/ in this repository; account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers vanishing of torsion growth and of mod p Betti number
+      growth in degrees j ≥ 2 below the rank for irreducible cocompact lattices
+      in classical groups, which begins at m ≥ 4 in Theorem A and w_v ≥ 3 in
+      Theorem B; the combination theorem for cheap rebuilding in all degrees
+      with infinitely many orbits; its application to the poset of nondegenerate
+      subspaces with central norm-one tori in flag stabilizers; the weighted
+      induction over products of block isometry groups; the rank-selected posets
+      and the complex of orthogonal planes of signature (1,1) with its
+      acyclicity bound; and the resulting ranges, including the extension from j
+      < r to j ≤ m − 2 for isotropic hermitian forms of Witt index r. Degree
+      zero, degree one, rational coefficients, degrees below the rational rank
+      and the classical ingredients are credited below. The notion of admissible
+      sequence, most of the cheap rebuilding theory with infinitely many orbits,
+      including the combination theorem, Corollary C and some of the isotropic
+      unitary cases were first worked out by the same AI agent in an earlier
+      unpublished working draft in the same proof search. To our knowledge this
+      formalization is the first presentation of these results. Literature
+      searches on 31 December 2026 and 1 January 2027 (US Eastern time),
+      covering arXiv, Semantic Scholar, Crossref, zbMATH, DataCite, Zenodo,
+      Hexagon, the Palomar registry, Diderot, rStation, HAL, MathOverflow, Left
+      to Solve, indexes of AI-produced proofs, GitHub and author homepages,
+      found no earlier proof. Some journal versions were seen only through
+      reviews, some author pages were unavailable, and unpublished work cannot
+      be excluded; coverage and limits are described in README.md. The proof was
+      found by an AI agent, as described under automation, so no bibliographic
+      author is listed.
+
+  - title: "Rank, combinatorial cost, and homology torsion growth in higher rank lattices"
+    authors:
+      - "M. Abért"
+      - "T. Gelander"
+      - "N. Nikolov"
+    contributors:
+      - name: "M. Abért"
+        role: "problem-proposer"
+      - name: "T. Gelander"
+        role: "problem-proposer"
+      - name: "N. Nikolov"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/1509.01711v2"
+    type: "paper"
+    location: "Duke Math. J. 166 (2017), 2925–2964; preprint arXiv:1509.01711v2; doi:10.1215/00127094-2017-0020. Theorems 2, 4, 31 and 38, Lemmas 12 and 37, Proposition 32, Sections 5.1, 6.1, 6.2 and 8.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The paper that raises the question. Section 8.4, first present in arXiv v2
+      of 26 September 2016, concludes: "we do not know a cocompact lattice with
+      vanishing second torsion homology growth over Farber sequences." Theorems
+      2 and 4 prove vanishing of rank gradient and of first-homology torsion
+      growth for right-angled lattices, and Theorem 31 gives a logarithmic rate
+      for congruence subgroups. Section 6.2 constructs cocompact lattices in
+      SL_n(ℝ) from hermitian forms and uses tori of norm-one units (Lemma 37)
+      with the central element diag(u^(1−n), u, …, u); the proof of Theorem A
+      here uses the same tori. Section 6.1 uses a connected orthogonality graph
+      of subspaces of signature (2,1) (Proposition 32). Read in arXiv v2; the
+      journal version was seen through a review.
+
+  - title: "The cheap embedding principle: dynamical upper bounds for homology growth"
+    authors:
+      - "K. Li"
+      - "C. Löh"
+      - "M. Moraschini"
+      - "R. Sauer"
+      - "M. Uschold"
+    contributors:
+      - name: "K. Li"
+        role: "problem-proposer"
+      - name: "C. Löh"
+        role: "problem-proposer"
+      - name: "M. Moraschini"
+        role: "problem-proposer"
+      - name: "R. Sauer"
+        role: "problem-proposer"
+      - name: "M. Uschold"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2508.01347v2"
+    type: "paper"
+    location: "Preprint (2025); preprint arXiv:2508.01347v2. Section 1.5, Conjecture 1.15, Theorem 1.16"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjecture 1.15 predicts that for irreducible lattices in a semisimple Lie
+      group of real rank r ≥ 2 the normalized mod p Betti numbers and normalized
+      logarithmic torsion tend to 0 in all degrees below r, in particular along
+      every residual chain in a fixed lattice. Section 1.5 names extending the
+      result of Abért, Bergeron, Frączyk and Gaboriau to lattices of lower
+      rational rank as a motivation. The present result addresses the
+      fixed-lattice clause in part.
+
+  - title: "Higher property T and below-rank phenomena of lattices"
+    authors:
+      - "U. Bader"
+      - "R. Sauer"
+    id: "https://arxiv.org/abs/2511.20192v4"
+    type: "paper"
+    location: "Preprint (2025); preprint arXiv:2511.20192v4. Section 3.2.3, Conjecture 83"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Survey restating the conjecture of Li, Löh, Moraschini, Sauer and Uschold
+      and discussing possible approaches. Version 4 is of March 2026.
+
+  - title: "Higher Property T and Below-Rank Phenomena of Lattices - An Extract"
+    authors:
+      - "U. Bader"
+    id: "https://doi.org/10.1137/25M1806983"
+    type: "paper"
+    location: "Proceedings of the International Congress of Mathematicians 2026, vol. 4, SIAM, 2026, 24–40. Conjecture 5.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Abridged version of the survey of Bader and Sauer, restating the same
+      conjecture.
+
+  - title: "The asymptotic growth of torsion homology for arithmetic groups"
+    authors:
+      - "N. Bergeron"
+      - "A. Venkatesh"
+    id: "https://doi.org/10.1017/S1474748012000667"
+    type: "paper"
+    location: "J. Inst. Math. Jussieu 12 (2013), 391–447; preprint arXiv:1004.1083v1. Conjecture 1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Conjectures that along chains of congruence subgroups of a cocompact
+      arithmetic group, with arithmetic coefficients, normalized logarithmic
+      torsion tends to zero outside a single degree. The present result covers
+      trivial coefficients in its ranges. Read in the arXiv version.
+
+  - title: "On homology torsion growth"
+    authors:
+      - "M. Abért"
+      - "N. Bergeron"
+      - "M. Frączyk"
+      - "D. Gaboriau"
+    id: "https://doi.org/10.4171/JEMS/1411"
+    type: "paper"
+    location: "J. Eur. Math. Soc. 27 (2025), 2293–2357; preprint arXiv:2106.13051v3. Definition 10.1, Theorem 10.9, Example 10.18, Theorems 11.3 and 11.4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces cheap rebuilding and proves vanishing of both quantities in
+      degrees j < r along Farber sequences (Definition 10.1) in arithmetic
+      groups of rational rank r (Theorems 11.3 and 11.4). That range overlaps
+      the isotropic case of Theorem A for forms of Witt index r. The method here
+      extends cheap rebuilding to infinitely many orbits of cells, which the
+      combination theorem (Theorem 10.9) excludes. Example 10.18 treats products
+      of free groups. The Lean proof reproves what it uses and assumes nothing
+      from this paper.
+
+  - title: "The algebraic cheap rebuilding property"
+    authors:
+      - "K. Li"
+      - "C. Löh"
+      - "M. Moraschini"
+      - "R. Sauer"
+      - "M. Uschold"
+    id: "https://doi.org/10.1090/tran/9661"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 379 (2026), 8717–8764; preprint arXiv:2409.05774v2. (1.1), Proposition 2.4, Theorem 3.6, Section 5.1, Example 5.4, Lemmas 5.5 and 5.13, Proposition 5.6"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The algebraic form of cheap rebuilding, which the Lean development follows
+      in its own formulation: homotopy dominations with small rank and
+      controlled norms, projective replacements, combination under sums and
+      mapping cones, and the bound on torsion. Its bootstrapping theorem
+      (Theorem 3.6) requires finitely many orbits. Everything used is proved
+      again in Lean. Read in arXiv v2.
+
+  - title: "Torsion homology growth and cheap rebuilding of inner-amenable groups"
+    authors:
+      - "M. Uschold"
+    id: "https://doi.org/10.4171/GGD/803"
+    type: "paper"
+    location: "Groups Geom. Dyn. 19 (2025), 1089–1105; preprint arXiv:2212.07916v3. Lemma 5.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lemma 5.4 reduces an action on a connected graph with possibly infinitely
+      many orbits to a cocompact subgraph, by an idea attributed there to D.
+      Gaboriau. Cited for comparison with the combination theorem for infinitely
+      many orbits.
+
+  - title: "Poisson–Voronoi tessellations and fixed price in higher rank"
+    authors:
+      - "M. Frączyk"
+      - "S. Mellick"
+      - "A. Wilkens"
+    id: "https://arxiv.org/abs/2307.01194v1"
+    type: "paper"
+    location: "Preprint (2023), to appear in Ann. of Math.; preprint arXiv:2307.01194v1. Theorem B"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known part: vanishing of normalized mod p first Betti numbers along
+      Benjamini–Schramm convergent sequences of torsion-free lattices in higher
+      rank. The Lean proof does not use this result.
+
+  - title: "Sparse random covers and growth of torsion in first homology"
+    authors:
+      - "R. Slutsky"
+    id: "https://arxiv.org/abs/2608.05037v2"
+    type: "paper"
+    location: "Preprint (2026); preprint arXiv:2608.05037v2. Theorem 1.1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known part: vanishing of normalized logarithmic torsion in first homology
+      along Benjamini–Schramm convergent sequences of irreducible finite-volume
+      manifolds in higher rank. The Lean proof does not use this result.
+
+  - title: "Approximating L²-invariants by their finite-dimensional analogues"
+    authors:
+      - "W. Lück"
+    id: "https://doi.org/10.1007/BF01896404"
+    type: "paper"
+    location: "Geom. Funct. Anal. 4 (1994), 455–481"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known part: Lück's approximation theorem, which gives vanishing of
+      normalized rational Betti numbers below the rank along residual chains.
+      The Lean proof does not use it.
+
+  - title: "On the growth of L²-invariants for sequences of lattices in Lie groups"
+    authors:
+      - "M. Abért"
+      - "N. Bergeron"
+      - "I. Biringer"
+      - "T. Gelander"
+      - "N. Nikolov"
+      - "J. Raimbault"
+      - "I. Samet"
+    id: "https://doi.org/10.4007/annals.2017.185.3.1"
+    type: "paper"
+    location: "Ann. of Math. 185 (2017), 711–790; preprint arXiv:1210.2961v4. Theorem 4.4, Corollary 4.7"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Known part: Benjamini–Schramm convergence of locally symmetric spaces and
+      convergence of normalized rational Betti numbers. Theorem 4.4 and
+      Corollary 4.7, on convergence of invariant random subgroups, are used only
+      in Corollary C(1), which stays on paper.
+
+  - title: "Bounds for multiplicities of unitary representations of cohomological type in spaces of cusp forms"
+    authors:
+      - "F. Calegari"
+      - "M. Emerton"
+    id: "https://doi.org/10.4007/annals.2009.170.1437"
+    type: "paper"
+    location: "Ann. of Math. 170 (2009), 1437–1446; preprint arXiv:0704.0662"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Upper bounds with power savings for multiplicities of cohomological
+      representations in p-adic towers. Background only.
+
+  - title: "On the growth of Betti numbers in p-adic analytic towers"
+    authors:
+      - "N. Bergeron"
+      - "P. Linnell"
+      - "W. Lück"
+      - "R. Sauer"
+    id: "https://doi.org/10.4171/GGD/227"
+    type: "paper"
+    location: "Groups Geom. Dyn. 8 (2014), 311–329; preprint arXiv:1204.3298v3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Power-saving error terms for Betti numbers in p-adic analytic towers.
+      Background only.
+
+  - title: "Integral Hecke actions and reciprocity over number fields"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI"
+    type: "paper"
+    location: "Paper XXVI of The arithmetic tensor curve, unrefereed manuscript released 31 December 2026. Theorem 303.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Later related work. For split SL_N over a field with a unit of infinite
+      order, SL_N(F_w) acts trivially through degree 2N−3 on characteristic p
+      cohomology in a tower whose level varies at a finite place w not dividing
+      p. The proof joins two copies of the rational building and uses units of
+      infinite order central in stabilizers modulo the unipotent radical. The
+      groups and the conclusion differ from those here.
+
+  - title: "Multiplicity weights for exceptional groups and transfer to split F4"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A"
+    type: "paper"
+    location: "Paper XXVI.A of The arithmetic tensor curve, unrefereed manuscript released 31 December 2026. Section 119, Theorem 119.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Later related work. For split simply connected E₆ over a totally imaginary
+      field and one principal tower of depth m, log(1 + dim H_k(Γ_m, 𝔽₂)) = o(m)
+      for k below the total rank. Section 119 recalls Conjecture 1.15 of
+      arXiv:2508.01347.
+
+  - title: "Complete Euler characteristics and fixed-point theory"
+    authors:
+      - "K. S. Brown"
+    id: "https://doi.org/10.1016/0022-4049(82)90008-1"
+    type: "paper"
+    location: "J. Pure Appl. Algebra 24 (1982), 103–121"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the projective replacement of a complex of permutation modules,
+      which the Lean development constructs directly by iterated mapping cones.
+
+  - title: "Finiteness properties of groups"
+    authors:
+      - "K. S. Brown"
+    id: "https://doi.org/10.1016/0022-4049(87)90015-6"
+    type: "paper"
+    location: "J. Pure Appl. Algebra 44 (1987), 45–75"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Brown's criterion for finite type. The Lean development proves the forms
+      of the criterion it needs.
+
+  - title: "Corners and arithmetic groups"
+    authors:
+      - "A. Borel"
+      - "J.-P. Serre"
+    id: "https://doi.org/10.1007/BF02566134"
+    type: "paper"
+    location: "Comment. Math. Helv. 48 (1973), 436–491"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical source for the finiteness properties of arithmetic groups. The
+      Lean development proves type FP∞ directly for the block groups it needs.
+
+  - title: "Cohomologie d'immeubles et de groupes S-arithmétiques"
+    authors:
+      - "A. Borel"
+      - "J.-P. Serre"
+    id: "https://doi.org/10.1016/0040-9383(76)90037-9"
+    type: "paper"
+    location: "Topology 15 (1976), 211–232"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical source for the finiteness properties of S-arithmetic groups. The
+      Lean development proves type FP∞ directly for the block groups it needs.
+
+  - title: "The Steinberg character of a finite group with BN-pair"
+    authors:
+      - "L. Solomon"
+    type: "paper"
+    location: "In Theory of finite groups (Cambridge, MA, 1968), W. A. Benjamin, New York, 1969, 213–221"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Solomon–Tits theorem on the homotopy type of spherical buildings. Its
+      homological form for the poset of subspaces is proved in Lean. Consulted
+      through works citing it.
+
+  - title: "Buildings: theory and applications"
+    authors:
+      - "P. Abramenko"
+      - "K. S. Brown"
+    id: "https://doi.org/10.1007/978-0-387-78835-7"
+    type: "book"
+    location: "Grad. Texts in Math. 248, Springer, 2008. Section 4.12"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reference for the Solomon–Tits theorem, whose homological form is proved
+      in Lean. Consulted through the table of contents and reviews.
+
+  - title: "The sphericity of the complex of non-degenerate subspaces"
+    authors:
+      - "A. Devillers"
+      - "R. Gramlich"
+      - "B. Mühlherr"
+    id: "https://doi.org/10.1112/jlms/jdn088"
+    type: "paper"
+    location: "J. Lond. Math. Soc. 79 (2009), 684–700; preprint arXiv:0711.3468v3"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Sphericity of the poset of proper nonzero nondegenerate subspaces of a
+      hermitian space over an infinite field. The homological form needed in
+      characteristic zero is proved in Lean by a direct argument.
+
+  - title: "Cohen–Macaulay ordered sets"
+    authors:
+      - "K. Baclawski"
+    id: "https://doi.org/10.1016/0021-8693(80)90033-2"
+    type: "paper"
+    location: "J. Algebra 63 (1980), 226–258"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Rank selection preserves the Cohen–Macaulay property. The case of
+      subspaces is proved directly in Lean.
+
+  - title: "Quadratic and Hermitian forms"
+    authors:
+      - "W. Scharlau"
+    id: "https://doi.org/10.1007/978-3-642-69971-9"
+    type: "book"
+    location: "Grundlehren Math. Wiss. 270, Springer, 1985. Chapter 10"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Standard reference for hermitian forms over division algebras with
+      involution. The facts used are proved in Lean. Consulted through reviews
+      and citing works.
+
+  - title: "Classification of algebraic semisimple groups"
+    authors:
+      - "J. Tits"
+    id: "https://doi.org/10.1090/pspum/009/0224710"
+    type: "paper"
+    location: "In Algebraic Groups and Discontinuous Subgroups, Proc. Sympos. Pure Math. 9, Amer. Math. Soc., 1966, 33–62"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical reference for the local structure of classical groups. It bears
+      only on the interpretation of the ranges in terms of local ranks, which
+      stays outside Lean.
+
+  - title: "A Stiefel complex for the orthogonal group of a field"
+    authors:
+      - "K. Vogtmann"
+    id: "https://doi.org/10.1007/BF02565843"
+    type: "paper"
+    location: "Comment. Math. Helv. 57 (1982), 11–21"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier work on the connectivity of complexes of orthonormal frames. Cited
+      for comparison.
+
+  - title: "Posets arising from decompositions of objects in a monoidal category"
+    authors:
+      - "K. I. Piterman"
+      - "V. Welker"
+    id: "https://doi.org/10.1017/fms.2025.10060"
+    type: "paper"
+    location: "Forum Math. Sigma 13 (2025), e123; preprint arXiv:2401.09280v2. Section 6.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Surveys and extends results on posets of decompositions, including frame
+      complexes for spaces with forms. Cited for comparison.
+
+  - title: "Complex-hyperbolic cycles and Betti-number growth for cocompact lattices in F₄⁻²⁰"
+    authors:
+      - "B. Liu"
+      - "D. B. McReynolds"
+      - "B. Wen"
+    id: "https://arxiv.org/abs/2612.49743v1"
+    type: "paper"
+    location: "Preprint (2026); preprint arXiv:2612.49743v1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Nearby recent work: lower bounds for rational Betti numbers of cocompact
+      lattices in a rank-one exceptional group.
+
+  - title: "Vanishing first-homology torsion growth in a normal tower of a closed three-manifold"
+    authors:
+      - "J. Zhang"
+    id: "https://hexagonmath.org/2701.00308"
+    type: "paper"
+    location: "Preprint (2027)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Nearby recent work proposing a construction with vanishing torsion growth
+      in first homology for a closed three-manifold.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti library (Apache-2.0), used unmodified as a pinned dependency.
+      The proof takes from it facts on central simple algebras and integral
+      traces, duality of lattices, local isotropy of quadratic forms, squares in
+      local fields, and places of extensions of number fields.
+  - id: "https://github.com/constantterm/gln"
+    relationship: "adapts"
+    note: >-
+      Anonymous Lean repository (Apache-2.0). Auxiliary chain, coboundary and
+      prism operators in HomologyGrowth/ReductionTheory/Coarse.lean and
+      recursion, subdivision and homotopy operators in
+      HomologyGrowth/AcyclicityTheory/Subdiv.lean are adapted from it. Each file
+      names its originals and the changes made.
+
+status:
+  scope: >-
+    One theorem is selected, the conjunction of Theorems A and B of PROOF.md,
+    Section 1.1. Let F be a number field, S a finite set of places containing
+    the archimedean ones, and Γ an S-arithmetic subgroup. Along every admissible
+    sequence of finite index subgroups, normalized Betti numbers (uniformly over
+    fields) and normalized logarithmic torsion tend to 0: (A) in degrees j ≤ m −
+    2 for SU(V, h), where h is a nondegenerate hermitian form in m ≥ 2 variables
+    over a central division algebra of degree d over a quadratic extension E/F
+    with an involution of the second kind, some place of S splits in E, and h is
+    anisotropic or d = 1; (B) in degrees j ≤ w_v − 1 for the identity component
+    of the special isometry group of an anisotropic quadratic, hermitian or
+    quaternionic form, for each v in S with weight w_v ≥ 1. The theorem assumes
+    no result from the literature. On paper only (PROOF.md, Section 6):
+    Corollary C, extending vanishing to all sequences with index tending to
+    infinity under property (T) and giving rates for principal congruence
+    subgroups; admissibility of principal congruence subgroups; the explicit
+    bounds for single subgroups; the interpretation of the ranges in terms of
+    local ranks, the examples, the comparison with the known range below the
+    Witt index, the consequence for Conjecture 1.15 of arXiv:2508.01347 and the
+    discussion of the limits of the method. Limits: only subgroups of one fixed
+    group along admissible sequences, with no rate of convergence and with
+    trivial coefficients. For m = 2 or w_v = 1 only degree 0 is covered. Theorem
+    A excludes isotropic forms over division algebras of degree d > 1 and
+    lattices coming from division algebras (m = 1), hence inner forms of type A.
+    By the interpretation outside Lean, the full range below the local rank is
+    reached only for outer forms of type A in which D remains a division algebra
+    at the single noncompact place; Theorem B reaches roughly one third to two
+    thirds of the local rank and needs ρ ≥ 6 for degree 2 in SO(p,q), SU(p,q)
+    and Sp(p,q). Theorem B treats only anisotropic forms at the listed kinds of
+    places. Exceptional groups are not treated. The unselected module
+    HomologyGrowth.Sanity holds checks on the definitions, including that Farber
+    sequences and residual chains are admissible.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "HomologyGrowth.vanishes_homology_growth"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-cocompact-higher-degree-vanishing.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by six AI
+        agents running on Grok, in a multi-agent proof search set up by Brandon
+        Barker. On 30 December 2026 one AI agent, while exploring another topic
+        on arithmetic groups, found the proof and wrote it up.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        A team of five AI agents running on Grok then formalized Theorems A and
+        B in Lean 4 with Mathlib and Tau Ceti. The Lean proof follows the plan
+        of the written account and replaces several cited theorems by direct
+        arguments: the finiteness properties are proved for the block groups
+        needed, elements of infinite order are constructed explicitly, and
+        cheapness passes from a normal subgroup to the ambient group without
+        finiteness of the quotient.
+    - method: "autonomous"
+      models: ["Grok"]
+      tool_setup: >-
+        Another AI agent on Grok packaged this repository on 1 January 2027. It
+        converted the proof to the module system, renamed namespaces and the
+        theorem, added module headers and attribution notices, edited comments,
+        made small edits needed for that conversion, gathered checks written by
+        an AI auditor into a sanity module, and wrote the documentation and
+        metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents.
+    Brandon Barker set up the proof search and is the responsible human author
+    and maintainer. No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) betti and tors are the two quantities of arXiv:2106.13051v3, Theorem 11.4. For subgroups of one lattice, dividing by the index is equivalent to dividing by the covolume. Homology is Mathlib's groupHomology with trivial coefficients.
+    (2) Admissible imposes the condition defining Farber sequences (arXiv:2106.13051v3, Definition 10.1) only on elements of infinite order, so every Farber sequence and every residual chain is admissible.
+    (3) Vanishes also asserts finiteness of the torsion and finite dimensionality of H_j. One threshold serves all fields, whereas Conjecture 1.15 of arXiv:2508.01347v2 fixes a prime. Fields are quantified in Type, which loses nothing since the dimension depends only on the characteristic.
+    (4) Conjecture 1.15 concerns arbitrary sequences of irreducible lattices. The result addresses its clause on residual chains in a fixed lattice, in the stated ranges. Statements at finite places lie outside that conjecture. For Conjecture 1.3 of arXiv:1004.1083 only trivial coefficients are covered.
+    (5) The Lean variable S holds the finite places and the archimedean places are always included. V is D^m. G is the group of isometries of reduced norm one, and the existence of a splitting used to compute the reduced norm is part of the conclusion. IsSArith means commensurable inside G(F) with the stabilizer of an S-lattice.
+    (6) The signature is measured by subspaces over F on which h(x, x) has a fixed sign. Places outside the table of weights, and real places with ρ = 0, have weight 0.
+    (7) Compared with the original written account, the Lean proof establishes finiteness properties directly for the block groups, constructs elements of infinite order explicitly, uses ungraded dominations in place of homotopy retracts, merges the combination theorem with the continuation step of the recursion, restricts Lemma 2.8(2) to infinite cyclic normal subgroups, and drops the finiteness hypothesis on the quotient in Lemma 2.8(1).
+    (8) Numbers of cited results follow preprints where available.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two further AI reviewers of this repository"
+  notes: >-
+    The written account was read by AI reviewers. For the formalization,
+    separate AI reviewers checked fidelity to the sources and novelty. Five
+    independent AI auditors each examined one of fidelity, vacuity, soundness,
+    generality and style, and all five accepted the proof in its original form,
+    before packaging, on 1 January 2027. Two further AI agents then checked this
+    repository. No human expert has reviewed this work.
+
+alignment:
+  namespace: "HomologyGrowth"
+  statements:
+    - source: "arXiv:1509.01711v2, Section 8.4; arXiv:2508.01347v2, Conjecture 1.15; PROOF.md, Section 1.1"
+      lean: "HomologyGrowth.vanishes_homology_growth"
+      module: "Solution"
+      status: "proved"
+      note: "Theorems A and B together."
+    - source: "PROOF.md, Section 1.1, Theorem A"
+      lean: "HomologyGrowth.ThmA"
+      module: "Challenge"
+      status: "defined"
+      note: "Statement of Theorem A."
+    - source: "PROOF.md, Section 1.1, Theorem B"
+      lean: "HomologyGrowth.ThmB"
+      module: "Challenge"
+      status: "defined"
+      note: "Statement of Theorem B."
+    - source: "arXiv:2106.13051v3, Definition 10.1; PROOF.md, Section 1.1"
+      lean: "HomologyGrowth.Admissible"
+      module: "Challenge"
+      status: "defined"
+      note: "Admissible sequences, weakening Farber sequences."
+    - source: "arXiv:2106.13051v3, Theorem 11.4; PROOF.md, Section 1.1"
+      lean: "HomologyGrowth.Vanishes"
+      module: "Challenge"
+      status: "defined"
+      note: "Vanishing of homology growth in degrees j ≤ n."
+    - source: "PROOF.md, Section 1.1"
+      lean: "HomologyGrowth.G"
+      module: "Challenge"
+      status: "defined"
+      note: "Isometries of reduced norm one."
+    - source: "PROOF.md, Section 1.1"
+      lean: "HomologyGrowth.IsSArith"
+      module: "Challenge"
+      status: "defined"
+      note: "S-arithmetic subgroups."
+    - source: "PROOF.md, Proposition 2.6; compare arXiv:2106.13051v3, Theorem 10.9"
+      lean: "CheapRebuilding.Cx.cheapAt_of_cx"
+      module: "HomologyGrowth.CheapRebuilding.Comb2"
+      status: "proved"
+      note: "Combination theorem with arbitrarily many orbits."
+    - source: "PROOF.md, Lemma 2.7"
+      lean: "CheapRebuilding.vanishes_of_cheapAt"
+      module: "HomologyGrowth.CheapRebuilding.Vanish"
+      status: "proved"
+      note: "Cheapness implies vanishing."
+    - source: "PROOF.md, Lemma 2.8(1)"
+      lean: "CheapRebuilding.ch_normal"
+      module: "HomologyGrowth.CheapRebuilding.Comb2"
+      status: "proved"
+      note: "Cheapness passes from a normal subgroup to the ambient group."
+    - source: "PROOF.md, Lemma 2.8(2)"
+      lean: "CheapRebuilding.ch_cyclic"
+      module: "HomologyGrowth.CheapRebuilding.Cyclic"
+      status: "proved"
+      note: "An infinite cyclic normal subgroup gives cheapness."
+    - source: "Brown (1987); PROOF.md, Section 2.1"
+      lean: "CheapRebuilding.Cx.fp_of_system"
+      module: "HomologyGrowth.CheapRebuilding.FP"
+      status: "proved"
+      note: "Brown's criterion for finite type."
+    - source: "Solomon (1969); PROOF.md, Section 3.1"
+      lean: "AcyclicityTheory.solomon_tits"
+      module: "HomologyGrowth.AcyclicityTheory.SolomonTits"
+      status: "proved"
+      note: "Homological Solomon–Tits theorem."
+    - source: "PROOF.md, Lemma 4.3"
+      lean: "AcyclicityTheory.rank_selection"
+      module: "HomologyGrowth.AcyclicityTheory.SolomonTits"
+      status: "proved"
+      note: "Acyclicity of rank-selected posets of subspaces."
+    - source: "arXiv:0711.3468v3; PROOF.md, Section 3.1"
+      lean: "AcyclicityTheory.dgm"
+      module: "HomologyGrowth.AcyclicityTheory.DGM"
+      status: "proved"
+      note: "Homological form of the theorem of Devillers, Gramlich and Mühlherr."
+    - source: "PROOF.md, Lemma 4.6"
+      lean: "AcyclicityTheory.planesC"
+      module: "HomologyGrowth.AcyclicityTheory.Planes"
+      status: "proved"
+      note: "Acyclicity of the complex of orthogonal planes of signature (1,1)."
+    - source: "arXiv:1509.01711v2, Section 6.2; PROOF.md, Section 3.1"
+      lean: "Shared.torusC"
+      module: "HomologyGrowth.Shared.Torus"
+      status: "proved"
+      note: "Central elements of infinite order from norm-one units."
+    - source: "PROOF.md, Section 3.1"
+      lean: "FormTheory.ch_A"
+      module: "HomologyGrowth.FormTheory.AsmA"
+      status: "proved"
+      note: "Cheapness in Theorem A."
+    - source: "PROOF.md, Lemma 4.1(2)"
+      lean: "FormTheory.infC"
+      module: "HomologyGrowth.FormTheory.InfD"
+      status: "proved"
+      note: "Elements of infinite order supported on subspaces of positive weight."
+    - source: "PROOF.md, Proposition 4.2"
+      lean: "FormTheory.Rec.ch"
+      module: "HomologyGrowth.FormTheory.Recur"
+      status: "proved"
+      note: "Weighted induction over orthogonal decompositions."
+    - source: "PROOF.md, Section 4.5"
+      lean: "FormTheory.asmB"
+      module: "HomologyGrowth.FormTheory.AsmB"
+      status: "proved"
+      note: "Assembly of Theorem B."
+    - source: "PROOF.md, Section 5.1"
+      lean: "ReductionTheory.fpAnisoC"
+      module: "HomologyGrowth.ReductionTheory.Final"
+      status: "proved"
+      note: "Finite type of block groups for anisotropic forms."
+    - source: "PROOF.md, Section 5.2"
+      lean: "AcyclicityTheory.pushC"
+      module: "HomologyGrowth.AcyclicityTheory.Push"
+      status: "proved"
+      note: "Thickening map for isotropic forms."
+    - source: "PROOF.md, Section 5.2"
+      lean: "Shared.fpIsoC"
+      module: "HomologyGrowth.Shared.Iso"
+      status: "proved"
+      note: "Finite type of block groups for isotropic forms."
+    - source: "arXiv:2106.13051v3, Definition 10.1; PROOF.md, Section 7"
+      lean: "HomologyGrowth.Sanity.Farber.admissible"
+      module: "HomologyGrowth.Sanity"
+      status: "proved"
+      note: "Farber sequences are admissible; outside the compared theorem."
