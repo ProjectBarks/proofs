@@ -24,6 +24,7 @@ export function loadChecks(file, id, r) {
     cited: { questions: c.questions, read: [...(c.sources_read || []), ...cites(c.key_unread)], minor: cites(c.minor_unread) },
     how: c.statements.map((s) => s.how).join(' '),
     statements: c.statements.map((s) => ({ statement: t(s.statement), how: t(s.how), lean: Boolean(s.lean) })),
+    paper: c.paper,
     hold: c.hold ? esc(c.hold) : '',
     gaps: c.verdict === 'pass' ? [] : (c.gaps?.length ? c.gaps : ['Its checks are incomplete.']).map(t),
     errors,
@@ -57,7 +58,8 @@ function summary(s, table) {
 export function details(parts, checks, r, own = '') {
   // A citation that cannot be drawn stays as plain text.
   const t = (s) => { try { return r.inline(s); } catch { return esc(s.replace(/\$|MATHX/g, '')); } };
-  const { refs, works, quotes } = references(parts.map((p) => ({ source: p.source, related: p.related, ...p.checks?.cited, relied: `${p.checked || ''} ${p.checks?.how || ''}` })));
+  const paper = checks?.paper;
+  const { refs, works, quotes } = paper ? { refs: paper.references, works: [], quotes: [] } : references(parts.map((p) => ({ source: p.source, related: p.related, ...p.checks?.cited, relied: `${p.checked || ''} ${p.checks?.how || ''}` })));
   const groups = (checks?.groups || [{ statements: checks?.statements || [] }]).filter((g) => g.statements.length);
   const notes = parts.map((p) => summary(p.checked, p.checks?.statements.length));
   return {

@@ -336,6 +336,22 @@ body.split .eq { font-size: 17px; }
 .eq { overflow-x: auto; overflow-y: hidden; margin: .7em 0; padding: 2px 0; }
 .eq .katex-display { margin: .2em 0; }
 .paper ul, .paper ol { padding-left: 1.3em; margin: .4em 0; }
+/* Published papers. */
+.printed ul.labelled { list-style: none; padding-left: .6em; }
+.printed ul.labelled li + li { margin-top: .3em; }
+.printed .contents { margin-bottom: 1.2em; border-bottom: 0; }
+.printed .contents + .stage-of { margin-top: 0; }
+.printed .blk-text { margin-bottom: .6em; }
+.printed .stage-of .prose > h4.sub { display: block; padding-top: 0; border-top: 0; font-size: 14px; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.printed .paper h4.sub { margin: 1.6em 0 .5em; }
+.printed code { font: .78em/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.printed .paper table { display: block; max-width: 100%; overflow-x: auto; margin: .6em 0 1.4em; border-collapse: collapse; font-size: var(--fine); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.printed .paper th, .printed .paper td { padding: 6px 14px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.printed .paper th { font-weight: 700; color: #fff; border-bottom-color: #555; }
+.printed .paper table:has(th:nth-child(8)) :is(th, td) { padding-right: 8px; }
+.printed .paper th:last-child, .printed .paper td:last-child { padding-right: 0; }
+.printed .refs a { font-style: inherit; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .printed .katex-display > .katex > .katex-html > .katex-tag { position: static; display: block; text-align: right; } }
 
 @media (max-width: 640px) {
   :root { --small: 16px; --body: 18px; --head: 30px; }

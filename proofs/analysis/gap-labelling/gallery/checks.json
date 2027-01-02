@@ -1,0 +1,57 @@
+{
+ "statements": [
+  {
+   "statement": "**Theorem 1.1.** There exist an integer $n\\ge1$, a Cantor set $X$, a free and minimal action of $\\mathbb{Z}^n$ on $X$ by homeomorphisms, and an invariant Borel probability measure $\\mu$ on $X$ such that $\\mu(C(X,\\mathbb{Z}))\\subsetneq\\tau_\\mu(K_0(C(X)\\rtimes\\mathbb{Z}^n))$.",
+   "how": "Lean 4: `exists_counterexample`, `counterexample_of`",
+   "lean": true
+  },
+  {
+   "statement": "**Theorem 6.1.** For every surface family $S$, the number $\\chi(S)/2$ lies in $\\tau_\\mu(K_0(C(X)\\rtimes G))$.",
+   "how": "Lean 4: `halfEuler_of`, `modelExists_of`, `patchesGood`, `datumExists`, `datumIndex`",
+   "lean": true
+  }
+ ],
+ "paper": {
+  "id": "2701.01075",
+  "url": "https://hexagonmath.org/abs/2701.01075",
+  "author": "Brandon Barker",
+  "license": "CC BY 4.0",
+  "lean": "https://github.com/ProjectBarks/proofs/tree/42b167dfade5c062548db4e3d4b17f39f0ee5567",
+  "references": [
+   "J. F. Adams, *On Chern characters and the structure of the unitary group*, Proc. Cambridge Philos. Soc. **57** (1961), 189–199.",
+   "E. Akkermans, Y. Don, J. Rosenberg, and C. L. Schochet, *Relating diffraction and spectral data of aperiodic tilings: towards a Bloch theorem*, J. Geom. Phys. **165** (2021), Paper No. 104217; [arXiv:2007.15961v1](https://arxiv.org/abs/2007.15961v1).",
+   "J. Bellissard, *$K$-theory of C\\*-algebras in solid state physics*, Statistical Mechanics and Field Theory: Mathematical Aspects, Lecture Notes in Phys., vol. 257, Springer, Berlin, 1986, pp. 99–156.",
+   "J. Bellissard, *Gap labelling theorems for Schrödinger operators*, From Number Theory to Physics, Springer, Berlin, 1992, pp. 538–630.",
+   "J. Bellissard, R. Benedetti, and J.-M. Gambaudo, *Spaces of tilings, finite telescopic approximations and gap-labeling*, Comm. Math. Phys. **261** (2006), 1–41; [arXiv:math/0109062v2](https://arxiv.org/abs/math/0109062v2).",
+   "J. Bellissard, D. J. L. Herrmann, and M. Zarrouati, *Hulls of aperiodic solids and gap labeling theorems*, Directions in Mathematical Quasicrystals, CRM Monogr. Ser., vol. 13, Amer. Math. Soc., Providence, RI, 2000, pp. 207–258.",
+   "J. Bellissard, J. Kellendonk, and A. Legrand, *Gap-labelling for three-dimensional aperiodic solids*, C. R. Acad. Sci. Paris Sér. I Math. **332** (2001), 521–525.",
+   "J. Bellissard and E. Scoppola, *The density of states for almost periodic Schrödinger operators and the frequency module: a counter example*, Comm. Math. Phys. **85** (1982), 301–308.",
+   "M.-T. Benameur and V. Mathai, *Gap-labelling conjecture with nonzero magnetic field*, Adv. Math. **325** (2018), 116–164; [arXiv:1508.01064v5](https://arxiv.org/abs/1508.01064v5).",
+   "M.-T. Benameur and H. Oyono-Oyono, *Calcul du label des gaps pour les quasi-cristaux*, C. R. Math. Acad. Sci. Paris **334** (2002), 667–670.",
+   "M.-T. Benameur and H. Oyono-Oyono, *Gap-labelling for quasi-crystals (proving a conjecture by J. Bellissard)*, Operator Algebras and Mathematical Physics (Constanţa, 2001), Theta, Bucharest, 2003, pp. 11–22; [arXiv:math/0112113v1](https://arxiv.org/abs/math/0112113v1).",
+   "M.-T. Benameur and H. Oyono-Oyono, *Index theory for quasi-crystals I. Computation of the gap-label group*, J. Funct. Anal. **252** (2007), 137–170; manuscript [hal-00483066](https://hal.science/hal-00483066).",
+   "A. Connes, *A survey of foliations and operator algebras*, Operator Algebras and Applications, Part 1, Proc. Sympos. Pure Math., vol. 38, Amer. Math. Soc., Providence, RI, 1982, pp. 521–628.",
+   "A. Connes and H. Moscovici, *Cyclic cohomology, the Novikov conjecture and hyperbolic groups*, Topology **29** (1990), 345–388.",
+   "A. van Elst, *Gap-labelling theorems for Schrödinger operators on the square and cubic lattice*, Rev. Math. Phys. **6** (1994), 319–342.",
+   "A. Forrest and J. Hunton, *The cohomology and $K$-theory of commuting homeomorphisms of the Cantor set*, Ergodic Theory Dynam. Systems **19** (1999), 611–625.",
+   "A. Forrest, J. Hunton, and J. Kellendonk, *Topological invariants for projection method patterns*, Mem. Amer. Math. Soc. **159** (2002), no. 758; [arXiv:math/0010265v1](https://arxiv.org/abs/math/0010265v1).",
+   "F. Gähler, J. Hunton, and J. Kellendonk, *Integral cohomology of rational projection method patterns*, Algebr. Geom. Topol. **13** (2013), 1661–1708; [arXiv:1202.2240v2](https://arxiv.org/abs/1202.2240v2).",
+   "F. Han, R. Huang, and W. Zhang, *Wu classes, signatures and Dirac indices on spin$^c$ manifolds*, preprint, 2026, [arXiv:2612.10374v1](https://arxiv.org/abs/2612.10374v1).",
+   "O. Haution, *Integrality of the Chern character in small codimension*, Adv. Math. **231** (2012), 855–878; [arXiv:1103.4084v4](https://arxiv.org/abs/1103.4084v4).",
+   "P. Kalugin, *Cohomology of quasiperiodic patterns and matching rules*, J. Phys. A **38** (2005), 3115–3132; preprint version, titled *Cohomology of matching rules*, [arXiv:math-ph/0407076v1](https://arxiv.org/abs/math-ph/0407076v1).",
+   "J. Kaminker and I. Putnam, *A proof of the gap labeling conjecture*, Michigan Math. J. **51** (2003), 537–546; [arXiv:math/0205102v1](https://arxiv.org/abs/math/0205102v1).",
+   "J. Kellendonk, *Bragg spectrum, $K$-theory and gap labelling of aperiodic solids*, preprint, 2021, revised 2022, [arXiv:2107.00737v2](https://arxiv.org/abs/2107.00737v2).",
+   "J. Liu, J. Rosenberg, and R. Treviño, *New results on tilings via cup products and Chern characters on tiling spaces*, Algebr. Geom. Topol. **26** (2026), 1155–1193; [arXiv:2409.18789v3](https://arxiv.org/abs/2409.18789v3).",
+   "H. Matui, *Étale groupoids arising from products of shifts of finite type*, Adv. Math. **303** (2016), 502–548; [arXiv:1512.01724v1](https://arxiv.org/abs/1512.01724v1).",
+   "H. Matui, *HK and GL*, preprint, 2026, [arXiv:2607.00577v1](https://arxiv.org/abs/2607.00577v1).",
+   "H. Matui and T. Mori, *Cup and cap products for cohomology and homology groups of ample groupoids*, Münster J. Math. **18** (2025), 119–140; [arXiv:2411.14906v3](https://arxiv.org/abs/2411.14906v3).",
+   "C. C. Moore and C. Schochet, *Global analysis on foliated spaces*, Math. Sci. Res. Inst. Publ., vol. 9, Springer, New York, 1988; second edition, Cambridge Univ. Press, Cambridge, 2006.",
+   "P. Piazza and T. Schick, *Rho-classes, index theory and Stolz' positive scalar curvature sequence*, J. Topol. **7** (2014), 965–1004; [arXiv:1210.6892v3](https://arxiv.org/abs/1210.6892v3).",
+   "V. Proietti and M. Yamashita, *Chern character for torsion-free ample groupoids*, preprint, 2025, revised 2026, [arXiv:2509.07663v2](https://arxiv.org/abs/2509.07663v2).",
+   "J. Rosenberg, *Complex $K$-theory of 4-complexes*, Indiana Univ. Math. J. **75** (2026), 1111–1116; [arXiv:2409.16557v3](https://arxiv.org/abs/2409.16557v3).",
+   "Y. Shmalo, *Ranges of the pairings for $N$ fermions on a Delone set*, preprint, Zenodo, 25 December 2026, <https://doi.org/10.5281/zenodo.25624784>.",
+   "*A counterexample to Bellissard's gap labelling conjecture*, Lean 4 formalization, 2027, <https://github.com/ProjectBarks/proofs/tree/42b167dfade5c062548db4e3d4b17f39f0ee5567>."
+  ]
+ },
+ "verdict": "pass"
+}

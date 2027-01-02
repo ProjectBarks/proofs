@@ -1,0 +1,84 @@
+paper_item,label,relation,lean_declaration,file,line,commit,note
+"Section 1.2, definition of p_c",,direct,CriticalFPP.pc,CriticalFPP/Defs.lean,127,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Definition of the critical probability.
+"Section 1.2, definitions of pi(n) and tau(x)",,direct,CriticalFPP.oneArm,CriticalFPP/Defs.lean,145,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Section 1.2, definitions of pi(n) and tau(x)",,direct,CriticalFPP.twoPoint,CriticalFPP/Defs.lean,148,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(1.1),eq:tail,direct,CriticalFPP.tailBound,CriticalFPP/Defs.lean,70,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,For mu = 0 and k > 0 the Lean expression equals 0.
+Theorem 1.1,thm:lattice,direct,CriticalFPP.critical_passage_time_le_log,Solution.lean,58,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Theorem 1.1,thm:lattice,direct,CriticalFPP.Proof.lattice,CriticalFPP/Main.lean,305,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Section 1.2, remarks after Theorem 1.1",,composition,CriticalFPP.critical_passage_time_le_log,Solution.lean,58,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,E T_n <= log n + C is clause (a) at d = 3. The other two consequences are derived in the Sanity module.
+"Section 1.2, remarks after Theorem 1.1",,composition,CriticalFPP.Sanity.ae_upper,CriticalFPP/Sanity.lean,138,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,E T_n <= log n + C is clause (a) at d = 3. The other two consequences are derived in the Sanity module.
+"Section 1.2, remarks after Theorem 1.1",,composition,CriticalFPP.Sanity.chayes,CriticalFPP/Sanity.lean,144,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,E T_n <= log n + C is clause (a) at d = 3. The other two consequences are derived in the Sanity module.
+Theorem 1.2,thm:graph,weakening,CriticalFPP.graph_passage_time_bounds,Solution.lean,40,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"The paper assumes that some walk joins S to A. Lean also covers unreachable targets, where passageTime is 0 (CriticalFPP.Sanity.passageTime_of_no_walk checks one such case)."
+Theorem 1.2,thm:graph,weakening,CriticalFPP.GraphBounds,CriticalFPP/Defs.lean,80,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"The paper assumes that some walk joins S to A. Lean also covers unreachable targets, where passageTime is 0 (CriticalFPP.Sanity.passageTime_of_no_walk checks one such case)."
+Theorem 1.2,thm:graph,weakening,CriticalFPP.Proof.finite_graph,CriticalFPP/Graph.lean,298,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"The paper assumes that some walk joins S to A. Lean also covers unreachable targets, where passageTime is 0 (CriticalFPP.Sanity.passageTime_of_no_walk checks one such case)."
+Example 1.3,ex:small,composition,CriticalFPP.Sanity.parallel_edges_examples,CriticalFPP/Sanity.lean,186,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean proves the values of E T and g. The decimal approximations of the logarithms are computed separately.
+Lemma 2.1,lem:succ,composition,CriticalFPP.Proof.T_zero_iff,CriticalFPP/Exploration.lean,211,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 2.1,lem:succ,composition,CriticalFPP.Proof.T_succ,CriticalFPP/Exploration.lean,240,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Section 2.2, definitions of D, Q, a and b",,composition,CriticalFPP.Proof.qv,CriticalFPP/Exploration.lean,288,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"Lean works with the expectation of a general function of the passage time. In genPot that function is s z^k, so the Lean value is s times the value in the paper."
+"Section 2.2, definitions of D, Q, a and b",,composition,CriticalFPP.Proof.Q,CriticalFPP/Exploration.lean,291,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"Lean works with the expectation of a general function of the passage time. In genPot that function is s z^k, so the Lean value is s times the value in the paper."
+"Section 2.2, definitions of D, Q, a and b",,composition,CriticalFPP.Proof.pa,CriticalFPP/Exploration.lean,294,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"Lean works with the expectation of a general function of the passage time. In genPot that function is s z^k, so the Lean value is s times the value in the paper."
+"Section 2.2, definitions of D, Q, a and b",,composition,CriticalFPP.Proof.Q_empty,CriticalFPP/Exploration.lean,297,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"Lean works with the expectation of a general function of the passage time. In genPot that function is s z^k, so the Lean value is s times the value in the paper."
+Definition 2.2,def:state,composition,CriticalFPP.Proof.Conn,CriticalFPP/Exploration.lean,189,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The hypotheses of core_ind.
+Definition 2.2,def:state,composition,CriticalFPP.Proof.Inv,CriticalFPP/Exploration.lean,307,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The hypotheses of core_ind.
+Definition 2.2,def:state,composition,CriticalFPP.Proof.core_ind,CriticalFPP/Exploration.lean,339,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The hypotheses of core_ind.
+Lemma 2.3,lem:rec,composition,CriticalFPP.Proof.core_ind,CriticalFPP/Exploration.lean,339,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The three cases are proved inside the induction core_ind.
+(2.1),eq:meas,direct,CriticalFPP.Proof.meas,CriticalFPP/Exploration.lean,336,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.1),eq:psi,composition,CriticalFPP.Proof.psi,CriticalFPP/Potential.lean,40,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.1),eq:psi,composition,CriticalFPP.Proof.pw_eq,CriticalFPP/Potential.lean,42,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.2),eq:psibd,composition,CriticalFPP.Proof.psi_self,CriticalFPP/Potential.lean,45,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.2),eq:psibd,composition,CriticalFPP.Proof.psi_zero,CriticalFPP/Potential.lean,48,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.3),eq:psige,direct,CriticalFPP.Proof.psi_ge,CriticalFPP/Potential.lean,50,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.4),eq:psider,direct,CriticalFPP.Proof.psi_deriv,CriticalFPP/Potential.lean,69,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.5),eq:delta,direct,CriticalFPP.Proof.dlt,CriticalFPP/Potential.lean,96,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 3.1,lem:drift,weakening,CriticalFPP.Proof.drift,CriticalFPP/Potential.lean,98,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean also allows z = 1 and states the inequality with the potential moved to the right side.
+Proposition 3.2,prop:approx,composition,CriticalFPP.Proof.gen_bound,CriticalFPP/Potential.lean,240,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean states both cases in one signed inequality and also allows z = 1.
+Proposition 3.2,prop:approx,composition,CriticalFPP.Proof.tot,CriticalFPP/Potential.lean,238,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean states both cases in one signed inequality and also allows z = 1.
+Proposition 3.2,prop:approx,composition,CriticalFPP.Proof.pa_eq,CriticalFPP/Limit.lean,185,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean states both cases in one signed inequality and also allows z = 1.
+(3.6),eq:ind,composition,CriticalFPP.Proof.genPot,CriticalFPP/Potential.lean,203,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.6),eq:ind,composition,CriticalFPP.Proof.fac,CriticalFPP/Potential.lean,166,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+(3.6),eq:ind,composition,CriticalFPP.Proof.core_ind,CriticalFPP/Exploration.lean,339,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 4.1,lem:sub,direct,CriticalFPP.Proof.T_sub,CriticalFPP/Subdivision.lean,331,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 4.2,lem:lim,weakening,CriticalFPP.Proof.lim_bound (step hev),CriticalFPP/Limit.lean,198,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"An intermediate step of lim_bound, stated in signed form."
+"Proof of Lemma 4.2, bound on delta",,direct,CriticalFPP.Proof.tot_le,CriticalFPP/Limit.lean,160,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Proposition 4.3,prop:gen,composition,CriticalFPP.Proof.bern_bound,CriticalFPP/Limit.lean,234,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Proposition 4.3,prop:gen,composition,CriticalFPP.Proof.bern_graph,CriticalFPP/Graph.lean,113,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Proposition 4.3,prop:gen,composition,CriticalFPP.Proof.pois_graph,CriticalFPP/Graph.lean,281,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Proposition 4.3,prop:gen,composition,CriticalFPP.Proof.int_pois,CriticalFPP/Graph.lean,214,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Proposition 4.3, sum over weightings",,direct,CriticalFPP.Proof.bex_tsum,CriticalFPP/Graph.lean,193,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 4.4,lem:conseq,composition,CriticalFPP.Proof.bounds_of_gen,CriticalFPP/Generating.lean,135,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean assumes the generating function bound only under the hypothesis g > 0.
+Lemma 4.4,lem:conseq,composition,CriticalFPP.Proof.mean_of_gen,CriticalFPP/Generating.lean,65,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean assumes the generating function bound only under the hypothesis g > 0.
+Lemma 4.4,lem:conseq,composition,CriticalFPP.Proof.tail_of_gen,CriticalFPP/Generating.lean,96,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Lean assumes the generating function bound only under the hypothesis g > 0.
+"Section 5, Harris inequality",,direct,CriticalFPP.Proof.Pb_harris,CriticalFPP/Lattice.lean,426,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The Harris inequality.
+"Section 5, Harris inequality",,direct,CriticalFPP.Proof.harris,CriticalFPP/Local.lean,220,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,The Harris inequality.
+"Section 5.1, definition of phi_p(n)",,direct,CriticalFPP.Proof.phi,CriticalFPP/Hammersley.lean,92,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.1,lem:ham,composition,CriticalFPP.Proof.ham_step,CriticalFPP/Hammersley.lean,164,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.1,lem:ham,composition,CriticalFPP.Proof.theta_zero,CriticalFPP/Hammersley.lean,312,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.2,lem:peierls,direct,CriticalFPP.Proof.theta_pos,CriticalFPP/Peierls.lean,481,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.3,lem:pc,direct,CriticalFPP.Proof.pc_spec,CriticalFPP/Peierls.lean,498,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.3,lem:pc,direct,CriticalFPP.Proof.pc_props,CriticalFPP/Hammersley.lean,338,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+Lemma 5.4,lem:arm,composition,CriticalFPP.Proof.one_arm,CriticalFPP/Arms.lean,42,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,one_arm is stated for every p with phi_p(2m+1) >= 1.
+Lemma 5.4,lem:arm,composition,CriticalFPP.Proof.arm_log,CriticalFPP/Main.lean,97,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,one_arm is stated for every p with phi_p(2m+1) >= 1.
+Lemma 5.4,lem:arm,composition,CriticalFPP.Proof.C1,CriticalFPP/Main.lean,95,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,one_arm is stated for every p with phi_p(2m+1) >= 1.
+Lemma 5.5,lem:two,composition,CriticalFPP.Proof.good_all,CriticalFPP/Arms.lean,220,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,good_all is stated for every p with phi_p >= 1 and every n >= 1.
+Lemma 5.5,lem:two,composition,CriticalFPP.Proof.site_log,CriticalFPP/Main.lean,125,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,good_all is stated for every p with phi_p >= 1 and every n >= 1.
+Lemma 5.5,lem:two,composition,CriticalFPP.Proof.C2,CriticalFPP/Main.lean,123,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,good_all is stated for every p with phi_p >= 1 and every n >= 1.
+Lemma 6.1,lem:limit,composition,CriticalFPP.Proof.lt_gen,CriticalFPP/Passage.lean,277,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,lt_gen gives g > 0 and part (ii) for every nonempty A. Lean applies bounds_of_gen to it for the targets used in Theorem 1.1.
+Lemma 6.1,lem:limit,composition,CriticalFPP.Proof.bounds_of_gen,CriticalFPP/Generating.lean,135,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,lt_gen gives g > 0 and part (ii) for every nonempty A. Lean applies bounds_of_gen to it for the targets used in Theorem 1.1.
+(6.1),eq:markov,direct,CriticalFPP.Proof.markov,CriticalFPP/Main.lean,162,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Theorem 1.1, bound on gamma",,composition,CriticalFPP.Proof.chern,CriticalFPP/Main.lean,185,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,chern states the existence of z > 1 and a positive exponent. The choice of z is inside its proof.
+"Proof of Theorem 1.1, Step 2",,direct,CriticalFPP.Proof.as_box,CriticalFPP/Main.lean,206,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Theorem 1.1, Step 3",,direct,CriticalFPP.Proof.as_site,CriticalFPP/Main.lean,252,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Section 1.4, the potential",,direct,CriticalFPP.Proof.psi,CriticalFPP/Potential.lean,40,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 3.1, mean value identity",,direct,CriticalFPP.Proof.drift (step hdiff),CriticalFPP/Potential.lean,140,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 3.1, bound on the product",,direct,CriticalFPP.Proof.drift (step h2),CriticalFPP/Potential.lean,148,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Proposition 3.2, Step 2",,direct,CriticalFPP.Proof.genPot (step),CriticalFPP/Potential.lean,212,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Field exh of genPot.
+"Proof of Proposition 3.2, Step 3",,direct,CriticalFPP.Proof.genPot (step),CriticalFPP/Potential.lean,220,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Field step of genPot.
+"Proof of Proposition 3.2, Step 3",,direct,CriticalFPP.Proof.fac_combine,CriticalFPP/Potential.lean,191,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Field step of genPot.
+"Proof of Lemma 4.1, extension h",,direct,CriticalFPP.Proof.D1,CriticalFPP/Subdivision.lean,255,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 5.1, union bound",,direct,CriticalFPP.Proof.ham_step (step),CriticalFPP/Hammersley.lean,259,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 5.5, logarithmic form",,direct,CriticalFPP.Proof.site_log (step h1),CriticalFPP/Main.lean,134,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 6.1, comparison with finite boxes",,composition,CriticalFPP.Proof.bT_gen,CriticalFPP/Passage.lean,262,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Proof of Lemma 6.1, comparison with finite boxes",,composition,CriticalFPP.Proof.lt_gen,CriticalFPP/Passage.lean,277,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,
+"Section 1.3, remark that g > 0 is automatic",,none,,,,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,An observation outside the theorem. The hypothesis g > 0 is kept in the statement.
+"Section 1.5, reliability",,cited,,,,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,"Consequence of Theorem 4.2 of Birnbaum, Esary and Marshall (1966). Not used in the proofs."
+"Section 1.5, Hamming distance",,cited,,,,b5d0d7ccd5724fa343832f5c12aba9823d5fb1e6,Proposition 10 and (3.2) of arXiv:1006.5073v2. Not used in the proofs.

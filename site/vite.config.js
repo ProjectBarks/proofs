@@ -77,9 +77,11 @@ function proofs() {
       for (const p of s.pages) {
         fs.mkdirSync(path.join(out, p.id), { recursive: true });
         fs.writeFileSync(path.join(out, p.id, 'index.html'), alone(shell, s, p));
+        // A published paper brings its own PDF.
+        if (p.given) fs.copyFileSync(path.resolve('papers', `${p.id}.pdf`), path.join(out, p.id, `${p.id}.pdf`));
       }
       const urls = new Map(s.pages.map((p) => [p.id, p.url]));
-      if (print) await printAll(s.pages.filter((p) => p.doc).map((p) => ({ id: p.id, doc: { ...p.doc, url: p.url } })), out, (id) => urls.get(id));
+      if (print) await printAll(s.pages.filter((p) => p.doc && !p.given).map((p) => ({ id: p.id, doc: { ...p.doc, url: p.url } })), out, (id) => urls.get(id));
     } },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {

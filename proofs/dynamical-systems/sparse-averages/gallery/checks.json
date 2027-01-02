@@ -1,0 +1,46 @@
+{
+ "statements": [
+  {
+   "statement": "**Theorem 1.1.** Let $1<c<2$ and $\\ell\\ge 1$. Let $T_1,\\dots,T_\\ell$ be commuting invertible measure-preserving transformations of a probability space $(X,\\mu)$ and let $f_1,\\dots,f_\\ell\\in L^\\infty(\\mu)$ be complex valued. Then both limits below exist in $L^2(\\mu)$ and $\\lim_{N\\to\\infty}\\mathbb{E}_{n\\le N}\\prod_{i=1}^\\ell T_i^{\\lfloor n^c\\rfloor}f_i=\\lim_{N\\to\\infty}\\mathbb{E}_{n\\le N}\\prod_{i=1}^\\ell T_i^nf_i$.",
+   "how": "Lean 4: `tendsto_sparse_average`, `main`",
+   "lean": true
+  }
+ ],
+ "paper": {
+  "id": "2701.01078",
+  "url": "https://hexagonmath.org/abs/2701.01078",
+  "author": "Brandon Barker",
+  "license": "CC BY 4.0",
+  "lean": "https://github.com/ProjectBarks/proofs/tree/284e8b7eb0dce0f0231e5b528902b42fb3d2939f",
+  "references": [
+   "T. Austin, *On the norm convergence of non-conventional ergodic averages*, Ergodic Theory Dynam. Systems **30** (2010), 321–338; [arXiv:0805.0320v3](https://arxiv.org/abs/0805.0320v3).",
+   "V. Bergelson and I. J. Håland Knutson, *Weak mixing implies weak mixing of higher orders along tempered functions*, Ergodic Theory Dynam. Systems **29** (2009), 1375–1416; [doi:10.1017/S0143385708000862](https://doi.org/10.1017/S0143385708000862).",
+   "M. Boshernitzan, *Uniform distribution and Hardy fields*, J. Anal. Math. **62** (1994), 225–240; [doi:10.1007/BF02835955](https://doi.org/10.1007/BF02835955).",
+   "M. Boshernitzan, R. L. Jones, and M. Wierdl, *Integer and fractional parts of good averaging sequences in ergodic theory*, Convergence in ergodic theory and probability (V. Bergelson, P. March, and J. Rosenblatt, eds.), Ohio State Univ. Math. Res. Inst. Publ., vol. 5, de Gruyter, Berlin, 1996, pp. 117–132; [doi:10.1515/9783110889383.117](https://doi.org/10.1515/9783110889383.117).",
+   "M. Boshernitzan, G. Kolesnik, A. Quas, and M. Wierdl, *Ergodic averaging sequences*, J. Anal. Math. **95** (2005), 63–103; [doi:10.1007/BF02791497](https://doi.org/10.1007/BF02791497).",
+   "J.-P. Conze and E. Lesigne, *Théorèmes ergodiques pour des mesures diagonales*, Bull. Soc. Math. France **112** (1984), 143–175; [doi:10.24033/bsmf.2003](https://doi.org/10.24033/bsmf.2003).",
+   "L. Daskalakis, *Ergodic theorems for bilinear averages, Roth's theorem and corners along fractional powers*, preprint, 2025, [arXiv:2504.18307v1](https://arxiv.org/abs/2504.18307v1).",
+   "S. Donoso, A. Koutsogiannis, B. Kuca, W. Sun, and K. Tsinas, *Seminorm estimates and joint ergodicity for pairwise independent Hardy sequences*, preprint, 2024, [arXiv:2410.15130v3](https://arxiv.org/abs/2410.15130v3).",
+   "S. Donoso, A. Koutsogiannis, B. Kuca, W. Sun, and K. Tsinas, *Resolving the joint ergodicity problem for Hardy sequences*, preprint, 2025, [arXiv:2506.20459v2](https://arxiv.org/abs/2506.20459v2).",
+   "S. Donoso, A. Koutsogiannis, and W. Sun, *Joint ergodicity for functions of polynomial growth*, Israel J. Math. **268** (2025), 315–363; [arXiv:2301.06911v2](https://arxiv.org/abs/2301.06911v2).",
+   "F. van Doorn, P. Durcik, J. Roos, L. Slavíková, and C. Thiele, *A blueprint for the formalization of norm-variation of multiple ergodic averages for commuting transformations*, preprint, 2026, [arXiv:2608.27321v1](https://arxiv.org/abs/2608.27321v1).",
+   "N. Frantzikinakis, *Multiple recurrence and convergence for Hardy sequences of polynomial growth*, J. Anal. Math. **112** (2010), 79–135; [arXiv:0903.0042v6](https://arxiv.org/abs/0903.0042v6).",
+   "N. Frantzikinakis, *A multidimensional Szemerédi theorem for Hardy sequences of different growth*, Trans. Amer. Math. Soc. **367** (2015), 5653–5692; [arXiv:1202.4784v1](https://arxiv.org/abs/1202.4784v1).",
+   "N. Frantzikinakis, *Some open problems on multiple ergodic averages*, Bull. Hellenic Math. Soc. **60** (2016), 41–90; [arXiv:1103.3808v3](https://arxiv.org/abs/1103.3808v3).",
+   "N. Frantzikinakis and B. Kuca, *Ergodic averages for sparse corners*, preprint, 2025, [arXiv:2510.27627v4](https://arxiv.org/abs/2510.27627v4).",
+   "N. Frantzikinakis, E. Lesigne, and M. Wierdl, *Random sequences and pointwise convergence of multiple ergodic averages*, Indiana Univ. Math. J. **61** (2012), 585–617; [arXiv:1012.1130v3](https://arxiv.org/abs/1012.1130v3).",
+   "H. Furstenberg and Y. Katznelson, *An ergodic Szemerédi theorem for commuting transformations*, J. Anal. Math. **34** (1978), 275–291; [doi:10.1007/BF02790016](https://doi.org/10.1007/BF02790016).",
+   "D. Goel, *Martingale peeling reduces non-algebraic and indicable amenable multiple ergodic averages pointwise to the Pinsker factor*, preprint, version 1, 1 January 2027, [doi:10.5281/zenodo.25861468](https://doi.org/10.5281/zenodo.25861468).",
+   "B. Host, *Ergodic seminorms for commuting transformations and applications*, Studia Math. **195** (2009), 31–49; [arXiv:0811.3703v1](https://arxiv.org/abs/0811.3703v1).",
+   "A. Koutsogiannis, *Multiple ergodic averages for tempered functions*, Discrete Contin. Dyn. Syst. **41** (2021), 1177–1205; [arXiv:2005.04294v2](https://arxiv.org/abs/2005.04294v2).",
+   "A. Koutsogiannis and K. Tsinas, *Ergodic averages for sparse sequences along primes*, J. Mod. Dyn. **22** (2026), 1–71; [arXiv:2309.04939v1](https://arxiv.org/abs/2309.04939v1).",
+   "B. Kuca, *Joint ergodicity – 40 years on*, preprint, 2026, [arXiv:2603.18974v1](https://arxiv.org/abs/2603.18974v1).",
+   "L. Kuipers and H. Niederreiter, *Uniform distribution of sequences*, Wiley-Interscience, New York, 1974.",
+   "E. Lesigne, *On the sequence of integer parts of a good sequence for the ergodic theorem*, Comment. Math. Univ. Carolin. **36** (1995), 737–743; <https://dml.cz/handle/10338.dmlcz/118801>.",
+   "D. J. Rudolph and B. Weiss, *Entropy and mixing for amenable group actions*, Ann. of Math. (2) **151** (2000), 1119–1150; [arXiv:math/0005304v1](https://arxiv.org/abs/math/0005304v1).",
+   "T. Tao, *Norm convergence of multiple ergodic averages for commuting transformations*, Ergodic Theory Dynam. Systems **28** (2008), 657–688; [arXiv:0707.1117v3](https://arxiv.org/abs/0707.1117v3).",
+   "*Norm convergence of multiple ergodic averages along $\\lfloor n^c\\rfloor$ for commuting transformations, $1<c<2$*, Lean 4 formalization, 2026, <https://github.com/ProjectBarks/proofs/tree/284e8b7eb0dce0f0231e5b528902b42fb3d2939f>."
+  ]
+ },
+ "verdict": "pass"
+}

@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import YAML from 'yaml';
 import { details, joinChecks, loadChecks, withheld } from './checks.mjs';
 import { merge } from './merge.mjs';
+import { citing, paperBody } from './paper.mjs';
 import { moveScenes, takeScenes } from './scenes.mjs';
 
 export const STATUSES = {
@@ -43,7 +44,7 @@ function tex(src, display, where) {
   }
 }
 
-function renderer(where) {
+function renderer(where, kept = false) {
   const store = [];
   const md = new MarkdownIt({ html: false, typographer: true });
   md.renderer.rules.link_open = (tokens, i, opts, env, self) => {
@@ -58,7 +59,7 @@ function renderer(where) {
   const hold = (html) => `MATHX${store.push(html) - 1}X`;
   const protect = (s) =>
     s
-      .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `\n\n${hold(`<div class="eq">${tex(m.trim(), true, where)}</div>`)}\n\n`)
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => { const h = hold(`<div class="eq">${tex(m.trim(), true, where)}</div>`); return kept ? h : `\n\n${h}\n\n`; })
       .replace(/\$([^$\n](?:[^$]*?[^$\n\\])?)\$/g, (_, m) => hold(tex(m, false, where)));
   const restore = (h) =>
     h
@@ -183,7 +184,7 @@ export function compileEntry(file) {
   if (!rediscovered && !combines && !parts.Proof) throw new Error(`${where}: missing "## Proof"`);
   if (combines && (scene || parts.Proof)) throw new Error(`${where}: a combined entry shows the merged animations and the proofs of its entries; leave out its own`);
   for (const k of Object.keys(parts)) if (!SECTIONS.includes(k)) throw new Error(`${where}: unknown section "## ${k}". Use ${SECTIONS.join(', ')}`);
-  const r = renderer(where);
+  let r = renderer(where);
   const scenes = takeScenes(parts.Proof || '', anim);
   // Manim-style text: \\ breaks a line and \quad is a space.
   const line = (t) => r.inline(t.replace(/\\\\/g, ' ').replace(/\$\\quad\$|\\quad/g, ' '));
@@ -195,6 +196,11 @@ export function compileEntry(file) {
   if (combines && (sections.length !== combines.length || new Set(sections.map((s) => s.of)).size !== combines.length)) throw new Error(`${where}: give each entry in "combines" one section`);
   const status = meta.status || 'likely-new';
   const checks = combines ? null : loadChecks(file, id, r);
+  const paper = checks?.paper;
+  if (paper) {
+    r = citing(renderer(where, true), paper.references.length);
+    Object.assign(checks, loadChecks(file, id, r));
+  }
   const about = { source: meta.source, checked: meta.checked || 'Lean proof independently checked', related: cited()[id] || [], checks };
   return {
     about,
@@ -230,7 +236,7 @@ export function compileEntry(file) {
       details: combines ? null : details([about], checks, r),
       caption: parts.Figure ? r.inline(parts.Figure) : '',
       animation: anim && { marks: meta.sound, duration: anim.duration, chapters: anim.chapters, lines: (anim.lines || []).map((l) => ({ time: l.time, html: l.text ? line(l.text) : '' })) },
-      body: parts.Proof ? compileBody(scenes, r, where) : '',
+      body: paper ? paperBody(parts.Proof || '', r, where) : parts.Proof ? compileBody(scenes, r, where) : '',
       source: parts.Proof ? scenes.text.replace(/^SCENEX\d+X$/gm, '') : '',
       checks,
     },

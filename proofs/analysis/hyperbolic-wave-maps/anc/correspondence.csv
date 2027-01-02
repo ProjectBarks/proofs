@@ -1,0 +1,146 @@
+paper_item,label,relation,lean_declaration,file,line,commit,note
+"Section 1.1, hyperbolic plane and length",,direct,HyperbolicWaveMap.H2,HyperbolicWaveMap/Defs.lean,42,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 1.1, hyperbolic plane and length",,direct,HyperbolicWaveMap.hNorm,HyperbolicWaveMap/Defs.lean,45,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(1.1),eq:wm,direct,HyperbolicWaveMap.box,HyperbolicWaveMap/Defs.lean,57,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(1.1),eq:wm,direct,HyperbolicWaveMap.dot,HyperbolicWaveMap/Defs.lean,61,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(1.1),eq:wm,direct,HyperbolicWaveMap.IsWaveMap,HyperbolicWaveMap/Defs.lean,65,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 1.1, component form of (1.1)",,direct,HyperbolicWaveMap.Sanity.equation_iff,HyperbolicWaveMap/Sanity.lean,81,a32b8b79f23bbeb039555198fdb662137253a4fc,"In the Sanity module, outside the compared theorem."
+"Section 1.1, wave maps as critical points of the action",,cited,,,,,"Krieger, arXiv:math/0503048v1, p. 1."
+"Section 1.1, Euler-Lagrange equations in component form",,direct,HyperbolicWaveMap.Sanity.euler_lagrange_iff,HyperbolicWaveMap/Sanity.lean,65,a32b8b79f23bbeb039555198fdb662137253a4fc,"Algebraic equivalence only. In the Sanity module, outside the compared theorem."
+"Section 1.1, scaling and supercriticality",,cited,,,,,"Krieger and Schlag, arXiv:0908.2474v1, Section 1."
+"Section 1.2, radial functions",,direct,HyperbolicWaveMap.IsRadial,HyperbolicWaveMap/Defs.lean,71,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 1.2, smooth wave map on [-1,T) x R^3",,direct,HyperbolicWaveMap.IsWaveMap,HyperbolicWaveMap/Defs.lean,65,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean uses a total function on R x R^3 that is smooth on [-1,T) x R^3."
+"Section 1.2, smooth wave map on [-1,T) x R^3",,direct,HyperbolicWaveMap.dt,HyperbolicWaveMap/Defs.lean,49,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean uses a total function on R x R^3 that is smooth on [-1,T) x R^3."
+Theorem 1.1,thm:main,direct,HyperbolicWaveMap.exists_finite_time_blowup,Solution.lean,50,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Theorem 1.1,thm:main,direct,WaveMapProof.Frame.assembly,HyperbolicWaveMap/Assembly.lean,146,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Theorem 1.1(c),thm:main,direct,WaveMapProof.WaveUniq.agree,HyperbolicWaveMap/Uniqueness.lean,762,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Theorem 1.1(d),thm:main,direct,WaveMapProof.WaveUniq.no_wave_map_beyond,HyperbolicWaveMap/Uniqueness.lean,773,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Theorem 1.1(d),thm:main,direct,WaveMapProof.Frame.no_extension,HyperbolicWaveMap/Assembly.lean,62,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(1.2),eq:ansatz,direct,HyperbolicWaveMap.exists_finite_time_blowup,Solution.lean,50,a32b8b79f23bbeb039555198fdb662137253a4fc,The last clause of the theorem.
+"Section 1.2, self-similarity up to an isometry",,direct,HyperbolicWaveMap.Sanity.self_similar,HyperbolicWaveMap/Sanity.lean,103,a32b8b79f23bbeb039555198fdb662137253a4fc,"In the Sanity module, outside the compared theorem."
+"Section 1.2, self-similarity up to an isometry",,direct,HyperbolicWaveMap.Sanity.dilation_isometry,HyperbolicWaveMap/Sanity.lean,96,a32b8b79f23bbeb039555198fdb662137253a4fc,"In the Sanity module, outside the compared theorem."
+"Section 1.3, equivalence with Krieger's equations",,direct,HyperbolicWaveMap.Sanity.krieger_iff,HyperbolicWaveMap/Sanity.lean,48,a32b8b79f23bbeb039555198fdb662137253a4fc,"Algebraic equivalence only. In the Sanity module, outside the compared theorem."
+"Section 1.3, small-data global regularity",,cited,,,,,"Krieger, arXiv:math/0503048v1, Theorem 1.1."
+"Section 1.4, obstruction for strictly self-similar maps",,cited,,,,,"Antonelli and Hatefi, arXiv:1912.00078v3, Section 4.1.3; the note TARGET_CURVATURE.md in elvin40/cosmic_censorship, Sections 4.1-4.3."
+"Section 1.6, comparison with the profile equation of the scalar analogue",,cited,,,,,"Glogic, Hilditch and Wallauch, arXiv:2512.16623v1, equation after (1.14) and Remark 1.8. Context only; not used in the proofs."
+(2.1),eq:profile2,direct,WaveMapProof.Frame.profileODE,HyperbolicWaveMap/Interface.lean,145,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Definition 2.1,def:profile,direct,WaveMapProof.Frame.IsProfile,HyperbolicWaveMap/Interface.lean,152,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean carries the first two derivatives as separate functions.
+"Section 2.1, a smooth profile gives a wave map",,composition,WaveMapProof.Frame.inner_eqn,HyperbolicWaveMap/Calculus.lean,314,a32b8b79f23bbeb039555198fdb662137253a4fc,Proved in Lean for the glued field used in the assembly.
+"Section 2.1, a smooth profile gives a wave map",,composition,WaveMapProof.Frame.assembly,HyperbolicWaveMap/Assembly.lean,146,a32b8b79f23bbeb039555198fdb662137253a4fc,Proved in Lean for the glued field used in the assembly.
+"Section 2.1, a smooth profile gives a wave map",,composition,WaveMapProof.Frame.Exterior,HyperbolicWaveMap/Interface.lean,165,a32b8b79f23bbeb039555198fdb662137253a4fc,Proved in Lean for the glued field used in the assembly.
+"Section 2.1, relation between (G,q,p) and the profile",,direct,WaveMapProof.Frame.Vs,HyperbolicWaveMap/Regularity.lean,61,a32b8b79f23bbeb039555198fdb662137253a4fc,The relations used to reconstruct the profile.
+"Section 2.1, relation between (G,q,p) and the profile",,direct,WaveMapProof.Frame.ode_alg,HyperbolicWaveMap/Regularity.lean,419,a32b8b79f23bbeb039555198fdb662137253a4fc,The relations used to reconstruct the profile.
+"Section 2.1, relation between (G,q,p) and the profile",,direct,WaveMapProof.Frame.yv,HyperbolicWaveMap/Regularity.lean,450,a32b8b79f23bbeb039555198fdb662137253a4fc,The relations used to reconstruct the profile.
+(2.2),eq:red,direct,WaveMapProof.Frame.rhsG,HyperbolicWaveMap/Interface.lean,56,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean divides by Lambda.
+(2.2),eq:red,direct,WaveMapProof.Frame.rhsQ,HyperbolicWaveMap/Interface.lean,59,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean divides by Lambda.
+(2.2),eq:red,direct,WaveMapProof.Frame.rhsP,HyperbolicWaveMap/Interface.lean,63,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean divides by Lambda.
+(2.2),eq:red,direct,WaveMapProof.Frame.IsSol,HyperbolicWaveMap/Interface.lean,67,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean divides by Lambda.
+"Section 2.1, regularity at the center and at the light cone",,direct,WaveMapProof.Frame.RegCenter,HyperbolicWaveMap/Interface.lean,73,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.1, regularity at the center and at the light cone",,direct,WaveMapProof.Frame.RegCone,HyperbolicWaveMap/Interface.lean,80,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(2.3),eq:V,direct,WaveMapProof.Bwd.linV,HyperbolicWaveMap/Continuation.lean,51,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.frcV,HyperbolicWaveMap/Continuation.lean,55,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.qb,HyperbolicWaveMap/Continuation.lean,58,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.rhsV,HyperbolicWaveMap/Continuation.lean,64,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.VSol,HyperbolicWaveMap/Continuation.lean,88,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.toG,HyperbolicWaveMap/Continuation.lean,96,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.VSol.isSol,HyperbolicWaveMap/Continuation.lean,100,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+(2.3),eq:V,direct,WaveMapProof.Bwd.VSol.scale,HyperbolicWaveMap/Backward.lean,346,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean uses the scaled form. (2.3) is the case k = 1.
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Frame.om,HyperbolicWaveMap/Interface.lean,87,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Frame.lam,HyperbolicWaveMap/Interface.lean,90,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Frame.beta,HyperbolicWaveMap/Interface.lean,93,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.xiOf,HyperbolicWaveMap/Spiral.lean,197,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.hOf,HyperbolicWaveMap/Spiral.lean,200,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.xiOf_amp,HyperbolicWaveMap/Spiral.lean,205,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.hOf_amp,HyperbolicWaveMap/Spiral.lean,209,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Frame.amp,HyperbolicWaveMap/Interface.lean,96,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Frame.sc,HyperbolicWaveMap/Interface.lean,100,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.amp_lin,HyperbolicWaveMap/Spiral.lean,239,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, exponent, amplitude and scale",,direct,WaveMapProof.Fwd.amp_xiOf_hOf,HyperbolicWaveMap/Spiral.lean,211,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, quadratic form N",,direct,WaveMapProof.Fwd.nrm,HyperbolicWaveMap/Spiral.lean,218,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, quadratic form N",,direct,WaveMapProof.Fwd.norm_amp_sq,HyperbolicWaveMap/Spiral.lean,225,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 2.2, quadratic form N",,direct,WaveMapProof.Fwd.norm_unrot_sq,HyperbolicWaveMap/Spiral.lean,262,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(3.1),eq:innervar,direct,WaveMapProof.Fwd.SolAt,HyperbolicWaveMap/Shadowing.lean,66,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(3.1),eq:innervar,direct,WaveMapProof.Fwd.rhs_eq,HyperbolicWaveMap/Shadowing.lean,77,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(3.1),eq:innervar,direct,WaveMapProof.Fwd.isSol_of_solAt,HyperbolicWaveMap/Shadowing.lean,90,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 3.1,lem:center,direct,WaveMapProof.Fwd.exists_center,HyperbolicWaveMap/Center.lean,375,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(3.2),eq:inner,direct,WaveMapProof.Fwd.InnerAt,HyperbolicWaveMap/Spiral.lean,300,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 3.2, comparison with the Gelfand equation",,cited,,,,,"Gelfand 1959, (15.16)-(15.18), and Joseph and Lundgren 1973. Context only; not used in the proofs."
+Lemma 3.2,lem:spiral,direct,WaveMapProof.Fwd.exists_inner,HyperbolicWaveMap/Center.lean,674,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 3.2,lem:spiral,direct,WaveMapProof.Fwd.inner_spiral,HyperbolicWaveMap/Spiral.lean,486,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 4.1, singular equations",,direct,WaveMapProof.Bwd.BB.exists_sol,HyperbolicWaveMap/Singular.lean,447,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 4.1, singular equations",,direct,WaveMapProof.Bwd.BB.stab,HyperbolicWaveMap/Singular.lean,467,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 4.1, singular equations",,direct,WaveMapProof.Bwd.exists_rotK,HyperbolicWaveMap/Singular.lean,629,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 4.1, singular equations",,direct,WaveMapProof.Bwd.exists_bb_smooth,HyperbolicWaveMap/Singular.lean,753,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 4.1,lem:cone,direct,WaveMapProof.Bwd.exists_cone,HyperbolicWaveMap/Cone.lean,545,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, backward continuation",,direct,WaveMapProof.Bwd.clk,HyperbolicWaveMap/Continuation.lean,133,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, backward continuation",,direct,WaveMapProof.Bwd.exists_cont,HyperbolicWaveMap/Continuation.lean,266,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, coordinates C(s,V) and their derivative",,direct,WaveMapProof.Bwd.co,HyperbolicWaveMap/Continuation.lean,368,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, coordinates C(s,V) and their derivative",,direct,WaveMapProof.Bwd.dco,HyperbolicWaveMap/Continuation.lean,468,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, coordinates C(s,V) and their derivative",,direct,WaveMapProof.Bwd.PSol.dco,HyperbolicWaveMap/Continuation.lean,471,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(5.1),eq:dco,direct,WaveMapProof.Bwd.exists_dco_bound,HyperbolicWaveMap/Continuation.lean,526,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, bound on the quadratic term",,direct,WaveMapProof.Bwd.exists_q_bound,HyperbolicWaveMap/Continuation.lean,592,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, backward Gronwall estimate",,direct,WaveMapProof.Bwd.bar,HyperbolicWaveMap/Continuation.lean,639,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 5, backward Gronwall estimate",,direct,WaveMapProof.Bwd.back_gronwall,HyperbolicWaveMap/Continuation.lean,659,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 5.1,lem:linear,direct,WaveMapProof.Bwd.exists_linear,HyperbolicWaveMap/Backward.lean,193,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 6.1,prop:nondeg,direct,WaveMapProof.Bwd.no_connecting_solution,HyperbolicWaveMap/Nondegeneracy.lean,300,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean writes the system in the variable z.
+Proposition 6.1,prop:nondeg,direct,WaveMapProof.Bwd.fwd_bound,HyperbolicWaveMap/Nondegeneracy.lean,263,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean writes the system in the variable z.
+Proposition 6.1,prop:nondeg,direct,WaveMapProof.Bwd.bwd_bound,HyperbolicWaveMap/Nondegeneracy.lean,269,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean writes the system in the variable z.
+Lemma 7.1,lem:backward,direct,WaveMapProof.Bwd.backward,HyperbolicWaveMap/Backward.lean,469,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.1,lem:backward,direct,WaveMapProof.Frame.Backward,HyperbolicWaveMap/Interface.lean,129,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.1,lem:backward,direct,WaveMapProof.Bwd.exists_shadow,HyperbolicWaveMap/Backward.lean,282,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.2,lem:shadow,direct,WaveMapProof.Fwd.shadow_estimate,HyperbolicWaveMap/Shadowing.lean,683,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.2,lem:shadow,direct,WaveMapProof.Fwd.small,HyperbolicWaveMap/Shadowing.lean,396,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.2,lem:shadow,direct,WaveMapProof.Fwd.wE,HyperbolicWaveMap/Shadowing.lean,342,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.3,lem:forward,direct,WaveMapProof.Fwd.forward,HyperbolicWaveMap/Forward.lean,390,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.3,lem:forward,direct,WaveMapProof.Frame.Forward,HyperbolicWaveMap/Interface.lean,119,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 7.3,lem:forward,direct,WaveMapProof.Fwd.exists_extension,HyperbolicWaveMap/Center.lean,488,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 7.4,prop:match,composition,WaveMapProof.Fwd.matching,HyperbolicWaveMap/Matching.lean,378,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the two shooting statements, both proved, imply existence."
+Proposition 7.4,prop:match,composition,WaveMapProof.Frame.Match,HyperbolicWaveMap/Interface.lean,142,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the two shooting statements, both proved, imply existence."
+Proposition 7.4,prop:match,composition,WaveMapProof.Frame.Matched,HyperbolicWaveMap/Interface.lean,138,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the two shooting statements, both proved, imply existence."
+Proposition 7.4,prop:match,composition,WaveMapProof.Fwd.forward,HyperbolicWaveMap/Forward.lean,390,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the two shooting statements, both proved, imply existence."
+Proposition 7.4,prop:match,composition,WaveMapProof.Bwd.backward,HyperbolicWaveMap/Backward.lean,469,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the two shooting statements, both proved, imply existence."
+"Section 7.3, Poincare-Miranda theorem",,direct,WaveMapProof.Fwd.miranda,HyperbolicWaveMap/Matching.lean,69,a32b8b79f23bbeb039555198fdb662137253a4fc,Proved in Lean from Brouwer's fixed point theorem in the TauCeti library.
+Proposition 7.5,prop:regular,direct,WaveMapProof.Frame.regularity,HyperbolicWaveMap/Regularity.lean,452,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 7.5,prop:regular,direct,WaveMapProof.Frame.Regularity,HyperbolicWaveMap/Interface.lean,162,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 7.5,prop:regular,direct,WaveMapProof.Frame.exists_curve,HyperbolicWaveMap/Regularity.lean,315,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 7.5,prop:regular,direct,WaveMapProof.Frame.yv,HyperbolicWaveMap/Regularity.lean,450,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(7.1),eq:abc,direct,WaveMapProof.Frame.nA,HyperbolicWaveMap/Endpoints.lean,344,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean halves both sides.
+(7.1),eq:abc,direct,WaveMapProof.Frame.nB,HyperbolicWaveMap/Endpoints.lean,345,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean halves both sides.
+(7.1),eq:abc,direct,WaveMapProof.Frame.nC,HyperbolicWaveMap/Endpoints.lean,347,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean halves both sides.
+(7.1),eq:abc,direct,WaveMapProof.Frame.EqS,HyperbolicWaveMap/Regularity.lean,51,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean halves both sides.
+(7.1),eq:abc,direct,WaveMapProof.Frame.hd_Vs,HyperbolicWaveMap/Regularity.lean,83,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean halves both sides.
+"Section 7.4, analytic solutions and uniqueness at the endpoints",,direct,WaveMapProof.Frame.exists_cen,HyperbolicWaveMap/Endpoints.lean,514,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 7.4, analytic solutions and uniqueness at the endpoints",,direct,WaveMapProof.Frame.exists_con,HyperbolicWaveMap/Endpoints.lean,530,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 7.4, analytic solutions and uniqueness at the endpoints",,direct,WaveMapProof.Frame.cen_unique,HyperbolicWaveMap/Endpoints.lean,729,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 7.4, analytic solutions and uniqueness at the endpoints",,direct,WaveMapProof.Frame.con_unique,HyperbolicWaveMap/Endpoints.lean,698,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 7.4, analytic solutions and uniqueness at the endpoints",,direct,WaveMapProof.Frame.cen_rate,HyperbolicWaveMap/Endpoints.lean,787,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8, self-similar field",,direct,WaveMapProof.Frame.selfSim,HyperbolicWaveMap/Interface.lean,202,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.1, radial form of (1.1)",,direct,WaveMapProof.Frame.RadialEq,HyperbolicWaveMap/Interface.lean,212,a32b8b79f23bbeb039555198fdb662137253a4fc,
+(8.1),eq:cov,direct,WaveMapProof.Frame.CovTrue,HyperbolicWaveMap/Covariant.lean,143,a32b8b79f23bbeb039555198fdb662137253a4fc,The coefficient c is called kappa in Lean.
+Lemma 8.1,lem:cov,direct,WaveMapProof.Frame.defect,HyperbolicWaveMap/Covariant.lean,139,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 8.1,lem:cov,direct,WaveMapProof.Frame.D_defect,HyperbolicWaveMap/Covariant.lean,190,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 8.1,lem:cov,direct,WaveMapProof.Frame.propagate,HyperbolicWaveMap/Covariant.lean,225,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 8.1,lem:cov,direct,WaveMapProof.Frame.radialEq_of_cov,HyperbolicWaveMap/Covariant.lean,313,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Lemma 8.1,lem:cov,direct,WaveMapProof.Frame.cov_of_radialEq,HyperbolicWaveMap/Covariant.lean,325,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 8.2,prop:solver,direct,WaveMapProof.Fwd.covSolver,HyperbolicWaveMap/Solver.lean,886,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 8.2,prop:solver,direct,WaveMapProof.Frame.CovSolver,HyperbolicWaveMap/Interface.lean,288,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.2, steps of the solver",,direct,WaveMapProof.Fwd.stab,HyperbolicWaveMap/Transport.lean,302,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.2, steps of the solver",,direct,WaveMapProof.Fwd.LipField.exists_mild,HyperbolicWaveMap/Transport.lean,396,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.2, steps of the solver",,direct,WaveMapProof.Fwd.contDiff_of_mild,HyperbolicWaveMap/Solver.lean,376,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.2, steps of the solver",,direct,WaveMapProof.Fwd.CovHyp.apriori,HyperbolicWaveMap/Solver.lean,732,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.2, steps of the solver",,direct,WaveMapProof.Fwd.Mild.unique_on,HyperbolicWaveMap/Solver.lean,675,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 8.3,prop:exterior,composition,WaveMapProof.Frame.reduction,HyperbolicWaveMap/Exterior.lean,164,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the solver, which is proved, implies the existence of the exterior field."
+Proposition 8.3,prop:exterior,composition,WaveMapProof.Frame.Reduction,HyperbolicWaveMap/Interface.lean,299,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the solver, which is proved, implies the existence of the exterior field."
+Proposition 8.3,prop:exterior,composition,WaveMapProof.Frame.IsExterior,HyperbolicWaveMap/Interface.lean,221,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the solver, which is proved, implies the existence of the exterior field."
+Proposition 8.3,prop:exterior,composition,WaveMapProof.Frame.RadialExterior,HyperbolicWaveMap/Interface.lean,233,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the solver, which is proved, implies the existence of the exterior field."
+Proposition 8.3,prop:exterior,composition,WaveMapProof.Fwd.covSolver,HyperbolicWaveMap/Solver.lean,886,a32b8b79f23bbeb039555198fdb662137253a4fc,"Lean proves that the solver, which is proved, implies the existence of the exterior field."
+"Section 8.3, steps of the exterior construction",,direct,WaveMapProof.Frame.Sol.agree,HyperbolicWaveMap/Horizon.lean,595,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.3, steps of the exterior construction",,direct,WaveMapProof.Frame.Sol.far,HyperbolicWaveMap/Horizon.lean,610,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.3, steps of the exterior construction",,direct,WaveMapProof.Frame.Sol.valid,HyperbolicWaveMap/Horizon.lean,685,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.3, steps of the exterior construction",,direct,WaveMapProof.Frame.Sol.eqn,HyperbolicWaveMap/Horizon.lean,722,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.3, steps of the exterior construction",,direct,WaveMapProof.Frame.Sol.compat,HyperbolicWaveMap/Exterior.lean,104,a32b8b79f23bbeb039555198fdb662137253a4fc,
+Proposition 8.4,prop:unique,direct,WaveMapProof.WaveUniq.unique,HyperbolicWaveMap/Uniqueness.lean,728,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean states agreement at each point and uses an explicit constant L.
+Proposition 8.4,prop:unique,direct,WaveMapProof.WaveUniq.Setup.vanish,HyperbolicWaveMap/Uniqueness.lean,487,a32b8b79f23bbeb039555198fdb662137253a4fc,Lean states agreement at each point and uses an explicit constant L.
+Lemma 8.5,lem:noext,direct,WaveMapProof.Frame.no_extension,HyperbolicWaveMap/Assembly.lean,62,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.5, radial forms of the equation",,direct,WaveMapProof.Frame.inner_eqn,HyperbolicWaveMap/Calculus.lean,314,a32b8b79f23bbeb039555198fdb662137253a4fc,
+"Section 8.5, radial forms of the equation",,direct,WaveMapProof.Frame.outer_eqn,HyperbolicWaveMap/Calculus.lean,432,a32b8b79f23bbeb039555198fdb662137253a4fc,

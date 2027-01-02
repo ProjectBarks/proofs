@@ -78,6 +78,8 @@ def main():
             entries[i] = tree.text(f"{d}/gallery/entry.md")
             for sub, f in (("animations", "animation"), ("checks", "checks")):
                 if os.path.isfile(f"{d}/gallery/{f}.json"): shutil.copyfile(f"{d}/gallery/{f}.json", f"{stage}/{sub}/{i}.json")
+            if os.path.isfile(f"{d}/paper.pdf"):
+                os.makedirs(f"{stage}/papers", exist_ok=True); shutil.copyfile(f"{d}/paper.pdf", f"{stage}/papers/{i}.pdf")
         else: plain.append(fallback(i, rel, m) | {"proof": flat(re.sub(r"\A> Written proof\..*\n", "", tree.text(f"{d}/proof.md")))})
         paper |= m.get("kind") == "paper"
     shown = set(entries) | {e["id"] for e in plain}

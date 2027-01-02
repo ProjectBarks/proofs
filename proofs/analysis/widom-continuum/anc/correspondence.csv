@@ -1,0 +1,132 @@
+paper_item,label,relation,lean_declaration,file,line,commit,note
+"Section 1.1, definition of cap(K)",,direct,WidomContinuum.capacity,WidomContinuum/Defs.lean,37,a73abc41230aeddc88e5691ac235e92dc1178246,Measures of infinite energy are omitted; the value is 0 when none has finite energy.
+"Section 1.1, definition of the supremum norm",,direct,WidomContinuum.maxNorm,WidomContinuum/Defs.lean,44,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 1.1, definition of t_n(K)",,direct,WidomContinuum.chebyshev,WidomContinuum/Defs.lean,49,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 1.1, definition of W_n(K)",,direct,WidomContinuum.widom,WidomContinuum/Defs.lean,53,a73abc41230aeddc88e5691ac235e92dc1178246,
+Theorem 1.1,thm:main,direct,WidomContinuum.widom_bounded,Solution.lean,33,a73abc41230aeddc88e5691ac235e92dc1178246,
+Theorem 1.1,thm:main,direct,WidomContinuum.Proof.main,WidomContinuum/Assembly.lean,121,a73abc41230aeddc88e5691ac235e92dc1178246,
+Theorem 1.1,thm:main,direct,WidomContinuum.Proof.Core.main_of_parts,WidomContinuum/Assembly.lean,84,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 1.2, relation to the questions as posed",,direct,WidomContinuum.Sanity.bounded_of_capacity_pos,WidomContinuum/Sanity.lean,93,a73abc41230aeddc88e5691ac235e92dc1178246,Checks outside the compared theorem.
+"Section 1.2, relation to the questions as posed",,direct,WidomContinuum.Sanity.bounded_of_capacity_one,WidomContinuum/Sanity.lean,99,a73abc41230aeddc88e5691ac235e92dc1178246,Checks outside the compared theorem.
+"Section 1.2, relation to the questions as posed",,direct,WidomContinuum.Sanity.nontrivial_of_cap_pos,WidomContinuum/Sanity.lean,77,a73abc41230aeddc88e5691ac235e92dc1178246,Checks outside the compared theorem.
+(1.1),eq:andr,cited,,,,a73abc41230aeddc88e5691ac235e92dc1178246,"Andrievskii, arXiv:1701.06202v1, Lemma 1. Context only."
+"Section 2.1, definitions of the discriminants and the transfinite diameter",,direct,WidomContinuum.Proof.Core.Fekete.discriminant,WidomContinuum/Capacity.lean,159,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.1, definitions of the discriminants and the transfinite diameter",,direct,WidomContinuum.Proof.Core.Fekete.diameter,WidomContinuum/Capacity.lean,163,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.1, definitions of the discriminants and the transfinite diameter",,direct,WidomContinuum.Proof.Core.Fekete.capacity,WidomContinuum/Capacity.lean,168,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.1, definitions of the discriminants and the transfinite diameter",,direct,WidomContinuum.Proof.Core.Fekete.exists_pairProduct_eq,WidomContinuum/Capacity.lean,195,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 2.1,lem:fekete,weakening,WidomContinuum.Proof.Core.Fekete.logCapacity_eq,WidomContinuum/Energy.lean,259,a73abc41230aeddc88e5691ac235e92dc1178246,Lean also allows the empty set.
+Proof of Lemma 2.1,,composition,WidomContinuum.Proof.Core.Fekete.exp_energy_le,WidomContinuum/Energy.lean,71,a73abc41230aeddc88e5691ac235e92dc1178246,Lean also truncates the kernel from above.
+Proof of Lemma 2.1,,composition,WidomContinuum.Proof.Core.Fekete.le_integral_uniformMeasure,WidomContinuum/Energy.lean,169,a73abc41230aeddc88e5691ac235e92dc1178246,Lean also truncates the kernel from above.
+Proof of Lemma 2.1,,composition,WidomContinuum.Proof.Core.Fekete.exists_limit_measure,WidomContinuum/Energy.lean,216,a73abc41230aeddc88e5691ac235e92dc1178246,Lean also truncates the kernel from above.
+"Section 2.1, capacity of a one-point set",,weakening,WidomContinuum.Sanity.nontrivial_of_cap_pos,WidomContinuum/Sanity.lean,77,a73abc41230aeddc88e5691ac235e92dc1178246,Lean covers every compact set with at most one point.
+"Section 2.2, definitions of P, L and G",,direct,WidomContinuum.Proof.Core.Fekete.rootPoly,WidomContinuum/ExteriorMap.lean,144,a73abc41230aeddc88e5691ac235e92dc1178246,Lean defines L and G through the product of the moduli.
+"Section 2.2, definitions of P, L and G",,direct,WidomContinuum.Proof.Core.lemniscate,WidomContinuum/Setting.lean,44,a73abc41230aeddc88e5691ac235e92dc1178246,Lean defines L and G through the product of the moduli.
+"Section 2.2, definitions of P, L and G",,direct,WidomContinuum.Proof.Core.green,WidomContinuum/Setting.lean,47,a73abc41230aeddc88e5691ac235e92dc1178246,Lean defines L and G through the product of the moduli.
+"Section 2.2, definitions of P, L and G",,direct,WidomContinuum.Proof.Core.spread_lemniscate,WidomContinuum/Reduction.lean,62,a73abc41230aeddc88e5691ac235e92dc1178246,Lean defines L and G through the product of the moduli.
+Lemma 2.2,lem:encl,composition,WidomContinuum.Proof.Core.exists_enclosure,WidomContinuum/Reduction.lean,158,a73abc41230aeddc88e5691ac235e92dc1178246,"Lean takes R above the transfinite diameter, which equals cap(K)."
+Lemma 2.2,lem:encl,composition,WidomContinuum.Proof.Core.Setting,WidomContinuum/Setting.lean,59,a73abc41230aeddc88e5691ac235e92dc1178246,"Lean takes R above the transfinite diameter, which equals cap(K)."
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.Fekete.exists_zeros,WidomContinuum/Capacity.lean,440,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.isConnected_lemniscate,WidomContinuum/Reduction.lean,112,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.Fekete.hasLog_of_connected,WidomContinuum/ExteriorMap.lean,133,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.Fekete.exists_exterior_map,WidomContinuum/ExteriorMap.lean,202,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.Fekete.exists_inverted,WidomContinuum/ExteriorMap.lean,398,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 2.2,,composition,WidomContinuum.Proof.Core.exists_setting,WidomContinuum/Reduction.lean,127,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.2, the standing setting",,direct,WidomContinuum.Proof.Core.Setting,WidomContinuum/Setting.lean,59,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.2, the standing setting",,direct,WidomContinuum.Proof.Geom.G_psi,WidomContinuum/Green.lean,70,a73abc41230aeddc88e5691ac235e92dc1178246,
+(2.1),eq:inv,weakening,WidomContinuum.Proof.Ker.inv_psi_sub,WidomContinuum/Distortion.lean,594,a73abc41230aeddc88e5691ac235e92dc1178246,Lean states the identity for every z.
+"Section 2.2, definitions of d and S(x,r)",,direct,WidomContinuum.Proof.Core.Setting.dist,WidomContinuum/Setting.lean,88,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 2.2, definitions of d and S(x,r)",,direct,WidomContinuum.Proof.Geom.supG,WidomContinuum/Green.lean,114,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.1, Koebe theorems",,direct,WidomContinuum.Proof.Geom.Koebe.quarter_ball,WidomContinuum/Distortion.lean,108,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.1, Koebe theorems",,direct,WidomContinuum.Proof.Geom.Koebe.distortion_ball,WidomContinuum/Distortion.lean,134,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.1, Koebe theorems",,direct,WidomContinuum.Proof.Geom.Koebe.growth_ball,WidomContinuum/Distortion.lean,152,a73abc41230aeddc88e5691ac235e92dc1178246,
+(3.1),eq:koebe,weakening,WidomContinuum.Proof.Geom.ExtMap.le_dist,WidomContinuum/Distortion.lean,246,a73abc41230aeddc88e5691ac235e92dc1178246,Proved in Lean for any exterior conformal map.
+(3.1),eq:koebe,weakening,WidomContinuum.Proof.Geom.ExtMap.dist_le,WidomContinuum/Distortion.lean,253,a73abc41230aeddc88e5691ac235e92dc1178246,Proved in Lean for any exterior conformal map.
+Lemma 3.1,lem:diam,direct,WidomContinuum.Proof.Ker.diam_le,WidomContinuum/Distortion.lean,624,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 3.1,lem:diam,direct,WidomContinuum.Proof.Ker.dist_le_exp,WidomContinuum/Distortion.lean,665,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 3.1,lem:diam,direct,WidomContinuum.Proof.Ker.pt_sub_le,WidomContinuum/Distortion.lean,675,a73abc41230aeddc88e5691ac235e92dc1178246,
+(3.2),eq:gap,direct,WidomContinuum.Proof.Geom.min_le_gap,WidomContinuum/Distortion.lean,329,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.1, definition of comparability",,direct,WidomContinuum.Proof.Geom.Cmp,WidomContinuum/Distortion.lean,351,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.1, definition of comparability",,direct,WidomContinuum.Proof.Geom.Cmp.trans,WidomContinuum/Distortion.lean,360,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 3.2,lem:step,composition,WidomContinuum.Proof.Geom.norm_pt_sub_le,WidomContinuum/Distortion.lean,337,a73abc41230aeddc88e5691ac235e92dc1178246,Proved in Lean for any exterior conformal map.
+Lemma 3.2,lem:step,composition,WidomContinuum.Proof.Geom.ExtMap.near,WidomContinuum/Distortion.lean,299,a73abc41230aeddc88e5691ac235e92dc1178246,Proved in Lean for any exterior conformal map.
+Lemma 3.2,lem:step,composition,WidomContinuum.Proof.Geom.ExtMap.step,WidomContinuum/Distortion.lean,381,a73abc41230aeddc88e5691ac235e92dc1178246,Proved in Lean for any exterior conformal map.
+Lemma 3.3,lem:level,weakening,WidomContinuum.Proof.Geom.ExtMap.level_distortion,WidomContinuum/Distortion.lean,495,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives b = 126 and C = 128^32 and allows |t| <= 4.
+Proof of Lemma 3.3,,composition,WidomContinuum.Proof.Geom.exists_steps,WidomContinuum/Distortion.lean,470,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.3,,composition,WidomContinuum.Proof.Geom.ExtMap.outward,WidomContinuum/Distortion.lean,427,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.3,,composition,WidomContinuum.Proof.Geom.ExtMap.horiz,WidomContinuum/Distortion.lean,415,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.3,,composition,WidomContinuum.Proof.Geom.ExtMap.inward,WidomContinuum/Distortion.lean,441,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 3.2, definition of the kernel J_m",,direct,WidomContinuum.Proof.Ker.jackson,WidomContinuum/Kernel.lean,103,a73abc41230aeddc88e5691ac235e92dc1178246,Lean keeps the kernel unnormalized and divides by its mass later.
+"Section 3.2, definition of the kernel J_m",,direct,WidomContinuum.Proof.Ker.mass,WidomContinuum/Kernel.lean,138,a73abc41230aeddc88e5691ac235e92dc1178246,Lean keeps the kernel unnormalized and divides by its mass later.
+"Section 3.2, definition of the kernel J_m",,direct,WidomContinuum.Proof.Ker.jackson_eq,WidomContinuum/Kernel.lean,231,a73abc41230aeddc88e5691ac235e92dc1178246,Lean keeps the kernel unnormalized and divides by its mass later.
+(3.3),eq:moment,weakening,WidomContinuum.Proof.Ker.moment_le,WidomContinuum/Kernel.lean,197,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives an explicit constant.
+Lemma 3.4,lem:kernel,composition,WidomContinuum.Proof.Ker.kernel,WidomContinuum/Kernel.lean,499,a73abc41230aeddc88e5691ac235e92dc1178246,The degree bound is l m with l = 3 ell. The constants depend only on those of Lemma 3.3.
+Lemma 3.4,lem:kernel,composition,WidomContinuum.Proof.Core.HasKernel,WidomContinuum/Setting.lean,138,a73abc41230aeddc88e5691ac235e92dc1178246,The degree bound is l m with l = 3 ell. The constants depend only on those of Lemma 3.3.
+Proof of Lemma 3.4,,composition,WidomContinuum.Proof.Ker.exists_poly,WidomContinuum/Kernel.lean,332,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.4,,composition,WidomContinuum.Proof.Ker.integral_high_eq_zero,WidomContinuum/Kernel.lean,302,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.4,,composition,WidomContinuum.Proof.Ker.ratio_le,WidomContinuum/Kernel.lean,405,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 3.4,,composition,WidomContinuum.Proof.Ker.err_le,WidomContinuum/Kernel.lean,476,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 4.1,lem:grow,weakening,WidomContinuum.Proof.Geom.two_mul_supG_le,WidomContinuum/Green.lean,188,a73abc41230aeddc88e5691ac235e92dc1178246,Lean allows r = 0.
+Proof of Lemma 4.1,,composition,WidomContinuum.Proof.Geom.G_le_two,WidomContinuum/Green.lean,97,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.1,,composition,WidomContinuum.Proof.Geom.exp_le_gap,WidomContinuum/Green.lean,144,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.1,,composition,WidomContinuum.Proof.Geom.ray_double,WidomContinuum/Green.lean,164,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.2, definition of the measure on the level line",,direct,WidomContinuum.Proof.Geom.lev,WidomContinuum/Green.lean,347,a73abc41230aeddc88e5691ac235e92dc1178246,Lean writes integrals against this measure as means over the parameter.
+"Section 4.2, definition of the measure on the level line",,direct,WidomContinuum.Proof.Geom.avg,WidomContinuum/Green.lean,235,a73abc41230aeddc88e5691ac235e92dc1178246,Lean writes integrals against this measure as means over the parameter.
+Lemma 4.2,lem:pot,direct,WidomContinuum.Proof.Geom.avg_lev,WidomContinuum/Green.lean,382,a73abc41230aeddc88e5691ac235e92dc1178246,
+(4.1),eq:pot,direct,WidomContinuum.Proof.Geom.avg_lev,WidomContinuum/Green.lean,382,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.2, definition of kappa_r",,direct,WidomContinuum.Proof.Geom.kp,WidomContinuum/Green.lean,657,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.2, definition of kappa_r",,direct,WidomContinuum.Proof.Wt.kap,WidomContinuum/Weight.lean,47,a73abc41230aeddc88e5691ac235e92dc1178246,
+(4.2),eq:shift,direct,WidomContinuum.Proof.Wt.kap_shift,WidomContinuum/Weight.lean,105,a73abc41230aeddc88e5691ac235e92dc1178246,
+(4.2),eq:shift,direct,WidomContinuum.Proof.Geom.kp_le_mul,WidomContinuum/Green.lean,756,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 4.3,lem:mass,weakening,WidomContinuum.Proof.Geom.supG_le_mass,WidomContinuum/Green.lean,698,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives the constant 8*62*4^6 and writes r = 2^60 t.
+Proof of Lemma 4.3,,composition,WidomContinuum.Proof.Geom.meanV_eq,WidomContinuum/Green.lean,470,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.3,,composition,WidomContinuum.Proof.Geom.exists_radius,WidomContinuum/Green.lean,580,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.3,,composition,WidomContinuum.Proof.Geom.fac,WidomContinuum/Green.lean,497,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.3,,composition,WidomContinuum.Proof.Geom.G_le_avg,WidomContinuum/Green.lean,587,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.3,,composition,WidomContinuum.Proof.Geom.diff_le_kp,WidomContinuum/Green.lean,671,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.3, definitions of zeta(theta) and d(theta)",,direct,WidomContinuum.Proof.Core.Setting.pt,WidomContinuum/Setting.lean,86,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.3, definitions of zeta(theta) and d(theta)",,direct,WidomContinuum.Proof.Core.Setting.dist,WidomContinuum/Setting.lean,88,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 4.3, definitions of U, the dyadic scales and active scales",,direct,WidomContinuum.Proof.Core.smooth,WidomContinuum/Setting.lean,109,a73abc41230aeddc88e5691ac235e92dc1178246,U is smooth divided by s.
+"Section 4.3, definitions of U, the dyadic scales and active scales",,direct,WidomContinuum.Proof.Wt.sm_atoms,WidomContinuum/Weight.lean,626,a73abc41230aeddc88e5691ac235e92dc1178246,U is smooth divided by s.
+"Section 4.3, definitions of U, the dyadic scales and active scales",,direct,WidomContinuum.Proof.Core.scale,WidomContinuum/Setting.lean,113,a73abc41230aeddc88e5691ac235e92dc1178246,U is smooth divided by s.
+"Section 4.3, definitions of U, the dyadic scales and active scales",,direct,WidomContinuum.Proof.Core.Active,WidomContinuum/Setting.lean,116,a73abc41230aeddc88e5691ac235e92dc1178246,U is smooth divided by s.
+Lemma 4.4,lem:beta,weakening,WidomContinuum.Proof.Geom.greenC,WidomContinuum/Green.lean,981,a73abc41230aeddc88e5691ac235e92dc1178246,Lean allows every integer J and states the sum bound for every finite set of scales.
+Lemma 4.4,lem:beta,weakening,WidomContinuum.Proof.Core.MassData,WidomContinuum/Setting.lean,121,a73abc41230aeddc88e5691ac235e92dc1178246,Lean allows every integer J and states the sum bound for every finite set of scales.
+Proof of Lemma 4.4,,composition,WidomContinuum.Proof.Geom.exists_level,WidomContinuum/Green.lean,848,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.4,,composition,WidomContinuum.Proof.Geom.exists_atoms,WidomContinuum/Green.lean,778,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.4,,composition,WidomContinuum.Proof.Geom.exists_beta,WidomContinuum/Green.lean,909,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.4,,composition,WidomContinuum.Proof.Wt.beta,WidomContinuum/Weight.lean,1032,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Lemma 4.4,,composition,WidomContinuum.Proof.Wt.sum_beta_le,WidomContinuum/Weight.lean,1058,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Section 5, definitions of lambda and a(theta,z)",,direct,WidomContinuum.Proof.Core.circ,WidomContinuum/Setting.lean,56,a73abc41230aeddc88e5691ac235e92dc1178246,Lean writes integrals with d theta = s d lambda.
+"Section 5, definitions of lambda and a(theta,z)",,direct,WidomContinuum.Proof.Core.kern,WidomContinuum/Setting.lean,129,a73abc41230aeddc88e5691ac235e92dc1178246,Lean writes integrals with d theta = s d lambda.
+Lemma 5.1,lem:pack,weakening,WidomContinuum.Proof.Ker.packing,WidomContinuum/Distortion.lean,744,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives the constant 10^8.
+"Section 5, definition of the finite grid of scales",,direct,WidomContinuum.Proof.Wt.exists_grid,WidomContinuum/Weight.lean,695,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.1),eq:weight,direct,WidomContinuum.Proof.Wt.wt,WidomContinuum/Weight.lean,59,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.2),eq:comp,composition,WidomContinuum.Proof.Wt.kap_scale,WidomContinuum/Weight.lean,114,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.2),eq:comp,composition,WidomContinuum.Proof.Wt.sm_le_mul,WidomContinuum/Weight.lean,151,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proposition 5.2,prop:weight,composition,WidomContinuum.Proof.Core.Glue.weightC',WidomContinuum/Weight.lean,887,a73abc41230aeddc88e5691ac235e92dc1178246,Lean proves an abstract form; the hypotheses are supplied by Ker.distortion and Geom.greenC.
+Proposition 5.2,prop:weight,composition,WidomContinuum.Proof.Core.GoodWeight,WidomContinuum/Setting.lean,133,a73abc41230aeddc88e5691ac235e92dc1178246,Lean proves an abstract form; the hypotheses are supplied by Ker.distortion and Geom.greenC.
+"Proof of Proposition 5.2, definitions of the majorant and the density",,direct,WidomContinuum.Proof.Wt.maj,WidomContinuum/Weight.lean,67,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 5.2, definitions of the majorant and the density",,direct,WidomContinuum.Proof.Wt.dens,WidomContinuum/Weight.lean,63,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.3),eq:maj,weakening,WidomContinuum.Proof.Wt.Setting.lintegral_maj_le,WidomContinuum/Weight.lean,517,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.4),eq:local,composition,WidomContinuum.Proof.Wt.Pair.scale,WidomContinuum/Weight.lean,318,a73abc41230aeddc88e5691ac235e92dc1178246,
+(5.4),eq:local,composition,WidomContinuum.Proof.Wt.one_le_sqrt_sm,WidomContinuum/Weight.lean,281,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 5.2, the estimates",,weakening,WidomContinuum.Proof.Wt.wt_bounds,WidomContinuum/Weight.lean,713,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives explicit constants.
+"Proof of Proposition 5.2, the estimates",,weakening,WidomContinuum.Proof.Wt.Pair.ratio_le,WidomContinuum/Weight.lean,336,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives explicit constants.
+"Proof of Proposition 5.2, the estimates",,weakening,WidomContinuum.Proof.Wt.Pair.dens_le,WidomContinuum/Weight.lean,410,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives explicit constants.
+"Proof of Proposition 5.2, the estimates",,weakening,WidomContinuum.Proof.Wt.Setting.ratio_bound,WidomContinuum/Weight.lean,565,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives explicit constants.
+"Proof of Proposition 5.2, the estimates",,weakening,WidomContinuum.Proof.Wt.Setting.wt_bound,WidomContinuum/Weight.lean,571,a73abc41230aeddc88e5691ac235e92dc1178246,Lean gives explicit constants.
+Lemma 6.1,lem:dual,composition,WidomContinuum.Proof.Core.exists_finite_witness,WidomContinuum/Duality.lean,71,a73abc41230aeddc88e5691ac235e92dc1178246,
+Lemma 6.1,lem:dual,composition,WidomContinuum.Proof.Core.exists_dual_finite,WidomContinuum/Duality.lean,129,a73abc41230aeddc88e5691ac235e92dc1178246,
+(6.1),eq:dual,direct,WidomContinuum.Proof.Core.exists_dual_finite,WidomContinuum/Duality.lean,129,a73abc41230aeddc88e5691ac235e92dc1178246,
+(6.2),eq:cauchy,direct,WidomContinuum.Proof.Core.cauchy_eq,WidomContinuum/Duality.lean,279,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proposition 6.2,prop:lem,weakening,WidomContinuum.Proof.Core.lemniscate_bound,WidomContinuum/Assembly.lean,32,a73abc41230aeddc88e5691ac235e92dc1178246,"Lean derives it from the parts of the proof, which are supplied in main."
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.Setting.infinite_L,WidomContinuum/Duality.lean,234,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.moment_shift,WidomContinuum/Duality.lean,301,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.exists_H,WidomContinuum/Duality.lean,337,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.log_norm_le_circleAverage,WidomContinuum/Duality.lean,320,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.log_le_majorant,WidomContinuum/Duality.lean,397,a73abc41230aeddc88e5691ac235e92dc1178246,
+"Proof of Proposition 6.2, the dual bound",,composition,WidomContinuum.Proof.Core.dualC,WidomContinuum/Duality.lean,417,a73abc41230aeddc88e5691ac235e92dc1178246,
+Proof of Theorem 1.1,,composition,WidomContinuum.Proof.Core.main_of_parts,WidomContinuum/Assembly.lean,84,a73abc41230aeddc88e5691ac235e92dc1178246,Lean obtains cap(K) >= |a-b|/12.
+Proof of Theorem 1.1,,composition,WidomContinuum.Proof.Core.exists_scale_factor,WidomContinuum/Assembly.lean,75,a73abc41230aeddc88e5691ac235e92dc1178246,Lean obtains cap(K) >= |a-b|/12.
+Proof of Theorem 1.1,,composition,WidomContinuum.Proof.Core.exists_rescale,WidomContinuum/Reduction.lean,143,a73abc41230aeddc88e5691ac235e92dc1178246,Lean obtains cap(K) >= |a-b|/12.
+Proof of Theorem 1.1,,composition,WidomContinuum.Proof.Core.chebyshev_le,WidomContinuum/Reduction.lean,180,a73abc41230aeddc88e5691ac235e92dc1178246,Lean obtains cap(K) >= |a-b|/12.

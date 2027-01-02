@@ -1,4 +1,22 @@
 {
+ "critical-passage-time": {
+  "title": "A logarithmic upper bound for critical first-passage percolation in dimensions two and higher",
+  "field": "probability",
+  "kind": "lean",
+  "importance": 79.5
+ },
+ "gap-labelling": {
+  "title": "A counterexample to Bellissard's gap labelling conjecture",
+  "field": "analysis",
+  "kind": "lean",
+  "importance": 79.5
+ },
+ "hyperbolic-wave-maps": {
+  "title": "Finite-time blowup for wave maps from 3+1 dimensional Minkowski space into the hyperbolic plane",
+  "field": "analysis",
+  "kind": "lean",
+  "importance": 80.5
+ },
  "ranked-distances": {
   "title": "Every ranking of distances, in one dimension less",
   "field": "geometry",
@@ -27,5 +45,23 @@
     "2": "G. L. Maldonado, M. Raggi and E. Roldán-Pensado. Total orders realizable as the distances between two sets of points. *Discrete Appl. Math.* 378 (2026), 755–761. [doi:10.1016/j.dam.2025.10.002](https://doi.org/10.1016/j.dam.2025.10.002), [arXiv:2304.05535v4](https://arxiv.org/abs/2304.05535v4)."
    }
   }
+ },
+ "sparse-averages": {
+  "title": "Norm convergence of multiple ergodic averages along ⌊n^c⌋ for commuting transformations, 1 < c < 2",
+  "field": "dynamical-systems",
+  "kind": "lean",
+  "importance": 77
+ },
+ "wave-kinetic-infinite-mass": {
+  "title": "Global weak solutions, scaling laws and self-similar profiles with infinite mass for the wave kinetic equation",
+  "field": "analysis",
+  "kind": "lean",
+  "importance": 78
+ },
+ "widom-continuum": {
+  "title": "Widom factors are bounded on every plane continuum",
+  "field": "analysis",
+  "kind": "lean",
+  "importance": 80.5
  }
 }

@@ -1,0 +1,59 @@
+{
+ "statements": [
+  {
+   "statement": "**Theorem 1.2.** Let $1/2<\\rho<1$. For every $g_0\\in\\mathcal X_\\rho$ there exists a weak solution on $[0,\\infty)$ with initial value $g_0$. Moreover, there is a constant $C>0$ depending only on $\\rho$ such that every weak solution on $[0,\\infty)$ with $\\lVert g_0\\rVert_\\rho\\le A$ satisfies, for all $t\\ge0$, $0\\le W(t,r)-W(0,r)\\le CA^3t\\,r^{3-3\\rho}$ for all $r\\ge\\max\\{1,(CA^2t)^\\beta\\},$ $N(t,r)\\le CA\\max\\{r,1,\\Lambda(t)\\}^{1-\\rho}$ for all $r>0$.",
+   "how": "Lean 4: `Existence`, `existC`, `aprioriC`",
+   "lean": true
+  },
+  {
+   "statement": "**Theorem 1.3.** Let $1/2<\\rho<1$ and $0<\\kappa\\le1$. There are constants $c,C,\\Lambda_*>0$ depending only on $\\rho$ and $\\kappa$ with the following property. Let $g$ be a weak solution on $[0,\\infty)$ such that $\\kappa Ar^{2-\\rho}\\le W(0,r)\\le Ar^{2-\\rho}$ for all $r\\ge1$, and let $t>0$ satisfy $\\Lambda=\\Lambda(t)=(A^2t)^\\beta\\ge\\Lambda_*$. Then (i) $cA\\Lambda^{1-\\rho}\\le P(t,8)\\le N(t,8)\\le CA\\Lambda^{1-\\rho}$; (ii) the set defining $R(t)$ in (1.8) is bounded above and $c\\Lambda\\le R(t)\\le C\\Lambda$.",
+   "how": "Lean 4: `Scaling`, `scalingC`, `scaling_laws`",
+   "lean": true
+  },
+  {
+   "statement": "**Theorem 1.4.** Let $1/2<\\rho<1$. (i) There exist a profile $\\Phi$ and constants $B,r_0>0$ such that $W_\\Phi(r)\\ge r^{2-\\rho}$ for all $r>0$ and $W_\\Phi(r)\\le r^{2-\\rho}+Br^{3-3\\rho}$ for all $r\\ge r_0$. (ii) Every nonzero profile $\\Phi$ is absolutely continuous with respect to Lebesgue measure on $(0,\\infty)$ and satisfies $\\Phi(\\{0\\})>0$.",
+   "how": "Lean 4: `Profiles`, `profExistC`, `structC`",
+   "lean": true
+  }
+ ],
+ "paper": {
+  "id": "2701.00977",
+  "url": "https://hexagonmath.org/abs/2701.00977",
+  "author": "Brandon Barker",
+  "license": "CC BY 4.0",
+  "lean": "https://github.com/ProjectBarks/proofs/tree/4297b67a202d9d156b5cc78675fde388f87adee3",
+  "references": [
+   "S. Armstrong and A. Bou-Rabee, *Wave turbulence in Lean 4: Deng–Hani's long time justification of wave turbulence theory*, Lean 4 formalization, Palomar registry PALOMAR-2026-12-05-000014, 2026, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000014>.",
+   "C. Collot, H. Dietert, and P. Germain, *Stability and cascades for the Kolmogorov–Zakharov spectrum of wave turbulence*, Arch. Ration. Mech. Anal. **248** (2024), article 7; [doi:10.1007/s00205-023-01953-x](https://doi.org/10.1007/s00205-023-01953-x); [arXiv:2208.00947v2](https://arxiv.org/abs/2208.00947v2).",
+   "G. Costa, G. Krstulovic, and S. Nazarenko, *Stability of inverse cascade in NLS wave turbulence*, preprint, 2026; [arXiv:2610.19935v1](https://arxiv.org/abs/2610.19935v1).",
+   "M. Dolce and R. Grande, *On the convergence rates of discrete solutions to the wave kinetic equation*, Math. Eng. **6** (2024), 536–558; [doi:10.3934/mine.2024022](https://doi.org/10.3934/mine.2024022); [arXiv:2404.14400v1](https://arxiv.org/abs/2404.14400v1).",
+   "S. Dyachenko, A. C. Newell, A. Pushkarev, and V. E. Zakharov, *Optical turbulence: weak turbulence, condensates and collapsing filaments in the nonlinear Schrödinger equation*, Physica D **57** (1992), 96–160; [doi:10.1016/0167-2789(92)90090-A](https://doi.org/10.1016/0167-2789(92)90090-A).",
+   "M. Escobedo and A. Menegaki, *On singular equilibria of a kinetic equation for waves obeying Schrödinger's equation*, J. Funct. Anal. **291** (2026), 111474; [doi:10.1016/j.jfa.2026.111474](https://doi.org/10.1016/j.jfa.2026.111474); [arXiv:2406.05280v1](https://arxiv.org/abs/2406.05280v1) (arXiv title: *Instability of singular equilibria of a wave kinetic equation*).",
+   "M. Escobedo and A. Menegaki, *Global well-posedness near Rayleigh–Jeans equilibria for the cubic NLS wave kinetic equation*, preprint, 2026; [arXiv:2608.19483v1](https://arxiv.org/abs/2608.19483v1).",
+   "M. Escobedo, S. Mischler, and M. Rodriguez Ricard, *On self-similarity and stationary problem for fragmentation and coagulation models*, Ann. Inst. H. Poincaré Anal. Non Linéaire **22** (2005), 99–125; [doi:10.1016/j.anihpc.2004.06.001](https://doi.org/10.1016/j.anihpc.2004.06.001).",
+   "M. Escobedo, S. Mischler, and J. J. L. Velázquez, *On the fundamental solution of a linearized Uehling–Uhlenbeck equation*, Arch. Ration. Mech. Anal. **186** (2007), 309–349; [doi:10.1007/s00205-007-0084-2](https://doi.org/10.1007/s00205-007-0084-2).",
+   "M. Escobedo, S. Mischler, and J. J. L. Velázquez, *Singular solutions for the Uehling–Uhlenbeck equation*, Proc. Roy. Soc. Edinburgh Sect. A **138** (2008), 67–107; [doi:10.1017/S0308210506000655](https://doi.org/10.1017/S0308210506000655).",
+   "M. Escobedo and J. J. L. Velázquez, *On the theory of weak turbulence for the nonlinear Schrödinger equation*, Mem. Amer. Math. Soc. **238** (2015), no. 1124; [doi:10.1090/memo/1124](https://doi.org/10.1090/memo/1124); [arXiv:1305.5746v1](https://arxiv.org/abs/1305.5746v1).",
+   "M. Escobedo and J. J. L. Velázquez, *Finite time blow-up and condensation for the bosonic Nordheim equation*, Invent. Math. **200** (2015), 761–847; [doi:10.1007/s00222-014-0539-7](https://doi.org/10.1007/s00222-014-0539-7); [arXiv:1206.5410v2](https://arxiv.org/abs/1206.5410v2).",
+   "N. Fournier and P. Laurençot, *Existence of self-similar solutions to Smoluchowski's coagulation equation*, Comm. Math. Phys. **256** (2005), 589–609; [doi:10.1007/s00220-004-1258-5](https://doi.org/10.1007/s00220-004-1258-5).",
+   "A. H. M. Kierkels, *On a kinetic equation arising in weak turbulence theory for the nonlinear Schrödinger equation*, doctoral thesis, Universität Bonn, 2016, <https://d-nb.info/1124540202/34>.",
+   "A. H. M. Kierkels and J. J. L. Velázquez, *On the transfer of energy towards infinity in the theory of weak turbulence for the nonlinear Schrödinger equation*, J. Stat. Phys. **159** (2015), 668–712; [doi:10.1007/s10955-015-1194-0](https://doi.org/10.1007/s10955-015-1194-0); [arXiv:1410.2073v1](https://arxiv.org/abs/1410.2073v1).",
+   "A. H. M. Kierkels and J. J. L. Velázquez, *On self-similar solutions to a kinetic equation arising in weak turbulence theory for the nonlinear Schrödinger equation*, J. Stat. Phys. **163** (2016), 1350–1393; [doi:10.1007/s10955-016-1505-0](https://doi.org/10.1007/s10955-016-1505-0); [arXiv:1511.01292v1](https://arxiv.org/abs/1511.01292v1).",
+   "X. Lu, *On isotropic distributional solutions to the Boltzmann equation for Bose–Einstein particles*, J. Stat. Phys. **116** (2004), 1597–1649; [doi:10.1023/B:JOSS.0000041750.11320.9c](https://doi.org/10.1023/B:JOSS.0000041750.11320.9c).",
+   "X. Lu, *The Boltzmann equation for Bose–Einstein particles: condensation in finite time*, J. Stat. Phys. **150** (2013), 1138–1176; [doi:10.1007/s10955-013-0725-9](https://doi.org/10.1007/s10955-013-0725-9).",
+   "S. Luo and J.-G. Liu, *Bose–Einstein condensation without an initial low-energy concentration assumption*, preprint, 2026; [arXiv:2609.01436v1](https://arxiv.org/abs/2609.01436v1).",
+   "S. Luo and J.-G. Liu, *Condensation and non-condensation in the quasilinear 4-wave kinetic equation*, preprint, 2026; [arXiv:2610.25207v1](https://arxiv.org/abs/2610.25207v1).",
+   "S. Nazarenko, *Wave Turbulence*, Lecture Notes in Physics, vol. 825, Springer, 2011; [doi:10.1007/978-3-642-15942-8](https://doi.org/10.1007/978-3-642-15942-8).",
+   "B. Niethammer, S. Throm, and J. J. L. Velázquez, *Self-similar solutions with fat tails for Smoluchowski's coagulation equation with singular kernels*, Ann. Inst. H. Poincaré Anal. Non Linéaire **33** (2016), 1223–1257; [doi:10.1016/j.anihpc.2015.04.002](https://doi.org/10.1016/j.anihpc.2015.04.002); [arXiv:1411.1602v1](https://arxiv.org/abs/1411.1602v1).",
+   "B. Niethammer and J. J. L. Velázquez, *Self-similar solutions with fat tails for Smoluchowski's coagulation equation with locally bounded kernels*, Comm. Math. Phys. **318** (2013), 505–532; [doi:10.1007/s00220-012-1553-5](https://doi.org/10.1007/s00220-012-1553-5); [arXiv:1111.6379v3](https://arxiv.org/abs/1111.6379v3). Erratum: ibid., 533–534; [doi:10.1007/s00220-013-1661-x](https://doi.org/10.1007/s00220-013-1661-x).",
+   "Y. Pomeau, *Asymptotic time behaviour of nonlinear classical field equations*, Nonlinearity **5** (1992), 707–720; [doi:10.1088/0951-7715/5/3/005](https://doi.org/10.1088/0951-7715/5/3/005).",
+   "G. Staffilani and M.-B. Tran, *On the energy transfer toward large values of wavenumbers for solutions of 4-wave kinetic equations*, SIAM J. Math. Anal. **58** (2026), 4276–4310; [doi:10.1137/25M1748032](https://doi.org/10.1137/25M1748032); [arXiv:2407.18508v1](https://arxiv.org/abs/2407.18508v1) (arXiv title: *On the energy transfer towards large values of wavenumbers for solutions of 4-wave kinetic equations*).",
+   "G. Staffilani and M.-B. Tran, *Condensation and non-condensation times for 4-wave kinetic equations*, Arch. Ration. Mech. Anal. **250** (2026), article 58; [doi:10.1007/s00205-026-02217-0](https://doi.org/10.1007/s00205-026-02217-0); [arXiv:2407.18533v1](https://arxiv.org/abs/2407.18533v1).",
+   "The TauCeti contributors, *TauCeti*, Lean 4 library, 2026, <https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0>.",
+   "J. Wang, *Global stability of the Kolmogorov–Zakharov spectrum for the wave kinetic equation*, preprint, 2026; [arXiv:2610.34359v1](https://arxiv.org/abs/2610.34359v1).",
+   "V. E. Zakharov, V. S. L'vov, and G. Falkovich, *Kolmogorov Spectra of Turbulence I: Wave Turbulence*, Springer, 1992; [doi:10.1007/978-3-642-50052-7](https://doi.org/10.1007/978-3-642-50052-7).",
+   "*Global weak solutions, scaling laws and self-similar solutions with infinite mass for the wave kinetic equation*, Lean 4 formalization, 2027, <https://github.com/ProjectBarks/proofs/tree/4297b67a202d9d156b5cc78675fde388f87adee3>."
+  ]
+ },
+ "verdict": "pass"
+}

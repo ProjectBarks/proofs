@@ -1,0 +1,184 @@
+paper_item,label,relation,lean_declaration,file,line,commit,note
+Theorems 1.2-1.4 and Lemma 2.4,,composition,WaveKinetic.global_existence_scaling_profiles,Solution.lean,38,4297b67a202d9d156b5cc78675fde388f87adee3,"The single compared theorem: KernelSpec and, for every rho in (1/2,1), Existence, Scaling and Profiles."
+Theorems 1.2-1.4 and Lemma 2.4,,composition,WaveKinetic.Frame.main,WaveKinetic/Main.lean,72,4297b67a202d9d156b5cc78675fde388f87adee3,"The single compared theorem: KernelSpec and, for every rho in (1/2,1), Existence, Scaling and Profiles."
+(1.1),eq:wke,cited,,,,4297b67a202d9d156b5cc78675fde388f87adee3,Equation (1.7)-(1.8) of arXiv:1305.5746v1. Lean works only with the weak formulation.
+(1.2),eq:perm,direct,WaveKinetic.term,WaveKinetic/Defs.lean,72,4297b67a202d9d156b5cc78675fde388f87adee3,Lean defines the kernel through sortedKernel; KernelSpec identifies it with the continuous extension of permKernel.
+(1.2),eq:perm,direct,WaveKinetic.permKernel,WaveKinetic/Defs.lean,78,4297b67a202d9d156b5cc78675fde388f87adee3,Lean defines the kernel through sortedKernel; KernelSpec identifies it with the continuous extension of permKernel.
+"Section 1.1, collision integral",,direct,WaveKinetic.cube,WaveKinetic/Defs.lean,95,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 1.1, collision integral",,direct,WaveKinetic.collision,WaveKinetic/Defs.lean,98,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 1.3, nonnegative Radon measures",,direct,WaveKinetic.IsRadon,WaveKinetic/Defs.lean,36,4297b67a202d9d156b5cc78675fde388f87adee3,Encoded as a measure on the real line with no mass below 0.
+(1.3),eq:W,direct,WaveKinetic.W,WaveKinetic/Defs.lean,40,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.3),eq:W,direct,WaveKinetic.P,WaveKinetic/Defs.lean,43,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.3),eq:W,direct,WaveKinetic.N,WaveKinetic/Defs.lean,46,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.4),eq:class,direct,WaveKinetic.beta,WaveKinetic/Defs.lean,49,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states the pointwise bound NormLE instead of defining the supremum.
+(1.4),eq:class,direct,WaveKinetic.gamma,WaveKinetic/Defs.lean,52,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states the pointwise bound NormLE instead of defining the supremum.
+(1.4),eq:class,direct,WaveKinetic.NormLE,WaveKinetic/Defs.lean,55,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states the pointwise bound NormLE instead of defining the supremum.
+(1.4),eq:class,direct,WaveKinetic.InX,WaveKinetic/Defs.lean,59,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states the pointwise bound NormLE instead of defining the supremum.
+"Section 1.3, scale Lambda(t)",,direct,WaveKinetic.Lam,WaveKinetic/Defs.lean,62,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 1.3, bound on N_g for r >= 1/2",,direct,WaveKinetic.Frame.N_le_of_W,WaveKinetic/Lattice.lean,244,4297b67a202d9d156b5cc78675fde388f87adee3,Applied with 2r >= 1.
+"Section 1.3, infinite mass in X_rho",,composition,WaveKinetic.Profiles,WaveKinetic/Defs.lean,163,4297b67a202d9d156b5cc78675fde388f87adee3,The profile of Theorem 1.4(i) lies in X_rho and has N(r) >= P(r) >= r^(1-rho).
+"Section 1.3, infinite mass in X_rho",,composition,WaveKinetic.Laws.P_le_N,WaveKinetic/Apriori.lean,108,4297b67a202d9d156b5cc78675fde388f87adee3,The profile of Theorem 1.4(i) lies in X_rho and has N(r) >= P(r) >= r^(1-rho).
+Definition 1.1,def:weak,direct,WaveKinetic.IsWeakSolution,WaveKinetic/Defs.lean,105,4297b67a202d9d156b5cc78675fde388f87adee3,
+Definition 1.1,def:weak,direct,WaveKinetic.IsCc,WaveKinetic/Defs.lean,65,4297b67a202d9d156b5cc78675fde388f87adee3,
+Definition 1.1,def:weak,direct,WaveKinetic.IsTest,WaveKinetic/Defs.lean,68,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.5),eq:weak,direct,WaveKinetic.IsWeakSolution,WaveKinetic/Defs.lean,105,4297b67a202d9d156b5cc78675fde388f87adee3,Field weak.
+Theorem 1.2,thm:exist,direct,WaveKinetic.Existence,WaveKinetic/Defs.lean,139,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.2,thm:exist,composition,WaveKinetic.Frame.existC,WaveKinetic/Existence.lean,685,4297b67a202d9d156b5cc78675fde388f87adee3,"Existence and a priori bounds in ramp form, transferred to weak solutions."
+Theorem 1.2,thm:exist,composition,WaveKinetic.Laws.aprioriC,WaveKinetic/Apriori.lean,524,4297b67a202d9d156b5cc78675fde388f87adee3,"Existence and a priori bounds in ramp form, transferred to weak solutions."
+Theorem 1.2,thm:exist,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,"Existence and a priori bounds in ramp form, transferred to weak solutions."
+(1.6),eq:tail,direct,WaveKinetic.Existence,WaveKinetic/Defs.lean,139,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.6),eq:tail,direct,WaveKinetic.Frame.TailBounds,WaveKinetic/Interface.lean,122,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.7),eq:mass,direct,WaveKinetic.Existence,WaveKinetic/Defs.lean,139,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.7),eq:mass,direct,WaveKinetic.Frame.TailBounds,WaveKinetic/Interface.lean,122,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.8),eq:front,direct,WaveKinetic.frontSet,WaveKinetic/Defs.lean,113,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.8),eq:front,direct,WaveKinetic.front,WaveKinetic/Defs.lean,117,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.3,thm:scaling,direct,WaveKinetic.Scaling,WaveKinetic/Defs.lean,151,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.3,thm:scaling,composition,WaveKinetic.Laws.scalingC,WaveKinetic/Scaling.lean,82,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.3,thm:scaling,composition,WaveKinetic.Laws.scaling_laws,WaveKinetic/Budget.lean,497,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.3,thm:scaling,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,
+(1.9),eq:ss,direct,WaveKinetic.selfSimilar,WaveKinetic/Defs.lean,120,4297b67a202d9d156b5cc78675fde388f87adee3,Encoded as a scaled pushforward measure.
+"Section 1.4, profile",,direct,WaveKinetic.IsProfile,WaveKinetic/Defs.lean,125,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.4,thm:profiles,direct,WaveKinetic.Profiles,WaveKinetic/Defs.lean,163,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.4(i),thm:profiles,composition,WaveKinetic.Frame.profExistC,WaveKinetic/ProfileLimit.lean,701,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.4(i),thm:profiles,composition,WaveKinetic.Laws.fixedC,WaveKinetic/FixedPoint.lean,153,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.4(i),thm:profiles,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,
+Theorem 1.4(ii),thm:profiles,composition,WaveKinetic.Laws.structC,WaveKinetic/Scaling.lean,411,4297b67a202d9d156b5cc78675fde388f87adee3,"ac_Ioi holds for every profile, including zero."
+Theorem 1.4(ii),thm:profiles,composition,WaveKinetic.Laws.ac_Ioi,WaveKinetic/Scaling.lean,283,4297b67a202d9d156b5cc78675fde388f87adee3,"ac_Ioi holds for every profile, including zero."
+Theorem 1.4(ii),thm:profiles,composition,WaveKinetic.Laws.atom_pos,WaveKinetic/Scaling.lean,329,4297b67a202d9d156b5cc78675fde388f87adee3,"ac_Ioi holds for every profile, including zero."
+Theorem 1.4(ii),thm:profiles,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,"ac_Ioi holds for every profile, including zero."
+(2.1),eq:elem,composition,WaveKinetic.Laws.P_le_N,WaveKinetic/Apriori.lean,108,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.1),eq:elem,composition,WaveKinetic.Laws.N_le_W,WaveKinetic/Apriori.lean,124,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.1),eq:elem,composition,WaveKinetic.Laws.P_mono,WaveKinetic/Apriori.lean,132,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2, W as integral of N",,direct,WaveKinetic.Frame.W_eq_integral,WaveKinetic/Existence.lean,384,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2, continuity and increments of W",,composition,WaveKinetic.Frame.W_continuous,WaveKinetic/Lattice.lean,169,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2, continuity and increments of W",,composition,WaveKinetic.Laws.W_mono,WaveKinetic/Apriori.lean,128,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2, continuity and increments of W",,composition,WaveKinetic.Laws.le_W_sub,WaveKinetic/Apriori.lean,157,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2, continuity and increments of W",,composition,WaveKinetic.Laws.W_sub_le,WaveKinetic/Apriori.lean,143,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.2),eq:ordered,direct,WaveKinetic.sortedKernel,WaveKinetic/Defs.lean,83,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.2),eq:ordered,direct,WaveKinetic.kernel,WaveKinetic/Defs.lean,91,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.3),eq:kr,direct,WaveKinetic.Frame.kr,WaveKinetic/Interface.lean,50,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+(2.3),eq:kr,direct,WaveKinetic.Frame.D,WaveKinetic/Interface.lean,56,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+(2.3),eq:kr,direct,WaveKinetic.Ramp.ks,WaveKinetic/Kernel.lean,169,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+(2.3),eq:kr,direct,WaveKinetic.Ramp.tent,WaveKinetic/Kernel.lean,163,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+(2.3),eq:kr,direct,WaveKinetic.Ramp.trap,WaveKinetic/Kernel.lean,166,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+(2.3),eq:kr,direct,WaveKinetic.Ramp.Ks_ramp,WaveKinetic/Kernel.lean,191,4297b67a202d9d156b5cc78675fde388f87adee3,D is a Bochner integral; finC proves integrability.
+"Section 2.1, weight theta",,direct,WaveKinetic.Ramp.theta,WaveKinetic/Kernel.lean,249,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_le_one,WaveKinetic/Kernel.lean,229,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_eq_zero,WaveKinetic/Kernel.lean,245,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_far,WaveKinetic/Kernel.lean,297,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_le_theta,WaveKinetic/Kernel.lean,340,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_lower,WaveKinetic/Kernel.lean,325,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.lowerC,WaveKinetic/Drift.lean,463,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.1,lem:kernel,composition,WaveKinetic.Ramp.ks_nonneg,WaveKinetic/Kernel.lean,174,4297b67a202d9d156b5cc78675fde388f87adee3,Pointwise bounds are stated in Lean for ordered triples.
+Lemma 2.2,lem:var,composition,WaveKinetic.Ramp.slope,WaveKinetic/RampForm.lean,824,4297b67a202d9d156b5cc78675fde388f87adee3,Lean works with overlap lengths.
+Lemma 2.2,lem:var,composition,WaveKinetic.Ramp.abs_ks_sub_le,WaveKinetic/Kernel.lean,424,4297b67a202d9d156b5cc78675fde388f87adee3,Lean works with overlap lengths.
+Lemma 2.2,lem:var,composition,WaveKinetic.Ramp.var_le,WaveKinetic/Kernel.lean,440,4297b67a202d9d156b5cc78675fde388f87adee3,Lean works with overlap lengths.
+Lemma 2.2,lem:var,composition,WaveKinetic.Ramp.var_le_theta,WaveKinetic/RampForm.lean,850,4297b67a202d9d156b5cc78675fde388f87adee3,Lean works with overlap lengths.
+Lemma 2.2,lem:var,composition,WaveKinetic.Ramp.lintegral_slope,WaveKinetic/RampForm.lean,837,4297b67a202d9d156b5cc78675fde388f87adee3,Lean works with overlap lengths.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.lintegral_theta_le,WaveKinetic/Drift.lean,261,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.upperC,WaveKinetic/Drift.lean,287,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.D_le',WaveKinetic/TestFunctions.lean,157,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.tail_le,WaveKinetic/Existence.lean,177,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.tailC,WaveKinetic/Existence.lean,189,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.cθ,WaveKinetic/Drift.lean,231,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.bθ,WaveKinetic/Drift.lean,342,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+Lemma 2.3,lem:upper,composition,WaveKinetic.Ramp.btw,WaveKinetic/Existence.lean,106,4297b67a202d9d156b5cc78675fde388f87adee3,UpperC and TailC are existential; the explicit constants appear inside the proofs.
+(2.4),eq:mix,composition,WaveKinetic.Ramp.integral_mix,WaveKinetic/TestFunctions.lean,66,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.kernel_mix,WaveKinetic/TestFunctions.lean,138,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.IsMix,WaveKinetic/TestFunctions.lean,50,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.exists_isMix,WaveKinetic/TestFunctions.lean,270,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.test,WaveKinetic/TestFunctions.lean,297,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.isTest_test,WaveKinetic/TestFunctions.lean,299,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.4),eq:mix,composition,WaveKinetic.Ramp.isMix_test,WaveKinetic/TestFunctions.lean,312,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 2.4,lem:cont,composition,WaveKinetic.KernelSpec,WaveKinetic/Defs.lean,129,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 2.4,lem:cont,composition,WaveKinetic.Frame.kernelC,WaveKinetic/TestFunctions.lean,531,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 2.4,lem:cont,composition,WaveKinetic.Ramp.continuousOn_k,WaveKinetic/TestFunctions.lean,477,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 2.4,lem:cont,composition,WaveKinetic.Ramp.Kperm_eq_K,WaveKinetic/Kernel.lean,643,4297b67a202d9d156b5cc78675fde388f87adee3,
+Definition 2.5,def:rampsol,direct,WaveKinetic.Frame.RampSol,WaveKinetic/Interface.lean,66,4297b67a202d9d156b5cc78675fde388f87adee3,
+(2.5),eq:rampid,direct,WaveKinetic.Frame.RampSol,WaveKinetic/Interface.lean,66,4297b67a202d9d156b5cc78675fde388f87adee3,Field ramp.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.finC,WaveKinetic/Drift.lean,403,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.collision_mix,WaveKinetic/TestFunctions.lean,181,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.domC,WaveKinetic/RampForm.lean,876,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.dcontC,WaveKinetic/RampForm.lean,376,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.D_approx,WaveKinetic/RampForm.lean,327,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Frame.integrable_collision,WaveKinetic/Main.lean,44,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.tendsto_cc,WaveKinetic/RampForm.lean,699,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+Lemma 2.6,lem:ramp,composition,WaveKinetic.Ramp.Window.integrable_time,WaveKinetic/RampForm.lean,497,4297b67a202d9d156b5cc78675fde388f87adee3,DContC is stated along countably generated filters.
+"Section 2.3, monotonicity in time",,composition,WaveKinetic.Laws.ramp_mono,WaveKinetic/Apriori.lean,513,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 2.3, monotonicity in time",,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.bootC,WaveKinetic/Apriori.lean,491,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.mkDrift,WaveKinetic/Apriori.lean,441,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.bootstrap',WaveKinetic/Apriori.lean,313,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.mass_le,WaveKinetic/Apriori.lean,383,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.tailBounds_of_drift,WaveKinetic/Apriori.lean,468,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.bootK,WaveKinetic/Apriori.lean,217,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.massC,WaveKinetic/Apriori.lean,380,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+Lemma 3.1,lem:boot,composition,WaveKinetic.Laws.tailC',WaveKinetic/Apriori.lean,464,4297b67a202d9d156b5cc78675fde388f87adee3,BootC assumes A > 0 and T > 0; bootstrap' and mass_le cover A = 0 and T = 0.
+"Section 3.2, lattice operator",,direct,WaveKinetic.Frame.lat,WaveKinetic/Lattice.lean,348,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, lattice operator",,direct,WaveKinetic.Frame.ev,WaveKinetic/Lattice.lean,416,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, lattice operator",,direct,WaveKinetic.Frame.Q,WaveKinetic/Lattice.lean,534,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, lattice operator",,direct,WaveKinetic.Frame.QL,WaveKinetic/Lattice.lean,537,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 3.2,lem:lattice,composition,WaveKinetic.Frame.mass_Q,WaveKinetic/Lattice.lean,551,4297b67a202d9d156b5cc78675fde388f87adee3,D_sub_QL_le gives an upper bound on the difference.
+Lemma 3.2,lem:lattice,composition,WaveKinetic.Frame.QL_nonneg,WaveKinetic/Lattice.lean,569,4297b67a202d9d156b5cc78675fde388f87adee3,D_sub_QL_le gives an upper bound on the difference.
+Lemma 3.2,lem:lattice,composition,WaveKinetic.Frame.QL_le,WaveKinetic/Lattice.lean,574,4297b67a202d9d156b5cc78675fde388f87adee3,D_sub_QL_le gives an upper bound on the difference.
+Lemma 3.2,lem:lattice,composition,WaveKinetic.Frame.D_sub_QL_le,WaveKinetic/Lattice.lean,581,4297b67a202d9d156b5cc78675fde388f87adee3,D_sub_QL_le gives an upper bound on the difference.
+Lemma 3.2,lem:lattice,composition,WaveKinetic.Frame.Q_ge,WaveKinetic/Lattice.lean,633,4297b67a202d9d156b5cc78675fde388f87adee3,D_sub_QL_le gives an upper bound on the difference.
+"Section 3.2, Euler scheme",,composition,WaveKinetic.Frame.Sch,WaveKinetic/Lattice.lean,750,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, Euler scheme",,composition,WaveKinetic.Frame.Sch.e_ok,WaveKinetic/Lattice.lean,802,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, Euler scheme",,composition,WaveKinetic.Frame.Sch.W_sub,WaveKinetic/Lattice.lean,838,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.2, Euler scheme",,composition,WaveKinetic.Frame.Sch.gd_le,WaveKinetic/Lattice.lean,866,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 3.3,lem:compact,composition,WaveKinetic.Frame.exists_limit_of_rat,WaveKinetic/Existence.lean,413,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 3.3,lem:compact,composition,WaveKinetic.Frame.normLE_of_tendsto,WaveKinetic/Existence.lean,492,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 3.3,lem:compact,composition,WaveKinetic.Frame.compactC,WaveKinetic/Existence.lean,496,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.3, proof of Theorem 1.2",,composition,WaveKinetic.Frame.sch,WaveKinetic/Existence.lean,234,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.3, proof of Theorem 1.2",,composition,WaveKinetic.Frame.disc,WaveKinetic/Lattice.lean,909,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.3, proof of Theorem 1.2",,composition,WaveKinetic.Frame.normLE_of_tail,WaveKinetic/Existence.lean,258,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.3, proof of Theorem 1.2",,composition,WaveKinetic.Frame.Approx.extract_time,WaveKinetic/Existence.lean,598,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 3.3, proof of Theorem 1.2",,composition,WaveKinetic.Frame.Approx.limit,WaveKinetic/Existence.lean,618,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 4.1,lem:double,direct,WaveKinetic.Laws.exists_le_half,WaveKinetic/Budget.lean,199,4297b67a202d9d156b5cc78675fde388f87adee3,
+Corollary 4.2,cor:shells,direct,WaveKinetic.Laws.exists_sum_le_half,WaveKinetic/Budget.lean,261,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 4, shell majorant",,direct,WaveKinetic.Laws.rate,WaveKinetic/Scaling.lean,77,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 4, shell majorant",,direct,WaveKinetic.Laws.maj,WaveKinetic/Scaling.lean,80,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 4, shell majorant",,direct,WaveKinetic.Laws.shl,WaveKinetic/Budget.lean,345,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 4, shell majorant",,direct,WaveKinetic.Laws.geoC,WaveKinetic/Budget.lean,399,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 4.3,lem:conc,direct,WaveKinetic.Laws.concentration,WaveKinetic/Budget.lean,410,4297b67a202d9d156b5cc78675fde388f87adee3,"Stated for an abstract evolution Evol, which scalingC instantiates."
+(4.1),eq:cover,composition,WaveKinetic.Laws.cover_shells,WaveKinetic/Scaling.lean,55,4297b67a202d9d156b5cc78675fde388f87adee3,Field cover of Evol.
+(4.1),eq:cover,composition,WaveKinetic.Laws.half_le_P8,WaveKinetic/Scaling.lean,71,4297b67a202d9d156b5cc78675fde388f87adee3,Field cover of Evol.
+(4.1),eq:cover,composition,WaveKinetic.Laws.Evol,WaveKinetic/Budget.lean,353,4297b67a202d9d156b5cc78675fde388f87adee3,Field cover of Evol.
+(5.1),eq:ssscale,direct,WaveKinetic.Laws.W_ss,WaveKinetic/Budget.lean,87,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.1),eq:ssscale,direct,WaveKinetic.Laws.D_ss,WaveKinetic/Budget.lean,114,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.1),eq:ssscale,direct,WaveKinetic.Laws.ssC,WaveKinetic/Budget.lean,183,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.1, self-similar evolution lies in X_rho",,direct,WaveKinetic.Laws.inX_ss,WaveKinetic/Budget.lean,153,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.1, functions a and nu",,direct,WaveKinetic.Ramp.amp,WaveKinetic/Drift.lean,317,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.1, functions a and nu",,direct,WaveKinetic.Laws.dens,WaveKinetic/ProfileLimit.lean,48,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.1,lem:profid,composition,WaveKinetic.Laws.hasDerivAt_amp,WaveKinetic/ProfileLimit.lean,94,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Laws.N_eq_dens,WaveKinetic/ProfileLimit.lean,156,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Frame.rampSol_of_profId,WaveKinetic/ProfileLimit.lean,331,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Laws.hasDerivAt_time,WaveKinetic/ProfileLimit.lean,79,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Laws.hasDerivAt_W,WaveKinetic/ProfileLimit.lean,124,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Laws.N_eq_of_hasDerivAt,WaveKinetic/ProfileLimit.lean,140,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Frame.deriv_W,WaveKinetic/ProfileLimit.lean,283,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Frame.deriv_ss,WaveKinetic/ProfileLimit.lean,304,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+Lemma 5.1,lem:profid,composition,WaveKinetic.Ramp.rampC,WaveKinetic/RampForm.lean,786,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states both directions for solutions in ramp form; rampC transfers them to weak solutions.
+(5.2),eq:amp,direct,WaveKinetic.Laws.hasDerivAt_amp,WaveKinetic/ProfileLimit.lean,94,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.3),eq:prof,composition,WaveKinetic.Laws.dens,WaveKinetic/ProfileLimit.lean,48,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states N(u) = nu(u).
+(5.3),eq:prof,composition,WaveKinetic.Laws.N_eq_dens,WaveKinetic/ProfileLimit.lean,156,4297b67a202d9d156b5cc78675fde388f87adee3,Lean states N(u) = nu(u).
+(5.4),eq:profint,direct,WaveKinetic.Frame.pd,WaveKinetic/ProfileLimit.lean,271,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.4),eq:profint,direct,WaveKinetic.Frame.ProfId,WaveKinetic/ProfileLimit.lean,274,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.5),eq:upwind,direct,WaveKinetic.Laws.Tr,WaveKinetic/Barriers.lean,80,4297b67a202d9d156b5cc78675fde388f87adee3,
+(5.6),eq:wT,direct,WaveKinetic.Laws.wk_Tr,WaveKinetic/Barriers.lean,108,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid,WaveKinetic/Barriers.lean,256,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.incr_ge,WaveKinetic/Barriers.lean,149,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.incr_le,WaveKinetic/Barriers.lean,163,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid.Lop_lb_nonneg,WaveKinetic/Barriers.lean,317,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid.corr_le,WaveKinetic/Barriers.lean,329,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid.mesh,WaveKinetic/Barriers.lean,336,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid.two_le,WaveKinetic/Barriers.lean,348,4297b67a202d9d156b5cc78675fde388f87adee3,
+"Section 5.2, barriers",,composition,WaveKinetic.Laws.Grid.Lop_ub_le,WaveKinetic/Barriers.lean,357,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.2,lem:fixed,composition,WaveKinetic.Laws.InP,WaveKinetic/Barriers.lean,402,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.2,lem:fixed,composition,WaveKinetic.Laws.Grid.exists_stat,WaveKinetic/FixedPoint.lean,115,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.2,lem:fixed,composition,WaveKinetic.Laws.Grid.growth,WaveKinetic/Barriers.lean,446,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.3,lem:amp,composition,WaveKinetic.Laws.amp_anti,WaveKinetic/ProfileLimit.lean,160,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.3,lem:amp,composition,WaveKinetic.Laws.exists_amp_lower,WaveKinetic/ProfileLimit.lean,192,4297b67a202d9d156b5cc78675fde388f87adee3,
+Lemma 5.3,lem:amp,composition,WaveKinetic.Laws.D_le_gamma,WaveKinetic/ProfileLimit.lean,171,4297b67a202d9d156b5cc78675fde388f87adee3,
