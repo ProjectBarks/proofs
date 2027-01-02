@@ -64,6 +64,7 @@ Theorems 1.1 and 1.2 have been proved in Lean 4 with Mathlib [3], including the 
 
 ## Files
 
+- [explainer](explainer): the narrated explainer, with its animation, voice and captions
 - [hexagon:2701.00957](https://hexagonmath.org/abs/2701.00957): the paper, submitted by Brandon Barker (CC BY 4.0)
 - [paper.pdf](paper.pdf): the paper as published
 - [proof.md](proof.md): the text of the paper

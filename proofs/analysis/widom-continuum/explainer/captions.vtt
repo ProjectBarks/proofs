@@ -1,0 +1,503 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.181
+Here's a game played on a shape.
+
+2
+00:00:02.181 --> 00:00:05.739
+You place some points anywhere in the plane,
+and each spot on the shape
+
+3
+00:00:05.739 --> 00:00:09.930
+gets a score, which is the product
+of its distances to all your points.
+
+4
+00:00:09.930 --> 00:00:13.510
+Your aim is to keep the highest score
+on the shape as low as possible.
+
+5
+00:00:13.510 --> 00:00:17.120
+On simple shapes the result,
+measured against the shape's size,
+
+6
+00:00:17.120 --> 00:00:20.050
+stays put however many points you use.
+
+7
+00:00:20.050 --> 00:00:23.250
+On a wilder shape in one piece,
+can it grow forever?
+
+8
+00:00:24.090 --> 00:00:27.988
+Let's play on the segment from minus
+two to two, with three points.
+
+9
+00:00:27.988 --> 00:00:30.570
+Pile them in the middle
+and the ends score eight.
+
+10
+00:00:30.570 --> 00:00:34.490
+Spread them out to zero and to plus
+and minus the square root of three,
+
+11
+00:00:34.490 --> 00:00:36.151
+and no score goes above two.
+
+12
+00:00:36.151 --> 00:00:39.290
+That's the best you can do, and strangely,
+
+13
+00:00:39.290 --> 00:00:42.570
+with ten points or a hundred
+the best is still two.
+
+14
+00:00:43.300 --> 00:00:46.417
+To compare shapes we measure
+size with a geometric mean,
+
+15
+00:00:46.417 --> 00:00:49.565
+which multiplies numbers together
+and takes the matching root,
+
+16
+00:00:49.565 --> 00:00:52.660
+so the geometric mean of one
+and nine is three.
+
+17
+00:00:53.400 --> 00:00:56.221
+Scatter very many points
+on the shape to make the geometric
+
+18
+00:00:56.221 --> 00:00:59.610
+mean of the distances between
+them as large as possible.
+
+19
+00:00:59.610 --> 00:01:04.160
+As their number grows, this settles
+to the shape's capacity, which here is one.
+
+20
+00:01:04.830 --> 00:01:08.592
+Divide the best score with n points
+by the capacity to the power n,
+
+21
+00:01:08.592 --> 00:01:10.522
+and you get the Widom factor.
+
+22
+00:01:10.522 --> 00:01:12.213
+It's always at least one,
+
+23
+00:01:12.213 --> 00:01:16.090
+and it's exactly one for a disc
+and exactly two for a segment.
+
+24
+00:01:16.940 --> 00:01:21.450
+In 1970 Pommerenke asked whether some
+connected shape has Widom factors
+
+25
+00:01:21.450 --> 00:01:25.210
+that grow without limit, though he said
+he'd prefer a proof that none does.
+
+26
+00:01:25.870 --> 00:01:29.297
+Christiansen, Simon
+and Zinchenko revived the question,
+
+27
+00:01:29.297 --> 00:01:32.730
+and Rubin later led his list
+of open problems with it.
+
+28
+00:01:32.730 --> 00:01:35.712
+For connected shapes in general,
+Andrievskii found a bound
+
+29
+00:01:35.712 --> 00:01:39.370
+that grows like the logarithm of n,
+slowly but without end.
+
+30
+00:01:40.030 --> 00:01:43.918
+The proof I want to show you finds
+a single ceiling for all connected shapes
+
+31
+00:01:43.918 --> 00:01:46.970
+and all n, which I've only sketched.
+
+32
+00:01:46.970 --> 00:01:50.100
+So let me bend our segment
+into something less tame.
+
+33
+00:01:50.100 --> 00:01:53.057
+The proof first wraps the curve
+in a somewhat bigger region,
+
+34
+00:01:53.057 --> 00:01:55.370
+defined by another product of distances.
+
+35
+00:01:55.370 --> 00:01:59.290
+Working on this wrapper instead
+costs at most a factor of two.
+
+36
+00:02:00.180 --> 00:02:04.570
+Now imagine circles around a disc,
+bent to fit around the wrapper.
+
+37
+00:02:04.570 --> 00:02:08.870
+Each one becomes a contour line with a height
+of its own, rising as we go outward.
+
+38
+00:02:09.530 --> 00:02:13.850
+We follow Andrievskii and take
+the contour at height roughly one over n.
+
+39
+00:02:13.850 --> 00:02:18.095
+Equal steps around the original
+circle cut this loop into pieces,
+
+40
+00:02:18.095 --> 00:02:20.957
+each about as long as
+its distance to the wrapper.
+
+41
+00:02:20.957 --> 00:02:22.390
+I've drawn only a few dozen.
+
+42
+00:02:23.090 --> 00:02:26.274
+Each piece contributes
+an error at every point inside.
+
+43
+00:02:26.274 --> 00:02:28.573
+Andrievskii built
+placements from this loop,
+
+44
+00:02:28.573 --> 00:02:32.230
+and the total error at a point puts
+a limit on his placement's score there.
+
+45
+00:02:32.890 --> 00:02:36.761
+In this proof's version, the error falls
+off with the fourth power of distance,
+
+46
+00:02:36.761 --> 00:02:40.540
+so moving twice as far from a piece
+cuts its error to a sixteenth.
+
+47
+00:02:41.210 --> 00:02:45.810
+Bounding the total error around the whole
+loop is how Andrievskii got the logarithm.
+
+48
+00:02:45.810 --> 00:02:50.550
+To do better, the new proof goes at it indirectly,
+following a pattern of Widom's.
+
+49
+00:02:51.400 --> 00:02:55.225
+Suppose every placement of n
+points scored above some level.
+
+50
+00:02:55.225 --> 00:02:59.003
+Then there would be a witness to that,
+a finite set of marked points
+
+51
+00:02:59.003 --> 00:03:02.890
+on the wrapper carrying amounts
+that balance out in a careful way.
+
+52
+00:03:02.890 --> 00:03:05.771
+The proof reads this witness
+from each piece of the loop,
+
+53
+00:03:05.771 --> 00:03:08.665
+where the reading is bounded
+by those same errors.
+
+54
+00:03:08.665 --> 00:03:10.699
+The strength of the witness is then capped
+
+55
+00:03:10.699 --> 00:03:13.790
+by the geometric mean
+of the readings around the loop.
+
+56
+00:03:13.790 --> 00:03:15.270
+Why does that help?
+
+57
+00:03:15.270 --> 00:03:19.722
+Take four made up errors and give each
+piece a positive weight of your choosing.
+
+58
+00:03:19.722 --> 00:03:23.830
+The geometric mean of the errors is then
+the geometric mean of the weights
+
+59
+00:03:23.830 --> 00:03:27.190
+times the geometric mean
+of the errors divided by the weights.
+
+60
+00:03:27.860 --> 00:03:32.647
+A geometric mean never exceeds the ordinary
+average, so two things are enough.
+
+61
+00:03:32.647 --> 00:03:35.408
+Keep the average weight
+around the loop bounded,
+
+62
+00:03:35.408 --> 00:03:39.910
+and at every point of the wrapper keep
+the total of error divided by weight bounded.
+
+63
+00:03:40.580 --> 00:03:42.870
+You may suspect we've
+only shifted the problem,
+
+64
+00:03:42.870 --> 00:03:46.390
+since raising a weight lowers
+one total and raises the other.
+
+65
+00:03:46.390 --> 00:03:47.670
+Where should the weight go?
+
+66
+00:03:48.650 --> 00:03:53.549
+Look at this. On a contour much closer in,
+take equal steps of the same kind
+
+67
+00:03:53.549 --> 00:03:56.770
+and drop each one to the nearest
+spot on the wrapper.
+
+68
+00:03:56.770 --> 00:03:59.820
+The dots bunch up at the tips
+and thin out in the hollow.
+
+69
+00:04:00.570 --> 00:04:04.570
+The proof uses many more dots
+and counts them with a soft edge.
+
+70
+00:04:04.570 --> 00:04:09.900
+I'll simplify, letting one dot stand for one
+piece's share and using round numbers.
+
+71
+00:04:09.900 --> 00:04:13.896
+Draw a circle around a point on the wrapper,
+and say it holds sixteen dots.
+
+72
+00:04:13.896 --> 00:04:16.890
+How much error can come
+from the pieces inside?
+
+73
+00:04:17.560 --> 00:04:21.401
+Each piece needs an area of about
+the square of its distance from the wrapper,
+
+74
+00:04:21.401 --> 00:04:26.388
+and those areas don't overlap,
+so the loop inside any circle is limited.
+
+75
+00:04:26.388 --> 00:04:31.000
+In our simplified units, that holds
+the error from this circle to at most one.
+
+76
+00:04:31.850 --> 00:04:36.570
+Now hand this circle a total weight of four,
+the square root of sixteen.
+
+77
+00:04:36.570 --> 00:04:39.370
+One divided by four leaves
+an error of a quarter.
+
+78
+00:04:40.090 --> 00:04:42.353
+The bill for that weight goes to the dots,
+
+79
+00:04:42.353 --> 00:04:46.970
+so each of the sixteen pays four
+sixteenths, which is a quarter too.
+
+80
+00:04:46.970 --> 00:04:51.220
+Choosing the square root puts
+the same small number on both sides.
+
+81
+00:04:51.220 --> 00:04:53.530
+Because errors come from all distances,
+
+82
+00:04:53.530 --> 00:04:57.850
+the proof does this at many scales,
+doubling the radius each time.
+
+83
+00:04:57.850 --> 00:05:01.290
+Every piece adds up its shares
+from all the circles centered on it.
+
+84
+00:05:01.970 --> 00:05:04.570
+But if each new circle
+adds another quarter,
+
+85
+00:05:04.570 --> 00:05:07.400
+aren't we back to a total that grows
+with the number of circles?
+
+86
+00:05:08.010 --> 00:05:09.248
+Here's what prevents that.
+
+87
+00:05:09.248 --> 00:05:12.294
+Find the highest contour
+inside each circle.
+
+88
+00:05:12.294 --> 00:05:17.210
+Enlarging the circle by a fixed factor
+at least doubles that height, and the proof
+
+89
+00:05:17.210 --> 00:05:20.940
+shows that the number of dots nearby
+is at least in proportion to that height.
+
+90
+00:05:21.610 --> 00:05:26.407
+In my sped up picture, sixteen dots
+become sixty four and then two hundred
+
+91
+00:05:26.407 --> 00:05:30.780
+fifty six, so the charge drops
+from a quarter to an eighth to a sixteenth.
+
+92
+00:05:31.530 --> 00:05:35.479
+Halving forever like this,
+the charges never add up to more than a half.
+
+93
+00:05:35.479 --> 00:05:38.057
+The real rate is vastly slower,
+
+94
+00:05:38.057 --> 00:05:40.910
+yet any fixed rate of shrinking
+gives a finite total.
+
+95
+00:05:41.690 --> 00:05:44.330
+Summing over the dots
+bounds the average weight,
+
+96
+00:05:44.330 --> 00:05:48.010
+and summing over the circles around
+any point bounds its weighted error.
+
+97
+00:05:48.010 --> 00:05:50.660
+Together they put a ceiling
+on the Widom factor.
+
+98
+00:05:51.370 --> 00:05:53.338
+The same constant works for every n
+
+99
+00:05:53.338 --> 00:05:57.930
+and for every single connected compact
+set in the plane with more than one point,
+
+100
+00:05:57.930 --> 00:06:01.290
+that is, one bounded piece
+including its edge, however rough.
+
+101
+00:06:02.090 --> 00:06:05.018
+That constant is unspecified
+and very large,
+
+102
+00:06:05.018 --> 00:06:07.910
+and sets made of several
+pieces lie outside the theorem.
+
+103
+00:06:08.570 --> 00:06:10.167
+So for shapes in one piece,
+
+104
+00:06:10.167 --> 00:06:13.700
+the Widom factor can't grow forever,
+just as Pommerenke hoped.

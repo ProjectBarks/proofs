@@ -1,0 +1,48 @@
+{
+ "format": "live-3d-1",
+ "title": "A ceiling for the Widom factor",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 375.5,
+ "chapters": [
+  {
+   "title": "A game with distances",
+   "time": 0
+  },
+  {
+   "title": "The Widom factor",
+   "time": 43.3
+  },
+  {
+   "title": "A question from 1970",
+   "time": 76.94
+  },
+  {
+   "title": "Wrapping the shape",
+   "time": 110.1
+  },
+  {
+   "title": "Errors from the loop",
+   "time": 143.09
+  },
+  {
+   "title": "An average around the loop",
+   "time": 171.4
+  },
+  {
+   "title": "Sharing out the weight",
+   "time": 228.65
+  },
+  {
+   "title": "Why the total stays finite",
+   "time": 291.22
+  },
+  {
+   "title": "One ceiling",
+   "time": 351.37
+  }
+ ]
+}

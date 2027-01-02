@@ -1,0 +1,1237 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 371.72,
+ "chapters": [
+  {
+   "title": "Two markers on a board",
+   "time": 0
+  },
+  {
+   "title": "The question and earlier answers",
+   "time": 36.83
+  },
+  {
+   "title": "Comparing pairs",
+   "time": 97.29
+  },
+  {
+   "title": "Lags that grow slowly",
+   "time": 137.64
+  },
+  {
+   "title": "Peeling off a direction",
+   "time": 171.44
+  },
+  {
+   "title": "One direction left",
+   "time": 200.0
+  },
+  {
+   "title": "A third marker",
+   "time": 253.9
+  },
+  {
+   "title": "Host's plan",
+   "time": 323.68
+  },
+  {
+   "title": "What is settled",
+   "time": 343.99
+  }
+ ],
+ "lines": [
+  {
+   "text": "Here's a board that wraps around at its edges. Each of two markers has its own colored squares, and both start on the same square.",
+   "time": 0.3,
+   "end": 7.2,
+   "marks": [
+    [
+     20,
+     1.05
+    ],
+    [
+     40,
+     1.93
+    ],
+    [
+     67,
+     3.93
+    ],
+    [
+     87,
+     4.81
+    ],
+    [
+     111,
+     6.29
+    ]
+   ]
+  },
+  {
+   "text": "Move blue three steps right and orange three steps up. You score a point if both land on their own color.",
+   "time": 7.87,
+   "end": 14.17,
+   "marks": [
+    [
+     22,
+     9.13
+    ],
+    [
+     45,
+     10.57
+    ],
+    [
+     65,
+     12.21
+    ],
+    [
+     86,
+     13.41
+    ]
+   ]
+  },
+  {
+   "text": "Do that for one step, two steps, three and onward, and average your scores.",
+   "time": 14.81,
+   "end": 19.37,
+   "marks": [
+    [
+     22,
+     16.09
+    ],
+    [
+     43,
+     17.61
+    ],
+    [
+     63,
+     18.77
+    ]
+   ]
+  },
+  {
+   "text": "Now skip ahead instead, to distances one, two, five, eight, eleven. These come from raising each count to the power one and a half and rounding down.",
+   "time": 20.21,
+   "end": 29.69,
+   "marks": [
+    [
+     24,
+     21.65
+    ],
+    [
+     47,
+     23.61
+    ],
+    [
+     68,
+     26.01
+    ],
+    [
+     92,
+     26.97
+    ],
+    [
+     116,
+     28.01
+    ]
+   ]
+  },
+  {
+   "text": "The gaps keep growing. Does this sparser average still settle down, and in the same place as before?",
+   "time": 30.38,
+   "end": 35.92,
+   "marks": [
+    [
+     23,
+     32.09
+    ],
+    [
+     49,
+     33.37
+    ],
+    [
+     72,
+     34.65
+    ]
+   ]
+  },
+  {
+   "text": "The ordinary average does settle. Conze and Lesigne proved that for two markers, and Tao proved it for any number.",
+   "time": 36.83,
+   "end": 43.32,
+   "marks": [
+    [
+     21,
+     37.81
+    ],
+    [
+     44,
+     39.41
+    ],
+    [
+     64,
+     40.57
+    ],
+    [
+     85,
+     41.89
+    ]
+   ]
+  },
+  {
+   "text": "In 2009 Frantzikinakis asked about every positive power, noting that powers below one reduce easily to the ordinary case.",
+   "time": 44.17,
+   "end": 51.47,
+   "marks": [
+    [
+     23,
+     46.17
+    ],
+    [
+     50,
+     47.53
+    ],
+    [
+     76,
+     49.05
+    ],
+    [
+     100,
+     50.53
+    ]
+   ]
+  },
+  {
+   "text": "Above one, parts of the answer came in. A single marker was classical, following from work of Boshernitzan.",
+   "time": 52.37,
+   "end": 58.4,
+   "marks": [
+    [
+     20,
+     53.45
+    ],
+    [
+     40,
+     55.05
+    ],
+    [
+     60,
+     56.01
+    ],
+    [
+     81,
+     57.21
+    ]
+   ]
+  },
+  {
+   "text": "Frantzikinakis handled markers that travel along one line at different speeds, and Donoso, Koutsogiannis and Sun settled systems in which the motions, and the differences between them, each roam the whole space.",
+   "time": 59.25,
+   "end": 70.91,
+   "marks": [
+    [
+     23,
+     60.57
+    ],
+    [
+     43,
+     61.29
+    ],
+    [
+     71,
+     62.65
+    ],
+    [
+     91,
+     64.49
+    ],
+    [
+     113,
+     66.09
+    ],
+    [
+     138,
+     67.13
+    ],
+    [
+     159,
+     68.143
+    ],
+    [
+     179,
+     68.97
+    ],
+    [
+     199,
+     70.21
+    ]
+   ]
+  },
+  {
+   "text": "For two markers on any system, Daskalakis covered powers just above one. Frantzikinakis and Kuca proved a weaker form of agreement for every power that isn't a whole number.",
+   "time": 71.78,
+   "end": 81.59,
+   "marks": [
+    [
+     23,
+     72.89
+    ],
+    [
+     50,
+     74.69
+    ],
+    [
+     73,
+     76.65
+    ],
+    [
+     97,
+     78.21
+    ],
+    [
+     118,
+     79.05
+    ],
+    [
+     141,
+     80.09
+    ]
+   ]
+  },
+  {
+   "text": "The new proof covers all powers between one and two, for any number of markers, provided the order of their moves doesn't matter.",
+   "time": 82.37,
+   "end": 88.77,
+   "marks": [
+    [
+     21,
+     83.37
+    ],
+    [
+     44,
+     84.49
+    ],
+    [
+     68,
+     85.85
+    ],
+    [
+     89,
+     87.17
+    ],
+    [
+     114,
+     88.17
+    ]
+   ]
+  },
+  {
+   "text": "Both averages reach the same limit. My little board is only a stand-in, because the theorem holds on every system of this kind.",
+   "time": 89.62,
+   "end": 96.64,
+   "marks": [
+    [
+     20,
+     90.69
+    ],
+    [
+     46,
+     92.65
+    ],
+    [
+     72,
+     94.21
+    ],
+    [
+     92,
+     94.97
+    ],
+    [
+     114,
+     95.97
+    ]
+   ]
+  },
+  {
+   "text": "So how would you prove that? Rather than computing the limit, the proof asks what can keep an average from shrinking to zero.",
+   "time": 97.29,
+   "end": 104.24,
+   "marks": [
+    [
+     23,
+     98.17
+    ],
+    [
+     51,
+     100.29
+    ],
+    [
+     72,
+     101.45
+    ],
+    [
+     94,
+     102.57
+    ]
+   ]
+  },
+  {
+   "text": "To see that, read colored squares as plus one and the rest as minus one, and multiply the readings. Then a jumbled pattern averages out near zero.",
+   "time": 105.07,
+   "end": 114.0,
+   "marks": [
+    [
+     26,
+     106.57
+    ],
+    [
+     46,
+     107.93
+    ],
+    [
+     68,
+     109.05
+    ],
+    [
+     90,
+     110.21
+    ],
+    [
+     115,
+     112.17
+    ]
+   ]
+  },
+  {
+   "text": "We measure the size of the average over all starting squares at once. Square that size and it breaks into comparisons between pairs of samples.",
+   "time": 114.89,
+   "end": 122.86,
+   "marks": [
+    [
+     20,
+     115.69
+    ],
+    [
+     40,
+     116.57
+    ],
+    [
+     61,
+     117.61
+    ],
+    [
+     82,
+     119.45
+    ],
+    [
+     106,
+     120.81
+    ],
+    [
+     126,
+     121.77
+    ]
+   ]
+  },
+  {
+   "text": "A standard bound cuts that down to pairs a few fixed numbers of samples apart, and here I'll use just neighbors. The distance between the two is called the lag.",
+   "time": 123.65,
+   "end": 132.96,
+   "marks": [
+    [
+     22,
+     124.89
+    ],
+    [
+     43,
+     125.93
+    ],
+    [
+     64,
+     126.97
+    ],
+    [
+     88,
+     128.65
+    ],
+    [
+     113,
+     130.73
+    ],
+    [
+     134,
+     131.57
+    ]
+   ]
+  },
+  {
+   "text": "In symbols, it's the later distance minus the earlier one.",
+   "time": 133.65,
+   "end": 136.79,
+   "marks": [
+    [
+     21,
+     134.89
+    ],
+    [
+     42,
+     136.09
+    ]
+   ]
+  },
+  {
+   "text": "With ordinary steps and neighboring samples, the lag is always one. With our sparse steps it keeps changing, and that looks like trouble.",
+   "time": 137.64,
+   "end": 145.41,
+   "marks": [
+    [
+     20,
+     138.65
+    ],
+    [
+     45,
+     139.97
+    ],
+    [
+     68,
+     141.93
+    ],
+    [
+     90,
+     143.13
+    ],
+    [
+     113,
+     144.49
+    ]
+   ]
+  },
+  {
+   "text": "But jump out to the thousandth sample, where the lag before rounding is about 47 and a half. How much do you think it grows by the next sample?",
+   "time": 146.18,
+   "end": 154.03,
+   "marks": [
+    [
+     20,
+     147.13
+    ],
+    [
+     45,
+     148.49
+    ],
+    [
+     69,
+     149.57
+    ],
+    [
+     93,
+     151.93
+    ],
+    [
+     115,
+     152.65
+    ]
+   ]
+  },
+  {
+   "text": "Only about two hundredths. The curve bends so gently out there that the same lag keeps coming back.",
+   "time": 155.2,
+   "end": 161.23,
+   "marks": [
+    [
+     27,
+     156.88
+    ],
+    [
+     53,
+     158.8
+    ],
+    [
+     77,
+     160.04
+    ]
+   ]
+  },
+  {
+   "text": "Rounding makes the lag flicker between neighbors, so we sort the pairs by their exact lag. A lag of exactly 50 turns up 44 times.",
+   "time": 162.16,
+   "end": 170.57,
+   "marks": [
+    [
+     23,
+     163.2
+    ],
+    [
+     50,
+     164.72
+    ],
+    [
+     71,
+     165.68
+    ],
+    [
+     91,
+     167.44
+    ],
+    [
+     111,
+     169.04
+    ]
+   ]
+  },
+  {
+   "text": "Now take a few of those pairs, with the distances squeezed to fit, and slide each one down until its first orange marker sits on a common spot.",
+   "time": 171.44,
+   "end": 179.13,
+   "marks": [
+    [
+     24,
+     172.4
+    ],
+    [
+     50,
+     173.84
+    ],
+    [
+     71,
+     175.28
+    ],
+    [
+     91,
+     176.52
+    ],
+    [
+     114,
+     177.6
+    ]
+   ]
+  },
+  {
+   "text": "Because every lag is 50, the second orange markers pile up on one spot too. Inside this group the orange pair never changes, so a standard inequality lets us set it aside.",
+   "time": 180.0,
+   "end": 190.9,
+   "marks": [
+    [
+     21,
+     181.04
+    ],
+    [
+     43,
+     182.64
+    ],
+    [
+     66,
+     183.76
+    ],
+    [
+     88,
+     185.84
+    ],
+    [
+     110,
+     187.12
+    ],
+    [
+     130,
+     188.84
+    ],
+    [
+     150,
+     189.76
+    ]
+   ]
+  },
+  {
+   "text": "And the blue pairs? They've lined up along a single diagonal. By freezing the lag, we've traded two directions of motion for one.",
+   "time": 191.6,
+   "end": 199.1,
+   "marks": [
+    [
+     20,
+     193.04
+    ],
+    [
+     43,
+     193.92
+    ],
+    [
+     65,
+     195.88
+    ],
+    [
+     89,
+     197.0
+    ],
+    [
+     111,
+     198.08
+    ]
+   ]
+  },
+  {
+   "text": "With one direction left, you can test the samples against a repeating wave, drawing the samples as a chain of arrows turned by that wave.",
+   "time": 200.0,
+   "end": 207.49,
+   "marks": [
+    [
+     25,
+     201.42
+    ],
+    [
+     50,
+     202.62
+    ],
+    [
+     70,
+     203.5
+    ],
+    [
+     96,
+     205.18
+    ],
+    [
+     117,
+     206.3
+    ]
+   ]
+  },
+  {
+   "text": "If the spacing were perfectly regular, the right wave would line all the arrows up. Because the spacing slowly drifts, the chain curls around and mostly cancels.",
+   "time": 207.92,
+   "end": 217.18,
+   "marks": [
+    [
+     20,
+     208.9
+    ],
+    [
+     43,
+     210.18
+    ],
+    [
+     65,
+     211.18
+    ],
+    [
+     92,
+     212.94
+    ],
+    [
+     119,
+     214.66
+    ],
+    [
+     142,
+     216.06
+    ]
+   ]
+  },
+  {
+   "text": "I've simplified that picture with a longer, unbroken stretch of samples. The waves that survive are the very slow ones, which an ordinary average lets through too.",
+   "time": 217.81,
+   "end": 226.06,
+   "marks": [
+    [
+     21,
+     218.62
+    ],
+    [
+     44,
+     219.78
+    ],
+    [
+     64,
+     220.7
+    ],
+    [
+     88,
+     222.3
+    ],
+    [
+     109,
+     223.42
+    ],
+    [
+     129,
+     224.54
+    ],
+    [
+     151,
+     225.5
+    ]
+   ]
+  },
+  {
+   "text": "So a single score for how much structure a pattern has, measured with ordinary steps, can control the sparse average as well. I've widened these peaks so you can see them.",
+   "time": 226.64,
+   "end": 235.46,
+   "marks": [
+    [
+     22,
+     227.9
+    ],
+    [
+     43,
+     228.78
+    ],
+    [
+     65,
+     229.98
+    ],
+    [
+     86,
+     231.26
+    ],
+    [
+     109,
+     232.38
+    ],
+    [
+     131,
+     233.9
+    ],
+    [
+     151,
+     234.74
+    ]
+   ]
+  },
+  {
+   "text": "Grouping pays off a second time. Between samples one thousand and two thousand, the lags climb through every whole number from 47 to 67.",
+   "time": 236.14,
+   "end": 244.55,
+   "marks": [
+    [
+     20,
+     237.1
+    ],
+    [
+     41,
+     238.62
+    ],
+    [
+     62,
+     239.66
+    ],
+    [
+     84,
+     240.86
+    ],
+    [
+     109,
+     242.14
+    ]
+   ]
+  },
+  {
+   "text": "So averaging across a long run of groups is an ordinary step by step average again, and the same structure score controls it no matter where the run begins.",
+   "time": 245.1,
+   "end": 253.04,
+   "marks": [
+    [
+     20,
+     245.9
+    ],
+    [
+     41,
+     247.02
+    ],
+    [
+     61,
+     248.14
+    ],
+    [
+     84,
+     249.46
+    ],
+    [
+     107,
+     250.54
+    ],
+    [
+     128,
+     251.58
+    ]
+   ]
+  },
+  {
+   "text": "Now suppose you add a third marker with its own direction. After the first peel, two directions remain.",
+   "time": 253.9,
+   "end": 259.73,
+   "marks": [
+    [
+     20,
+     254.78
+    ],
+    [
+     40,
+     255.82
+    ],
+    [
+     65,
+     257.58
+    ],
+    [
+     85,
+     258.78
+    ]
+   ]
+  },
+  {
+   "text": "So inside the group with lag 50 we compare pairs once more. The natural choice is another short hop, two samples ahead.",
+   "time": 260.3,
+   "end": 267.5,
+   "marks": [
+    [
+     20,
+     261.18
+    ],
+    [
+     43,
+     262.86
+    ],
+    [
+     64,
+     264.46
+    ],
+    [
+     90,
+     265.66
+    ]
+   ]
+  },
+  {
+   "text": "Here's the snag. Both lags are set by the slope of the same curve, so the second is always about double the first, and plotted together they crowd along a line.",
+   "time": 268.26,
+   "end": 277.66,
+   "marks": [
+    [
+     22,
+     269.98
+    ],
+    [
+     42,
+     271.02
+    ],
+    [
+     67,
+     272.7
+    ],
+    [
+     91,
+     273.86
+    ],
+    [
+     115,
+     275.34
+    ],
+    [
+     136,
+     276.38
+    ]
+   ]
+  },
+  {
+   "text": "Inside our group the second lag takes only three values, far too short a run for that averaging to work. How could you stretch it?",
+   "time": 278.25,
+   "end": 285.54,
+   "marks": [
+    [
+     21,
+     279.58
+    ],
+    [
+     43,
+     280.74
+    ],
+    [
+     65,
+     282.3
+    ],
+    [
+     86,
+     283.18
+    ],
+    [
+     109,
+     284.86
+    ]
+   ]
+  },
+  {
+   "text": "Make the second hop much longer. If you compare samples ten apart, the second lag responds ten times as strongly as the first to any change in slope.",
+   "time": 286.73,
+   "end": 295.61,
+   "marks": [
+    [
+     20,
+     287.85
+    ],
+    [
+     40,
+     289.61
+    ],
+    [
+     60,
+     290.57
+    ],
+    [
+     82,
+     292.13
+    ],
+    [
+     104,
+     293.33
+    ],
+    [
+     126,
+     294.33
+    ]
+   ]
+  },
+  {
+   "text": "So while the first lag stays frozen at 50, the second runs through all seventeen whole numbers from 493 to 509.",
+   "time": 296.11,
+   "end": 304.04,
+   "marks": [
+    [
+     23,
+     297.13
+    ],
+    [
+     43,
+     298.73
+    ],
+    [
+     67,
+     299.89
+    ],
+    [
+     87,
+     300.97
+    ]
+   ]
+  },
+  {
+   "text": "Put another way, the lags are still tied together, but the second moves so much faster that pinning the first leaves it room to travel.",
+   "time": 304.65,
+   "end": 311.53,
+   "marks": [
+    [
+     21,
+     305.61
+    ],
+    [
+     41,
+     306.65
+    ],
+    [
+     66,
+     308.01
+    ],
+    [
+     87,
+     309.53
+    ],
+    [
+     110,
+     310.49
+    ]
+   ]
+  },
+  {
+   "text": "Repeating this with hops on well separated scales peels off directions until one is left. The actual proof uses far larger hops and runs, though the hops stay bounded however far out you go.",
+   "time": 312.17,
+   "end": 322.99,
+   "marks": [
+    [
+     20,
+     312.93
+    ],
+    [
+     43,
+     314.25
+    ],
+    [
+     71,
+     316.21
+    ],
+    [
+     94,
+     317.85
+    ],
+    [
+     116,
+     319.13
+    ],
+    [
+     138,
+     320.65
+    ],
+    [
+     159,
+     321.37
+    ],
+    [
+     179,
+     322.41
+    ]
+   ]
+  },
+  {
+   "text": "The rest follows a plan due to Host. You split a pattern, approximately, into two pieces.",
+   "time": 323.68,
+   "end": 329.27,
+   "marks": [
+    [
+     24,
+     324.81
+    ],
+    [
+     47,
+     326.61
+    ],
+    [
+     73,
+     328.25
+    ]
+   ]
+  },
+  {
+   "text": "The jumbled piece has a small structure score, so both of its averages shrink to zero.",
+   "time": 329.73,
+   "end": 334.31,
+   "marks": [
+    [
+     22,
+     330.73
+    ],
+    [
+     47,
+     332.29
+    ],
+    [
+     71,
+     333.45
+    ]
+   ]
+  },
+  {
+   "text": "The other piece, seen in an enlarged system, is built from products of parts that each stay fixed under one motion, and that cuts the problem down to fewer markers.",
+   "time": 334.89,
+   "end": 343.65,
+   "marks": [
+    [
+     22,
+     336.13
+    ],
+    [
+     45,
+     337.53
+    ],
+    [
+     68,
+     338.49
+    ],
+    [
+     92,
+     339.77
+    ],
+    [
+     116,
+     341.37
+    ],
+    [
+     142,
+     342.45
+    ]
+   ]
+  },
+  {
+   "text": "So for every power between one and two, skipping ahead leads to the same limit as walking step by step.",
+   "time": 343.99,
+   "end": 350.12,
+   "marks": [
+    [
+     27,
+     345.75
+    ],
+    [
+     49,
+     347.39
+    ],
+    [
+     73,
+     348.47
+    ]
+   ]
+  },
+  {
+   "text": "Here, settling means that the squared error, averaged over all starting points, goes to zero.",
+   "time": 350.79,
+   "end": 356.05,
+   "marks": [
+    [
+     21,
+     352.19
+    ],
+    [
+     45,
+     353.39
+    ],
+    [
+     72,
+     354.79
+    ]
+   ]
+  },
+  {
+   "text": "That answers one part of the question Frantzikinakis asked. Above two, consecutive samples have different lags, so this grouping stops working.",
+   "time": 356.87,
+   "end": 365.03,
+   "marks": [
+    [
+     22,
+     357.95
+    ],
+    [
+     53,
+     359.35
+    ],
+    [
+     83,
+     361.99
+    ],
+    [
+     106,
+     362.95
+    ],
+    [
+     129,
+     364.39
+    ]
+   ]
+  },
+  {
+   "text": "For powers above two that aren't whole numbers, the general question is still open.",
+   "time": 365.67,
+   "end": 369.92,
+   "marks": [
+    [
+     21,
+     366.91
+    ],
+    [
+     48,
+     368.31
+    ],
+    [
+     69,
+     369.19
+    ]
+   ]
+  }
+ ]
+}

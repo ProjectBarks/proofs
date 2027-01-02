@@ -1,0 +1,44 @@
+{
+ "format": "live-3d-1",
+ "title": "Taming an infinite supply of waves",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 389.0,
+ "chapters": [
+  {
+   "title": "An endless supply of waves",
+   "time": 0
+  },
+  {
+   "title": "Why the direct route fails",
+   "time": 57.75
+  },
+  {
+   "title": "The ramp score",
+   "time": 77.13
+  },
+  {
+   "title": "Faraway waves count for little",
+   "time": 133.97
+  },
+  {
+   "title": "Where the change stays small",
+   "time": 193.57
+  },
+  {
+   "title": "Why mass must gather",
+   "time": 252.55
+  },
+  {
+   "title": "The two laws",
+   "time": 317.24
+  },
+  {
+   "title": "Scope",
+   "time": 352.87
+  }
+ ]
+}

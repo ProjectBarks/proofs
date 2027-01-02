@@ -1,0 +1,40 @@
+{
+ "format": "live-3d-1",
+ "title": "A ceiling on the cost of crossing a random grid",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 397.64,
+ "chapters": [
+  {
+   "title": "Escaping a random grid",
+   "time": 0
+  },
+  {
+   "title": "The chance of a free crossing",
+   "time": 58.59
+  },
+  {
+   "title": "Exploring in layers",
+   "time": 117.58
+  },
+  {
+   "title": "Keeping score with two chances",
+   "time": 165.08
+  },
+  {
+   "title": "Why the score holds",
+   "time": 212.86
+  },
+  {
+   "title": "Back to the grid",
+   "time": 295.31
+  },
+  {
+   "title": "What this does and does not say",
+   "time": 349.59
+  }
+ ]
+}

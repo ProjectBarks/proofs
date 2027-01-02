@@ -1,0 +1,1302 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 397.64,
+ "chapters": [
+  {
+   "title": "Escaping a random grid",
+   "time": 0
+  },
+  {
+   "title": "The chance of a free crossing",
+   "time": 58.59
+  },
+  {
+   "title": "Exploring in layers",
+   "time": 117.58
+  },
+  {
+   "title": "Keeping score with two chances",
+   "time": 165.08
+  },
+  {
+   "title": "Why the score holds",
+   "time": 212.86
+  },
+  {
+   "title": "Back to the grid",
+   "time": 295.31
+  },
+  {
+   "title": "What this does and does not say",
+   "time": 349.59
+  }
+ ],
+ "lines": [
+  {
+   "text": "Suppose you're in the middle of a grid where chance has decided every edge. Blue edges are open and free to cross, while each red edge is closed and costs one.",
+   "time": 0.3,
+   "end": 9.45,
+   "marks": [
+    [
+     22,
+     0.98
+    ],
+    [
+     45,
+     2.06
+    ],
+    [
+     70,
+     3.54
+    ],
+    [
+     91,
+     5.22
+    ],
+    [
+     115,
+     6.78
+    ],
+    [
+     135,
+     7.7
+    ]
+   ]
+  },
+  {
+   "text": "The cheapest way out of this box crosses a single closed edge. That smallest possible cost is called the passage time.",
+   "time": 10.18,
+   "end": 17.05,
+   "marks": [
+    [
+     21,
+     11.02
+    ],
+    [
+     41,
+     12.1
+    ],
+    [
+     63,
+     14.1
+    ],
+    [
+     86,
+     15.3
+    ]
+   ]
+  },
+  {
+   "text": "Push the border out six times as far, and in this grid the cost only rises to two. So if the border were a million steps away, how large could the passage time get?",
+   "time": 17.66,
+   "end": 27.14,
+   "marks": [
+    [
+     20,
+     18.5
+    ],
+    [
+     42,
+     19.86
+    ],
+    [
+     64,
+     21.06
+    ],
+    [
+     86,
+     23.14
+    ],
+    [
+     107,
+     23.94
+    ],
+    [
+     127,
+     25.38
+    ],
+    [
+     147,
+     26.18
+    ]
+   ]
+  },
+  {
+   "text": "This model, introduced by Hammersley and Welsh, is called first passage percolation. We use the critical probability for open edges, the threshold above which an endless open network becomes possible.",
+   "time": 27.95,
+   "end": 39.53,
+   "marks": [
+    [
+     23,
+     29.22
+    ],
+    [
+     48,
+     30.58
+    ],
+    [
+     72,
+     31.94
+    ],
+    [
+     92,
+     33.62
+    ],
+    [
+     117,
+     34.82
+    ],
+    [
+     137,
+     36.18
+    ],
+    [
+     159,
+     37.34
+    ],
+    [
+     183,
+     38.66
+    ]
+   ]
+  },
+  {
+   "text": "There, as Kesten showed, the cost grows more slowly than the distance. In 2002 Kesten asked for an improved bound in three or more dimensions.",
+   "time": 40.34,
+   "end": 49.62,
+   "marks": [
+    [
+     25,
+     42.06
+    ],
+    [
+     45,
+     43.06
+    ],
+    [
+     71,
+     45.22
+    ],
+    [
+     92,
+     47.06
+    ],
+    [
+     114,
+     48.1
+    ]
+   ]
+  },
+  {
+   "text": "Auffinger, Damron and Hanson later asked whether, in three dimensions, the average cost is on the order of the logarithm of the distance.",
+   "time": 50.22,
+   "end": 57.79,
+   "marks": [
+    [
+     22,
+     51.38
+    ],
+    [
+     50,
+     53.3
+    ],
+    [
+     71,
+     54.62
+    ],
+    [
+     91,
+     55.58
+    ],
+    [
+     111,
+     56.42
+    ]
+   ]
+  },
+  {
+   "text": "The key to a bound is the chance that the trip costs nothing. Take a single edge, decided by a fair coin flip.",
+   "time": 58.59,
+   "end": 65.03,
+   "marks": [
+    [
+     22,
+     59.78
+    ],
+    [
+     42,
+     60.54
+    ],
+    [
+     62,
+     62.34
+    ],
+    [
+     82,
+     63.54
+    ]
+   ]
+  },
+  {
+   "text": "Your chance of crossing for free is one half, and your average cost is one half as well.",
+   "time": 65.64,
+   "end": 70.34,
+   "marks": [
+    [
+     24,
+     66.54
+    ],
+    [
+     46,
+     68.22
+    ],
+    [
+     68,
+     69.38
+    ]
+   ]
+  },
+  {
+   "text": "Now put three of these edges in a row. They're all open only one time in eight, and on average you pay one and a half.",
+   "time": 71.17,
+   "end": 78.02,
+   "marks": [
+    [
+     23,
+     72.26
+    ],
+    [
+     47,
+     73.94
+    ],
+    [
+     70,
+     75.26
+    ],
+    [
+     95,
+     76.9
+    ]
+   ]
+  },
+  {
+   "text": "Watch both numbers as the chain gets longer. Each added edge cuts the free chance in half, and adds the same one half to the average cost.",
+   "time": 78.78,
+   "end": 86.82,
+   "marks": [
+    [
+     22,
+     79.86
+    ],
+    [
+     45,
+     81.54
+    ],
+    [
+     66,
+     82.82
+    ],
+    [
+     91,
+     84.46
+    ],
+    [
+     113,
+     85.46
+    ]
+   ]
+  },
+  {
+   "text": "So let's measure rarity in a way that counts halvings. The logarithm of the chance, with its sign flipped, adds about 0.69 for every halving.",
+   "time": 87.64,
+   "end": 96.79,
+   "marks": [
+    [
+     24,
+     88.9
+    ],
+    [
+     45,
+     89.78
+    ],
+    [
+     69,
+     91.62
+    ],
+    [
+     89,
+     92.74
+    ],
+    [
+     112,
+     94.3
+    ]
+   ]
+  },
+  {
+   "text": "For three edges that gives about 2.08, a bit above the true average. I'll call this number the ceiling.",
+   "time": 97.48,
+   "end": 104.46,
+   "marks": [
+    [
+     21,
+     98.713
+    ],
+    [
+     41,
+     100.74
+    ],
+    [
+     69,
+     102.74
+    ],
+    [
+     91,
+     103.78
+    ]
+   ]
+  },
+  {
+   "text": "The claim is that for any finite network built from independent edges of this kind, the average cost is at most the ceiling. But how can the odds of paying nothing limit what you pay the rest of the time?",
+   "time": 105.21,
+   "end": 116.63,
+   "marks": [
+    [
+     22,
+     106.3
+    ],
+    [
+     47,
+     107.7
+    ],
+    [
+     70,
+     108.78
+    ],
+    [
+     96,
+     110.42
+    ],
+    [
+     116,
+     111.86
+    ],
+    [
+     137,
+     113.7
+    ],
+    [
+     164,
+     115.06
+    ],
+    [
+     187,
+     115.94
+    ]
+   ]
+  },
+  {
+   "text": "To answer that, explore in layers, an approach shared with work by Chayes, Cerf, Hanson and Damböck. Spread out from the start along every open edge you can reach, which costs nothing.",
+   "time": 117.58,
+   "end": 129.27,
+   "marks": [
+    [
+     24,
+     119.08
+    ],
+    [
+     47,
+     120.52
+    ],
+    [
+     67,
+     121.48
+    ],
+    [
+     88,
+     123.48
+    ],
+    [
+     108,
+     125.48
+    ],
+    [
+     133,
+     126.68
+    ],
+    [
+     153,
+     127.64
+    ]
+   ]
+  },
+  {
+   "text": "If you're stuck short of the target, every edge leaving your region is closed. Pay one, cross them all at once, and start a new layer beyond, where no edge has been examined.",
+   "time": 129.98,
+   "end": 139.72,
+   "marks": [
+    [
+     22,
+     130.8
+    ],
+    [
+     43,
+     132.12
+    ],
+    [
+     68,
+     133.16
+    ],
+    [
+     88,
+     135.44
+    ],
+    [
+     112,
+     136.56
+    ],
+    [
+     134,
+     137.56
+    ],
+    [
+     156,
+     138.96
+    ]
+   ]
+  },
+  {
+   "text": "You might guess each layer is another try at the same odds. At one in eight, you'd expect seven failures before succeeding.",
+   "time": 140.62,
+   "end": 147.32,
+   "marks": [
+    [
+     21,
+     141.64
+    ],
+    [
+     42,
+     142.72
+    ],
+    [
+     63,
+     144.36
+    ],
+    [
+     83,
+     145.36
+    ],
+    [
+     105,
+     146.56
+    ]
+   ]
+  },
+  {
+   "text": "On our chain that's far too pessimistic. If the first edge is closed, you pay one, step forward, and now have a one in four chance of finishing for free.",
+   "time": 148.08,
+   "end": 156.73,
+   "marks": [
+    [
+     20,
+     149.32
+    ],
+    [
+     41,
+     150.6
+    ],
+    [
+     62,
+     151.56
+    ],
+    [
+     83,
+     153.44
+    ],
+    [
+     105,
+     154.6
+    ],
+    [
+     131,
+     155.84
+    ]
+   ]
+  },
+  {
+   "text": "You keep your progress. The difficulty on a bigger network is that where each layer starts depends on how the one before it failed.",
+   "time": 157.16,
+   "end": 164.54,
+   "marks": [
+    [
+     24,
+     158.76
+    ],
+    [
+     44,
+     159.64
+    ],
+    [
+     67,
+     160.92
+    ],
+    [
+     91,
+     162.44
+    ],
+    [
+     114,
+     163.48
+    ]
+   ]
+  },
+  {
+   "text": "That means we should keep score partway through a layer, checking one edge at a time. I'll add a second edge beside the first one, which raises the free chance to three in sixteen.",
+   "time": 165.08,
+   "end": 174.16,
+   "marks": [
+    [
+     21,
+     165.8
+    ],
+    [
+     48,
+     167.08
+    ],
+    [
+     70,
+     168.28
+    ],
+    [
+     91,
+     169.68
+    ],
+    [
+     116,
+     170.84
+    ],
+    [
+     137,
+     171.96
+    ],
+    [
+     160,
+     173.08
+    ]
+   ]
+  },
+  {
+   "text": "Check the upper edge and suppose it's closed. The chance that this layer still gets through drops to two in sixteen.",
+   "time": 174.76,
+   "end": 180.69,
+   "marks": [
+    [
+     21,
+     175.8
+    ],
+    [
+     46,
+     177.4
+    ],
+    [
+     67,
+     178.2
+    ],
+    [
+     92,
+     179.4
+    ]
+   ]
+  },
+  {
+   "text": "Now imagine flipping that closed edge again, starting from the same ground. This fresh start chance hasn't moved from three in sixteen.",
+   "time": 181.32,
+   "end": 188.56,
+   "marks": [
+    [
+     21,
+     182.28
+    ],
+    [
+     45,
+     183.64
+    ],
+    [
+     68,
+     184.6
+    ],
+    [
+     93,
+     186.44
+    ],
+    [
+     113,
+     187.56
+    ]
+   ]
+  },
+  {
+   "text": "Our score starts from the ceiling for the fresh start chance, and adds a penalty equal to the fraction of that chance this layer has lost.",
+   "time": 189.16,
+   "end": 195.76,
+   "marks": [
+    [
+     22,
+     190.08
+    ],
+    [
+     42,
+     190.84
+    ],
+    [
+     62,
+     192.12
+    ],
+    [
+     87,
+     193.44
+    ],
+    [
+     111,
+     194.36
+    ]
+   ]
+  },
+  {
+   "text": "A fresh layer has no penalty. A fully stuck layer has a penalty of one, which covers the single step into the next layer.",
+   "time": 196.2,
+   "end": 203.14,
+   "marks": [
+    [
+     21,
+     197.48
+    ],
+    [
+     44,
+     199.24
+    ],
+    [
+     64,
+     200.24
+    ],
+    [
+     85,
+     201.48
+    ],
+    [
+     106,
+     202.52
+    ]
+   ]
+  },
+  {
+   "text": "In between, the penalty changes along a straight line. Here one third of the chance is lost, so we add one third, for a score of about two.",
+   "time": 203.72,
+   "end": 211.98,
+   "marks": [
+    [
+     24,
+     205.08
+    ],
+    [
+     49,
+     206.28
+    ],
+    [
+     70,
+     208.2
+    ],
+    [
+     93,
+     209.44
+    ],
+    [
+     114,
+     210.76
+    ]
+   ]
+  },
+  {
+   "text": "Why straight? Before we checked that edge, closed would lower the current chance and open would raise it, and the two outcomes average back to where we began.",
+   "time": 212.86,
+   "end": 221.63,
+   "marks": [
+    [
+     21,
+     214.5
+    ],
+    [
+     43,
+     215.7
+    ],
+    [
+     66,
+     216.82
+    ],
+    [
+     90,
+     218.42
+    ],
+    [
+     110,
+     219.46
+    ],
+    [
+     135,
+     220.58
+    ]
+   ]
+  },
+  {
+   "text": "Holding the fresh start chance fixed for a moment, a straight line makes the two scores average back the same way.",
+   "time": 222.31,
+   "end": 228.02,
+   "marks": [
+    [
+     24,
+     223.38
+    ],
+    [
+     51,
+     224.9
+    ],
+    [
+     73,
+     225.94
+    ],
+    [
+     96,
+     227.06
+    ]
+   ]
+  },
+  {
+   "text": "In reality an open edge also lifts the fresh start chance. Seen up close, that leftover shift nudges the average score upward.",
+   "time": 228.87,
+   "end": 237.04,
+   "marks": [
+    [
+     24,
+     230.62
+    ],
+    [
+     45,
+     231.62
+    ],
+    [
+     67,
+     233.58
+    ],
+    [
+     88,
+     234.82
+    ],
+    [
+     113,
+     236.26
+    ]
+   ]
+  },
+  {
+   "text": "But the score is flat against such shifts right where the two chances are equal. So if an edge is rarely closed, the nudge is at most on the order of the square of that small probability.",
+   "time": 237.64,
+   "end": 248.07,
+   "marks": [
+    [
+     22,
+     238.74
+    ],
+    [
+     42,
+     239.7
+    ],
+    [
+     62,
+     240.42
+    ],
+    [
+     84,
+     242.5
+    ],
+    [
+     105,
+     243.78
+    ],
+    [
+     126,
+     245.1
+    ],
+    [
+     147,
+     246.06
+    ],
+    [
+     169,
+     247.14
+    ]
+   ]
+  },
+  {
+   "text": "To make that happen, split every edge into, say, ten pieces that are each rarely closed, keeping the same chance that the whole edge is open.",
+   "time": 249.01,
+   "end": 257.53,
+   "marks": [
+    [
+     21,
+     250.18
+    ],
+    [
+     44,
+     251.98
+    ],
+    [
+     65,
+     253.54
+    ],
+    [
+     89,
+     255.22
+    ],
+    [
+     113,
+     256.3
+    ]
+   ]
+  },
+  {
+   "text": "Each piece then allows roughly a hundredth of the error, and ten pieces together allow roughly a tenth. As the number of pieces grows, the error shrinks away.",
+   "time": 258.38,
+   "end": 267.4,
+   "marks": [
+    [
+     23,
+     259.38
+    ],
+    [
+     43,
+     260.38
+    ],
+    [
+     65,
+     261.62
+    ],
+    [
+     87,
+     262.94
+    ],
+    [
+     107,
+     264.74
+    ],
+    [
+     128,
+     265.54
+    ]
+   ]
+  },
+  {
+   "text": "Several pieces of one edge may be closed, but counting them as just one can only lower the cost, so the bound applies to the original edges too.",
+   "time": 268.26,
+   "end": 276.1,
+   "marks": [
+    [
+     22,
+     269.34
+    ],
+    [
+     42,
+     270.66
+    ],
+    [
+     63,
+     271.46
+    ],
+    [
+     87,
+     272.94
+    ],
+    [
+     110,
+     274.38
+    ]
+   ]
+  },
+  {
+   "text": "Working backward from the target, the average remaining cost never exceeds the score, and at the beginning the score is simply the ceiling.",
+   "time": 277.26,
+   "end": 284.54,
+   "marks": [
+    [
+     22,
+     277.98
+    ],
+    [
+     46,
+     279.38
+    ],
+    [
+     67,
+     280.66
+    ],
+    [
+     90,
+     282.14
+    ],
+    [
+     111,
+     283.3
+    ]
+   ]
+  },
+  {
+   "text": "I've simplified by scoring the average cost directly. The proof does this bookkeeping with a transformed cost, which also shows that very large costs are rare.",
+   "time": 285.52,
+   "end": 294.52,
+   "marks": [
+    [
+     27,
+     286.86
+    ],
+    [
+     54,
+     288.82
+    ],
+    [
+     74,
+     289.62
+    ],
+    [
+     105,
+     291.14
+    ],
+    [
+     128,
+     292.82
+    ]
+   ]
+  },
+  {
+   "text": "The ceiling carries over to the infinite grid. Now we need to know that a free escape isn't too unlikely.",
+   "time": 295.31,
+   "end": 301.61,
+   "marks": [
+    [
+     20,
+     296.26
+    ],
+    [
+     41,
+     297.3
+    ],
+    [
+     62,
+     299.34
+    ],
+    [
+     86,
+     300.5
+    ]
+   ]
+  },
+  {
+   "text": "That rests on an observation of Hammersley. At the critical point, the open cluster around the center has on average at least one open edge leading out of any box.",
+   "time": 302.3,
+   "end": 311.92,
+   "marks": [
+    [
+     29,
+     303.7
+    ],
+    [
+     51,
+     305.38
+    ],
+    [
+     71,
+     306.58
+    ],
+    [
+     91,
+     307.66
+    ],
+    [
+     117,
+     309.14
+    ],
+    [
+     140,
+     310.66
+    ]
+   ]
+  },
+  {
+   "text": "From this the proof gets a classical floor under the free chance. In three dimensions, that chance is at least some constant divided by the distance.",
+   "time": 312.74,
+   "end": 321.47,
+   "marks": [
+    [
+     20,
+     313.94
+    ],
+    [
+     43,
+     315.22
+    ],
+    [
+     66,
+     316.98
+    ],
+    [
+     87,
+     318.26
+    ],
+    [
+     111,
+     319.38
+    ],
+    [
+     133,
+     320.66
+    ]
+   ]
+  },
+  {
+   "text": "Combining the two, the average cost to leave a three dimensional box of radius n is at most the logarithm of n, plus a fixed constant.",
+   "time": 322.18,
+   "end": 330.18,
+   "marks": [
+    [
+     23,
+     323.54
+    ],
+    [
+     45,
+     324.5
+    ],
+    [
+     65,
+     325.38
+    ],
+    [
+     87,
+     327.22
+    ],
+    [
+     109,
+     328.5
+    ]
+   ]
+  },
+  {
+   "text": "At a radius of one million that logarithm is under fourteen. I've drawn the constant much smaller than in the proof, so the curve fits.",
+   "time": 331.11,
+   "end": 338.82,
+   "marks": [
+    [
+     27,
+     332.74
+    ],
+    [
+     51,
+     333.94
+    ],
+    [
+     72,
+     335.62
+    ],
+    [
+     98,
+     336.9
+    ],
+    [
+     120,
+     337.98
+    ]
+   ]
+  },
+  {
+   "text": "Every dimension from two up gets a ceiling of this form, with its own fixed factor in front, and there's a logarithmic ceiling for reaching any single point as well.",
+   "time": 339.88,
+   "end": 348.58,
+   "marks": [
+    [
+     21,
+     340.9
+    ],
+    [
+     43,
+     342.14
+    ],
+    [
+     66,
+     343.46
+    ],
+    [
+     86,
+     344.58
+    ],
+    [
+     107,
+     345.7
+    ],
+    [
+     127,
+     346.7
+    ],
+    [
+     151,
+     347.86
+    ]
+   ]
+  },
+  {
+   "text": "This method proves upper bounds only. In high dimensions, work by Zhang and an announcement by Hanson, joint with Addario-Berry, suggest the true cost is far lower.",
+   "time": 349.59,
+   "end": 360.02,
+   "marks": [
+    [
+     25,
+     350.82
+    ],
+    [
+     46,
+     352.66
+    ],
+    [
+     66,
+     354.02
+    ],
+    [
+     92,
+     355.38
+    ],
+    [
+     114,
+     356.74
+    ],
+    [
+     137,
+     358.3
+    ]
+   ]
+  },
+  {
+   "text": "In two dimensions it was known before, thanks to Chayes, Chayes and Durrett, that the average cost is on the order of the logarithm.",
+   "time": 360.93,
+   "end": 367.53,
+   "marks": [
+    [
+     21,
+     361.9
+    ],
+    [
+     46,
+     363.22
+    ],
+    [
+     68,
+     364.34
+    ],
+    [
+     94,
+     365.78
+    ],
+    [
+     115,
+     366.78
+    ]
+   ]
+  },
+  {
+   "text": "And in three dimensions, Damböck's conditional argument, together with percolation estimates in a preprint of Guo, Li and Zeng, gives both upper and lower bounds.",
+   "time": 367.84,
+   "end": 376.97,
+   "marks": [
+    [
+     25,
+     369.4
+    ],
+    [
+     47,
+     370.4
+    ],
+    [
+     71,
+     371.6
+    ],
+    [
+     93,
+     372.68
+    ],
+    [
+     115,
+     373.92
+    ],
+    [
+     139,
+     375.72
+    ]
+   ]
+  },
+  {
+   "text": "Our inequality, meanwhile, holds in every dimension from two up and on general networks with independent edges of this kind.",
+   "time": 377.76,
+   "end": 384.52,
+   "marks": [
+    [
+     27,
+     379.32
+    ],
+    [
+     52,
+     380.56
+    ],
+    [
+     79,
+     382.24
+    ],
+    [
+     105,
+     383.52
+    ]
+   ]
+  },
+  {
+   "text": "So however far away that border is, the chance of a free escape is enough to cap the average cost. Each time that chance is halved, the cap goes up by one fixed step.",
+   "time": 385.28,
+   "end": 395.84,
+   "marks": [
+    [
+     20,
+     386.56
+    ],
+    [
+     40,
+     387.92
+    ],
+    [
+     64,
+     389.28
+    ],
+    [
+     85,
+     390.32
+    ],
+    [
+     109,
+     392.36
+    ],
+    [
+     132,
+     393.72
+    ],
+    [
+     155,
+     395.12
+    ]
+   ]
+  }
+ ]
+}

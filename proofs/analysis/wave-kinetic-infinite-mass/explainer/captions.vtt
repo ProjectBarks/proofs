@@ -1,0 +1,517 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.650
+Suppose you sort a crowd of weakly
+interacting waves by frequency.
+
+2
+00:00:04.650 --> 00:00:07.946
+Over time their mass tends
+to drift toward low frequencies,
+
+3
+00:00:07.946 --> 00:00:11.130
+where it may collect at zero
+in a pile called a condensate.
+
+4
+00:00:11.850 --> 00:00:17.240
+Now let that mass thin out so slowly at high
+frequencies that the total is infinite.
+
+5
+00:00:17.240 --> 00:00:21.723
+With an endless supply out there,
+can the equation for these waves run forever,
+
+6
+00:00:21.723 --> 00:00:24.210
+and how fast will mass gather near zero?
+
+7
+00:00:24.890 --> 00:00:27.850
+Escobedo and Velázquez
+posed both questions.
+
+8
+00:00:27.850 --> 00:00:30.410
+They thought solutions
+could likely last forever,
+
+9
+00:00:30.410 --> 00:00:33.228
+and after earlier scaling
+arguments by Pomeau and others,
+
+10
+00:00:33.228 --> 00:00:36.340
+they predicted two growth laws,
+leaving the proof open.
+
+11
+00:00:37.210 --> 00:00:40.290
+Those laws depend on how the tail decays.
+
+12
+00:00:40.290 --> 00:00:44.290
+I'll pick a tail falling like frequency
+to the power minus three quarters,
+
+13
+00:00:44.290 --> 00:00:46.900
+and my pictures are illustrations
+of the general formulas.
+
+14
+00:00:47.650 --> 00:00:51.648
+For such a tail, the mass below
+a frequency grows like its fourth root.
+
+15
+00:00:51.648 --> 00:00:55.690
+Look sixteen times further out
+and you only double the mass,
+
+16
+00:00:55.690 --> 00:00:56.930
+yet it never stops growing.
+
+17
+00:00:57.750 --> 00:01:00.295
+You might try to bound
+how fast everything grows.
+
+18
+00:01:00.295 --> 00:01:04.585
+But interactions are driven by three
+amounts of mass multiplied together,
+
+19
+00:01:04.585 --> 00:01:07.060
+so the rate scales like
+the cube of the mass.
+
+20
+00:01:07.720 --> 00:01:11.256
+Because of that cubic feedback,
+Escobedo and Velázquez noted,
+
+21
+00:01:11.256 --> 00:01:14.430
+the usual simple bound can't
+take you through all time.
+
+22
+00:01:14.430 --> 00:01:16.410
+We need something steadier to watch.
+
+23
+00:01:17.130 --> 00:01:21.452
+Choose a frequency, say eight,
+and draw a ramp sloping down to it.
+
+24
+00:01:21.452 --> 00:01:24.920
+Each unit of mass scores
+its distance below eight,
+
+25
+00:01:24.920 --> 00:01:28.900
+so mass at two scores six
+and mass past eight scores nothing.
+
+26
+00:01:29.610 --> 00:01:32.789
+Their total is what I'll
+call the ramp score at eight.
+
+27
+00:01:32.789 --> 00:01:37.520
+Escobedo and Velázquez used ramps like this,
+and this whole proof is built on them.
+
+28
+00:01:38.250 --> 00:01:43.530
+Why a ramp? Take a triple with one
+frequency at two and two at eight.
+
+29
+00:01:43.530 --> 00:01:46.789
+Averaging the ways they interact,
+two units leave eight,
+
+30
+00:01:46.789 --> 00:01:49.550
+one going down to two
+and one up to fourteen.
+
+31
+00:01:50.330 --> 00:01:54.170
+The lower unit gains six points
+and the upper one had none to lose,
+
+32
+00:01:54.170 --> 00:01:55.980
+so the score rises by six.
+
+33
+00:01:56.730 --> 00:02:00.856
+Slide the end of the ramp anywhere you
+like and the gain is never negative.
+
+34
+00:02:00.856 --> 00:02:02.587
+That holds for every triple,
+
+35
+00:02:02.587 --> 00:02:05.330
+including a second way of spreading
+that this one doesn't show.
+
+36
+00:02:06.170 --> 00:02:08.970
+Lu found this one-way behavior
+in a related equation,
+
+37
+00:02:08.970 --> 00:02:13.210
+and here it means each ramp score can
+only rise or hold steady over time.
+
+38
+00:02:13.970 --> 00:02:16.890
+But isn't that endless
+tail still a threat?
+
+39
+00:02:16.890 --> 00:02:19.460
+Let's push the two high
+frequencies out to eighty.
+
+40
+00:02:20.170 --> 00:02:22.867
+The lower unit lands at two again,
+gaining six.
+
+41
+00:02:22.867 --> 00:02:27.370
+However far out you go, neither way
+of spreading can gain more than eight.
+
+42
+00:02:28.090 --> 00:02:32.250
+Meanwhile the interaction weakens,
+about like one over the high frequency.
+
+43
+00:02:32.250 --> 00:02:35.330
+So once that frequency
+is at least twice eight,
+
+44
+00:02:35.330 --> 00:02:39.450
+the triple's effect is at most
+eight divided by it, here one tenth.
+
+45
+00:02:40.090 --> 00:02:44.922
+To sum over the tail, the proof splits
+that cap between the two high frequencies,
+
+46
+00:02:44.922 --> 00:02:48.130
+discounting each by one over
+the square root of its frequency.
+
+47
+00:02:48.890 --> 00:02:53.092
+Since the mass grows only like the fourth root,
+the discount outpaces it.
+
+48
+00:02:53.092 --> 00:02:55.370
+The discounted total is finite,
+
+49
+00:02:55.370 --> 00:02:58.840
+bounded by a multiple of the fourth
+root of where your ramp ends.
+
+50
+00:02:59.530 --> 00:03:02.640
+This is where the proof needs
+the decay exponent above one half.
+
+51
+00:03:03.370 --> 00:03:06.410
+Cubing that total,
+the score's growth rate is at most
+
+52
+00:03:06.410 --> 00:03:09.770
+a constant times frequency
+to the power three quarters,
+
+53
+00:03:09.770 --> 00:03:12.640
+provided the scores from there
+outward stay under their ceiling.
+
+54
+00:03:13.570 --> 00:03:17.446
+Now compare. The starting score's
+ceiling grows like frequency
+
+55
+00:03:17.446 --> 00:03:20.647
+to the power five quarters,
+which is steeper.
+
+56
+00:03:20.647 --> 00:03:23.170
+What happens to the change
+relative to the start?
+
+57
+00:03:24.120 --> 00:03:28.870
+Dividing gives a constant times the time,
+over the square root of the frequency.
+
+58
+00:03:28.870 --> 00:03:32.590
+So far enough out,
+the tail has hardly changed.
+
+59
+00:03:32.590 --> 00:03:34.910
+That quiet region begins
+where the square root
+
+60
+00:03:34.910 --> 00:03:37.750
+of the frequency keeps pace with the time.
+
+61
+00:03:37.750 --> 00:03:40.754
+Its boundary therefore
+moves out like time squared,
+
+62
+00:03:40.754 --> 00:03:43.350
+four times further whenever
+you double the time.
+
+63
+00:03:44.250 --> 00:03:47.990
+Beyond it, the proof provisionally
+allows three times the ceiling
+
+64
+00:03:47.990 --> 00:03:51.910
+and then finds the score stays within
+twice the ceiling, which closes the loop.
+
+65
+00:03:52.810 --> 00:03:54.811
+Inside, we can ignore the details,
+
+66
+00:03:54.811 --> 00:03:59.350
+since the growth cap at a frequency
+needs only scores at and beyond it.
+
+67
+00:03:59.350 --> 00:04:02.230
+The tamed tail still
+limits the mass inside.
+
+68
+00:04:03.060 --> 00:04:06.790
+Then the equation is stepped
+forward on a finite row of points.
+
+69
+00:04:06.790 --> 00:04:11.910
+Making the row finer and longer yields,
+in the limit, a solution for all time.
+
+70
+00:04:12.550 --> 00:04:15.493
+That shows the change can't be too fast.
+
+71
+00:04:15.493 --> 00:04:17.386
+Why must mass gather at all?
+
+72
+00:04:17.386 --> 00:04:19.410
+The ramp answers from below.
+
+73
+00:04:20.180 --> 00:04:23.030
+If some mass lies below
+a quarter of a frequency
+
+74
+00:04:23.030 --> 00:04:26.710
+and more lies in a thin band just
+above it, the ramp score there
+
+75
+00:04:26.710 --> 00:04:30.000
+must grow at least in proportion
+to the square of the band's mass.
+
+76
+00:04:30.710 --> 00:04:35.112
+So the score's growth is a budget
+limiting how long mass can linger there.
+
+77
+00:04:35.112 --> 00:04:37.851
+Kierkels and Velázquez had combined such
+
+78
+00:04:37.851 --> 00:04:40.310
+budgets over many bands
+for a simpler equation.
+
+79
+00:04:41.050 --> 00:04:42.674
+Here the mass keeps growing,
+
+80
+00:04:42.674 --> 00:04:46.003
+so the bands are measured against
+the mass present at the time.
+
+81
+00:04:46.003 --> 00:04:49.710
+Eventually the mass between zero
+and eight must be comparable
+
+82
+00:04:49.710 --> 00:04:52.690
+to what began inside a radius
+on the scale of our boundary.
+
+83
+00:04:53.540 --> 00:04:58.640
+It therefore grows like the fourth root
+of time squared, or the square root of time.
+
+84
+00:04:58.640 --> 00:05:01.626
+Kierkels and Velázquez had
+suggested that exponent
+
+85
+00:05:01.626 --> 00:05:03.990
+as an upper limit
+for growth at zero itself.
+
+86
+00:05:05.000 --> 00:05:09.012
+Call the front the largest frequency
+where the ramp score has at least doubled.
+
+87
+00:05:09.012 --> 00:05:14.070
+The gathered mass bounds it from below,
+the quiet tail bounds it from above,
+
+88
+00:05:14.070 --> 00:05:16.310
+and between them it follows time squared.
+
+89
+00:05:17.240 --> 00:05:20.150
+For any exponent strictly
+between one half and one,
+
+90
+00:05:20.150 --> 00:05:24.374
+double the exponent, subtract one,
+and take the reciprocal.
+
+91
+00:05:24.374 --> 00:05:26.679
+The front grows like time to that power,
+
+92
+00:05:26.679 --> 00:05:30.870
+and the gathered mass grows like the front
+to the power one minus the exponent.
+
+93
+00:05:31.780 --> 00:05:35.110
+These are the exponents Escobedo
+and Velázquez predicted.
+
+94
+00:05:35.110 --> 00:05:38.830
+The bounds hold up to constant
+factors once the scale is large,
+
+95
+00:05:38.830 --> 00:05:41.550
+and don't say this mass
+sits exactly at zero.
+
+96
+00:05:42.350 --> 00:05:44.510
+There's also a self-similar solution,
+
+97
+00:05:44.510 --> 00:05:47.990
+one shape that stretches
+and gains mass by the same laws.
+
+98
+00:05:47.990 --> 00:05:52.150
+Every nonzero such shape in the class
+studied has a condensate at zero.
+
+99
+00:05:52.870 --> 00:05:57.010
+All this concerns weak solutions,
+which obey the equation through averages,
+
+100
+00:05:57.010 --> 00:06:01.030
+for waves alike in every direction
+and a condensate that interacts with them.
+
+101
+00:06:01.750 --> 00:06:03.550
+From frequency one outward,
+
+102
+00:06:03.550 --> 00:06:08.241
+the starting ramp score may grow at most
+like a constant times the chosen power,
+
+103
+00:06:08.241 --> 00:06:12.462
+and for the laws it must also stay
+at least a fixed fraction of that.
+
+104
+00:06:12.462 --> 00:06:13.810
+Uniqueness is left open.
+
+105
+00:06:14.550 --> 00:06:18.390
+Global infinite-mass solutions
+were known near special spectra.
+
+106
+00:06:18.390 --> 00:06:23.117
+Here, because faraway waves count for little,
+this whole class stays under control,
+
+107
+00:06:23.117 --> 00:06:27.200
+and for tails like ours the reshaped
+region spreads at the predicted rate.

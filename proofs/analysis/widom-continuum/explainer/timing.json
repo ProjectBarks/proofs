@@ -1,0 +1,1262 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 375.5,
+ "chapters": [
+  {
+   "title": "A game with distances",
+   "time": 0
+  },
+  {
+   "title": "The Widom factor",
+   "time": 43.3
+  },
+  {
+   "title": "A question from 1970",
+   "time": 76.94
+  },
+  {
+   "title": "Wrapping the shape",
+   "time": 110.1
+  },
+  {
+   "title": "Errors from the loop",
+   "time": 143.09
+  },
+  {
+   "title": "An average around the loop",
+   "time": 171.4
+  },
+  {
+   "title": "Sharing out the weight",
+   "time": 228.65
+  },
+  {
+   "title": "Why the total stays finite",
+   "time": 291.22
+  },
+  {
+   "title": "One ceiling",
+   "time": 351.37
+  }
+ ],
+ "lines": [
+  {
+   "text": "Here's a game played on a shape. You place some points anywhere in the plane, and each spot on the shape gets a score, which is the product of its distances to all your points.",
+   "time": 0.3,
+   "end": 9.38,
+   "marks": [
+    [
+     21,
+     1.33
+    ],
+    [
+     43,
+     2.89
+    ],
+    [
+     64,
+     3.81
+    ],
+    [
+     87,
+     5.05
+    ],
+    [
+     110,
+     5.93
+    ],
+    [
+     132,
+     7.21
+    ],
+    [
+     157,
+     8.41
+    ]
+   ]
+  },
+  {
+   "text": "Your aim is to keep the highest score on the shape as low as possible. On simple shapes the result, measured against the shape's size, stays put however many points you use. On a wilder shape in one piece, can it grow forever?",
+   "time": 9.93,
+   "end": 23.25,
+   "marks": [
+    [
+     20,
+     10.73
+    ],
+    [
+     41,
+     11.61
+    ],
+    [
+     61,
+     12.85
+    ],
+    [
+     81,
+     14.17
+    ],
+    [
+     109,
+     15.89
+    ],
+    [
+     129,
+     16.69
+    ],
+    [
+     153,
+     18.41
+    ],
+    [
+     174,
+     20.05
+    ],
+    [
+     195,
+     21.25
+    ]
+   ]
+  },
+  {
+   "text": "Let's play on the segment from minus two to two, with three points. Pile them in the middle and the ends score eight.",
+   "time": 24.09,
+   "end": 30.04,
+   "marks": [
+    [
+     26,
+     25.13
+    ],
+    [
+     49,
+     26.69
+    ],
+    [
+     73,
+     28.33
+    ],
+    [
+     96,
+     29.05
+    ]
+   ]
+  },
+  {
+   "text": "Spread them out to zero and to plus and minus the square root of three, and no score goes above two. That's the best you can do, and strangely, with ten points or a hundred the best is still two.",
+   "time": 30.57,
+   "end": 42.57,
+   "marks": [
+    [
+     24,
+     31.85
+    ],
+    [
+     46,
+     32.93
+    ],
+    [
+     72,
+     34.49
+    ],
+    [
+     96,
+     35.77
+    ],
+    [
+     117,
+     37.37
+    ],
+    [
+     144,
+     39.29
+    ],
+    [
+     165,
+     40.49
+    ]
+   ]
+  },
+  {
+   "text": "To compare shapes we measure size with a geometric mean, which multiplies numbers together and takes the matching root, so the geometric mean of one and nine is three.",
+   "time": 43.3,
+   "end": 52.66,
+   "marks": [
+    [
+     21,
+     44.61
+    ],
+    [
+     41,
+     45.37
+    ],
+    [
+     63,
+     46.81
+    ],
+    [
+     91,
+     48.25
+    ],
+    [
+     114,
+     49.21
+    ],
+    [
+     137,
+     50.57
+    ]
+   ]
+  },
+  {
+   "text": "Scatter very many points on the shape to make the geometric mean of the distances between them as large as possible. As their number grows, this settles to the shape's capacity, which here is one.",
+   "time": 53.4,
+   "end": 64.16,
+   "marks": [
+    [
+     25,
+     54.69
+    ],
+    [
+     46,
+     55.61
+    ],
+    [
+     68,
+     56.57
+    ],
+    [
+     90,
+     57.69
+    ],
+    [
+     117,
+     59.61
+    ],
+    [
+     140,
+     60.97
+    ],
+    [
+     160,
+     61.89
+    ],
+    [
+     184,
+     63.21
+    ]
+   ]
+  },
+  {
+   "text": "Divide the best score with n points by the capacity to the power n, and you get the Widom factor. It's always at least one, and it's exactly one for a disc and exactly two for a segment.",
+   "time": 64.83,
+   "end": 76.09,
+   "marks": [
+    [
+     22,
+     65.85
+    ],
+    [
+     43,
+     67.37
+    ],
+    [
+     65,
+     68.41
+    ],
+    [
+     90,
+     69.93
+    ],
+    [
+     110,
+     71.41
+    ],
+    [
+     133,
+     72.73
+    ],
+    [
+     156,
+     74.25
+    ]
+   ]
+  },
+  {
+   "text": "In 1970 Pommerenke asked whether some connected shape has Widom factors that grow without limit, though he said he'd prefer a proof that none does.",
+   "time": 76.94,
+   "end": 85.21,
+   "marks": [
+    [
+     25,
+     79.17
+    ],
+    [
+     48,
+     80.09
+    ],
+    [
+     72,
+     81.45
+    ],
+    [
+     97,
+     82.97
+    ],
+    [
+     117,
+     83.73
+    ]
+   ]
+  },
+  {
+   "text": "Christiansen, Simon and Zinchenko revived the question, and Rubin later led his list of open problems with it. For connected shapes in general, Andrievskii found a bound that grows like the logarithm of n, slowly but without end.",
+   "time": 85.87,
+   "end": 99.37,
+   "marks": [
+    [
+     20,
+     87.13
+    ],
+    [
+     42,
+     88.41
+    ],
+    [
+     66,
+     89.93
+    ],
+    [
+     88,
+     90.93
+    ],
+    [
+     111,
+     92.73
+    ],
+    [
+     132,
+     93.61
+    ],
+    [
+     156,
+     95.13
+    ],
+    [
+     181,
+     96.17
+    ],
+    [
+     203,
+     97.21
+    ]
+   ]
+  },
+  {
+   "text": "The proof I want to show you finds a single ceiling for all connected shapes and all n, which I've only sketched. So let me bend our segment into something less tame.",
+   "time": 100.03,
+   "end": 109.53,
+   "marks": [
+    [
+     20,
+     100.81
+    ],
+    [
+     44,
+     102.01
+    ],
+    [
+     70,
+     103.37
+    ],
+    [
+     94,
+     105.25
+    ],
+    [
+     114,
+     106.97
+    ],
+    [
+     141,
+     108.29
+    ]
+   ]
+  },
+  {
+   "text": "The proof first wraps the curve in a somewhat bigger region, defined by another product of distances. Working on this wrapper instead costs at most a factor of two.",
+   "time": 110.1,
+   "end": 119.29,
+   "marks": [
+    [
+     22,
+     111.17
+    ],
+    [
+     46,
+     112.17
+    ],
+    [
+     69,
+     113.53
+    ],
+    [
+     91,
+     114.49
+    ],
+    [
+     113,
+     116.25
+    ],
+    [
+     134,
+     117.53
+    ]
+   ]
+  },
+  {
+   "text": "Now imagine circles around a disc, bent to fit around the wrapper. Each one becomes a contour line with a height of its own, rising as we go outward.",
+   "time": 120.18,
+   "end": 128.87,
+   "marks": [
+    [
+     20,
+     121.41
+    ],
+    [
+     40,
+     122.73
+    ],
+    [
+     67,
+     124.57
+    ],
+    [
+     94,
+     126.05
+    ],
+    [
+     116,
+     126.837
+    ],
+    [
+     138,
+     128.33
+    ]
+   ]
+  },
+  {
+   "text": "We follow Andrievskii and take the contour at height roughly one over n. Equal steps around the original circle cut this loop into pieces, each about as long as its distance to the wrapper. I've drawn only a few dozen.",
+   "time": 129.53,
+   "end": 142.39,
+   "marks": [
+    [
+     22,
+     130.73
+    ],
+    [
+     43,
+     131.65
+    ],
+    [
+     65,
+     132.97
+    ],
+    [
+     85,
+     135.17
+    ],
+    [
+     105,
+     135.85
+    ],
+    [
+     126,
+     137.25
+    ],
+    [
+     150,
+     138.81
+    ],
+    [
+     174,
+     139.89
+    ],
+    [
+     195,
+     141.29
+    ]
+   ]
+  },
+  {
+   "text": "Each piece contributes an error at every point inside. Andrievskii built placements from this loop, and the total error at a point puts a limit on his placement's score there.",
+   "time": 143.09,
+   "end": 152.23,
+   "marks": [
+    [
+     23,
+     144.09
+    ],
+    [
+     47,
+     145.73
+    ],
+    [
+     67,
+     147.09
+    ],
+    [
+     89,
+     148.01
+    ],
+    [
+     114,
+     149.29
+    ],
+    [
+     136,
+     150.53
+    ],
+    [
+     163,
+     151.85
+    ]
+   ]
+  },
+  {
+   "text": "In this proof's version, the error falls off with the fourth power of distance, so moving twice as far from a piece cuts its error to a sixteenth.",
+   "time": 152.89,
+   "end": 160.54,
+   "marks": [
+    [
+     25,
+     154.17
+    ],
+    [
+     45,
+     155.01
+    ],
+    [
+     67,
+     155.97
+    ],
+    [
+     90,
+     157.37
+    ],
+    [
+     110,
+     158.33
+    ],
+    [
+     131,
+     159.65
+    ]
+   ]
+  },
+  {
+   "text": "Bounding the total error around the whole loop is how Andrievskii got the logarithm. To do better, the new proof goes at it indirectly, following a pattern of Widom's.",
+   "time": 161.21,
+   "end": 170.55,
+   "marks": [
+    [
+     25,
+     162.45
+    ],
+    [
+     47,
+     163.53
+    ],
+    [
+     70,
+     164.61
+    ],
+    [
+     91,
+     166.29
+    ],
+    [
+     113,
+     167.53
+    ],
+    [
+     136,
+     169.13
+    ],
+    [
+     156,
+     169.97
+    ]
+   ]
+  },
+  {
+   "text": "Suppose every placement of n points scored above some level. Then there would be a witness to that, a finite set of marked points on the wrapper carrying amounts that balance out in a careful way.",
+   "time": 171.4,
+   "end": 182.44,
+   "marks": [
+    [
+     24,
+     172.75
+    ],
+    [
+     49,
+     174.39
+    ],
+    [
+     72,
+     175.99
+    ],
+    [
+     94,
+     176.79
+    ],
+    [
+     116,
+     178.47
+    ],
+    [
+     137,
+     179.27
+    ],
+    [
+     162,
+     180.71
+    ],
+    [
+     182,
+     181.59
+    ]
+   ]
+  },
+  {
+   "text": "The proof reads this witness from each piece of the loop, where the reading is bounded by those same errors. The strength of the witness is then capped by the geometric mean of the readings around the loop.",
+   "time": 182.89,
+   "end": 193.19,
+   "marks": [
+    [
+     21,
+     183.91
+    ],
+    [
+     45,
+     185.07
+    ],
+    [
+     68,
+     186.31
+    ],
+    [
+     90,
+     187.31
+    ],
+    [
+     113,
+     188.95
+    ],
+    [
+     137,
+     189.99
+    ],
+    [
+     159,
+     191.03
+    ],
+    [
+     181,
+     192.07
+    ]
+   ]
+  },
+  {
+   "text": "Why does that help? Take four made up errors and give each piece a positive weight of your choosing. The geometric mean of the errors is then the geometric mean of the weights times the geometric mean of the errors divided by the weights.",
+   "time": 193.79,
+   "end": 207.19,
+   "marks": [
+    [
+     20,
+     195.27
+    ],
+    [
+     45,
+     196.79
+    ],
+    [
+     65,
+     197.75
+    ],
+    [
+     86,
+     198.75
+    ],
+    [
+     115,
+     200.63
+    ],
+    [
+     137,
+     201.83
+    ],
+    [
+     161,
+     202.83
+    ],
+    [
+     182,
+     204.23
+    ],
+    [
+     204,
+     205.15
+    ],
+    [
+     226,
+     206.67
+    ]
+   ]
+  },
+  {
+   "text": "A geometric mean never exceeds the ordinary average, so two things are enough. Keep the average weight around the loop bounded, and at every point of the wrapper keep the total of error divided by weight bounded.",
+   "time": 207.86,
+   "end": 219.91,
+   "marks": [
+    [
+     23,
+     209.23
+    ],
+    [
+     44,
+     210.23
+    ],
+    [
+     67,
+     211.71
+    ],
+    [
+     88,
+     213.35
+    ],
+    [
+     110,
+     214.23
+    ],
+    [
+     132,
+     215.67
+    ],
+    [
+     154,
+     216.55
+    ],
+    [
+     177,
+     217.87
+    ],
+    [
+     197,
+     219.11
+    ]
+   ]
+  },
+  {
+   "text": "You may suspect we've only shifted the problem, since raising a weight lowers one total and raises the other. Where should the weight go?",
+   "time": 220.58,
+   "end": 227.67,
+   "marks": [
+    [
+     22,
+     221.51
+    ],
+    [
+     48,
+     222.87
+    ],
+    [
+     71,
+     223.99
+    ],
+    [
+     92,
+     225.19
+    ],
+    [
+     116,
+     226.79
+    ]
+   ]
+  },
+  {
+   "text": "Look at this. On a contour much closer in, take equal steps of the same kind and drop each one to the nearest spot on the wrapper. The dots bunch up at the tips and thin out in the hollow.",
+   "time": 228.65,
+   "end": 239.82,
+   "marks": [
+    [
+     27,
+     230.49
+    ],
+    [
+     48,
+     231.93
+    ],
+    [
+     72,
+     233.21
+    ],
+    [
+     95,
+     234.77
+    ],
+    [
+     115,
+     235.65
+    ],
+    [
+     135,
+     237.05
+    ],
+    [
+     156,
+     237.93
+    ],
+    [
+     177,
+     239.37
+    ]
+   ]
+  },
+  {
+   "text": "The proof uses many more dots and counts them with a soft edge. I'll simplify, letting one dot stand for one piece's share and using round numbers.",
+   "time": 240.57,
+   "end": 249.37,
+   "marks": [
+    [
+     20,
+     241.61
+    ],
+    [
+     41,
+     242.93
+    ],
+    [
+     64,
+     244.57
+    ],
+    [
+     87,
+     246.01
+    ],
+    [
+     109,
+     247.21
+    ],
+    [
+     133,
+     248.57
+    ]
+   ]
+  },
+  {
+   "text": "Draw a circle around a point on the wrapper, and say it holds sixteen dots. How much error can come from the pieces inside?",
+   "time": 249.9,
+   "end": 256.89,
+   "marks": [
+    [
+     21,
+     250.89
+    ],
+    [
+     45,
+     252.09
+    ],
+    [
+     70,
+     253.37
+    ],
+    [
+     91,
+     255.21
+    ]
+   ]
+  },
+  {
+   "text": "Each piece needs an area of about the square of its distance from the wrapper, and those areas don't overlap, so the loop inside any circle is limited. In our simplified units, that holds the error from this circle to at most one.",
+   "time": 257.56,
+   "end": 271.0,
+   "marks": [
+    [
+     20,
+     258.57
+    ],
+    [
+     45,
+     259.81
+    ],
+    [
+     66,
+     260.61
+    ],
+    [
+     89,
+     262.01
+    ],
+    [
+     110,
+     263.53
+    ],
+    [
+     133,
+     264.73
+    ],
+    [
+     155,
+     266.65
+    ],
+    [
+     177,
+     268.09
+    ],
+    [
+     198,
+     268.97
+    ],
+    [
+     218,
+     270.13
+    ]
+   ]
+  },
+  {
+   "text": "Now hand this circle a total weight of four, the square root of sixteen. One divided by four leaves an error of a quarter.",
+   "time": 271.85,
+   "end": 279.37,
+   "marks": [
+    [
+     21,
+     272.89
+    ],
+    [
+     45,
+     274.57
+    ],
+    [
+     73,
+     276.57
+    ],
+    [
+     93,
+     277.93
+    ]
+   ]
+  },
+  {
+   "text": "The bill for that weight goes to the dots, so each of the sixteen pays four sixteenths, which is a quarter too. Choosing the square root puts the same small number on both sides.",
+   "time": 280.09,
+   "end": 290.63,
+   "marks": [
+    [
+     25,
+     281.05
+    ],
+    [
+     46,
+     282.57
+    ],
+    [
+     66,
+     283.57
+    ],
+    [
+     88,
+     285.21
+    ],
+    [
+     112,
+     286.97
+    ],
+    [
+     132,
+     287.77
+    ],
+    [
+     157,
+     289.37
+    ]
+   ]
+  },
+  {
+   "text": "Because errors come from all distances, the proof does this at many scales, doubling the radius each time. Every piece adds up its shares from all the circles centered on it.",
+   "time": 291.22,
+   "end": 301.29,
+   "marks": [
+    [
+     20,
+     292.09
+    ],
+    [
+     40,
+     293.53
+    ],
+    [
+     60,
+     294.33
+    ],
+    [
+     85,
+     296.05
+    ],
+    [
+     107,
+     297.85
+    ],
+    [
+     127,
+     298.97
+    ],
+    [
+     147,
+     300.01
+    ]
+   ]
+  },
+  {
+   "text": "But if each new circle adds another quarter, aren't we back to a total that grows with the number of circles?",
+   "time": 301.97,
+   "end": 307.4,
+   "marks": [
+    [
+     23,
+     303.13
+    ],
+    [
+     45,
+     304.57
+    ],
+    [
+     65,
+     305.29
+    ],
+    [
+     87,
+     306.33
+    ]
+   ]
+  },
+  {
+   "text": "Here's what prevents that. Find the highest contour inside each circle. Enlarging the circle by a fixed factor at least doubles that height, and the proof shows that the number of dots nearby is at least in proportion to that height.",
+   "time": 308.01,
+   "end": 320.94,
+   "marks": [
+    [
+     21,
+     308.81
+    ],
+    [
+     44,
+     310.49
+    ],
+    [
+     64,
+     311.77
+    ],
+    [
+     86,
+     313.21
+    ],
+    [
+     111,
+     314.73
+    ],
+    [
+     133,
+     316.01
+    ],
+    [
+     155,
+     317.21
+    ],
+    [
+     177,
+     318.05
+    ],
+    [
+     198,
+     319.37
+    ],
+    [
+     218,
+     320.37
+    ]
+   ]
+  },
+  {
+   "text": "In my sped up picture, sixteen dots become sixty four and then two hundred fifty six, so the charge drops from a quarter to an eighth to a sixteenth.",
+   "time": 321.61,
+   "end": 330.78,
+   "marks": [
+    [
+     23,
+     323.05
+    ],
+    [
+     43,
+     324.17
+    ],
+    [
+     63,
+     325.53
+    ],
+    [
+     86,
+     327.21
+    ],
+    [
+     106,
+     328.21
+    ],
+    [
+     127,
+     329.37
+    ]
+   ]
+  },
+  {
+   "text": "Halving forever like this, the charges never add up to more than a half. The real rate is vastly slower, yet any fixed rate of shrinking gives a finite total.",
+   "time": 331.53,
+   "end": 340.91,
+   "marks": [
+    [
+     21,
+     332.57
+    ],
+    [
+     45,
+     334.01
+    ],
+    [
+     65,
+     334.81
+    ],
+    [
+     87,
+     336.65
+    ],
+    [
+     109,
+     338.37
+    ],
+    [
+     137,
+     339.77
+    ]
+   ]
+  },
+  {
+   "text": "Summing over the dots bounds the average weight, and summing over the circles around any point bounds its weighted error. Together they put a ceiling on the Widom factor.",
+   "time": 341.69,
+   "end": 350.66,
+   "marks": [
+    [
+     22,
+     342.81
+    ],
+    [
+     49,
+     344.33
+    ],
+    [
+     70,
+     345.13
+    ],
+    [
+     95,
+     346.57
+    ],
+    [
+     115,
+     347.45
+    ],
+    [
+     136,
+     349.13
+    ],
+    [
+     157,
+     350.01
+    ]
+   ]
+  },
+  {
+   "text": "The same constant works for every n and for every single connected compact set in the plane with more than one point, that is, one bounded piece including its edge, however rough.",
+   "time": 351.37,
+   "end": 361.29,
+   "marks": [
+    [
+     24,
+     352.57
+    ],
+    [
+     44,
+     353.85
+    ],
+    [
+     67,
+     355.13
+    ],
+    [
+     92,
+     356.41
+    ],
+    [
+     118,
+     357.93
+    ],
+    [
+     139,
+     359.21
+    ],
+    [
+     159,
+     360.17
+    ]
+   ]
+  },
+  {
+   "text": "That constant is unspecified and very large, and sets made of several pieces lie outside the theorem.",
+   "time": 362.09,
+   "end": 367.91,
+   "marks": [
+    [
+     29,
+     363.93
+    ],
+    [
+     49,
+     365.29
+    ],
+    [
+     70,
+     366.25
+    ]
+   ]
+  },
+  {
+   "text": "So for shapes in one piece, the Widom factor can't grow forever, just as Pommerenke hoped.",
+   "time": 368.57,
+   "end": 373.7,
+   "marks": [
+    [
+     21,
+     369.77
+    ],
+    [
+     45,
+     371.13
+    ],
+    [
+     65,
+     372.49
+    ]
+   ]
+  }
+ ]
+}

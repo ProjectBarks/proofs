@@ -59,6 +59,7 @@ Theorem 1.1 has been formalized in Lean 4 [34]; see Appendix A. The tool `lake c
 
 ## Files
 
+- [explainer](explainer): the narrated explainer, with its animation, voice and captions
 - [hexagon:2701.00976](https://hexagonmath.org/abs/2701.00976): the paper, submitted by Brandon Barker (CC BY 4.0)
 - [paper.pdf](paper.pdf): the paper as published
 - [proof.md](proof.md): the text of the paper

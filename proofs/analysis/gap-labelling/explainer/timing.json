@@ -1,0 +1,1386 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 413.91,
+ "chapters": [
+  {
+   "title": "Two collections of numbers",
+   "time": 0
+  },
+  {
+   "title": "A plane cut by nine families",
+   "time": 77.0
+  },
+  {
+   "title": "A whole number score for areas",
+   "time": 127.69
+  },
+  {
+   "title": "Surfaces over the plane",
+   "time": 205.9
+  },
+  {
+   "title": "Pieces and their edges",
+   "time": 237.51
+  },
+  {
+   "title": "Closing every edge at once",
+   "time": 290.33
+  },
+  {
+   "title": "Splitting in half with a quarter turn",
+   "time": 329.2
+  },
+  {
+   "title": "What this settles",
+   "time": 383.86
+  }
+ ],
+ "lines": [
+  {
+   "text": "Here's a tile cut up by straight lines, where a point can hop around by fixed steps.",
+   "time": 0.3,
+   "end": 4.82,
+   "marks": [
+    [
+     21,
+     1.37
+    ],
+    [
+     46,
+     2.53
+    ],
+    [
+     69,
+     3.69
+    ]
+   ]
+  },
+  {
+   "text": "Mathematicians bundle the regions and hops into a system of operators. Certain operators select a share of that system, and the size of the share is called a trace value.",
+   "time": 5.52,
+   "end": 14.73,
+   "marks": [
+    [
+     22,
+     6.61
+    ],
+    [
+     43,
+     7.69
+    ],
+    [
+     71,
+     9.77
+    ],
+    [
+     96,
+     11.01
+    ],
+    [
+     120,
+     12.37
+    ],
+    [
+     140,
+     13.13
+    ]
+   ]
+  },
+  {
+   "text": "The area of each region on the tile is a trace value, so every area goes into that collection.",
+   "time": 15.51,
+   "end": 20.49,
+   "marks": [
+    [
+     24,
+     16.77
+    ],
+    [
+     47,
+     17.93
+    ],
+    [
+     68,
+     19.37
+    ]
+   ]
+  },
+  {
+   "text": "But does that go both ways? Is every trace value some combination of areas, or might one exist that no areas can produce?",
+   "time": 21.22,
+   "end": 28.73,
+   "marks": [
+    [
+     22,
+     22.25
+    ],
+    [
+     43,
+     24.09
+    ],
+    [
+     66,
+     25.29
+    ],
+    [
+     89,
+     26.81
+    ],
+    [
+     109,
+     28.05
+    ]
+   ]
+  },
+  {
+   "text": "Bellissard's gap labelling conjecture says the two collections are equal. It arose in physics, because trace values include every possible label for an energy gap in solids that lack a repeating pattern.",
+   "time": 29.62,
+   "end": 40.56,
+   "marks": [
+    [
+     27,
+     30.89
+    ],
+    [
+     47,
+     31.85
+    ],
+    [
+     67,
+     32.81
+    ],
+    [
+     95,
+     35.17
+    ],
+    [
+     116,
+     36.01
+    ],
+    [
+     139,
+     37.29
+    ],
+    [
+     159,
+     38.33
+    ],
+    [
+     183,
+     39.61
+    ]
+   ]
+  },
+  {
+   "text": "With Herrmann and Zarrouati, Bellissard asked for a proof or disproof of the corresponding equality for point patterns.",
+   "time": 41.35,
+   "end": 47.29,
+   "marks": [
+    [
+     29,
+     42.89
+    ],
+    [
+     50,
+     43.65
+    ],
+    [
+     70,
+     44.97
+    ],
+    [
+     91,
+     45.85
+    ]
+   ]
+  },
+  {
+   "text": "He proved it when the hops have one dimension, van Elst for some cases in two, and with Kellendonk and Legrand he reached three.",
+   "time": 48.01,
+   "end": 54.77,
+   "marks": [
+    [
+     22,
+     48.73
+    ],
+    [
+     47,
+     50.45
+    ],
+    [
+     71,
+     51.61
+    ],
+    [
+     99,
+     53.33
+    ]
+   ]
+  },
+  {
+   "text": "From 2001 on, three groups proposed proofs for every dimension, until Akkermans, Don, Rosenberg and Schochet explained why a shared step is unreliable beyond three.",
+   "time": 55.63,
+   "end": 65.74,
+   "marks": [
+    [
+     20,
+     57.37
+    ],
+    [
+     43,
+     58.41
+    ],
+    [
+     64,
+     59.77
+    ],
+    [
+     86,
+     61.45
+    ],
+    [
+     109,
+     62.73
+    ],
+    [
+     132,
+     63.85
+    ]
+   ]
+  },
+  {
+   "text": "Liu, Rosenberg and Treviño found counterexamples for related versions and wrote that one for this conjecture wouldn't surprise them. The one you'll see has ten dimensions.",
+   "time": 66.49,
+   "end": 76.35,
+   "marks": [
+    [
+     27,
+     68.25
+    ],
+    [
+     49,
+     69.45
+    ],
+    [
+     70,
+     70.81
+    ],
+    [
+     93,
+     71.69
+    ],
+    [
+     118,
+     72.81
+    ],
+    [
+     141,
+     74.49
+    ]
+   ]
+  },
+  {
+   "text": "The tile comes from a plane with nine families of parallel lines, packed densely everywhere.",
+   "time": 77.0,
+   "end": 81.93,
+   "marks": [
+    [
+     20,
+     77.89
+    ],
+    [
+     47,
+     79.29
+    ],
+    [
+     73,
+     80.81
+    ]
+   ]
+  },
+  {
+   "text": "I'm drawing just a few, with their directions spread apart so you can see them.",
+   "time": 82.53,
+   "end": 86.08,
+   "marks": [
+    [
+     24,
+     83.77
+    ],
+    [
+     46,
+     84.69
+    ],
+    [
+     66,
+     85.53
+    ]
+   ]
+  },
+  {
+   "text": "The families are shifted so that no three lines ever meet at one point.",
+   "time": 86.84,
+   "end": 90.49,
+   "marks": [
+    [
+     25,
+     87.93
+    ],
+    [
+     48,
+     89.21
+    ]
+   ]
+  },
+  {
+   "text": "We record each point by which side of every line it's on, which splits the plane apart along the cuts.",
+   "time": 91.2,
+   "end": 96.4,
+   "marks": [
+    [
+     21,
+     92.33
+    ],
+    [
+     44,
+     93.45
+    ],
+    [
+     64,
+     94.49
+    ],
+    [
+     87,
+     95.65
+    ]
+   ]
+  },
+  {
+   "text": "The hops are built from numbers with six ingredients, such as the square root of two and another irrational number, s.",
+   "time": 97.16,
+   "end": 103.45,
+   "marks": [
+    [
+     24,
+     98.09
+    ],
+    [
+     54,
+     99.93
+    ],
+    [
+     78,
+     100.93
+    ]
+   ]
+  },
+  {
+   "text": "Six across and six up make twelve independent hops in this flat plane.",
+   "time": 104.33,
+   "end": 108.49,
+   "marks": [
+    [
+     22,
+     105.93
+    ],
+    [
+     46,
+     107.25
+    ]
+   ]
+  },
+  {
+   "text": "We set two hops aside for wrapping, so the remaining ten become our ten dimensions.",
+   "time": 109.36,
+   "end": 113.75,
+   "marks": [
+    [
+     22,
+     110.53
+    ],
+    [
+     43,
+     111.77
+    ],
+    [
+     64,
+     112.65
+    ]
+   ]
+  },
+  {
+   "text": "Those two wrap the plane onto the tile, of area one, so leaving by one edge brings you in through the opposite one.",
+   "time": 114.45,
+   "end": 120.87,
+   "marks": [
+    [
+     25,
+     115.81
+    ],
+    [
+     48,
+     117.29
+    ],
+    [
+     71,
+     119.01
+    ],
+    [
+     98,
+     120.21
+    ]
+   ]
+  },
+  {
+   "text": "With those ten you can get near any point, and no nonzero hop leaves any point in place.",
+   "time": 121.66,
+   "end": 126.87,
+   "marks": [
+    [
+     23,
+     122.73
+    ],
+    [
+     43,
+     124.09
+    ],
+    [
+     69,
+     125.77
+    ]
+   ]
+  },
+  {
+   "text": "Every area on the tile is among the areas cut from the whole plane, so a number missing from that collection is missing from the tile.",
+   "time": 127.69,
+   "end": 134.45,
+   "marks": [
+    [
+     23,
+     129.01
+    ],
+    [
+     46,
+     130.25
+    ],
+    [
+     68,
+     131.45
+    ],
+    [
+     88,
+     132.41
+    ],
+    [
+     109,
+     133.29
+    ]
+   ]
+  },
+  {
+   "text": "How could you prove one is missing, with endless shapes to check?",
+   "time": 135.25,
+   "end": 138.39,
+   "marks": [
+    [
+     20,
+     136.09
+    ],
+    [
+     41,
+     137.21
+    ]
+   ]
+  },
+  {
+   "text": "Instead, give each area a whole number score. Here's a parallelogram on the plane with area exactly root two.",
+   "time": 139.16,
+   "end": 146.1,
+   "marks": [
+    [
+     24,
+     140.81
+    ],
+    [
+     46,
+     142.73
+    ],
+    [
+     69,
+     143.73
+    ],
+    [
+     92,
+     144.89
+    ]
+   ]
+  },
+  {
+   "text": "For an area made of our six ingredients, the score counts its plain root twos, so this one scores one.",
+   "time": 146.43,
+   "end": 152.16,
+   "marks": [
+    [
+     20,
+     147.43
+    ],
+    [
+     41,
+     148.71
+    ],
+    [
+     62,
+     149.63
+    ],
+    [
+     82,
+     151.23
+    ]
+   ]
+  },
+  {
+   "text": "If you double the width, two root twos score two.",
+   "time": 152.83,
+   "end": 155.69,
+   "marks": [
+    [
+     25,
+     154.19
+    ]
+   ]
+  },
+  {
+   "text": "The real score is scaled by a fixed odd factor, which never changes odd or even, so I'll hide it.",
+   "time": 156.35,
+   "end": 162.07,
+   "marks": [
+    [
+     25,
+     157.59
+    ],
+    [
+     48,
+     159.23
+    ],
+    [
+     68,
+     160.35
+    ]
+   ]
+  },
+  {
+   "text": "You may wonder about messier shapes, like triangles. The proof breaks any area into contributions from its corners, and in the real score one corner can give half a point.",
+   "time": 162.75,
+   "end": 172.16,
+   "marks": [
+    [
+     21,
+     163.55
+    ],
+    [
+     42,
+     164.71
+    ],
+    [
+     63,
+     166.31
+    ],
+    [
+     84,
+     167.55
+    ],
+    [
+     107,
+     168.43
+    ],
+    [
+     127,
+     169.67
+    ],
+    [
+     149,
+     171.07
+    ]
+   ]
+  },
+  {
+   "text": "The nine directions were chosen so this half point is decided by a mark attached to each of the corner's two lines.",
+   "time": 172.83,
+   "end": 178.67,
+   "marks": [
+    [
+     20,
+     173.63
+    ],
+    [
+     40,
+     174.59
+    ],
+    [
+     62,
+     175.87
+    ],
+    [
+     84,
+     176.99
+    ]
+   ]
+  },
+  {
+   "text": "Along every line those marks cancel out, which is why the score of a whole area is always a whole number.",
+   "time": 179.31,
+   "end": 184.95,
+   "marks": [
+    [
+     23,
+     180.59
+    ],
+    [
+     47,
+     182.07
+    ],
+    [
+     67,
+     182.883
+    ],
+    [
+     90,
+     184.31
+    ]
+   ]
+  },
+  {
+   "text": "Scores add when areas add. Now take a number with an odd score and suppose its half were an area.",
+   "time": 185.55,
+   "end": 191.91,
+   "marks": [
+    [
+     22,
+     187.15
+    ],
+    [
+     45,
+     188.99
+    ],
+    [
+     67,
+     190.19
+    ]
+   ]
+  },
+  {
+   "text": "The half's score would be whole, and twice that is even, yet we began with odd.",
+   "time": 192.51,
+   "end": 197.3,
+   "marks": [
+    [
+     23,
+     193.43
+    ],
+    [
+     43,
+     194.75
+    ],
+    [
+     64,
+     196.483
+    ]
+   ]
+  },
+  {
+   "text": "In other words, half of anything with an odd score is out of reach for areas. Now we need a trace value sitting right there.",
+   "time": 197.95,
+   "end": 205.17,
+   "marks": [
+    [
+     21,
+     199.15
+    ],
+    [
+     41,
+     200.03
+    ],
+    [
+     61,
+     201.39
+    ],
+    [
+     82,
+     203.27
+    ],
+    [
+     104,
+     204.377
+    ]
+   ]
+  },
+  {
+   "text": "We'll get it from a family of surfaces. Each point of the plane has its own surface, which can change when the point crosses a line.",
+   "time": 205.9,
+   "end": 212.56,
+   "marks": [
+    [
+     20,
+     206.65
+    ],
+    [
+     40,
+     208.17
+    ],
+    [
+     64,
+     209.21
+    ],
+    [
+     85,
+     210.57
+    ],
+    [
+     107,
+     211.37
+    ]
+   ]
+  },
+  {
+   "text": "Really these surfaces just record which faces connect, so treat my drawings as sketches.",
+   "time": 213.06,
+   "end": 217.87,
+   "marks": [
+    [
+     22,
+     214.09
+    ],
+    [
+     46,
+     215.37
+    ],
+    [
+     67,
+     216.81
+    ]
+   ]
+  },
+  {
+   "text": "Give each side of each face a share of its corner and its face, minus half an edge.",
+   "time": 218.34,
+   "end": 222.73,
+   "marks": [
+    [
+     23,
+     219.37
+    ],
+    [
+     43,
+     220.41
+    ],
+    [
+     64,
+     221.77
+    ]
+   ]
+  },
+  {
+   "text": "Weight that by the area where the side is present and add up. That's the family's Euler characteristic.",
+   "time": 223.24,
+   "end": 228.74,
+   "marks": [
+    [
+     24,
+     224.41
+    ],
+    [
+     50,
+     225.61
+    ],
+    [
+     73,
+     227.13
+    ]
+   ]
+  },
+  {
+   "text": "We're after a closed family whose Euler characteristic has an odd score. Rather than build it outright, the proof works with open pieces.",
+   "time": 229.36,
+   "end": 237.12,
+   "marks": [
+    [
+     21,
+     230.25
+    ],
+    [
+     55,
+     232.01
+    ],
+    [
+     80,
+     234.01
+    ],
+    [
+     104,
+     235.29
+    ],
+    [
+     125,
+     236.17
+    ]
+   ]
+  },
+  {
+   "text": "Their edges follow paths. Two hops pick the stops and a third says where to go next, with one arrow in and one out at every stop.",
+   "time": 237.51,
+   "end": 245.21,
+   "marks": [
+    [
+     26,
+     239.45
+    ],
+    [
+     50,
+     240.89
+    ],
+    [
+     73,
+     241.93
+    ],
+    [
+     94,
+     243.21
+    ],
+    [
+     115,
+     244.45
+    ]
+   ]
+  },
+  {
+   "text": "The key piece, a pair of pants, joins the paths of two hops to the path of their sum, using five triangles per stop.",
+   "time": 245.88,
+   "end": 252.65,
+   "marks": [
+    [
+     22,
+     247.09
+    ],
+    [
+     42,
+     248.41
+    ],
+    [
+     63,
+     249.57
+    ],
+    [
+     86,
+     250.89
+    ]
+   ]
+  },
+  {
+   "text": "A triangle with one side on the edge adds zero, and one with none subtracts a half. Here two of the five have none.",
+   "time": 253.47,
+   "end": 260.33,
+   "marks": [
+    [
+     20,
+     254.41
+    ],
+    [
+     42,
+     255.53
+    ],
+    [
+     66,
+     257.13
+    ],
+    [
+     89,
+     259.05
+    ]
+   ]
+  },
+  {
+   "text": "So the piece gives minus one times the area where it's present. Use our root two, and its score is odd.",
+   "time": 260.92,
+   "end": 267.03,
+   "marks": [
+    [
+     25,
+     262.17
+    ],
+    [
+     50,
+     263.41
+    ],
+    [
+     72,
+     265.09
+    ]
+   ]
+  },
+  {
+   "text": "Its edges are open, though. You might try a flipped copy and sew them together.",
+   "time": 267.64,
+   "end": 271.7,
+   "marks": [
+    [
+     20,
+     268.65
+    ],
+    [
+     42,
+     269.85
+    ],
+    [
+     65,
+     271.05
+    ]
+   ]
+  },
+  {
+   "text": "That closes it, but flipping leaves the score unchanged, so odd plus odd lands on even.",
+   "time": 272.17,
+   "end": 277.45,
+   "marks": [
+    [
+     20,
+     273.45
+    ],
+    [
+     40,
+     274.17
+    ],
+    [
+     60,
+     275.69
+    ]
+   ]
+  },
+  {
+   "text": "To get further we use two more pieces, a ladder and an exchange strip, which reroute edges and contribute nothing.",
+   "time": 278.1,
+   "end": 284.57,
+   "marks": [
+    [
+     22,
+     279.21
+    ],
+    [
+     48,
+     281.05
+    ],
+    [
+     71,
+     282.41
+    ],
+    [
+     91,
+     283.53
+    ]
+   ]
+  },
+  {
+   "text": "Combining all three pieces, you can rewrite one path in terms of several others.",
+   "time": 285.29,
+   "end": 289.69,
+   "marks": [
+    [
+     20,
+     286.25
+    ],
+    [
+     44,
+     287.69
+    ],
+    [
+     65,
+     288.89
+    ]
+   ]
+  },
+  {
+   "text": "Start with three hops along the lines of a single family. Because they run the same way, the ladder rule makes a term built from them equal zero.",
+   "time": 290.33,
+   "end": 297.85,
+   "marks": [
+    [
+     22,
+     291.45
+    ],
+    [
+     43,
+     292.25
+    ],
+    [
+     66,
+     293.81
+    ],
+    [
+     89,
+     295.05
+    ],
+    [
+     111,
+     295.89
+    ],
+    [
+     134,
+     297.05
+    ]
+   ]
+  },
+  {
+   "text": "Now expand that term over twelve basic hops, six along each of two families. The result is a list of open edges, plus whether its score is odd.",
+   "time": 298.62,
+   "end": 307.5,
+   "marks": [
+    [
+     21,
+     299.69
+    ],
+    [
+     45,
+     301.53
+    ],
+    [
+     67,
+     302.73
+    ],
+    [
+     88,
+     304.41
+    ],
+    [
+     113,
+     306.01
+    ]
+   ]
+  },
+  {
+   "text": "One list leaves edges open, so the proof combines 126 lists from the other seven families, each with a chosen weight.",
+   "time": 308.17,
+   "end": 315.45,
+   "marks": [
+    [
+     22,
+     309.29
+    ],
+    [
+     50,
+     311.05
+    ],
+    [
+     75,
+     313.13
+    ],
+    [
+     96,
+     314.49
+    ]
+   ]
+  },
+  {
+   "text": "Keep adding them. By the end, all 180 kinds of edge have cancelled exactly, and the total score is still odd.",
+   "time": 316.09,
+   "end": 323.27,
+   "marks": [
+    [
+     21,
+     317.49
+    ],
+    [
+     44,
+     319.57
+    ],
+    [
+     67,
+     320.61
+    ],
+    [
+     90,
+     322.01
+    ]
+   ]
+  },
+  {
+   "text": "So a closed family with an odd score exists, though the proof never writes it out.",
+   "time": 324.04,
+   "end": 328.43,
+   "marks": [
+    [
+     24,
+     325.24
+    ],
+    [
+     45,
+     326.84
+    ],
+    [
+     68,
+     327.72
+    ]
+   ]
+  },
+  {
+   "text": "How does half its Euler characteristic become a trace value? Cover the surfaces with a mesh of squares.",
+   "time": 329.2,
+   "end": 335.06,
+   "marks": [
+    [
+     24,
+     330.48
+    ],
+    [
+     46,
+     331.24
+    ],
+    [
+     67,
+     333.16
+    ],
+    [
+     87,
+     334.04
+    ]
+   ]
+  },
+  {
+   "text": "Then you build an operator turning pairs of functions on the mesh into fields of arrows.",
+   "time": 335.6,
+   "end": 339.8,
+   "marks": [
+    [
+     27,
+     336.76
+    ],
+    [
+     54,
+     337.96
+    ]
+   ]
+  },
+  {
+   "text": "An operator like this has an index, roughly the inputs it erases minus the outputs it misses. Here the index equals the Euler characteristic, an idea that goes back to Connes.",
+   "time": 340.39,
+   "end": 350.61,
+   "marks": [
+    [
+     22,
+     341.36
+    ],
+    [
+     44,
+     342.84
+    ],
+    [
+     65,
+     344.28
+    ],
+    [
+     86,
+     345.32
+    ],
+    [
+     109,
+     347.24
+    ],
+    [
+     142,
+     349.08
+    ]
+   ]
+  },
+  {
+   "text": "Now for the clue. If you turn every output arrow by a quarter turn, that's the same as swapping the two inputs and flipping the sign of one.",
+   "time": 351.4,
+   "end": 358.82,
+   "marks": [
+    [
+     21,
+     352.6
+    ],
+    [
+     43,
+     353.88
+    ],
+    [
+     68,
+     355.48
+    ],
+    [
+     96,
+     356.68
+    ],
+    [
+     124,
+     358.04
+    ]
+   ]
+  },
+  {
+   "text": "So the operator respects the quarter turn. What might that buy us?",
+   "time": 359.44,
+   "end": 363.21,
+   "marks": [
+    [
+     25,
+     360.72
+    ],
+    [
+     48,
+     362.36
+    ]
+   ]
+  },
+  {
+   "text": "It lets us split the operator in two, pictured here as opposite spins.",
+   "time": 364.42,
+   "end": 368.43,
+   "marks": [
+    [
+     21,
+     365.38
+    ],
+    [
+     47,
+     367.18
+    ]
+   ]
+  },
+  {
+   "text": "An operation like a mirror swaps these parts and preserves sizes, so they carry equal shares and each gets exactly half the index.",
+   "time": 369.14,
+   "end": 376.75,
+   "marks": [
+    [
+     20,
+     370.1
+    ],
+    [
+     45,
+     371.54
+    ],
+    [
+     66,
+     372.98
+    ],
+    [
+     86,
+     374.02
+    ],
+    [
+     107,
+     375.3
+    ]
+   ]
+  },
+  {
+   "text": "Since the index of any such operator is a trace value, half of our Euler characteristic is a trace value.",
+   "time": 377.54,
+   "end": 383.26,
+   "marks": [
+    [
+     23,
+     378.66
+    ],
+    [
+     48,
+     379.94
+    ],
+    [
+     73,
+     381.7
+    ],
+    [
+     93,
+     382.66
+    ]
+   ]
+  },
+  {
+   "text": "And thanks to the odd score, that half can't be an area, so the collection of trace values is strictly bigger.",
+   "time": 383.86,
+   "end": 389.71,
+   "marks": [
+    [
+     22,
+     384.82
+    ],
+    [
+     45,
+     386.3
+    ],
+    [
+     75,
+     387.98
+    ]
+   ]
+  },
+  {
+   "text": "This is a single example, in ten dimensions, and four through nine are still open. Proofs up to a factor still stand, like Matui's factor of two for four and five.",
+   "time": 390.74,
+   "end": 400.95,
+   "marks": [
+    [
+     26,
+     392.42
+    ],
+    [
+     49,
+     394.02
+    ],
+    [
+     71,
+     394.98
+    ],
+    [
+     93,
+     396.74
+    ],
+    [
+     118,
+     398.42
+    ],
+    [
+     138,
+     399.5
+    ]
+   ]
+  },
+  {
+   "text": "Nor does the proof realize this value as a gap for any specific energy operator.",
+   "time": 401.7,
+   "end": 405.82,
+   "marks": [
+    [
+     27,
+     402.98
+    ],
+    [
+     47,
+     404.02
+    ]
+   ]
+  },
+  {
+   "text": "Still, an odd score and a quarter turn show that trace values can go where areas can't.",
+   "time": 406.74,
+   "end": 412.11,
+   "marks": [
+    [
+     20,
+     408.22
+    ],
+    [
+     44,
+     409.62
+    ],
+    [
+     66,
+     410.66
+    ]
+   ]
+  }
+ ]
+}

@@ -11,7 +11,8 @@ import argparse, json, os, re, shutil, subprocess, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import tree
+sys.path.insert(1, f"{HERE}/explainer")
+import embed, tree
 
 TOPIC = {"graph-theory": "Networks", "combinatorics": "Networks", "computer-science": "Networks",
          "information-theory": "Networks", "game-theory": "Networks", "geometry": "Geometry", "topology": "Geometry",
@@ -103,6 +104,7 @@ def main():
         run("node", "scripts/fallback.mjs", "fallback.json")
     run("npm", "run", "--silent", "check")
     run("npm", "run", "--silent", "build", "--", "--outDir", out, "--emptyOutDir", "--logLevel", "warn")
+    embed.site(root, out)
     print(f"Site with {len(shown)} proofs built in {out}")
 
 

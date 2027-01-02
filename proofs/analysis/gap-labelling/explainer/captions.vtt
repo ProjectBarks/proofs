@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.820
+Here's a tile cut up by straight lines,
+where a point can hop around by fixed steps.
+
+2
+00:00:05.520 --> 00:00:09.770
+Mathematicians bundle the regions
+and hops into a system of operators.
+
+3
+00:00:09.770 --> 00:00:12.370
+Certain operators select
+a share of that system,
+
+4
+00:00:12.370 --> 00:00:14.730
+and the size of the share
+is called a trace value.
+
+5
+00:00:15.510 --> 00:00:18.410
+The area of each region
+on the tile is a trace value,
+
+6
+00:00:18.410 --> 00:00:20.490
+so every area goes into that collection.
+
+7
+00:00:21.220 --> 00:00:22.776
+But does that go both ways?
+
+8
+00:00:22.776 --> 00:00:25.951
+Is every trace value some
+combination of areas,
+
+9
+00:00:25.951 --> 00:00:28.730
+or might one exist
+that no areas can produce?
+
+10
+00:00:29.620 --> 00:00:33.400
+Bellissard's gap labelling conjecture
+says the two collections are equal.
+
+11
+00:00:33.400 --> 00:00:37.290
+It arose in physics,
+because trace values include every possible
+
+12
+00:00:37.290 --> 00:00:40.560
+label for an energy gap in solids
+that lack a repeating pattern.
+
+13
+00:00:41.350 --> 00:00:44.178
+With Herrmann and Zarrouati,
+Bellissard asked for a proof
+
+14
+00:00:44.178 --> 00:00:47.290
+or disproof of the corresponding
+equality for point patterns.
+
+15
+00:00:48.010 --> 00:00:52.101
+He proved it when the hops have one dimension,
+van Elst for some cases in two,
+
+16
+00:00:52.101 --> 00:00:54.770
+and with Kellendonk
+and Legrand he reached three.
+
+17
+00:00:55.630 --> 00:01:01.068
+From 2001 on, three groups proposed proofs
+for every dimension, until Akkermans,
+
+18
+00:01:01.068 --> 00:01:05.740
+Don, Rosenberg and Schochet explained why
+a shared step is unreliable beyond three.
+
+19
+00:01:06.490 --> 00:01:10.810
+Liu, Rosenberg and Treviño found
+counterexamples for related versions
+
+20
+00:01:10.810 --> 00:01:13.906
+and wrote that one for this conjecture
+wouldn't surprise them.
+
+21
+00:01:13.906 --> 00:01:16.350
+The one you'll see has ten dimensions.
+
+22
+00:01:17.000 --> 00:01:20.401
+The tile comes from a plane
+with nine families of parallel lines,
+
+23
+00:01:20.401 --> 00:01:22.530
+packed densely everywhere.
+
+24
+00:01:22.530 --> 00:01:26.080
+I'm drawing just a few, with their
+directions spread apart so you can see them.
+
+25
+00:01:26.840 --> 00:01:30.490
+The families are shifted so that no
+three lines ever meet at one point.
+
+26
+00:01:31.200 --> 00:01:34.178
+We record each point by which
+side of every line it's on,
+
+27
+00:01:34.178 --> 00:01:36.400
+which splits the plane
+apart along the cuts.
+
+28
+00:01:37.160 --> 00:01:39.930
+The hops are built from numbers
+with six ingredients,
+
+29
+00:01:39.930 --> 00:01:43.450
+such as the square root of two
+and another irrational number, s.
+
+30
+00:01:44.330 --> 00:01:48.490
+Six across and six up make twelve
+independent hops in this flat plane.
+
+31
+00:01:49.360 --> 00:01:53.750
+We set two hops aside for wrapping,
+so the remaining ten become our ten dimensions.
+
+32
+00:01:54.450 --> 00:01:57.664
+Those two wrap the plane
+onto the tile, of area one,
+
+33
+00:01:57.664 --> 00:02:00.870
+so leaving by one edge brings
+you in through the opposite one.
+
+34
+00:02:01.660 --> 00:02:04.090
+With those ten you can get near any point,
+
+35
+00:02:04.090 --> 00:02:06.870
+and no nonzero hop leaves
+any point in place.
+
+36
+00:02:07.690 --> 00:02:11.450
+Every area on the tile is among
+the areas cut from the whole plane,
+
+37
+00:02:11.450 --> 00:02:14.450
+so a number missing from that collection
+is missing from the tile.
+
+38
+00:02:15.250 --> 00:02:18.390
+How could you prove one is missing,
+with endless shapes to check?
+
+39
+00:02:19.160 --> 00:02:22.730
+Instead, give each area
+a whole number score.
+
+40
+00:02:22.730 --> 00:02:26.430
+Here's a parallelogram on the plane
+with area exactly root two.
+
+41
+00:02:26.430 --> 00:02:28.710
+For an area made of our six ingredients,
+
+42
+00:02:28.710 --> 00:02:32.160
+the score counts its plain root twos,
+so this one scores one.
+
+43
+00:02:32.830 --> 00:02:35.690
+If you double the width,
+two root twos score two.
+
+44
+00:02:36.350 --> 00:02:39.230
+The real score is scaled
+by a fixed odd factor,
+
+45
+00:02:39.230 --> 00:02:42.070
+which never changes odd
+or even, so I'll hide it.
+
+46
+00:02:42.750 --> 00:02:45.548
+You may wonder about messier shapes,
+like triangles.
+
+47
+00:02:45.548 --> 00:02:48.988
+The proof breaks any area into
+contributions from its corners,
+
+48
+00:02:48.988 --> 00:02:52.160
+and in the real score one
+corner can give half a point.
+
+49
+00:02:52.830 --> 00:02:55.870
+The nine directions were chosen
+so this half point is decided
+
+50
+00:02:55.870 --> 00:02:58.670
+by a mark attached to each
+of the corner's two lines.
+
+51
+00:02:59.310 --> 00:03:01.700
+Along every line those marks cancel out,
+
+52
+00:03:01.700 --> 00:03:04.950
+which is why the score of a whole
+area is always a whole number.
+
+53
+00:03:05.550 --> 00:03:07.550
+Scores add when areas add.
+
+54
+00:03:07.550 --> 00:03:12.510
+Now take a number with an odd score
+and suppose its half were an area.
+
+55
+00:03:12.510 --> 00:03:17.300
+The half's score would be whole,
+and twice that is even, yet we began with odd.
+
+56
+00:03:17.950 --> 00:03:22.912
+In other words, half of anything
+with an odd score is out of reach for areas.
+
+57
+00:03:22.912 --> 00:03:25.170
+Now we need a trace value
+sitting right there.
+
+58
+00:03:25.900 --> 00:03:28.170
+We'll get it from a family of surfaces.
+
+59
+00:03:28.170 --> 00:03:30.570
+Each point of the plane
+has its own surface,
+
+60
+00:03:30.570 --> 00:03:33.060
+which can change when
+the point crosses a line.
+
+61
+00:03:33.060 --> 00:03:35.987
+Really these surfaces just
+record which faces connect,
+
+62
+00:03:35.987 --> 00:03:38.340
+so treat my drawings as sketches.
+
+63
+00:03:38.340 --> 00:03:43.240
+Give each side of each face a share of its corner
+and its face, minus half an edge.
+
+64
+00:03:43.240 --> 00:03:46.403
+Weight that by the area where
+the side is present and add up.
+
+65
+00:03:46.403 --> 00:03:48.740
+That's the family's Euler characteristic.
+
+66
+00:03:49.360 --> 00:03:53.450
+We're after a closed family whose
+Euler characteristic has an odd score.
+
+67
+00:03:53.450 --> 00:03:57.510
+Rather than build it outright,
+the proof works with open pieces.
+
+68
+00:03:57.510 --> 00:03:59.450
+Their edges follow paths.
+
+69
+00:03:59.450 --> 00:04:02.661
+Two hops pick the stops
+and a third says where to go next,
+
+70
+00:04:02.661 --> 00:04:05.210
+with one arrow in and one
+out at every stop.
+
+71
+00:04:05.880 --> 00:04:07.750
+The key piece, a pair of pants,
+
+72
+00:04:07.750 --> 00:04:12.650
+joins the paths of two hops to the path
+of their sum, using five triangles per stop.
+
+73
+00:04:13.470 --> 00:04:18.633
+A triangle with one side on the edge adds zero,
+and one with none subtracts a half.
+
+74
+00:04:18.633 --> 00:04:20.920
+Here two of the five have none.
+
+75
+00:04:20.920 --> 00:04:24.479
+So the piece gives minus one
+times the area where it's present.
+
+76
+00:04:24.479 --> 00:04:27.030
+Use our root two, and its score is odd.
+
+77
+00:04:27.640 --> 00:04:29.086
+Its edges are open, though.
+
+78
+00:04:29.086 --> 00:04:32.170
+You might try a flipped copy
+and sew them together.
+
+79
+00:04:32.170 --> 00:04:35.462
+That closes it, but flipping
+leaves the score unchanged,
+
+80
+00:04:35.462 --> 00:04:37.450
+so odd plus odd lands on even.
+
+81
+00:04:38.100 --> 00:04:42.410
+To get further we use two more pieces,
+a ladder and an exchange strip,
+
+82
+00:04:42.410 --> 00:04:44.570
+which reroute edges
+and contribute nothing.
+
+83
+00:04:45.290 --> 00:04:49.690
+Combining all three pieces,
+you can rewrite one path in terms of several others.
+
+84
+00:04:50.330 --> 00:04:53.267
+Start with three hops along
+the lines of a single family.
+
+85
+00:04:53.267 --> 00:04:55.050
+Because they run the same way,
+
+86
+00:04:55.050 --> 00:04:57.850
+the ladder rule makes a term
+built from them equal zero.
+
+87
+00:04:58.620 --> 00:05:03.530
+Now expand that term over twelve basic hops,
+six along each of two families.
+
+88
+00:05:03.530 --> 00:05:07.500
+The result is a list of open edges,
+plus whether its score is odd.
+
+89
+00:05:08.170 --> 00:05:11.882
+One list leaves edges open,
+so the proof combines 126 lists
+
+90
+00:05:11.882 --> 00:05:15.450
+from the other seven families,
+each with a chosen weight.
+
+91
+00:05:16.090 --> 00:05:21.158
+Keep adding them. By the end,
+all 180 kinds of edge have cancelled exactly,
+
+92
+00:05:21.158 --> 00:05:23.270
+and the total score is still odd.
+
+93
+00:05:24.040 --> 00:05:28.430
+So a closed family with an odd score exists,
+though the proof never writes it out.
+
+94
+00:05:29.200 --> 00:05:32.611
+How does half its Euler
+characteristic become a trace value?
+
+95
+00:05:32.611 --> 00:05:35.600
+Cover the surfaces with a mesh of squares.
+
+96
+00:05:35.600 --> 00:05:37.382
+Then you build an operator turning pairs
+
+97
+00:05:37.382 --> 00:05:40.390
+of functions on the mesh
+into fields of arrows.
+
+98
+00:05:40.390 --> 00:05:42.302
+An operator like this has an index,
+
+99
+00:05:42.302 --> 00:05:45.988
+roughly the inputs it erases
+minus the outputs it misses.
+
+100
+00:05:45.988 --> 00:05:50.610
+Here the index equals the Euler characteristic,
+an idea that goes back to Connes.
+
+101
+00:05:51.400 --> 00:05:55.480
+Now for the clue. If you turn every
+output arrow by a quarter turn,
+
+102
+00:05:55.480 --> 00:05:58.820
+that's the same as swapping the two
+inputs and flipping the sign of one.
+
+103
+00:05:59.440 --> 00:06:03.210
+So the operator respects the quarter turn.
+What might that buy us?
+
+104
+00:06:04.420 --> 00:06:08.430
+It lets us split the operator in two,
+pictured here as opposite spins.
+
+105
+00:06:09.140 --> 00:06:12.980
+An operation like a mirror swaps
+these parts and preserves sizes,
+
+106
+00:06:12.980 --> 00:06:16.750
+so they carry equal shares
+and each gets exactly half the index.
+
+107
+00:06:17.540 --> 00:06:20.433
+Since the index of any such
+operator is a trace value,
+
+108
+00:06:20.433 --> 00:06:23.260
+half of our Euler
+characteristic is a trace value.
+
+109
+00:06:23.860 --> 00:06:26.972
+And thanks to the odd score,
+that half can't be an area,
+
+110
+00:06:26.972 --> 00:06:29.710
+so the collection of trace
+values is strictly bigger.
+
+111
+00:06:30.740 --> 00:06:35.940
+This is a single example, in ten dimensions,
+and four through nine are still open.
+
+112
+00:06:35.940 --> 00:06:40.950
+Proofs up to a factor still stand,
+like Matui's factor of two for four and five.
+
+113
+00:06:41.700 --> 00:06:45.820
+Nor does the proof realize this value as
+a gap for any specific energy operator.
+
+114
+00:06:46.740 --> 00:06:49.620
+Still, an odd score
+and a quarter turn show
+
+115
+00:06:49.620 --> 00:06:52.110
+that trace values can go
+where areas can't.

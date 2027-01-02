@@ -61,6 +61,7 @@ Theorem 1.1, all other numbered results and their proofs have been formalized in
 
 ## Files
 
+- [explainer](explainer): the narrated explainer, with its animation, voice and captions
 - [hexagon:2701.01075](https://hexagonmath.org/abs/2701.01075): the paper, submitted by Brandon Barker (CC BY 4.0)
 - [paper.pdf](paper.pdf): the paper as published
 - [proof.md](proof.md): the text of the paper

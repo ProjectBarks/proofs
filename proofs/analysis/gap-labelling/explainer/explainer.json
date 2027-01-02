@@ -1,0 +1,44 @@
+{
+ "format": "live-3d-1",
+ "title": "The half that no area can reach",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 413.91,
+ "chapters": [
+  {
+   "title": "Two collections of numbers",
+   "time": 0
+  },
+  {
+   "title": "A plane cut by nine families",
+   "time": 77.0
+  },
+  {
+   "title": "A whole number score for areas",
+   "time": 127.69
+  },
+  {
+   "title": "Surfaces over the plane",
+   "time": 205.9
+  },
+  {
+   "title": "Pieces and their edges",
+   "time": 237.51
+  },
+  {
+   "title": "Closing every edge at once",
+   "time": 290.33
+  },
+  {
+   "title": "Splitting in half with a quarter turn",
+   "time": 329.2
+  },
+  {
+   "title": "What this settles",
+   "time": 383.86
+  }
+ ]
+}

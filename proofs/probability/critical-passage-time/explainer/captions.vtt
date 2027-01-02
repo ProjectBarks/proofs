@@ -1,0 +1,507 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.020
+Suppose you're in the middle of a grid
+where chance has decided every edge.
+
+2
+00:00:04.020 --> 00:00:09.450
+Blue edges are open and free to cross,
+while each red edge is closed and costs one.
+
+3
+00:00:10.180 --> 00:00:14.100
+The cheapest way out of this box
+crosses a single closed edge.
+
+4
+00:00:14.100 --> 00:00:17.050
+That smallest possible cost
+is called the passage time.
+
+5
+00:00:17.660 --> 00:00:22.856
+Push the border out six times as far,
+and in this grid the cost only rises to two.
+
+6
+00:00:22.856 --> 00:00:27.140
+So if the border were a million steps away,
+how large could the passage time get?
+
+7
+00:00:27.950 --> 00:00:33.032
+This model, introduced by Hammersley and Welsh,
+is called first passage percolation.
+
+8
+00:00:33.032 --> 00:00:35.908
+We use the critical
+probability for open edges,
+
+9
+00:00:35.908 --> 00:00:39.530
+the threshold above which an endless
+open network becomes possible.
+
+10
+00:00:40.340 --> 00:00:45.220
+There, as Kesten showed,
+the cost grows more slowly than the distance.
+
+11
+00:00:45.220 --> 00:00:49.620
+In 2002 Kesten asked for an improved
+bound in three or more dimensions.
+
+12
+00:00:50.220 --> 00:00:54.620
+Auffinger, Damron and Hanson later
+asked whether, in three dimensions,
+
+13
+00:00:54.620 --> 00:00:57.790
+the average cost is on the order
+of the logarithm of the distance.
+
+14
+00:00:58.590 --> 00:01:02.340
+The key to a bound is the chance
+that the trip costs nothing.
+
+15
+00:01:02.340 --> 00:01:05.030
+Take a single edge,
+decided by a fair coin flip.
+
+16
+00:01:05.640 --> 00:01:08.220
+Your chance of crossing
+for free is one half,
+
+17
+00:01:08.220 --> 00:01:10.340
+and your average cost is one half as well.
+
+18
+00:01:11.170 --> 00:01:13.380
+Now put three of these edges in a row.
+
+19
+00:01:13.380 --> 00:01:18.020
+They're all open only one time in eight,
+and on average you pay one and a half.
+
+20
+00:01:18.780 --> 00:01:21.540
+Watch both numbers as
+the chain gets longer.
+
+21
+00:01:21.540 --> 00:01:24.460
+Each added edge cuts
+the free chance in half,
+
+22
+00:01:24.460 --> 00:01:26.820
+and adds the same one
+half to the average cost.
+
+23
+00:01:27.640 --> 00:01:30.547
+So let's measure rarity
+in a way that counts halvings.
+
+24
+00:01:30.547 --> 00:01:33.961
+The logarithm of the chance,
+with its sign flipped,
+
+25
+00:01:33.961 --> 00:01:36.790
+adds about 0.69 for every halving.
+
+26
+00:01:37.480 --> 00:01:42.740
+For three edges that gives about 2.08,
+a bit above the true average.
+
+27
+00:01:42.740 --> 00:01:44.460
+I'll call this number the ceiling.
+
+28
+00:01:45.210 --> 00:01:49.663
+The claim is that for any finite network
+built from independent edges of this kind,
+
+29
+00:01:49.663 --> 00:01:52.649
+the average cost is at most the ceiling.
+
+30
+00:01:52.649 --> 00:01:56.630
+But how can the odds of paying nothing
+limit what you pay the rest of the time?
+
+31
+00:01:57.580 --> 00:01:59.769
+To answer that, explore in layers,
+
+32
+00:01:59.769 --> 00:02:04.780
+an approach shared with work by Chayes,
+Cerf, Hanson and Damböck.
+
+33
+00:02:04.780 --> 00:02:09.270
+Spread out from the start along every open
+edge you can reach, which costs nothing.
+
+34
+00:02:09.980 --> 00:02:14.414
+If you're stuck short of the target,
+every edge leaving your region is closed.
+
+35
+00:02:14.414 --> 00:02:18.069
+Pay one, cross them all at once,
+and start a new layer beyond,
+
+36
+00:02:18.069 --> 00:02:19.720
+where no edge has been examined.
+
+37
+00:02:20.620 --> 00:02:24.126
+You might guess each layer
+is another try at the same odds.
+
+38
+00:02:24.126 --> 00:02:27.320
+At one in eight, you'd expect
+seven failures before succeeding.
+
+39
+00:02:28.080 --> 00:02:30.600
+On our chain that's far too pessimistic.
+
+40
+00:02:30.600 --> 00:02:34.178
+If the first edge is closed,
+you pay one, step forward,
+
+41
+00:02:34.178 --> 00:02:37.160
+and now have a one in four
+chance of finishing for free.
+
+42
+00:02:37.160 --> 00:02:41.617
+You keep your progress. The difficulty
+on a bigger network is that where each
+
+43
+00:02:41.617 --> 00:02:45.080
+layer starts depends on how
+the one before it failed.
+
+44
+00:02:45.080 --> 00:02:47.571
+That means we should keep
+score partway through a layer,
+
+45
+00:02:47.571 --> 00:02:49.347
+checking one edge at a time.
+
+46
+00:02:49.347 --> 00:02:51.640
+I'll add a second edge
+beside the first one,
+
+47
+00:02:51.640 --> 00:02:54.760
+which raises the free
+chance to three in sixteen.
+
+48
+00:02:54.760 --> 00:02:57.400
+Check the upper edge
+and suppose it's closed.
+
+49
+00:02:57.400 --> 00:03:00.690
+The chance that this layer still
+gets through drops to two in sixteen.
+
+50
+00:03:01.320 --> 00:03:05.189
+Now imagine flipping that closed edge again,
+starting from the same ground.
+
+51
+00:03:05.189 --> 00:03:09.160
+This fresh start chance hasn't
+moved from three in sixteen.
+
+52
+00:03:09.160 --> 00:03:12.120
+Our score starts from the ceiling
+for the fresh start chance,
+
+53
+00:03:12.120 --> 00:03:16.200
+and adds a penalty equal to the fraction
+of that chance this layer has lost.
+
+54
+00:03:16.200 --> 00:03:18.169
+A fresh layer has no penalty.
+
+55
+00:03:18.169 --> 00:03:20.712
+A fully stuck layer has a penalty of one,
+
+56
+00:03:20.712 --> 00:03:23.720
+which covers the single
+step into the next layer.
+
+57
+00:03:23.720 --> 00:03:26.829
+In between, the penalty
+changes along a straight line.
+
+58
+00:03:26.829 --> 00:03:31.980
+Here one third of the chance is lost,
+so we add one third, for a score of about two.
+
+59
+00:03:32.860 --> 00:03:37.820
+Why straight? Before we checked that edge,
+closed would lower the current chance
+
+60
+00:03:37.820 --> 00:03:41.630
+and open would raise it, and the two
+outcomes average back to where we began.
+
+61
+00:03:42.310 --> 00:03:44.900
+Holding the fresh start
+chance fixed for a moment,
+
+62
+00:03:44.900 --> 00:03:48.020
+a straight line makes the two
+scores average back the same way.
+
+63
+00:03:48.870 --> 00:03:52.867
+In reality an open edge also
+lifts the fresh start chance.
+
+64
+00:03:52.867 --> 00:03:57.640
+Seen up close, that leftover shift
+nudges the average score upward.
+
+65
+00:03:57.640 --> 00:04:02.216
+But the score is flat against such shifts
+right where the two chances are equal.
+
+66
+00:04:02.216 --> 00:04:04.283
+So if an edge is rarely closed,
+
+67
+00:04:04.283 --> 00:04:08.070
+the nudge is at most on the order
+of the square of that small probability.
+
+68
+00:04:09.010 --> 00:04:13.820
+To make that happen, split every edge into,
+say, ten pieces that are
+
+69
+00:04:13.820 --> 00:04:17.530
+each rarely closed, keeping the same
+chance that the whole edge is open.
+
+70
+00:04:18.380 --> 00:04:21.169
+Each piece then allows roughly
+a hundredth of the error,
+
+71
+00:04:21.169 --> 00:04:24.470
+and ten pieces together
+allow roughly a tenth.
+
+72
+00:04:24.470 --> 00:04:27.400
+As the number of pieces grows,
+the error shrinks away.
+
+73
+00:04:28.260 --> 00:04:32.015
+Several pieces of one edge may be closed,
+but counting them as just one
+
+74
+00:04:32.015 --> 00:04:36.100
+can only lower the cost, so the bound
+applies to the original edges too.
+
+75
+00:04:37.260 --> 00:04:40.660
+Working backward from the target,
+the average remaining cost never
+
+76
+00:04:40.660 --> 00:04:44.540
+exceeds the score, and at the beginning
+the score is simply the ceiling.
+
+77
+00:04:45.520 --> 00:04:48.820
+I've simplified by scoring
+the average cost directly.
+
+78
+00:04:48.820 --> 00:04:51.578
+The proof does this bookkeeping
+with a transformed cost,
+
+79
+00:04:51.578 --> 00:04:54.520
+which also shows that very
+large costs are rare.
+
+80
+00:04:55.310 --> 00:04:57.883
+The ceiling carries over
+to the infinite grid.
+
+81
+00:04:57.883 --> 00:05:01.610
+Now we need to know that a free
+escape isn't too unlikely.
+
+82
+00:05:02.300 --> 00:05:04.845
+That rests on an observation
+of Hammersley.
+
+83
+00:05:04.845 --> 00:05:08.286
+At the critical point,
+the open cluster around the center
+
+84
+00:05:08.286 --> 00:05:11.920
+has on average at least one open
+edge leading out of any box.
+
+85
+00:05:12.740 --> 00:05:16.980
+From this the proof gets a classical
+floor under the free chance.
+
+86
+00:05:16.980 --> 00:05:21.470
+In three dimensions, that chance is at least
+some constant divided by the distance.
+
+87
+00:05:22.180 --> 00:05:25.715
+Combining the two, the average cost
+to leave a three dimensional box
+
+88
+00:05:25.715 --> 00:05:30.180
+of radius n is at most the logarithm of n,
+plus a fixed constant.
+
+89
+00:05:31.110 --> 00:05:34.740
+At a radius of one million
+that logarithm is under fourteen.
+
+90
+00:05:34.740 --> 00:05:38.820
+I've drawn the constant much smaller
+than in the proof, so the curve fits.
+
+91
+00:05:39.880 --> 00:05:44.412
+Every dimension from two up gets a ceiling
+of this form, with its own fixed factor
+
+92
+00:05:44.412 --> 00:05:48.580
+in front, and there's a logarithmic ceiling
+for reaching any single point as well.
+
+93
+00:05:49.590 --> 00:05:51.959
+This method proves upper bounds only.
+
+94
+00:05:51.959 --> 00:05:56.060
+In high dimensions, work by Zhang
+and an announcement by Hanson,
+
+95
+00:05:56.060 --> 00:06:00.020
+joint with Addario-Berry,
+suggest the true cost is far lower.
+
+96
+00:06:00.930 --> 00:06:03.780
+In two dimensions it was known before,
+thanks to Chayes,
+
+97
+00:06:03.780 --> 00:06:07.840
+Chayes and Durrett, that the average
+cost is on the order of the logarithm.
+
+98
+00:06:07.840 --> 00:06:12.189
+And in three dimensions, Damböck's conditional
+argument, together with percolation
+
+99
+00:06:12.189 --> 00:06:16.970
+estimates in a preprint of Guo, Li and Zeng,
+gives both upper and lower bounds.
+
+100
+00:06:17.760 --> 00:06:21.307
+Our inequality, meanwhile,
+holds in every dimension from two up
+
+101
+00:06:21.307 --> 00:06:24.520
+and on general networks
+with independent edges of this kind.
+
+102
+00:06:25.280 --> 00:06:27.648
+So however far away that border is,
+
+103
+00:06:27.648 --> 00:06:31.510
+the chance of a free escape
+is enough to cap the average cost.
+
+104
+00:06:31.510 --> 00:06:35.840
+Each time that chance is halved,
+the cap goes up by one fixed step.

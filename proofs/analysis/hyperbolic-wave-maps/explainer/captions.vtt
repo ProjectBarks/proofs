@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.434
+Here's a ball of three-dimensional space,
+
+2
+00:00:02.434 --> 00:00:05.870
+and each point in it is assigned
+a point on this sheet.
+
+3
+00:00:05.870 --> 00:00:08.952
+Over time the assigned points
+move by a wave equation,
+
+4
+00:00:08.952 --> 00:00:10.990
+so the whole thing is called a wave map.
+
+5
+00:00:11.630 --> 00:00:14.259
+Set a clock with one unit of time left.
+
+6
+00:00:14.259 --> 00:00:16.148
+If the sheet is the hyperbolic plane,
+
+7
+00:00:16.148 --> 00:00:20.450
+can a wave that starts out smooth
+break down just as the clock hits zero?
+
+8
+00:00:21.460 --> 00:00:24.576
+In 2005 Krieger conjectured that it can.
+
+9
+00:00:24.576 --> 00:00:28.697
+He had proved that small disturbances
+stay smooth forever, but he expected
+
+10
+00:00:28.697 --> 00:00:32.590
+a large one to break down,
+and experts widely expected that outcome too.
+
+11
+00:00:33.310 --> 00:00:39.620
+Even so, in 2025 Glogić, Hofmanová
+and Luongo still called it a major open problem.
+
+12
+00:00:40.580 --> 00:00:44.190
+To see how one example proves it,
+you need the rule for distance here.
+
+13
+00:00:44.190 --> 00:00:47.990
+The hyperbolic plane is everything
+above this bottom edge,
+
+14
+00:00:47.990 --> 00:00:51.630
+and an arrow's true length is its drawn
+length divided by its height.
+
+15
+00:00:52.380 --> 00:00:56.759
+An arrow one unit long at height
+two has true length one half.
+
+16
+00:00:56.759 --> 00:01:00.910
+Lower it to height one and that's one,
+and at height one half it's two.
+
+17
+00:01:01.800 --> 00:01:04.910
+These three arrows have
+the same true length.
+
+18
+00:01:04.910 --> 00:01:09.364
+Now halve both coordinates of every point,
+shrinking the shape toward the corner.
+
+19
+00:01:09.364 --> 00:01:13.030
+Each arrow looks half as long
+but sits half as high,
+
+20
+00:01:13.030 --> 00:01:14.820
+so the true lengths don't change.
+
+21
+00:01:15.580 --> 00:01:19.430
+A move that keeps every true length
+fixed like this is called an isometry.
+
+22
+00:01:20.350 --> 00:01:21.890
+Here's the kind of wave we want.
+
+23
+00:01:21.890 --> 00:01:25.089
+Watch the ball whose radius
+equals the time left,
+
+24
+00:01:25.089 --> 00:01:28.830
+so with half the time left
+its radius is one half.
+
+25
+00:01:28.830 --> 00:01:30.570
+Its edge is called the light cone.
+
+26
+00:01:31.230 --> 00:01:33.550
+The wave looks the same
+in every direction,
+
+27
+00:01:33.550 --> 00:01:37.850
+so going from the center out to the light
+cone traces one curve on the sheet.
+
+28
+00:01:37.850 --> 00:01:39.806
+That curve is the profile,
+
+29
+00:01:39.806 --> 00:01:42.580
+and the profile drawn in this video
+is only an illustration.
+
+30
+00:01:43.470 --> 00:01:47.974
+As the ball shrinks, the profile keeps
+its shape and shrinks toward the corner.
+
+31
+00:01:47.974 --> 00:01:50.390
+A fixed exponent controls how fast.
+
+32
+00:01:50.390 --> 00:01:54.890
+I've set it to one here, so halving
+the time left also halves the picture.
+
+33
+00:01:55.840 --> 00:01:57.549
+This form of wave was already known
+
+34
+00:01:57.549 --> 00:02:00.219
+from numerical studies
+of gravitational collapse.
+
+35
+00:02:00.219 --> 00:02:03.913
+Hirschmann and Eardley paired shrinking
+with a rotation of the target,
+
+36
+00:02:03.913 --> 00:02:08.030
+and Álvarez-Gaumé and Hatefi,
+and later Antonelli and Hatefi,
+
+37
+00:02:08.030 --> 00:02:10.590
+used this version,
+always with gravity included.
+
+38
+00:02:11.470 --> 00:02:14.297
+Now watch the gold point,
+which belongs to the center.
+
+39
+00:02:14.297 --> 00:02:19.390
+The factor that shrinks the picture scales
+both its drawn speed and its height,
+
+40
+00:02:19.390 --> 00:02:22.190
+so when you divide, that factor cancels.
+
+41
+00:02:22.190 --> 00:02:25.390
+The true speed is just a constant
+divided by the time left.
+
+42
+00:02:26.110 --> 00:02:29.788
+That means each halving of the time
+left doubles the true speed.
+
+43
+00:02:29.788 --> 00:02:33.630
+With a quarter of the time left,
+it's four times the starting speed.
+
+44
+00:02:33.630 --> 00:02:36.430
+Near zero the speed grows without limit,
+
+45
+00:02:36.430 --> 00:02:38.960
+and no smooth wave can
+continue past that moment.
+
+46
+00:02:39.710 --> 00:02:43.026
+The hard part is finding a profile
+that obeys the wave equation
+
+47
+00:02:43.026 --> 00:02:46.750
+and is smooth at the center
+and at the light cone.
+
+48
+00:02:46.750 --> 00:02:49.892
+The proof builds it out of three
+quantities at each distance,
+
+49
+00:02:49.892 --> 00:02:51.160
+and we'll mostly watch two.
+
+50
+00:02:52.030 --> 00:02:54.082
+I'll call the orange one the climb.
+
+51
+00:02:54.082 --> 00:02:58.176
+It says how fast the profile's
+height grows as you head outward.
+
+52
+00:02:58.176 --> 00:03:01.430
+The blue one I'll call the reach,
+loosely named,
+
+53
+00:03:01.430 --> 00:03:05.040
+since it mixes the sideways position
+with the height and the distance.
+
+54
+00:03:06.030 --> 00:03:07.807
+When the exponent is exactly one,
+
+55
+00:03:07.807 --> 00:03:12.316
+there's a simple solution in which
+reach and climb both stay at one.
+
+56
+00:03:12.316 --> 00:03:16.298
+It gives a vertical profile whose height
+equals the distance from the center,
+
+57
+00:03:16.298 --> 00:03:18.720
+so halfway out the height is one half.
+
+58
+00:03:19.790 --> 00:03:21.350
+What height do you expect at the center?
+
+59
+00:03:22.650 --> 00:03:28.056
+Zero. That lands right on the bottom edge,
+which is outside the hyperbolic plane.
+
+60
+00:03:28.056 --> 00:03:32.590
+So we can build on this solution away from the center,
+but not at the center itself.
+
+61
+00:03:33.400 --> 00:03:38.615
+Instead, start at the center in a tiny
+region called the core, enlarged here.
+
+62
+00:03:38.615 --> 00:03:41.510
+Near the center the equations get simpler.
+
+63
+00:03:41.510 --> 00:03:45.903
+Reach above one pushes climb up,
+and climb above one pulls reach down,
+
+64
+00:03:45.903 --> 00:03:48.250
+so the two keep chasing each other around.
+
+65
+00:03:48.860 --> 00:03:53.686
+If you plot reach across and climb up
+and follow the pair outward, it starts near
+
+66
+00:03:53.686 --> 00:03:58.192
+zero, overshoots, and then spirals
+in toward the point where both equal one.
+
+67
+00:03:58.192 --> 00:03:59.820
+That's our simple solution again.
+
+68
+00:04:00.470 --> 00:04:02.710
+This kind of spiral
+goes back to Barenblatt,
+
+69
+00:04:02.710 --> 00:04:06.270
+in an article by Gelfand,
+and to Joseph and Lundgren.
+
+70
+00:04:06.270 --> 00:04:10.160
+Close to that point, each time you go
+four times farther from the center,
+
+71
+00:04:10.160 --> 00:04:11.930
+the swings get half as big.
+
+72
+00:04:12.550 --> 00:04:16.470
+Here's an illustration of that climb,
+stretched out along the distance.
+
+73
+00:04:16.470 --> 00:04:19.494
+That simpler picture only
+holds near the center, though.
+
+74
+00:04:19.494 --> 00:04:22.620
+How do you get from there to a smooth
+arrival at the light cone?
+
+75
+00:04:23.430 --> 00:04:26.260
+The proof sends a second
+piece in from the light cone.
+
+76
+00:04:26.260 --> 00:04:29.030
+Nudge the exponent slightly above one,
+
+77
+00:04:29.030 --> 00:04:32.230
+and this piece oscillates
+around the simple solution.
+
+78
+00:04:32.230 --> 00:04:36.560
+Inward its swings grow, in the same rhythm
+and at the same rate as the spiral.
+
+79
+00:04:37.230 --> 00:04:39.270
+But is that swing guaranteed?
+
+80
+00:04:39.270 --> 00:04:41.041
+Suppose the nudge caused none.
+
+81
+00:04:41.041 --> 00:04:45.163
+Then one curve in the calculation,
+sketched here, would have to be well
+
+82
+00:04:45.163 --> 00:04:49.000
+behaved at both ends, and we can test
+that three quarters of the way out.
+
+83
+00:04:49.750 --> 00:04:54.070
+Followed from the center, its value
+there is at most eleven hundredths.
+
+84
+00:04:54.070 --> 00:04:57.430
+Followed from the light cone,
+it's at least fifteen hundredths.
+
+85
+00:04:57.430 --> 00:05:00.550
+Those can't both be true,
+so the swing must exist.
+
+86
+00:05:01.430 --> 00:05:04.721
+Now compare the two pieces
+at a meeting point in between.
+
+87
+00:05:04.721 --> 00:05:08.070
+In this illustration I've exaggerated
+the swings so that you can follow them.
+
+88
+00:05:08.750 --> 00:05:10.356
+There are three knobs to turn.
+
+89
+00:05:10.356 --> 00:05:13.950
+The size of the core slides
+the inner spiral along,
+
+90
+00:05:13.950 --> 00:05:16.230
+changing where in its swing it arrives.
+
+91
+00:05:16.230 --> 00:05:18.950
+The size of the nudge
+scales the outer swings.
+
+92
+00:05:19.590 --> 00:05:22.820
+A third knob, at the light cone,
+adjusts the third quantity.
+
+93
+00:05:23.640 --> 00:05:27.832
+To guarantee a match, the proof takes
+a small box of settings where each
+
+94
+00:05:27.832 --> 00:05:32.425
+mismatch has one sign on one face
+and the opposite sign on the opposite face.
+
+95
+00:05:32.425 --> 00:05:34.490
+You see two of its three directions here.
+
+96
+00:05:35.190 --> 00:05:38.224
+The Poincaré-Miranda theorem
+then promises a point inside
+
+97
+00:05:38.224 --> 00:05:40.300
+where all the mismatches vanish together.
+
+98
+00:05:41.030 --> 00:05:44.750
+At that setting the two pieces
+agree in all three quantities,
+
+99
+00:05:44.750 --> 00:05:46.630
+so they join into a single solution.
+
+100
+00:05:47.430 --> 00:05:49.910
+From that solution
+the proof recovers a profile
+
+101
+00:05:49.910 --> 00:05:52.537
+that's smooth through the center
+and the light cone.
+
+102
+00:05:52.537 --> 00:05:57.550
+Outside, it builds the rest of the wave
+so that far away everything is at rest.
+
+103
+00:05:58.270 --> 00:06:01.908
+It also proves that the same
+start can lead only to this wave,
+
+104
+00:06:01.908 --> 00:06:04.000
+so the breakdown can't be avoided.
+
+105
+00:06:04.000 --> 00:06:08.080
+So a smooth wave map from three-dimensional
+space into the hyperbolic
+
+106
+00:06:08.080 --> 00:06:11.820
+plane can break down in finite time,
+as experts expected,
+
+107
+00:06:11.820 --> 00:06:14.240
+and the proof has been
+checked by computer in Lean.
+
+108
+00:06:14.960 --> 00:06:18.029
+It proves that one example exists,
+with a small core,
+
+109
+00:06:18.029 --> 00:06:20.830
+though it gives no explicit
+bound on how small.
+
+110
+00:06:20.830 --> 00:06:23.557
+It says nothing about stability, that is,
+
+111
+00:06:23.557 --> 00:06:26.210
+whether the breakdown
+survives a small disturbance.
+
+112
+00:06:26.960 --> 00:06:30.226
+The key is that the piece from the center
+and the piece from the light
+
+113
+00:06:30.226 --> 00:06:33.760
+cone wind in the same spiral,
+and so they can be joined.

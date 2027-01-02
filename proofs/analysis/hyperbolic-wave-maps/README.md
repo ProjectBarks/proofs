@@ -66,6 +66,7 @@ All results of this paper have been formalized in Lean [39]. Appendix A gives th
 
 ## Files
 
+- [explainer](explainer): the narrated explainer, with its animation, voice and captions
 - [hexagon:2701.01076](https://hexagonmath.org/abs/2701.01076): the paper, submitted by Brandon Barker (CC BY 4.0)
 - [paper.pdf](paper.pdf): the paper as published
 - [proof.md](proof.md): the text of the paper

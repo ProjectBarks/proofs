@@ -1,0 +1,40 @@
+{
+ "format": "live-3d-1",
+ "title": "A wave that breaks down in the hyperbolic plane",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 395.56,
+ "chapters": [
+  {
+   "title": "The question",
+   "time": 0
+  },
+  {
+   "title": "Distance in the hyperbolic plane",
+   "time": 40.58
+  },
+  {
+   "title": "A shrinking wave",
+   "time": 80.35
+  },
+  {
+   "title": "A simple solution that fails",
+   "time": 159.71
+  },
+  {
+   "title": "A spiral from the center",
+   "time": 213.4
+  },
+  {
+   "title": "Joining two spirals",
+   "time": 252.55
+  },
+  {
+   "title": "One example",
+   "time": 347.43
+  }
+ ]
+}

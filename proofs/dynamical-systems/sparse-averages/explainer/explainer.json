@@ -1,0 +1,48 @@
+{
+ "format": "live-3d-1",
+ "title": "Do skipping averages land in the same place?",
+ "language": "en",
+ "captions_default": true,
+ "scene": "scene.json.gz",
+ "poster": "poster.jpg",
+ "voice": "timing.json",
+ "duration": 371.72,
+ "chapters": [
+  {
+   "title": "Two markers on a board",
+   "time": 0
+  },
+  {
+   "title": "The question and earlier answers",
+   "time": 36.83
+  },
+  {
+   "title": "Comparing pairs",
+   "time": 97.29
+  },
+  {
+   "title": "Lags that grow slowly",
+   "time": 137.64
+  },
+  {
+   "title": "Peeling off a direction",
+   "time": 171.44
+  },
+  {
+   "title": "One direction left",
+   "time": 200.0
+  },
+  {
+   "title": "A third marker",
+   "time": 253.9
+  },
+  {
+   "title": "Host's plan",
+   "time": 323.68
+  },
+  {
+   "title": "What is settled",
+   "time": 343.99
+  }
+ ]
+}

@@ -1,0 +1,1256 @@
+{
+ "audio": "audio.mp3",
+ "captions": "captions.vtt",
+ "chapters_track": "chapters.vtt",
+ "duration": 389.0,
+ "chapters": [
+  {
+   "title": "An endless supply of waves",
+   "time": 0
+  },
+  {
+   "title": "Why the direct route fails",
+   "time": 57.75
+  },
+  {
+   "title": "The ramp score",
+   "time": 77.13
+  },
+  {
+   "title": "Faraway waves count for little",
+   "time": 133.97
+  },
+  {
+   "title": "Where the change stays small",
+   "time": 193.57
+  },
+  {
+   "title": "Why mass must gather",
+   "time": 252.55
+  },
+  {
+   "title": "The two laws",
+   "time": 317.24
+  },
+  {
+   "title": "Scope",
+   "time": 352.87
+  }
+ ],
+ "lines": [
+  {
+   "text": "Suppose you sort a crowd of weakly interacting waves by frequency. Over time their mass tends to drift toward low frequencies, where it may collect at zero in a pile called a condensate.",
+   "time": 0.3,
+   "end": 11.13,
+   "marks": [
+    [
+     25,
+     1.61
+    ],
+    [
+     47,
+     2.81
+    ],
+    [
+     67,
+     4.65
+    ],
+    [
+     88,
+     5.93
+    ],
+    [
+     110,
+     6.97
+    ],
+    [
+     133,
+     8.29
+    ],
+    [
+     156,
+     9.45
+    ]
+   ]
+  },
+  {
+   "text": "Now let that mass thin out so slowly at high frequencies that the total is infinite. With an endless supply out there, can the equation for these waves run forever, and how fast will mass gather near zero?",
+   "time": 11.85,
+   "end": 24.21,
+   "marks": [
+    [
+     23,
+     12.97
+    ],
+    [
+     45,
+     14.41
+    ],
+    [
+     66,
+     15.53
+    ],
+    [
+     90,
+     17.69
+    ],
+    [
+     112,
+     18.73
+    ],
+    [
+     136,
+     20.09
+    ],
+    [
+     156,
+     20.97
+    ],
+    [
+     178,
+     22.81
+    ]
+   ]
+  },
+  {
+   "text": "Escobedo and Velázquez posed both questions. They thought solutions could likely last forever, and after earlier scaling arguments by Pomeau and others, they predicted two growth laws, leaving the proof open.",
+   "time": 24.89,
+   "end": 36.34,
+   "marks": [
+    [
+     23,
+     26.17
+    ],
+    [
+     45,
+     27.85
+    ],
+    [
+     68,
+     28.81
+    ],
+    [
+     95,
+     30.41
+    ],
+    [
+     121,
+     31.61
+    ],
+    [
+     141,
+     32.57
+    ],
+    [
+     168,
+     34.05
+    ],
+    [
+     193,
+     35.45
+    ]
+   ]
+  },
+  {
+   "text": "Those laws depend on how the tail decays. I'll pick a tail falling like frequency to the power minus three quarters, and my pictures are illustrations of the general formulas.",
+   "time": 37.21,
+   "end": 46.9,
+   "marks": [
+    [
+     21,
+     38.33
+    ],
+    [
+     42,
+     40.29
+    ],
+    [
+     67,
+     41.45
+    ],
+    [
+     89,
+     42.41
+    ],
+    [
+     117,
+     44.29
+    ],
+    [
+     137,
+     45.29
+    ],
+    [
+     158,
+     46.01
+    ]
+   ]
+  },
+  {
+   "text": "For such a tail, the mass below a frequency grows like its fourth root. Look sixteen times further out and you only double the mass, yet it never stops growing.",
+   "time": 47.65,
+   "end": 56.93,
+   "marks": [
+    [
+     21,
+     48.93
+    ],
+    [
+     44,
+     50.09
+    ],
+    [
+     66,
+     51.13
+    ],
+    [
+     91,
+     53.29
+    ],
+    [
+     111,
+     54.33
+    ],
+    [
+     133,
+     55.69
+    ]
+   ]
+  },
+  {
+   "text": "You might try to bound how fast everything grows. But interactions are driven by three amounts of mass multiplied together, so the rate scales like the cube of the mass.",
+   "time": 57.75,
+   "end": 67.06,
+   "marks": [
+    [
+     23,
+     58.89
+    ],
+    [
+     43,
+     59.77
+    ],
+    [
+     67,
+     61.57
+    ],
+    [
+     87,
+     62.53
+    ],
+    [
+     114,
+     63.93
+    ],
+    [
+     136,
+     65.37
+    ],
+    [
+     157,
+     66.45
+    ]
+   ]
+  },
+  {
+   "text": "Because of that cubic feedback, Escobedo and Velázquez noted, the usual simple bound can't take you through all time. We need something steadier to watch.",
+   "time": 67.72,
+   "end": 76.41,
+   "marks": [
+    [
+     22,
+     68.73
+    ],
+    [
+     45,
+     70.09
+    ],
+    [
+     66,
+     71.53
+    ],
+    [
+     91,
+     73.17
+    ],
+    [
+     112,
+     74.09
+    ],
+    [
+     136,
+     75.45
+    ]
+   ]
+  },
+  {
+   "text": "Choose a frequency, say eight, and draw a ramp sloping down to it. Each unit of mass scores its distance below eight, so mass at two scores six and mass past eight scores nothing.",
+   "time": 77.13,
+   "end": 88.9,
+   "marks": [
+    [
+     20,
+     78.25
+    ],
+    [
+     40,
+     79.69
+    ],
+    [
+     60,
+     80.85
+    ],
+    [
+     80,
+     82.57
+    ],
+    [
+     105,
+     83.93
+    ],
+    [
+     126,
+     85.53
+    ],
+    [
+     148,
+     87.25
+    ]
+   ]
+  },
+  {
+   "text": "Their total is what I'll call the ramp score at eight. Escobedo and Velázquez used ramps like this, and this whole proof is built on them.",
+   "time": 89.61,
+   "end": 97.52,
+   "marks": [
+    [
+     20,
+     90.53
+    ],
+    [
+     45,
+     91.85
+    ],
+    [
+     68,
+     94.01
+    ],
+    [
+     89,
+     95.21
+    ],
+    [
+     109,
+     96.25
+    ]
+   ]
+  },
+  {
+   "text": "Why a ramp? Take a triple with one frequency at two and two at eight. Averaging the ways they interact, two units leave eight, one going down to two and one up to fourteen.",
+   "time": 98.25,
+   "end": 109.55,
+   "marks": [
+    [
+     26,
+     100.41
+    ],
+    [
+     48,
+     101.45
+    ],
+    [
+     70,
+     103.53
+    ],
+    [
+     94,
+     104.41
+    ],
+    [
+     114,
+     105.93
+    ],
+    [
+     137,
+     107.45
+    ],
+    [
+     157,
+     108.65
+    ]
+   ]
+  },
+  {
+   "text": "The lower unit gains six points and the upper one had none to lose, so the score rises by six.",
+   "time": 110.33,
+   "end": 115.98,
+   "marks": [
+    [
+     21,
+     111.49
+    ],
+    [
+     46,
+     112.73
+    ],
+    [
+     68,
+     114.17
+    ]
+   ]
+  },
+  {
+   "text": "Slide the end of the ramp anywhere you like and the gain is never negative. That holds for every triple, including a second way of spreading that this one doesn't show.",
+   "time": 116.73,
+   "end": 125.33,
+   "marks": [
+    [
+     21,
+     117.49
+    ],
+    [
+     44,
+     118.81
+    ],
+    [
+     66,
+     120.17
+    ],
+    [
+     87,
+     121.61
+    ],
+    [
+     115,
+     123.13
+    ],
+    [
+     141,
+     124.25
+    ]
+   ]
+  },
+  {
+   "text": "Lu found this one-way behavior in a related equation, and here it means each ramp score can only rise or hold steady over time.",
+   "time": 126.17,
+   "end": 133.21,
+   "marks": [
+    [
+     22,
+     127.45
+    ],
+    [
+     44,
+     128.37
+    ],
+    [
+     66,
+     129.69
+    ],
+    [
+     88,
+     130.89
+    ],
+    [
+     110,
+     132.25
+    ]
+   ]
+  },
+  {
+   "text": "But isn't that endless tail still a threat? Let's push the two high frequencies out to eighty.",
+   "time": 133.97,
+   "end": 139.46,
+   "marks": [
+    [
+     23,
+     135.09
+    ],
+    [
+     44,
+     136.89
+    ],
+    [
+     68,
+     138.01
+    ]
+   ]
+  },
+  {
+   "text": "The lower unit lands at two again, gaining six. However far out you go, neither way of spreading can gain more than eight.",
+   "time": 140.17,
+   "end": 147.37,
+   "marks": [
+    [
+     21,
+     141.21
+    ],
+    [
+     43,
+     142.41
+    ],
+    [
+     64,
+     144.33
+    ],
+    [
+     84,
+     145.65
+    ],
+    [
+     106,
+     146.65
+    ]
+   ]
+  },
+  {
+   "text": "Meanwhile the interaction weakens, about like one over the high frequency. So once that frequency is at least twice eight, the triple's effect is at most eight divided by it, here one tenth.",
+   "time": 148.09,
+   "end": 159.45,
+   "marks": [
+    [
+     26,
+     149.29
+    ],
+    [
+     46,
+     150.65
+    ],
+    [
+     75,
+     152.25
+    ],
+    [
+     98,
+     153.49
+    ],
+    [
+     123,
+     155.33
+    ],
+    [
+     143,
+     156.21
+    ],
+    [
+     168,
+     157.77
+    ]
+   ]
+  },
+  {
+   "text": "To sum over the tail, the proof splits that cap between the two high frequencies, discounting each by one over the square root of its frequency.",
+   "time": 160.09,
+   "end": 168.13,
+   "marks": [
+    [
+     22,
+     161.53
+    ],
+    [
+     44,
+     162.65
+    ],
+    [
+     64,
+     163.77
+    ],
+    [
+     94,
+     165.69
+    ],
+    [
+     115,
+     166.81
+    ]
+   ]
+  },
+  {
+   "text": "Since the mass grows only like the fourth root, the discount outpaces it. The discounted total is finite, bounded by a multiple of the fourth root of where your ramp ends.",
+   "time": 168.89,
+   "end": 178.84,
+   "marks": [
+    [
+     21,
+     169.97
+    ],
+    [
+     42,
+     170.89
+    ],
+    [
+     70,
+     172.81
+    ],
+    [
+     95,
+     174.57
+    ],
+    [
+     117,
+     176.17
+    ],
+    [
+     142,
+     177.29
+    ]
+   ]
+  },
+  {
+   "text": "This is where the proof needs the decay exponent above one half.",
+   "time": 179.53,
+   "end": 182.64,
+   "marks": [
+    [
+     24,
+     180.45
+    ],
+    [
+     49,
+     181.77
+    ]
+   ]
+  },
+  {
+   "text": "Cubing that total, the score's growth rate is at most a constant times frequency to the power three quarters, provided the scores from there outward stay under their ceiling.",
+   "time": 183.37,
+   "end": 192.64,
+   "marks": [
+    [
+     23,
+     184.73
+    ],
+    [
+     43,
+     185.69
+    ],
+    [
+     65,
+     187.13
+    ],
+    [
+     88,
+     188.25
+    ],
+    [
+     110,
+     189.77
+    ],
+    [
+     130,
+     190.65
+    ],
+    [
+     154,
+     191.85
+    ]
+   ]
+  },
+  {
+   "text": "Now compare. The starting score's ceiling grows like frequency to the power five quarters, which is steeper. What happens to the change relative to the start?",
+   "time": 193.57,
+   "end": 203.17,
+   "marks": [
+    [
+     26,
+     195.43
+    ],
+    [
+     48,
+     196.71
+    ],
+    [
+     70,
+     197.79
+    ],
+    [
+     91,
+     199.27
+    ],
+    [
+     114,
+     201.03
+    ],
+    [
+     136,
+     202.07
+    ]
+   ]
+  },
+  {
+   "text": "Dividing gives a constant times the time, over the square root of the frequency. So far enough out, the tail has hardly changed.",
+   "time": 204.12,
+   "end": 211.99,
+   "marks": [
+    [
+     26,
+     205.67
+    ],
+    [
+     47,
+     206.99
+    ],
+    [
+     70,
+     207.99
+    ],
+    [
+     95,
+     209.99
+    ]
+   ]
+  },
+  {
+   "text": "That quiet region begins where the square root of the frequency keeps pace with the time. Its boundary therefore moves out like time squared, four times further whenever you double the time.",
+   "time": 212.59,
+   "end": 223.35,
+   "marks": [
+    [
+     25,
+     214.07
+    ],
+    [
+     47,
+     214.91
+    ],
+    [
+     70,
+     216.15
+    ],
+    [
+     90,
+     217.75
+    ],
+    [
+     113,
+     218.95
+    ],
+    [
+     133,
+     220.07
+    ],
+    [
+     153,
+     221.59
+    ],
+    [
+     174,
+     222.55
+    ]
+   ]
+  },
+  {
+   "text": "Beyond it, the proof provisionally allows three times the ceiling and then finds the score stays within twice the ceiling, which closes the loop.",
+   "time": 224.25,
+   "end": 231.91,
+   "marks": [
+    [
+     21,
+     225.43
+    ],
+    [
+     42,
+     226.47
+    ],
+    [
+     66,
+     227.99
+    ],
+    [
+     91,
+     229.11
+    ],
+    [
+     114,
+     230.23
+    ]
+   ]
+  },
+  {
+   "text": "Inside, we can ignore the details, since the growth cap at a frequency needs only scores at and beyond it. The tamed tail still limits the mass inside.",
+   "time": 232.81,
+   "end": 242.23,
+   "marks": [
+    [
+     22,
+     234.11
+    ],
+    [
+     45,
+     235.35
+    ],
+    [
+     71,
+     236.87
+    ],
+    [
+     92,
+     238.15
+    ],
+    [
+     117,
+     240.15
+    ],
+    [
+     139,
+     241.43
+    ]
+   ]
+  },
+  {
+   "text": "Then the equation is stepped forward on a finite row of points. Making the row finer and longer yields, in the limit, a solution for all time.",
+   "time": 243.06,
+   "end": 251.91,
+   "marks": [
+    [
+     21,
+     243.91
+    ],
+    [
+     42,
+     244.95
+    ],
+    [
+     64,
+     246.79
+    ],
+    [
+     85,
+     248.03
+    ],
+    [
+     107,
+     249.67
+    ],
+    [
+     129,
+     251.03
+    ]
+   ]
+  },
+  {
+   "text": "That shows the change can't be too fast. Why must mass gather at all? The ramp answers from below.",
+   "time": 252.55,
+   "end": 259.41,
+   "marks": [
+    [
+     22,
+     253.51
+    ],
+    [
+     45,
+     255.91
+    ],
+    [
+     65,
+     256.95
+    ],
+    [
+     87,
+     258.87
+    ]
+   ]
+  },
+  {
+   "text": "If some mass lies below a quarter of a frequency and more lies in a thin band just above it, the ramp score there must grow at least in proportion to the square of the band's mass.",
+   "time": 260.18,
+   "end": 270.0,
+   "marks": [
+    [
+     24,
+     261.43
+    ],
+    [
+     49,
+     263.03
+    ],
+    [
+     73,
+     264.23
+    ],
+    [
+     93,
+     265.71
+    ],
+    [
+     114,
+     266.71
+    ],
+    [
+     136,
+     267.67
+    ],
+    [
+     161,
+     268.95
+    ]
+   ]
+  },
+  {
+   "text": "So the score's growth is a budget limiting how long mass can linger there. Kierkels and Velázquez had combined such budgets over many bands for a simpler equation.",
+   "time": 270.71,
+   "end": 280.31,
+   "marks": [
+    [
+     22,
+     271.83
+    ],
+    [
+     43,
+     273.19
+    ],
+    [
+     68,
+     274.51
+    ],
+    [
+     88,
+     276.23
+    ],
+    [
+     111,
+     277.59
+    ],
+    [
+     134,
+     278.79
+    ]
+   ]
+  },
+  {
+   "text": "Here the mass keeps growing, so the bands are measured against the mass present at the time. Eventually the mass between zero and eight must be comparable to what began inside a radius on the scale of our boundary.",
+   "time": 281.05,
+   "end": 292.69,
+   "marks": [
+    [
+     20,
+     282.15
+    ],
+    [
+     42,
+     283.43
+    ],
+    [
+     63,
+     284.11
+    ],
+    [
+     83,
+     285.07
+    ],
+    [
+     104,
+     287.03
+    ],
+    [
+     126,
+     288.15
+    ],
+    [
+     155,
+     289.71
+    ],
+    [
+     176,
+     290.79
+    ],
+    [
+     198,
+     291.95
+    ]
+   ]
+  },
+  {
+   "text": "It therefore grows like the fourth root of time squared, or the square root of time. Kierkels and Velázquez had suggested that exponent as an upper limit for growth at zero itself.",
+   "time": 293.54,
+   "end": 303.99,
+   "marks": [
+    [
+     24,
+     294.71
+    ],
+    [
+     48,
+     295.99
+    ],
+    [
+     71,
+     297.35
+    ],
+    [
+     94,
+     299.47
+    ],
+    [
+     122,
+     300.87
+    ],
+    [
+     142,
+     301.95
+    ],
+    [
+     165,
+     302.95
+    ]
+   ]
+  },
+  {
+   "text": "Call the front the largest frequency where the ramp score has at least doubled. The gathered mass bounds it from below, the quiet tail bounds it from above, and between them it follows time squared.",
+   "time": 305.0,
+   "end": 316.31,
+   "marks": [
+    [
+     27,
+     306.31
+    ],
+    [
+     47,
+     307.11
+    ],
+    [
+     71,
+     308.39
+    ],
+    [
+     93,
+     309.91
+    ],
+    [
+     113,
+     310.95
+    ],
+    [
+     135,
+     312.71
+    ],
+    [
+     157,
+     314.07
+    ],
+    [
+     177,
+     315.11
+    ]
+   ]
+  },
+  {
+   "text": "For any exponent strictly between one half and one, double the exponent, subtract one, and take the reciprocal. The front grows like time to that power, and the gathered mass grows like the front to the power one minus the exponent.",
+   "time": 317.24,
+   "end": 330.87,
+   "marks": [
+    [
+     26,
+     318.63
+    ],
+    [
+     47,
+     319.75
+    ],
+    [
+     73,
+     321.83
+    ],
+    [
+     96,
+     323.03
+    ],
+    [
+     116,
+     324.71
+    ],
+    [
+     138,
+     325.87
+    ],
+    [
+     161,
+     327.11
+    ],
+    [
+     181,
+     328.15
+    ],
+    [
+     203,
+     329.03
+    ]
+   ]
+  },
+  {
+   "text": "These are the exponents Escobedo and Velázquez predicted. The bounds hold up to constant factors once the scale is large, and don't say this mass sits exactly at zero.",
+   "time": 331.78,
+   "end": 341.55,
+   "marks": [
+    [
+     24,
+     332.79
+    ],
+    [
+     47,
+     334.15
+    ],
+    [
+     69,
+     336.07
+    ],
+    [
+     89,
+     337.03
+    ],
+    [
+     112,
+     338.15
+    ],
+    [
+     132,
+     339.51
+    ]
+   ]
+  },
+  {
+   "text": "There's also a self-similar solution, one shape that stretches and gains mass by the same laws. Every nonzero such shape in the class studied has a condensate at zero.",
+   "time": 342.35,
+   "end": 352.15,
+   "marks": [
+    [
+     28,
+     343.83
+    ],
+    [
+     48,
+     345.19
+    ],
+    [
+     73,
+     346.47
+    ],
+    [
+     96,
+     347.99
+    ],
+    [
+     121,
+     349.71
+    ],
+    [
+     142,
+     350.71
+    ]
+   ]
+  },
+  {
+   "text": "All this concerns weak solutions, which obey the equation through averages, for waves alike in every direction and a condensate that interacts with them.",
+   "time": 352.87,
+   "end": 361.03,
+   "marks": [
+    [
+     23,
+     354.15
+    ],
+    [
+     45,
+     355.47
+    ],
+    [
+     66,
+     356.35
+    ],
+    [
+     86,
+     357.67
+    ],
+    [
+     111,
+     359.27
+    ],
+    [
+     133,
+     360.39
+    ]
+   ]
+  },
+  {
+   "text": "From frequency one outward, the starting ramp score may grow at most like a constant times the chosen power, and for the laws it must also stay at least a fixed fraction of that. Uniqueness is left open.",
+   "time": 361.75,
+   "end": 373.81,
+   "marks": [
+    [
+     28,
+     363.55
+    ],
+    [
+     52,
+     364.71
+    ],
+    [
+     74,
+     366.27
+    ],
+    [
+     95,
+     367.35
+    ],
+    [
+     117,
+     368.75
+    ],
+    [
+     139,
+     370.15
+    ],
+    [
+     161,
+     371.27
+    ],
+    [
+     190,
+     373.19
+    ]
+   ]
+  },
+  {
+   "text": "Global infinite-mass solutions were known near special spectra. Here, because faraway waves count for little, this whole class stays under control, and for tails like ours the reshaped region spreads at the predicted rate.",
+   "time": 374.55,
+   "end": 387.2,
+   "marks": [
+    [
+     21,
+     375.75
+    ],
+    [
+     42,
+     376.79
+    ],
+    [
+     64,
+     378.39
+    ],
+    [
+     86,
+     379.75
+    ],
+    [
+     110,
+     381.19
+    ],
+    [
+     133,
+     382.23
+    ],
+    [
+     156,
+     383.59
+    ],
+    [
+     176,
+     384.95
+    ],
+    [
+     200,
+     386.27
+    ]
+   ]
+  }
+ ]
+}
