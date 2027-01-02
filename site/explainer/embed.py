@@ -8,8 +8,8 @@ FILES = ("scene.json.gz", "poster.jpg", "audio.mp3", "timing.json", "captions.vt
 SHOWN = tuple(f for f in FILES if f != "poster.jpg")  # the first frame is drawn live
 ENGINE, LICENSES = "explainer-3d.js", "LICENSES.txt"
 BACKDROP = "transparent-1"  # marks an engine that can do what the player asks
-HOLD = 0.6  # seconds a caption stays through a short pause, so the band does not flicker
-TALL = 120  # pixels a player adds beside its picture
+HOLD = 0.6  # seconds a caption stays through a short pause, so the captions do not flicker
+TALL = 150  # pixels a player adds beside its picture
 
 SCENE = re.compile(r"^```manim\n[\s\S]*?^```\s*$", re.M)
 FIGURE = re.compile(r"^## Figure[ \t]*\n.*?(?=^## |\Z)", re.S | re.M)
@@ -39,8 +39,6 @@ EDITS = {
     "src/scrubber.js": [
         ("function settled(scene, from, to) {\n", "function settled(scene, from, to) {\n  if (scene.settled) return scene.settled(from, to);\n"),
         ("thumb = (c) => createStage(", "thumb = (c) => stage.thumb?.(c) || createStage("),
-        ("peek.style.left = `${Math.min(W - w, Math.max(0, (v / D) * W - w / 2))}px`;",
-         "const [lo, hi] = stage.room?.(bar, w) || [0, W - w];\n    peek.style.left = `${Math.min(hi, Math.max(lo, (v / D) * W - w / 2))}px`;"),
     ],
     "src/main.js": [
         ("{ scene } = p;", "scene = (fig.closest('.sec') && p.parts?.find((q) => q.id === fig.dataset.film)?.scene) || p.scene;"),
@@ -65,6 +63,14 @@ PINNED = {
          "[...(kept.fig.closest('.sec') || kept.entry).querySelectorAll('.more:not([hidden]) .paper')].filter((p) => (p.closest('.sec')?.querySelector('figure') || kept.fig) === kept.fig)"),
         ("    open();\n    film.stop();\n", "    open();\n    mine.side.take?.(film);\n    film.stop();\n"),
         ("!papers().some((p) => p.querySelector('[data-scene]'))", "!papers().some((p) => kept.side.take || p.querySelector('[data-scene]'))"),
+        # The view menu of an explainer drives the pin.
+        ("  button.disabled = false;\n", "  button.disabled = false;\n  film.pin = { wide: () => room() >= NARROWEST, on: () => !!kept && kept === mine && !!mode, mode: () => mode, side: () => mine?.side, split: (on) => setSplit(on) };\n"),
+        ("    kept = mine;\n", "    kept = mine;\n    split = !!film.split;\n"),
+        ("  copy.querySelector('.speed').before(", "  if (!film.take) copy.querySelector('.speed').before("),
+        ("e.target.closest('button, .scrub, input, .now-list')", "e.target.closest('button, .scrub, input, .now-list, .menu') || kept.side.full?.()"),
+        # A pinned explainer in full screen hides its proof, so the proof waits until it is back.
+        ("function follow() {\n  if (!kept) return;", "function follow() {\n  if (!kept || kept.side.full?.()) return;"),
+        ("addEventListener('resize', () => {\n  if (!kept) return;", "addEventListener('resize', () => {\n  if (!kept || kept.side.full?.()) return;"),
     ],
 }
 

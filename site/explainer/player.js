@@ -1,12 +1,11 @@
 // The controls of one narrated explainer. The engine, built from manim-web, draws the scene live and plays the
 // voice. The progress bar, the chapter list and the pin are the gallery's own.
-import { ICON } from './markup.js';
 import { createScrubber } from './scrubber.js';
 
-const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 const BASE = import.meta.url.replace(/[^/]*$/, '');
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const roomy = matchMedia('(min-width: 900px)'); // where the gallery can pin
 
 // One choice of sound and captions for every explainer on the page.
 let soundOn = true, level = 100, captions = false;
@@ -61,20 +60,26 @@ export function film(fig, raw, beside, claim) {
   const $ = (s) => fig.querySelector(s);
   const D = raw.duration, chapters = raw.chapters, src = BASE + raw.src;
   const stage = $('.stage'), view = $('.view'), idle = $('.idle'), band = $('.subs'), cues = [...band.querySelectorAll('p')];
-  const play = $('.play'), time = $('.time > span'), speed = $('.speed'), cc = $('.cc'), full = $('.full');
+  const play = $('.play'), time = $('.time > span'), cc = $('.cc'), keep = $('.keep'), track = $('.scrub');
   const audio = $('.audio'), sound = $('.sound'), volume = $('.volume');
   // A copy made for the pin starts clean.
   view.replaceChildren();
   fig.classList.remove('filled', 'blind');
   $('.now-list')?.replaceChildren();
+  for (const m of fig.querySelectorAll('.menu')) m.hidden = true;
+  for (const b of fig.querySelectorAll('[aria-expanded]')) b.setAttribute('aria-expanded', false);
+  audio.classList.remove('open');
+  track.classList.remove('held');
+  for (const b of fig.querySelectorAll('.quiet')) b.classList.remove('quiet');
 
   let engine = null, loading = null, scrub = null, clip = null, ghost = null, carry = false;
-  let t = 0, started = false, rate = 0, cue = -1, shown = '', seen = false, failed = false;
-  const running = () => !!engine?.playing;
+  let t = 0, started = false, rate = 1, held = false, cue = -1, shown = '', seen = false, failed = false;
+  const running = () => held || !!engine?.playing;
   const end = () => (clip ? clip.to : D);
   const over = () => (clip ? t >= clip.to - 0.05 : !!engine?.ended || (started && t >= D - 0.05));
   const isFull = () => document.fullscreenElement === fig || fig.classList.contains('filled');
   const me = { audio, hide: () => hide(), show: () => showChoices(), rest: () => rest(), get idle() { return !seen && !running() && !isFull(); } };
+  const api = { raw, pace: 1 };
 
   function sync() {
     const i = started ? raw.cues.findIndex(([a, b]) => t >= a && t < b) : -1;
@@ -85,8 +90,10 @@ export function film(fig, raw, beside, claim) {
     const mode = running() ? 'pause' : over() ? 'replay' : 'play';
     if (mode !== shown) {
       shown = mode;
-      play.innerHTML = ICON[mode];
-      play.setAttribute('aria-label', mode[0].toUpperCase() + mode.slice(1));
+      const name = mode[0].toUpperCase() + mode.slice(1);
+      play.dataset.is = mode;
+      play.setAttribute('aria-label', name);
+      play.dataset.tip = `${name} (k)`;
     }
   }
   function follow() {
@@ -110,7 +117,7 @@ export function film(fig, raw, beside, claim) {
       .then(async (e) => {
         await e.load();
         engine = fig.engine = e;
-        e.setRate(SPEEDS[rate]);
+        e.setRate(rate);
         showChoices();
         e.onChange(follow);
         if (e.canvas) {
@@ -140,7 +147,7 @@ export function film(fig, raw, beside, claim) {
   const act = (f) => { if (failed) return; if (engine) f(engine); else load().then((e) => e && (!beside || seen) && f(e)); };
 
   function seekTo(v) { t = Math.min(D, Math.max(0, v)); started = true; act((e) => e.seek(t)); sync(); }
-  function stop() { engine?.pause(); sync(); }
+  function stop() { held = false; engine?.pause(); sync(); }
   function start() {
     claim(stop);
     if (clip && over()) seekTo(clip.from);
@@ -154,34 +161,59 @@ export function film(fig, raw, beside, claim) {
     // Moments at which each chapter holds still are kept, so they outlive a rested engine.
     const still = chapters.map((c, i) => engine.settled(c.time, chapters[i + 1]?.time ?? D));
     if (!still.length) still.push(engine.settled(0, D));
-    for (const c of [play, speed, cc, full]) c.disabled = false;
+    for (const c of [play, speed.btn, cc, views.btn]) c.disabled = false;
     return createScrubber(fig, {
       duration: D,
       scene: { settled: (a) => still[Math.max(0, chapters.findIndex((c) => c.time === a))] },
       thumb: (c) => ({ draw: (v) => engine?.thumb(c, v) }),
-      // The preview may reach past the ends of a bar that shares its row with the controls.
-      room: (b, w) => { const r = b.getBoundingClientRect(), f = fig.getBoundingClientRect(); return [f.left - r.left, f.right - r.left - w]; },
     }, chapters, { clock, pace: 1, toggle: flip, seek, jump: (v) => { seek(v); start(); } });
   }
 
   play.addEventListener('click', flip);
   stage.addEventListener('click', flip);
+  // A tooltip goes away once its button is pressed.
+  $('.controls').addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.btn');
+    b?.classList.add('quiet');
+    b?.addEventListener('pointerleave', () => b.classList.remove('quiet'), { once: true });
+  });
+  // The voice waits while the bar is dragged.
+  track.addEventListener('gotpointercapture', () => {
+    track.classList.add('held');
+    if (engine?.playing) { held = true; engine.pause(); }
+  });
+  track.addEventListener('lostpointercapture', () => {
+    track.classList.remove('held');
+    if (!held) return;
+    held = false;
+    if (over()) sync(); else start();
+  });
 
   // ---------- Sound and captions ----------
   function showChoices() {
     const heard = soundOn && level > 0;
-    sound.innerHTML = ICON[heard ? 'on' : 'off'];
     sound.setAttribute('aria-pressed', heard);
-    sound.title = heard ? 'Turn sound off' : 'Turn sound on';
     audio.classList.toggle('on', soundOn);
     volume.value = level;
     volume.setAttribute('aria-valuetext', `${level}%`);
     volume.style.setProperty('--done', `${level}%`);
     if (engine) { engine.setMuted(!heard); engine.audio.volume = (level / 100) ** 2; }
     cc.setAttribute('aria-pressed', captions);
-    cc.title = captions ? 'Turn captions off' : 'Turn captions on';
-    band.classList.toggle('open', captions);
+    fig.classList.toggle('captioned', captions);
+    fit();
   }
+  // Captions sit inside the stage and the picture makes room above them, so nothing around the stage moves.
+  function fit() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    const h = Math.min(H, (W * 9) / 16), room = captions ? band.offsetHeight : 0;
+    const k = Math.min(1, (H - room) / h), top = (H - room - h * k) / 2;
+    stage.style.setProperty('--fit', `translateY(${top + (h * k - H) / 2}px) scale(${k})`);
+    band.style.bottom = `${top}px`;
+  }
+  const sizes = new ResizeObserver(fit);
+  sizes.observe(stage);
+  sizes.observe(band);
   const toggleSound = () => { soundOn = !soundOn || !level; if (soundOn && !level) level = 80; tell(); };
   const toggleCaptions = () => { captions = !captions; tell(); };
   // The slider shows on hover or focus, and for a moment after a tap so touch screens find it.
@@ -201,25 +233,149 @@ export function film(fig, raw, beside, claim) {
   players.push(me);
   showChoices();
 
-  const setRate = (r) => { rate = r; engine?.setRate(SPEEDS[rate]); speed.textContent = `${SPEEDS[rate]}×`; };
-  setRate(0);
-  speed.addEventListener('click', () => setRate((rate + 1) % SPEEDS.length));
-
-  const toggleFull = () => {
-    if (beside) return;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else if (fig.classList.contains('filled')) fig.classList.remove('filled');
-    else if (document.fullscreenEnabled) fig.requestFullscreen().catch(() => fig.classList.add('filled'));
-    else fig.classList.add('filled');
+  // ---------- Menus ----------
+  let opened = null;
+  const outside = (e) => {
+    if (!opened || opened.box.contains(e.target)) return;
+    close();
+    // The press that dismisses a menu should not also pause the explainer under it.
+    if (stage.contains(e.target)) {
+      const eat = (c) => c.stopImmediatePropagation();
+      stage.addEventListener('click', eat, { capture: true, once: true });
+      setTimeout(() => stage.removeEventListener('click', eat, true), 500);
+    }
   };
-  full.addEventListener('click', toggleFull);
+  const escape = (e) => { if (e.key === 'Escape') { e.preventDefault(); close(true); } };
+  function close(focus) {
+    if (!opened) return;
+    const { btn, list } = opened;
+    opened = null;
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', false);
+    document.removeEventListener('pointerdown', outside, true);
+    document.removeEventListener('keydown', escape, true);
+    if (focus) btn.focus({ preventScroll: true });
+  }
+  function menu(box, now, choose, direct) {
+    const btn = box.querySelector('.btn'), list = box.querySelector('.menu'), all = [...list.querySelectorAll('button')];
+    const rows = () => all.filter((b) => !b.hidden);
+    const mark = () => { const v = String(now()); for (const b of all) b.setAttribute('aria-checked', b.dataset.v === v); };
+    btn.addEventListener('click', (e) => {
+      if (opened?.box === box) return close();
+      close();
+      scrub?.close();
+      if (direct?.()) return;
+      mark();
+      opened = { box, btn, list };
+      list.hidden = false;
+      list.classList.remove('below');
+      list.style.maxHeight = '';
+      const r = list.getBoundingClientRect(), up = r.bottom - 8, down = innerHeight - btn.getBoundingClientRect().bottom - 16;
+      if (r.height > up && down > up) { list.classList.add('below'); list.style.maxHeight = `${down}px`; } else if (r.height > up) list.style.maxHeight = `${up}px`;
+      btn.setAttribute('aria-expanded', true);
+      document.addEventListener('pointerdown', outside, true);
+      document.addEventListener('keydown', escape, true);
+      if (e.detail === 0) (rows().find((b) => b.ariaChecked === 'true') || rows()[0]).focus({ preventScroll: true });
+    });
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      close(e.detail === 0);
+      choose(b.dataset.v, e.detail === 0);
+    });
+    box.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (list.hidden || !d) return;
+      e.preventDefault();
+      const r = rows(), k = r.indexOf(document.activeElement);
+      r[(k < 0 ? (d > 0 ? 0 : r.length - 1) : (k + d + r.length) % r.length)].focus();
+    });
+    box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(); });
+    return { btn, all, mark };
+  }
+
+  const speed = menu($('.rate'), () => rate, (v) => setRate(Number(v)));
+  function setRate(r) {
+    rate = r;
+    engine?.setRate(r);
+    const label = r === 1 ? 'Playback speed' : `Playback speed ${r}×`;
+    speed.btn.setAttribute('aria-label', label);
+    speed.btn.dataset.tip = label;
+    speed.btn.style.setProperty('--turn', `${(r - 1) * 80}deg`);
+    speed.btn.classList.toggle('changed', r !== 1);
+    $('.badge').textContent = r === 1 ? '' : `${r}×`;
+  }
+  setRate(1);
+
+  // ---------- Views: in the page, pinned, side by side, full screen ----------
+  const home = beside || api;
+  const pinnable = () => !!beside || (!!keep && roomy.matches);
+  const docked = () => (home.pin?.on() ? (home.pin.mode() === 'split' ? 'split' : 'float') : 'page');
+  const current = () => (isFull() ? 'full' : docked());
+  async function enter() {
+    if (isFull()) return;
+    if (document.fullscreenEnabled) await fig.requestFullscreen().catch(() => fig.classList.add('filled'));
+    else fig.classList.add('filled');
+    resized();
+  }
+  async function leave() {
+    if (!isFull()) return;
+    if (document.fullscreenElement === fig) await document.exitFullscreen().catch(() => {});
+    fig.classList.remove('filled');
+    resized();
+  }
+  let wasFull = false;
+  function resized() {
+    const on = isFull();
+    if (on === wasFull) return;
+    wasFull = on;
+    close();
+    scrub?.close();
+    showView();
+    engine?.redraw();
+    if (!on && beside) dispatchEvent(new Event('resize'));
+  }
+  document.addEventListener('fullscreenchange', resized);
+  const toggleFull = () => (isFull() ? leave() : enter());
+
+  async function choose(v, keys) {
+    const was = current();
+    if (v === was) return;
+    if (v === 'full') return enter();
+    await leave();
+    const { pin } = home;
+    if (!pin) return;
+    if (v === 'page') {
+      if (!pin.on()) return;
+      const back = pin.side().state();
+      home.press();
+      return home.give(back, keys);
+    }
+    if (pin.on()) pin.split(v === 'split');
+    else { home.split = v === 'split'; home.press(); }
+    home.showView();
+    if (keys) pin.side()?.focus();
+  }
+  const views = menu($('.views'), current, choose, () => { if (pinnable()) { showView(); return false; } toggleFull(); return true; });
+  function showView() {
+    const v = current(), many = pinnable(), b = views.btn;
+    b.dataset.is = v;
+    const label = many ? 'View' : v === 'full' ? 'Exit full screen' : 'Full screen';
+    b.setAttribute('aria-label', label);
+    b.dataset.tip = many ? label : `${label} (f)`;
+    if (many) { b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', opened?.btn === b); } else { b.removeAttribute('aria-haspopup'); b.removeAttribute('aria-expanded'); }
+    // A wide window has room in its margin, so there is nothing to put side by side.
+    for (const x of views.all) if (x.dataset.v === 'split') x.hidden = !!home.pin?.wide();
+  }
+  roomy.addEventListener('change', showView);
+  showView();
 
   const partAt = () => chapters.reduce((cur, c, i) => (t + 0.02 >= c.time ? i : cur), 0);
   const back = () => { const i = partAt(); seek(chapters[t - (chapters[i]?.time ?? 0) > 2 ? i : Math.max(0, i - 1)]?.time ?? 0); };
   const ahead = () => { const c = chapters[Math.min(chapters.length - 1, partAt() + 1)]; if (c) seek(c.time); };
   fig.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-    if (e.key === 'Escape' && fig.classList.contains('filled')) return toggleFull();
+    if (e.key === 'Escape' && fig.classList.contains('filled')) return leave();
     const key = { c: toggleCaptions, k: flip, m: toggleSound, f: toggleFull, '[': back, ']': ahead }[e.key.toLowerCase()];
     if (key) { e.preventDefault(); key(); }
   });
@@ -231,16 +387,10 @@ export function film(fig, raw, beside, claim) {
       if (seen) load();
       else if (awake.includes(me)) awake = awake.filter((p) => p !== me).concat(me);
     }, { rootMargin: '600px' }).observe(fig);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting || isFull()) return; if (running()) stop(); scrub?.close(); }).observe(fig);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting || isFull()) return; if (running()) stop(); scrub?.close(); close(); }).observe(fig);
   } else {
     const dock = fig.parentNode;
-    new MutationObserver(() => engine?.redraw()).observe(dock, { attributes: true, attributeFilter: ['data-mode'] });
-    // A floating panel that grows with its captions stays on screen.
-    new ResizeObserver(() => {
-      if (dock.dataset.mode !== 'floating' || dock.hidden) return;
-      const most = innerHeight - dock.offsetHeight - 8;
-      if (dock.offsetTop > most) dock.style.top = `${Math.max(8, most)}px`;
-    }).observe(fig);
+    new MutationObserver(() => { engine?.redraw(); showView(); home.showView(); }).observe(dock, { attributes: true, attributeFilter: ['data-mode'] });
   }
 
   // ---------- One scene at a time, beside a proof ----------
@@ -252,7 +402,7 @@ export function film(fig, raw, beside, claim) {
       const to = Math.min(Math.max(still, said + 0.1), b - 0.05, D);
       if (started && e.canvas && !calm.matches) {
         if (!ghost) {
-          ghost = stage.appendChild(document.createElement('canvas'));
+          ghost = stage.insertBefore(document.createElement('canvas'), band);
           ghost.className = 'ghost';
           ghost.setAttribute('aria-hidden', 'true');
         }
@@ -275,9 +425,21 @@ export function film(fig, raw, beside, claim) {
     if (was.running || !raw.marked) start();
     else act(() => {});
   }
-  return {
-    raw, pace: 1, show, take,
+  // Called on the player in the page when the viewer leaves the pin.
+  function give(was, keys) {
+    showView();
+    setRate(was.rate);
+    if (was.started) seekTo(was.t);
+    const r = fig.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) fig.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (was.running) start();
+    if (keys) views.btn.focus({ preventScroll: true });
+  }
+  return Object.assign(api, {
+    show, take, give, showView, full: isFull,
+    press: () => keep.click(),
+    focus: () => views.btn.focus({ preventScroll: true }),
     state: () => ({ t, started, rate, running: running() }),
-    stop: () => { stop(); scrub?.close(); if (beside) { seen = false; carry = false; } },
-  };
+    stop: () => { stop(); scrub?.close(); close(); if (beside) { seen = false; carry = false; leave(); } },
+  });
 }

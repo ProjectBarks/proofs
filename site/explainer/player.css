@@ -1,83 +1,143 @@
-/* The player of a narrated explainer. Its controls share the look of the animation's. */
-.film { container-type: inline-size; }
+/* The player of a narrated explainer: the progress bar spans the picture, with one row of controls under it.
+   Every control has a fixed size, so nothing in the row moves. */
+.film {
+  --h: 44px; --w: 46px; --icon: 24px; --bar: 20px; --ease: cubic-bezier(.05, 0, 0, 1);
+  --pill: #222; --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  container-type: inline-size;
+}
 .sec > .film { max-width: none; margin-inline: 0; }
 .film .stage { cursor: pointer; }
 .film .view { position: absolute; inset: 0; }
 .film .view > * { max-width: 100%; max-height: 100%; }
+.film :is(.view, .ghost) { transform: var(--fit, none); transition: transform .3s var(--ease); }
 .film .idle { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--dim); font-size: var(--small); line-height: 1.4; text-align: center; text-wrap: balance; pointer-events: none; }
 .film .idle:empty { display: none; }
 
-/* The progress bar and the controls share one row right under the picture. */
-.film .controls { gap: 0; margin-top: 4px; font-size: 16px; }
-.film .controls > * { flex: none; }
-.film .controls > button, .film .sound { width: 38px; }
-.film .audio { margin-right: 8px; }
-.film .sound[aria-pressed='true'] { color: inherit; }
-.film .sound[aria-pressed='true']:hover { color: #fff; }
-.film .controls .scrub { flex: 1 1 0; min-width: 0; margin: 0 12px 0 0; }
-.film .peek { max-width: min(360px, 90vw); }
-/* A fixed width keeps the bar still when the chapter changes. */
-.film .now { width: 21%; }
-.film .now:empty { display: none; }
-.film .now-name { padding-left: 10px; }
-.film .now-name::before { margin-right: 6px; }
-.film .now-name .list { display: none; flex: none; width: 20px; height: 20px; color: inherit; rotate: none; }
-.film .controls > .tool { width: auto; margin: 0; padding: 0 8px; }
-.cc { display: grid; place-items: center; height: 40px; }
-.cc span { padding: 3px 5px 2px; border: 1.5px solid currentColor; border-radius: 5px; font: 700 12.5px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .04em; transition: background .15s, color .15s, border-color .15s; }
-.cc:hover, .full:hover { color: #fff; }
-.cc[aria-pressed='true'] span { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-.film .controls > .speed { width: 44px; min-width: 0; text-align: center; }
-.full { display: grid; place-items: center; height: 40px; margin-right: -9px; }
+/* Captions share one cell at the foot of the stage, as tall as the longest of them. */
+.film .subs { position: absolute; inset: auto 0 0; align-items: center; max-width: 40em; margin: 0 auto; padding: 6px 8px 2px; font-size: clamp(14px, 2.2cqi, 20px); line-height: 1.3; pointer-events: none; transition: opacity .15s; }
+.film:not(.captioned) .subs > p { visibility: hidden; }
+.film.captioned .subs > p.on { animation: film-in .25s ease-out; }
+/* The preview of the bar takes their place for a moment. */
+.film .stage:has(+ .scrub.peeking) .subs { opacity: 0; }
+@keyframes film-in { from { opacity: 0; } }
 
-/* Captions take no room until they are turned on. Every caption shares one cell, so the band keeps one height. */
-.subs { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s cubic-bezier(.16, 1, .3, 1), opacity .25s, visibility .35s; }
-.subs.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
-.subs > div { min-height: 0; overflow: hidden; }
-.film .say { align-items: center; min-height: calc(2.8em + 12px); margin: 0 auto; padding: 8px 8px 4px; line-height: 1.4; }
+/* Progress bar */
+.film .scrub { --gap: 3px; height: var(--bar); margin-top: 4px; }
+.film .seg > div { height: 4px; border-radius: 1px; background: rgba(255, 255, 255, .2); transition: height .2s var(--ease), background .2s; }
+.film .seg:first-child > div { border-radius: 3px 1px 1px 3px; }
+.film .seg:last-child > div { border-radius: 1px 3px 3px 1px; }
+.film .seg:only-child > div { border-radius: 3px; }
+.film .scrub:is(.peeking, .held) .seg > div { height: 6px; }
+.film .scrub:is(.peeking, .held) .seg.over > div { height: 10px; background: rgba(255, 255, 255, .3); }
+.film .knob, .dock .film .knob { width: 14px; height: 14px; margin: -7px 0 0 -7px; box-shadow: none; scale: 0; transition: scale .2s var(--ease); }
+.film .scrub:is(.peeking, :focus-visible) .knob { scale: 1; }
+.film .scrub.held .knob { scale: 1.25; }
+@media (hover: none) { .film .knob, .dock .film .knob { scale: .85; } }
+.film .peek { padding-bottom: 10px; font-family: var(--sans); }
+.film .peek canvas { border-radius: 10px; outline: 2px solid rgba(255, 255, 255, .85); }
+.film .peek-name { padding: 6px 12px; border-radius: 8px; background: rgba(40, 40, 40, .85); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: none; font-size: 13px; font-weight: 500; text-shadow: none; }
+
+/* Controls */
+.film .controls { position: relative; gap: 8px; height: var(--h); margin-top: 6px; font: 500 14px/1 var(--sans); font-variant-numeric: tabular-nums; color: #f1f1f1; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.film .controls > *, .pill > * { flex: none; }
+.pill { display: flex; align-items: center; height: var(--h); padding: 0 2px; border-radius: 999px; background: var(--pill); }
+.tools { margin-left: auto; }
+.film .btn { position: relative; display: grid; place-items: center; gap: 0; width: var(--w); height: var(--h); padding: 0; border-radius: 999px; color: inherit; isolation: isolate; }
+.film .btn > svg { grid-area: 1 / 1; width: var(--icon); height: var(--icon); color: inherit; rotate: none; transition: scale .2s var(--ease); }
+.film .btn::before { content: ''; position: absolute; inset: 4px 0; z-index: -1; width: auto; height: auto; margin: 0; border-radius: 999px; background: transparent; transition: background .2s var(--ease); }
+.film .btn:focus-visible { outline-offset: -2px; border-radius: 999px; }
+.film .btn[aria-expanded='true']::before { background: rgba(255, 255, 255, .1); }
+.film .btn:active:not(:disabled)::before { background: rgba(255, 255, 255, .2); }
+.film .btn:active:not(:disabled) > svg { scale: .92; }
+.film .play { width: var(--h); margin: 0; background: var(--pill); }
+.film .play::before { inset: 0; }
+.film .play .i-play { translate: 1px 0; }
+
+/* Each button holds the icons of all its states. */
+.film .btn > svg[class^='i-'] { display: none; }
+.film .btn[data-is='play'] > .i-play, .film .btn[data-is='pause'] > .i-pause, .film .btn[data-is='replay'] > .i-replay,
+.film .btn[aria-pressed='true'] > .i-on, .film .btn[aria-pressed='false'] > .i-off,
+.film .btn[data-is='page'] > .i-page, .film .btn[data-is='float'] > .i-float, .film .btn[data-is='split'] > .i-split, .film .btn[data-is='full'] > .i-full { display: block; }
+
+/* Tooltips */
+@media (hover: hover) and (pointer: fine) {
+  .film .btn:hover:not(:disabled)::before { background: rgba(255, 255, 255, .1); }
+  .film .btn:active:not(:disabled)::before { background: rgba(255, 255, 255, .2); }
+  .film .btn[data-tip]:hover:not(:disabled, .quiet, [aria-expanded='true'])::after { content: attr(data-tip); position: absolute; bottom: calc(100% + var(--bar) + 10px); left: 50%; z-index: 5; translate: -50% 0; padding: 7px 10px; border-radius: 8px; background: rgba(40, 40, 40, .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 500 13px/1.2 var(--sans); color: #fff; white-space: nowrap; pointer-events: none; animation: film-in .15s .25s both; }
+  .film .play[data-tip]:hover::after { left: 0; translate: none; }
+  .film .views .btn[data-tip]:hover::after { left: auto; right: 0; translate: none; }
+}
+
+/* The volume slider takes the place of the time while it is in use. */
+.film .audio, .dock .film .audio { position: static; display: block; margin: 0; }
+.pill:not(.tools) { position: relative; }
+.film .sound[aria-pressed] { color: inherit; }
+.film .time, .dock .film .time { display: block; padding: 0 14px 0 0; transition: opacity .15s; }
+.film .time > span:first-child { display: inline-block; min-width: var(--digits); text-align: right; }
+.film .time > span + span { white-space: pre; color: rgba(255, 255, 255, .7); }
+.film .audio.open + .time { opacity: 0; }
+.film .level { inset: 0 0 0 var(--w); display: none; align-items: center; min-width: 84px; padding: 0 14px 0 4px; border: 0; border-radius: 0 999px 999px 0; background: var(--pill); box-shadow: none; }
+.film .audio.on .level { display: flex; }
+.film .controls .volume { --fill: #fff; width: 100%; height: 28px; writing-mode: horizontal-tb; direction: ltr; }
+.film .controls .volume::-webkit-slider-runnable-track { width: auto; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fill) var(--done), #5a5a5a 0); }
+.film .controls .volume::-moz-range-track { width: auto; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fill) var(--done), #5a5a5a 0); }
+.film .controls .volume::-webkit-slider-thumb { width: 12px; height: 12px; margin: -4px 0 0; }
+
+.needle { transform-origin: 12px 13.5px; transform: rotate(var(--turn, 0deg)); transition: transform .3s var(--ease); }
+.badge { position: absolute; inset: auto 0 calc(50% - 13px); text-align: center; font: 600 10.5px/1 var(--sans); letter-spacing: -.02em; pointer-events: none; }
+.badge:empty { display: none; }
+.film .rate .btn.changed { color: var(--gold); }
+.film .rate .btn.changed > svg { scale: .72; translate: 0 -7px; }
+
+/* Menus */
+.film .now { position: static; flex: none; }
+.film .keep { display: none; }
+.film :is(.menu, .now-list) { position: absolute; left: auto; right: 0; bottom: calc(100% + var(--bar) + 10px); z-index: 4; overflow-y: auto; overscroll-behavior: contain; padding: 8px; border: 0; border-radius: 14px; background: rgba(36, 36, 36, .88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 12px 32px rgba(0, 0, 0, .6); color: #f1f1f1; text-align: left; line-height: 1.3; cursor: default; transform-origin: 100% 100%; animation: film-pop .2s var(--ease); }
+.film :is(.menu, .now-list).below { top: calc(100% + 8px); bottom: auto; transform-origin: 100% 0; }
+.film :is(.menu, .now-list)[hidden] { display: none; }
+@keyframes film-pop { from { opacity: 0; scale: .96; } }
+.menu { min-width: 200px; }
+.menu-head { padding: 6px 12px 8px; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.menu button { display: flex; align-items: center; gap: 14px; width: 100%; height: 42px; padding: 0 12px; border-radius: 8px; white-space: nowrap; transition: background .15s; }
+.menu button[hidden] { display: none; }
+.menu button:hover { background: rgba(255, 255, 255, .1); }
+.menu button:active { background: rgba(255, 255, 255, .2); }
+.menu button:focus-visible { outline-offset: -2px; border-radius: 8px; }
+.menu svg { width: 22px; height: 22px; }
+.menu .check { margin-left: auto; width: 20px; height: 20px; color: var(--gold); visibility: hidden; }
+.menu [aria-checked='true'] .check { visibility: visible; }
+.film .now-list { width: min(360px, 100%); }
+.film .now-list button { border-radius: 8px; }
+.film .now-list small { font-size: 13px; }
 
 /* .filled covers the window where the browser has no full screen for elements. */
-.film.filled, .film:fullscreen { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; max-width: none; margin: 0; padding: 16px 32px 12px; border: 0; background: var(--bg); }
+.film.filled, .film:fullscreen, .dock .film:is(.filled, :fullscreen) { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; max-width: none; margin: 0; padding: 16px 24px 16px; border: 0; background: var(--bg); cursor: default; }
 :is(.film.filled, .film:fullscreen) .stage { flex: 1; min-height: 0; aspect-ratio: auto; }
-:is(.film.filled, .film:fullscreen) :is(.controls, .subs) { flex: none; }
-:is(.film.filled, .film:fullscreen) .say { max-width: 40em; font-size: clamp(18px, min(3vw, 3.2vh), 34px); }
-:is(.film.filled, .film:fullscreen) .keep { display: none; }
-
-.dock .film .audio { display: block; margin-right: 8px; }
-.dock .film .full { display: none; }
-.dock .film [data-to='off'] { margin-right: -8px; }
-.dock .film .say { padding-top: 4px; }
+:is(.film.filled, .film:fullscreen) :is(.controls, .scrub) { flex: none; }
+:is(.film.filled, .film:fullscreen) .subs { font-size: clamp(16px, min(2.6vw, 3.4vh), 32px); }
+:is(.film.filled, .film:fullscreen) .stage canvas { cursor: pointer; }
+.dock:has(.film.filled) { z-index: 1000; }
+.dock[data-mode='floating']:has(> .film) { --pill: #2a2a2a; padding: 12px 14px 12px; border-radius: 14px; }
 .film.blind .peek canvas, .film.blind .now-list canvas { display: none; }
 .film.blind .now-list button { grid-template-columns: 1fr auto; }
 
-/* Narrower players keep the one row: words give way to icons, and only the elapsed time shows. */
-@container (max-width: 860px) {
-  .film .controls > .tool { width: 36px; padding: 0; }
-  .film .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 900px) { .film.filled, .film:fullscreen { --h: 48px; --w: 48px; --icon: 24px; } }
+@media (max-width: 640px) { .film.filled, .film:fullscreen { padding: 12px; } .film :is(.controls, .scrub) { margin-inline: 0; } }
+@container (max-width: 560px) {
+  .film .controls { --h: 40px; --w: 38px; --icon: 20px; gap: 6px; font-size: 13px; }
+  .film .time, .dock .film .time { padding-right: 12px; }
+  .film .peek canvas { width: 176px; height: 99px; }
 }
-@container (max-width: 680px) {
-  .film .controls { font-size: 15px; }
-  .film .controls > button, .film .controls > .tool, .film .sound { width: 34px; }
-  .film .controls > .speed { width: 40px; }
-  .film .audio, .dock .film .audio { margin-right: 6px; }
-  .film .controls .scrub { --gap: 2px; margin-right: 10px; }
-  .film .now { width: 34px; }
-  .film .now-name { justify-content: center; width: 34px; padding: 0; color: var(--soft); }
-  .film .now-name:hover, .film .now-name[aria-expanded='true'] { color: var(--gold); }
-  .film .now-name::before, .film .now-name span, .film .now-name svg:not(.list) { display: none; }
-  .film .now-name .list { display: block; }
+@container (max-width: 440px) {
+  .film .controls { --h: 40px; --w: 38px; --icon: 21px; gap: 4px; }
+  .pill { padding: 0; }
+  .film .btn::before { inset: 3px 1px; }
+  .film .subs { padding-top: 4px; }
 }
-@media (max-width: 640px) { .film.filled, .film:fullscreen { padding: 12px 16px; } }
-@container (max-width: 480px) {
-  .film .controls { font-size: 14px; }
-  .film .controls > button, .film .controls > .tool, .film .sound, .film .now, .film .now-name { width: 32px; }
-  .film .controls > .cc { width: 36px; }
-  .film .controls > .speed { width: 38px; }
-  .film .play { margin-left: -7px; }
-  .full, .dock .film [data-to='off'] { margin-right: -7px; }
-  .film .audio, .dock .film .audio { margin-right: 4px; }
-  .film .controls .scrub { margin-right: 8px; }
-  .film .time > span + span { display: none; }
-  .film .time { margin-right: 2px; }
+@container (max-width: 380px) { .film .time > span + span { display: none; } }
+@container (max-width: 345px) { .film .controls { --w: 34px; --icon: 20px; } }
+@container (max-width: 310px) {
+  .film .subs { font-size: 13px; }
+  .film .controls { --w: 32px; }
+  .film .time, .dock .film .time { display: none; }
 }
-@container (max-width: 320px) { .film .time { display: none; } }
