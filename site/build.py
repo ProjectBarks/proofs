@@ -68,12 +68,14 @@ def main():
     os.symlink(f"{app}/node_modules", f"{stage}/node_modules")
     for sub in ("proofs", "animations", "checks"): os.makedirs(f"{stage}/{sub}", exist_ok=True)
 
-    entries, plain, paper, where, refs, front = {}, [], False, {}, {}, {}
+    entries, plain, paper, where, refs, front, days, links = {}, [], False, {}, {}, {}, {}, {}
     for i, m in tree.meta(root).items():
         rel = f"proofs/{m['field']}/{i}"
         d, where[i] = f"{root}/{rel}", REPO + rel
         if m.get("references"): refs[i] = m["references"]
         if m.get("front"): front[i] = m["front"]
+        if m.get("published"): days[i] = m["published"]
+        if m.get("links"): links[i] = m["links"]
         if i in ("assets", "novel", "rediscovered"): sys.exit(f"{i} cannot be the address of a proof")
         if os.path.isfile(f"{d}/gallery/entry.md"):
             entries[i] = tree.text(f"{d}/gallery/entry.md")
@@ -88,7 +90,7 @@ def main():
         s = tree.text(f"{root}/{f}")
         if set(tree.list_of(tree.front(s)[0], "combines")) <= set(entries): entries[c] = s
     for i, s in entries.items(): tree.write(f"{stage}/proofs/{i}.md", tree.unlink(s, shown | set(entries)))
-    tree.write(f"{stage}/pages.json", json.dumps({"site": SITE, "files": where, "references": refs, "front": front}))
+    tree.write(f"{stage}/pages.json", json.dumps({"site": SITE, "files": where, "references": refs, "front": front, "published": days, "links": links}))
 
     if paper:  # the stock sentence promises a Lean proof for every entry
         p = f"{stage}/scripts/page.mjs"

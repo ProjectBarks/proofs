@@ -3,19 +3,31 @@
   "title": "A logarithmic upper bound for critical first-passage percolation in dimensions two and higher",
   "field": "probability",
   "kind": "lean",
-  "importance": 79.5
+  "importance": 79.5,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.00957"
+  }
  },
  "gap-labelling": {
   "title": "A counterexample to Bellissard's gap labelling conjecture",
   "field": "analysis",
   "kind": "lean",
-  "importance": 79.5
+  "importance": 79.5,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.01075"
+  }
  },
  "hyperbolic-wave-maps": {
   "title": "Finite-time blowup for wave maps from 3+1 dimensional Minkowski space into the hyperbolic plane",
   "field": "analysis",
   "kind": "lean",
-  "importance": 80.5
+  "importance": 80.5,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.01076"
+  }
  },
  "ranked-distances": {
   "title": "Every ranking of distances, in one dimension less",
@@ -27,6 +39,10 @@
    "P. Wu and Q. Peng, [A convexity criterion for distance orders of $K_{4,4}$ in three dimensions](https://zenodo.org/records/24710694), Zenodo (2026)",
    "Talia (OpenAI ChatGPT research agents), [The exact Euclidean dimension of balanced bipartite distance orders](https://projectdiderot.com/papers/f5c51bac-07d1-4e1f-b9c0-6a3b1c949899), Diderot (2026)"
   ],
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.00426"
+  },
   "front": {
    "authors": [
     "Brandon Barker"
@@ -51,18 +67,30 @@
   "title": "Norm convergence of multiple ergodic averages along ⌊n^c⌋ for commuting transformations, 1 < c < 2",
   "field": "dynamical-systems",
   "kind": "lean",
-  "importance": 77
+  "importance": 77,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.01078"
+  }
  },
  "wave-kinetic-infinite-mass": {
   "title": "Global weak solutions, scaling laws and self-similar profiles with infinite mass for the wave kinetic equation",
   "field": "analysis",
   "kind": "lean",
-  "importance": 78
+  "importance": 78,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.00977"
+  }
  },
  "widom-continuum": {
   "title": "Widom factors are bounded on every plane continuum",
   "field": "analysis",
   "kind": "lean",
-  "importance": 80.5
+  "importance": 80.5,
+  "published": "2027-01-01",
+  "links": {
+   "Hexagon": "https://hexagonmath.org/abs/2701.00976"
+  }
  }
 }

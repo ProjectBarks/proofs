@@ -10,7 +10,6 @@
 const MATH = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|`[^`\n]*`)/;
 const CITE = /(?<!\\)\[(\d+(?:, \d+)*)(?=[,\]])(?![^\]]*\]\()/g;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const out = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
 // The renderer of an ordinary entry, with citations linked.
 export function citing(r, count) {
@@ -59,6 +58,5 @@ export function paperBody(text, r, where) {
   return [contents, ...html].filter(Boolean).join('\n');
 }
 
-// Where the paper and its Lean proof are published.
-export const paperLinks = (p) => `<section class="part"><h3>Paper</h3><p>${out(p.url, `hexagon:${p.id}`)}, submitted by ${esc(p.author)}, ${esc(p.license)}. `
-  + `${out(p.lean, 'The Lean proof')} is at the commit that the paper cites.</p></section>`;
+// Who submitted the paper, and its license. Its links are under the title.
+export const paperCredit = (p) => `<p class="credit">Paper submitted by ${esc(p.author)}. ${esc(p.license)}.</p>`;

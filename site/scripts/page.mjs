@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DETAILS, detailsMarkup } from './checks.mjs';
 import { TOPICS, compileAll } from './compile.mjs';
-import { away, paperLinks } from './paper.mjs';
+import { date, links } from './links.mjs';
+import { away, paperCredit } from './paper.mjs';
 import { ICON, byTopic, esc, keep, railMarkup, toggle } from '../src/markup.js';
 
 const MATHML = /<span class="katex-mathml">[\s\S]*?<\/math><\/span>/g;
@@ -90,14 +91,14 @@ const printable = (p, front) => {
 function actions(p, alone, prints) {
   const at = alone ? './' : `./${p.id}/`;
   const pdf = (prints || p.checks?.paper) && printable(p) ? `<a class="act pdf" href="${at}${p.id}.pdf" download title="Download the proof as a PDF" aria-label="PDF download: ${esc(p.title)}">${ICON.save}PDF</a>` : '';
-  return `<div class="acts">${pdf}<button type="button" class="act share" data-href="${at}" aria-label="Share: ${esc(p.title)}">${ICON.share}<span>Share</span></button><span class="told" role="status"></span></div>`;
+  return `<div class="acts">${p.date || ''}${pdf}<button type="button" class="act share" data-href="${at}" aria-label="Share: ${esc(p.title)}">${ICON.share}<span>Share</span></button><span class="told" role="status"></span>${p.outside || ''}</div>`;
 }
 
 function entry(p, alone = false, prints = false) {
   const paper = p.checks?.paper, fix = paper && !alone ? away(p.id) : (h) => h;
   const intro = fix(part('Background', p.background) + part('The question', p.question));
   const head = `<h2>${alone ? esc(p.title) : `<a href="./${p.id}/">${esc(p.title)}</a>`}</h2>${actions(p, alone, prints)}`;
-  const link = onward(p, alone), end = alone ? detailsMarkup(p.details, (paper ? paperLinks(paper) : '') + related(p)) : '';
+  const link = onward(p, alone), end = alone ? detailsMarkup(p.details, related(p) + (paper ? paperCredit(paper) : '')) : '';
   const body = p.open ? fix(p.body) : '';
   const answer = fix(p.statement + sections(p));
   if (p.combines) return head + sections(p) + intro + part('The answer', p.statement, 'answer') + figure(p) + row(link) + p.sections.map(full).join('') + end;
@@ -134,6 +135,10 @@ export function buildPage(dir, scenes, prints = false) {
   const hold = !process.env.SHOW_HELD;
   const all = compileAll(dir, hold).map((a) => a.entry);
   const where = fs.existsSync('pages.json') ? JSON.parse(fs.readFileSync('pages.json', 'utf8')) : { site: '', files: {} };
+  for (const p of all) {
+    p.date = date(p, where.published);
+    p.outside = links(p, where);
+  }
   const novel = all.filter((p) => !p.rediscovered), known = all.filter((p) => p.rediscovered);
   const files = new Map();
   // Files are named by their content; the index keeps only the hash.
@@ -208,17 +213,16 @@ export function buildPage(dir, scenes, prints = false) {
     const here = new Set([p.id, ...members.map((m) => m.id)]);
     // Links to other proofs lead to their own pages.
     const fix = (h) => h.replace(/href="#([\w-]+)"/g, (m, id) => (here.has(id) || !ids.has(id) ? m : `href="../${id}/"`));
-    const html = fix(slim(entry(p, true, prints)));
+    const html = fix(slim(entry({ ...p, date: date(p, where.published), outside: links(p, where) }, true, prints)));
     const meta = attach(p, { id: p.id, title: p.title, importance: p.importance, topic: p.topic }, fix);
     if (members.length) meta.parts = members.map((m) => attach({ ...m, open: false, animation: null }, { id: m.id }, fix));
     const view = p.rediscovered ? 'rediscovered' : 'novel';
     const main = (v) => `<main class="view" data-view="${v}"${v === view ? '' : ' hidden'}>${v === view ? `<article class="entry${p.rediscovered ? ' logged' : ''}${p.checks?.paper ? ' printed' : ''}" id="${p.id}">${html}</article>` : ''}</main>`;
-    const source = where.files[p.id] ? `<a href="${esc(where.files[p.id])}" target="_blank" rel="noopener noreferrer">Source files</a>` : '';
     const data = JSON.stringify({ alone: true, novel: p.rediscovered ? 0 : 1, entries: [meta] }).replace(/</g, '\\u003c');
     pages.push({
       id: p.id, title: p.title, url: `${where.site}${p.id}/`, doc: printable(p, where.front), given: Boolean(p.checks?.paper),
       about: brief(p.statement || p.sections.map((s) => s.gist || s.html).join(' ') || p.question || ''),
-      html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">${ICON.back}All proofs</a>${source}</nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
+      html: `<div id="app" class="alone"><header class="top"><nav class="tabs" aria-label="Site"><a href="../${p.rediscovered ? '#rediscovered' : ''}">${ICON.back}All proofs</a></nav></header>${railMarkup(0)}${main('novel')}${main('rediscovered')}</div><script type="application/json" id="index">${data}</script>`,
     });
   };
   all.forEach(single);

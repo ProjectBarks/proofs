@@ -14,6 +14,7 @@ export const ICON = {
   save: line('<path d="M9 2.75v8.5M5.5 7.75 9 11.25l3.5-3.5M3.25 12.5v1.75c0 .55.45 1 1 1h9.5c.55 0 1-.45 1-1V12.5"/>'),
   share: line('<circle cx="13" cy="4.25" r="2"/><circle cx="4.75" cy="9" r="2"/><circle cx="13" cy="13.75" r="2"/><path d="M6.5 8l4.75-2.75M6.5 10l4.75 2.75"/>'),
   done: line('<path d="M3.75 9.5l3.5 3.5 7-8"/>'),
+  out: line('<path d="M6 12l6-6M7 6h5v5"/>'),
   back: line('<path d="M15 9H3M7.5 4.5 3 9l4.5 4.5"/>'),
   pin: line('<g class="tilt"><path class="head" d="M6.5 2.75h5l-.75 4.5 2.5 2.75v1h-8.5v-1l2.5-2.75z"/><path d="M9 11v4.5"/></g>'),
   split: line('<rect x="2" y="3.5" width="14" height="11" rx="1.5"/><path d="M9 3.5v11"/>'),

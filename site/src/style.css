@@ -272,6 +272,13 @@ figcaption { max-width: 680px; margin: 16px auto 0; font-size: var(--fine); line
 .act svg { width: 15px; height: 15px; stroke-width: 1.4; }
 .act.ok { color: var(--soft); }
 .acts input { flex: 1 1 100%; min-width: 0; margin-top: 8px; padding: 6px 8px; border: 1px solid #444; border-radius: 2px; background: none; font: inherit; font-size: 16px; color: var(--ink); }
+.date, .links > span { font-size: var(--fine); line-height: 1.4; color: var(--dim); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; flex: 1 1 100%; margin-top: 6px; }
+.links > span { font-size: var(--small); color: var(--soft); }
+.links .act { gap: 2px; font-size: var(--small); color: var(--blue); text-decoration: underline; text-decoration-color: rgba(88, 196, 221, .6); }
+.links .act:hover { color: #9fe3f3; text-decoration-color: currentColor; }
+.acts input { order: 1; }
+.checks .credit { margin-top: 40px; font-size: var(--fine); color: var(--dim); }
 .told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .act:hover { color: var(--ink); } }
 
