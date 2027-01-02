@@ -1,0 +1,373 @@
+/-
+Copyright 2026 Brandon Barker.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import ThinPart.Shared.Tr.Hw
+
+@[expose] public section
+
+set_option linter.all false
+
+/-!
+# Modules carrying a polynomial action of the cover
+-/
+
+set_option autoImplicit false
+set_option linter.all false
+
+namespace Shared.Tr
+
+open Module Finset Matrix ThinPart LieArith LieArith.Cv
+open scoped TensorProduct
+
+noncomputable section
+
+/-! ### Polynomial families of vectors -/
+
+section Pf
+variable {A F E E' E'' : Type} [Field F] [AddCommGroup E] [Module F E] [AddCommGroup E']
+  [Module F E'] [AddCommGroup E''] [Module F E'']
+
+/-- Families that are finite combinations of vectors with coefficients in `B`. -/
+inductive Pf (B : Subalgebra F (A → F)) : (A → E) → Prop
+  | zero : Pf B fun _ => 0
+  | add {f : A → F} (e : E) {g : A → E} : f ∈ B → Pf B g → Pf B fun a => f a • e + g a
+
+variable {B : Subalgebra F (A → F)} {g g' : A → E}
+
+theorem Pf.congr (h : Pf B g) (e : ∀ a, g a = g' a) : Pf B g' := funext e ▸ h
+
+theorem Pf.plus (h : Pf B g) (h' : Pf B g') : Pf B fun a => g a + g' a := by
+  induction h with
+  | zero => exact h'.congr fun a => (zero_add _).symm
+  | add e hf _ ih => exact (Pf.add e hf ih).congr fun a => (add_assoc _ _ _).symm
+
+theorem Pf.smul {f : A → F} (hf : f ∈ B) (e : E) : Pf B fun a => f a • e :=
+  (Pf.add e hf .zero).congr fun a => add_zero _
+
+theorem Pf.const (e : E) : Pf B fun _ => e :=
+  (Pf.smul (one_mem B) e).congr fun a => one_smul _ _
+
+theorem Pf.map (h : Pf B g) (L : E →ₗ[F] E') : Pf B fun a => L (g a) := by
+  induction h with
+  | zero => exact Pf.zero.congr fun a => (map_zero L).symm
+  | add e hf _ ih => exact (Pf.add (L e) hf ih).congr fun a => by rw [map_add, map_smul]
+
+theorem Pf.scale {f : A → F} (hf : f ∈ B) (h : Pf B g) : Pf B fun a => f a • g a := by
+  induction h with
+  | zero => exact Pf.zero.congr fun a => (smul_zero _).symm
+  | add e hf' _ ih => exact (Pf.add e (mul_mem hf hf') ih).congr fun a =>
+      ((smul_add (f a) _ _).trans (congrArg (· + f a • _) (smul_smul _ _ _))).symm
+
+theorem Pf.bilin {g' : A → E'} (h : Pf B g) (h' : Pf B g') (L : E →ₗ[F] E' →ₗ[F] E'') :
+    Pf B fun a => L (g a) (g' a) := by
+  induction h with
+  | zero => exact Pf.zero.congr fun a => by simp
+  | add e hf _ ih => exact ((h'.map (L e)).scale hf).plus ih |>.congr fun a => by simp
+
+theorem Pf.mem {g : A → F} (h : Pf B g) : g ∈ B := by
+  induction h with
+  | zero => exact zero_mem B
+  | add e hf _ ih => exact add_mem (mul_mem hf (B.algebraMap_mem e)) ih
+
+theorem Pf.sum {ι : Type} (s : Finset ι) {g : ι → A → E} (h : ∀ i ∈ s, Pf B (g i)) :
+    Pf B fun a => ∑ i ∈ s, g i a := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact Pf.zero.congr fun a => by simp
+  | insert i s hi ih =>
+    exact ((h i (mem_insert_self _ _)).plus (ih fun j hj => h j (mem_insert_of_mem hj))).congr
+      fun a => by rw [sum_insert hi]
+
+end Pf
+
+/-! ### Exponentials -/
+
+section Ex
+variable {F V W : Type} [Field F] [CharZero F] [AddCommGroup V] [Module F V] [Module ℚ V]
+  [AddCommGroup W] [Module F W] [Module ℚ W]
+
+theorem nil_smul {a : End F V} (h : IsNilpotent a) (t : F) : IsNilpotent (t • a) :=
+  let ⟨i, hi⟩ := h; ⟨i, by rw [_root_.smul_pow, hi, smul_zero]⟩
+
+theorem exp_prodMap {a : End F V} {b : End F W} (ha : IsNilpotent a) (hb : IsNilpotent b) :
+    IsNilpotent.exp (a.prodMap b) = (IsNilpotent.exp a).prodMap (IsNilpotent.exp b) := by
+  have hp : IsNilpotent ((a, b) : End F V × End F W) := by
+    obtain ⟨i, hi⟩ := ha; obtain ⟨j, hj⟩ := hb
+    exact ⟨i + j, Prod.ext (pow_eq_zero_of_le (Nat.le_add_right i j) hi)
+      (pow_eq_zero_of_le (Nat.le_add_left j i) hj)⟩
+  have hab : IsNilpotent (a.prodMap b) := hp.map (LinearMap.prodMapAlgHom F V W)
+  exact LinearMap.ext fun x => Prod.ext
+    (exp_intertwine hab ha (LinearMap.fst F V W) (fun _ => rfl) x).symm
+    (exp_intertwine hab hb (LinearMap.snd F V W) (fun _ => rfl) x).symm
+
+theorem exp_tens {a : End F V} {b : End F W} (ha : IsNilpotent a) (hb : IsNilpotent b) :
+    IsNilpotent.exp (End.rTensorAlgHom F V W a + End.lTensorAlgHom F W V b) =
+      TensorProduct.map (IsNilpotent.exp a) (IsNilpotent.exp b) := by
+  have hc : Commute (End.rTensorAlgHom F V W a) (End.lTensorAlgHom F W V b) :=
+    TensorProduct.ext' fun _ _ => rfl
+  rw [IsNilpotent.exp_add_of_commute hc (ha.map _) (hb.map _), ← ha.map_exp, ← hb.map_exp]
+  exact TensorProduct.ext' fun _ _ => rfl
+
+end Ex
+
+/-! ### Realizations -/
+
+variable {X : Dat} {F : Type} [Field F] [CharZero F] (P : Rep X F)
+
+/-- Functions on the cover generated by the entries of the first matrix. -/
+def pol : Subalgebra F (P.G0 → F) :=
+  Algebra.adjoin F {f | ∃ i j, f = fun g : P.G0 => ((g : Pr X F).1 : Mat X.n F) i j}
+
+/-- A root group element of the cover. -/
+def xg (i : Fin X.S.m) (t : F) : P.G0 := ⟨P.xr i t, Rep.xr_mem i t⟩
+
+/-- Induction over the cover. -/
+theorem g0_ind {p : P.G0 → Prop} (h1 : p 1) (hm : ∀ g h, p g → p h → p (g * h))
+    (hx : ∀ i t, p (xg P i t)) (g : P.G0) : p g := by
+  let K : Subgroup (Pr X F) :=
+    { carrier := {u | ∃ hu : u ∈ P.G0, p ⟨u, hu⟩ ∧ p (⟨u, hu⟩ : P.G0)⁻¹}
+      one_mem' := ⟨one_mem _, h1, by
+        change p (1 : P.G0)⁻¹; rwa [inv_one]⟩
+      mul_mem' := by
+        rintro u v ⟨hu, a, b⟩ ⟨hv, c, d⟩
+        refine ⟨mul_mem hu hv, hm ⟨u, hu⟩ ⟨v, hv⟩ a c, ?_⟩
+        change p ((⟨u, hu⟩ * ⟨v, hv⟩ : P.G0))⁻¹
+        rw [_root_.mul_inv_rev]; exact hm _ _ d b
+      inv_mem' := by
+        rintro u ⟨hu, a, b⟩
+        refine ⟨inv_mem hu, b, ?_⟩
+        change p ((⟨u, hu⟩ : P.G0)⁻¹)⁻¹
+        rwa [inv_inv] }
+  obtain ⟨_, h, _⟩ := Rep.G0_le (K := K) (fun i t => ⟨Rep.xr_mem i t, hx i t, by
+    change p (xg P i t)⁻¹
+    rw [show (xg P i t)⁻¹ = xg P i (-t) from Subtype.ext (Rep.xr_neg i t).symm]; exact hx i _⟩) g.2
+  exact h
+
+variable {V W : Type} [AddCommGroup V] [Module F V] [Module ℚ V] [FiniteDimensional F V]
+  [AddCommGroup W] [Module F W] [Module ℚ W] [FiniteDimensional F W]
+
+theorem nil_e' (M : Md P.c V) (i : Fin X.S.m) (t : F) : IsNilpotent (t • M.ρ (P.R.e i)) :=
+  nil_smul (M.nilp P.hc (y := P.H (X.S.co i)) (r := (dg X.S (X.S.co i) i : F))
+    (by rw [Rep.dg_co]; simp) (br_H_e P _ i)) t
+
+/-- A polynomial action of the cover integrating the module. -/
+structure Rl (M : Md P.c V) where
+  Φ : P.G0 →* End F V
+  xr : ∀ i t, Φ (xg P i t) = IsNilpotent.exp (t • M.ρ (P.R.e i))
+  pf : Pf (pol P) Φ
+
+variable {P} {M : Md P.c V} {N : Md P.c W}
+
+namespace Rl
+
+theorem intw (R : Rl P M) (R' : Rl P N) {f : V →ₗ[F] W} (hf : Md.Eqv M N f) (g : P.G0) (v : V) :
+    R'.Φ g (f v) = f (R.Φ g v) := by
+  refine g0_ind P (p := fun g => ∀ v, R'.Φ g (f v) = f (R.Φ g v)) (by simp) ?_ ?_ g v
+  · intro g h hg hh v; rw [map_mul, map_mul, End.mul_apply, End.mul_apply, hh, hg]
+  · intro i t v
+    rw [R.xr, R'.xr]
+    exact exp_intertwine (nil_e' P M i t) (nil_e' P N i t) f
+      (fun v => by rw [LinearMap.smul_apply, LinearMap.smul_apply, map_smul, hf]) v
+
+theorem stable (R : Rl P M) {A : Submodule F V} (hA : M.Inv A) (g : P.G0) {v : V} (hv : v ∈ A) :
+    R.Φ g v ∈ A := by
+  obtain ⟨π, hπ, h1, h2⟩ := M.exists_proj P.hc hA
+  rw [← h2 v hv, R.intw R hπ]; exact h1 _
+
+def prod (R : Rl P M) (R' : Rl P N) : Rl P (M.prod N) where
+  Φ := (LinearMap.prodMapAlgHom F V W).toMonoidHom.comp (R.Φ.prod R'.Φ)
+  xr i t := by
+    change (R.Φ _).prodMap (R'.Φ _) = IsNilpotent.exp (t • (M.ρ _).prodMap (N.ρ _))
+    rw [R.xr, R'.xr, ← exp_prodMap (nil_e' P M i t) (nil_e' P N i t)]; rfl
+  pf := (R.pf.map ((LinearMap.prodMapAlgHom F V W).toLinearMap ∘ₗ LinearMap.inl F _ _)).plus
+    (R'.pf.map ((LinearMap.prodMapAlgHom F V W).toLinearMap ∘ₗ LinearMap.inr F _ _)) |>.congr
+    fun g => LinearMap.ext fun x => by
+      change ((R.Φ g x.1, (0 : W)) + ((0 : V), R'.Φ g x.2)) = (R.Φ g x.1, R'.Φ g x.2); simp
+
+/-- The tensor product of endomorphisms. -/
+def tmulHom : End F V × End F W →* End F (V ⊗[F] W) where
+  toFun p := TensorProduct.map p.1 p.2
+  map_one' := TensorProduct.map_one
+  map_mul' _ _ := TensorProduct.map_mul _ _ _ _
+
+def tens (R : Rl P M) (R' : Rl P N) : Rl P (M.tens N) where
+  Φ := tmulHom.comp (R.Φ.prod R'.Φ)
+  xr i t := by
+    change TensorProduct.map (R.Φ _) (R'.Φ _) =
+      IsNilpotent.exp (t • (End.rTensorAlgHom F V W (M.ρ _) + End.lTensorAlgHom F W V (N.ρ _)))
+    rw [R.xr, R'.xr, smul_add, ← exp_tens (nil_e' P M i t) (nil_e' P N i t),
+      map_smul (End.rTensorAlgHom F V W), map_smul (End.lTensorAlgHom F W V)]
+  pf := R.pf.bilin R'.pf (TensorProduct.mapBilinear (.id F) V W V W)
+
+variable (P) in
+def triv : Rl P (Md.triv P.c) where
+  Φ := 1
+  xr i t := by
+    change (1 : End F F) = IsNilpotent.exp (t • (0 : End F F))
+    simp
+  pf := Pf.const _
+
+/-- Transfer along a split surjection. -/
+def retr (R : Rl P M) {f : V →ₗ[F] W} {s : W →ₗ[F] V} (hf : Md.Eqv M N f) (hs : Md.Eqv N M s)
+    (hfs : ∀ w, f (s w) = w) : Rl P N where
+  Φ :=
+    { toFun := fun g => f ∘ₗ R.Φ g ∘ₗ s
+      map_one' := LinearMap.ext fun w => by simp [hfs]
+      map_mul' := fun g h => LinearMap.ext fun w => by
+        obtain ⟨v, hv⟩ := R.stable hs.inv_range h ⟨w, rfl⟩
+        simp only [LinearMap.comp_apply, map_mul, End.mul_apply]
+        rw [← hv, hfs] }
+  xr i t := LinearMap.ext fun w => by
+    change f (R.Φ _ (s w)) = _
+    rw [R.xr, ← exp_intertwine (nil_e' P M i t) (nil_e' P N i t) f
+      (fun v => by rw [LinearMap.smul_apply, LinearMap.smul_apply, map_smul, hf]), hfs]
+  pf := R.pf.map (LinearMap.llcomp F W V W f ∘ₗ (LinearMap.llcomp F W V V).flip s)
+
+end Rl
+
+theorem pf_mat {n : ℕ} {B : Subalgebra F (P.G0 → F)} {g : P.G0 → Mat n F} (h : InA B g) :
+    Pf B fun a => toLinAlgEquiv' (g a) := by
+  refine (Pf.sum univ fun i _ => Pf.sum univ fun j _ =>
+    Pf.smul (h i j) (toLinAlgEquiv' (Matrix.single i j (1 : F)))).congr fun a => ?_
+  conv_rhs => rw [Matrix.matrix_eq_sum_single (g a)]
+  simp only [map_sum, ← map_smul, Matrix.smul_single, smul_eq_mul, mul_one]
+
+variable (P) in
+/-- The source module. -/
+abbrev src : Md P.c (Vec X.n F) := Md.ofMat P.τ P.hom
+
+variable (P) in
+def srcRl : Rl P (src P) where
+  Φ := (toLinAlgEquiv' (R := F) (n := Fin X.n)).toMonoidHom.comp
+    ((Units.coeHom _).comp ((MonoidHom.fst _ _).comp P.G0.subtype))
+  xr i t := by
+    change toLinAlgEquiv' ((P.E (t • P.R.e i)).1 : Mat X.n F) =
+      IsNilpotent.exp (t • toLinAlgEquiv' (P.τ (P.R.e i)))
+    rw [Rep.coe_E_fst ((Rep.nil_e i).smul t), nilExp_eq ((Rep.nil_e i).smul t), ← exp_toLin
+      ((Rep.nil_e i).smul t), map_smul, map_smul]
+  pf := pf_mat (P := P) (B := pol P) (g := fun a => ((a : Pr X F).1 : Mat X.n F)) fun i j =>
+    Algebra.subset_adjoin ⟨i, j, rfl⟩
+
+/-! ### Bundled realized modules -/
+
+variable (P) in
+/-- A realized module. -/
+structure Bd where
+  V : Type
+  [acg : AddCommGroup V]
+  [mod : Module F V]
+  [modq : Module ℚ V]
+  [fin : FiniteDimensional F V]
+  M : Md P.c V
+  R : Rl P M
+
+attribute [instance] Bd.acg Bd.mod Bd.modq Bd.fin
+
+def Bd.prod (A B : Bd P) : Bd P := ⟨A.V × B.V, A.M.prod B.M, A.R.prod B.R⟩
+def Bd.tens (A B : Bd P) : Bd P := ⟨A.V ⊗[F] B.V, A.M.tens B.M, A.R.tens B.R⟩
+variable (P) in
+def Bd.triv : Bd P := ⟨F, Md.triv P.c, Rl.triv P⟩
+variable (P) in
+def Bd.src : Bd P := ⟨Vec X.n F, Tr.src P, srcRl P⟩
+
+theorem top_triv : Top P (Md.triv P.c) 0 1 :=
+  ⟨one_ne_zero, fun j => by simp [Md.triv], fun j => rfl⟩
+
+theorem tmul_ne {v : V} {w : W} (hv : v ≠ 0) (hw : w ≠ 0) : v ⊗ₜ[F] w ≠ 0 := by
+  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero F hv
+  obtain ⟨g, hg⟩ := Module.Projective.exists_dual_ne_zero F hw
+  intro h
+  have := congrArg (TensorProduct.lift ((LinearMap.mul F F).compl₁₂ f g)) h
+  simp at this
+  tauto
+
+theorem Top.tmul {lam μ : Fin X.S.r → ℤ} {v : V} {w : W} (hv : Top P M lam v)
+    (hw : Top P N μ w) : Top P (M.tens N) (lam + μ) (v ⊗ₜ[F] w) where
+  ne := tmul_ne hv.ne hw.ne
+  wt j := by
+    rw [Md.tens_apply, hv.wt, hw.wt, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul,
+      ← add_smul]; simp
+  kill j := by simp [Md.tens_apply, hv.kill, hw.kill]
+
+variable (P) in
+/-- Every fundamental weight occurs as a highest weight in the source. -/
+def Fund : Prop := ∀ j, ∃ v, Top P (src P) (Pi.single j 1) v
+
+theorem exists_bd (hF : Fund P) (n : ℕ) : ∀ lam : Fin X.S.r → ℤ, (∀ j, 0 ≤ lam j) →
+    ∑ j, (lam j).toNat = n → ∃ (A : Bd P) (v : A.V), Top P A.M lam v := by
+  induction n with
+  | zero =>
+    intro lam h hs
+    have : lam = 0 := funext fun j => by
+      have := (sum_eq_zero_iff.1 hs) j (mem_univ j); have := h j; simp; omega
+    subst this; exact ⟨Bd.triv P, (1 : F), top_triv⟩
+  | succ n ih =>
+    intro lam h hs
+    obtain ⟨j, -, hj⟩ := exists_ne_zero_of_sum_ne_zero (hs ▸ n.succ_ne_zero :
+      ∑ j, (lam j).toNat ≠ 0)
+    have hj' : 1 ≤ lam j := by omega
+    obtain ⟨A, v, hv⟩ := ih (lam - Pi.single j 1) (fun l => by
+      by_cases e : l = j
+      · subst e; simp; omega
+      · simpa [e] using h l) (by
+      rw [← add_sum_erase _ _ (mem_univ j)] at hs ⊢
+      rw [sum_congr rfl fun l hl => by rw [Pi.sub_apply, Pi.single_eq_of_ne (ne_of_mem_erase hl),
+        sub_zero]]
+      simp; omega)
+    obtain ⟨w, hw⟩ := hF j
+    refine ⟨A.tens (Bd.src P), v ⊗ₜ[F] w, ?_⟩
+    have := hv.tmul hw
+    rwa [sub_add_cancel] at this
+
+variable [IsAlgClosed F]
+
+theorem exists_cover (hS' : Sgn X.S) (hF : Fund P) (n : ℕ) : ∀ A : Submodule F V,
+    finrank F A = n → M.Inv A → ∃ (B : Bd P) (f : B.V →ₗ[F] V), Md.Eqv B.M M f ∧
+      A ≤ LinearMap.range f := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro A hn hA
+    by_cases h0 : A = ⊥
+    · exact ⟨Bd.triv P, 0, fun x v => by simp, h0 ▸ bot_le⟩
+    obtain ⟨lam, v, hv, ht'⟩ := exists_top hA h0
+    obtain ⟨B, w, hw⟩ := exists_bd hF _ lam ht'.nonneg rfl
+    obtain ⟨f, hf, e, -⟩ := exists_map hS' hw ht'
+    obtain ⟨π, hπ, h1, h2⟩ := M.exists_proj P.hc (inv_cyc hS' ht')
+    have hlt : finrank F (A ⊓ LinearMap.ker π : Submodule F V) < n := hn ▸
+      Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne inf_le_left fun e' => ht'.ne (by
+        have : v ∈ A ⊓ LinearMap.ker π := by rw [e']; exact hv
+        rw [← h2 v (self_mem_cyc v)]; exact this.2))
+    obtain ⟨C, g, hg, hle⟩ := ih _ hlt _ rfl (hA.inf hπ.inv_ker)
+    refine ⟨B.prod C, f.coprod g, fun x y => ?_, fun x hx => ?_⟩
+    · change f (B.M.ρ x y.1) + g (C.M.ρ x y.2) = M.ρ x (f y.1 + g y.2)
+      rw [hf, hg, map_add]
+    · have hfc : π x ∈ LinearMap.range f := cyc_le hf.inv_range ⟨w, e⟩ (h1 x)
+      have hgc : x - π x ∈ LinearMap.range g := hle ⟨sub_mem hx (cyc_le hA hv (h1 x)), by
+        change π (x - π x) = 0; rw [map_sub, h2 _ (h1 x), sub_self]⟩
+      obtain ⟨y, hy⟩ := hfc
+      obtain ⟨z, hz⟩ := hgc
+      exact ⟨(y, z), by change f y + g z = x; rw [hy, hz, add_sub_cancel]⟩
+
+/-- **Every module carries a polynomial action of the cover.** -/
+theorem nonempty_rl (hS' : Sgn X.S) (hF : Fund P) : Nonempty (Rl P M) := by
+  obtain ⟨B, f, hf, hle⟩ := exists_cover (M := M) hS' hF _ ⊤ rfl fun _ _ _ => trivial
+  obtain ⟨s, hs, hfs⟩ := Md.exists_split B.M M P.hc hf (LinearMap.range_eq_top.1 (top_le_iff.1 hle))
+  exact ⟨B.R.retr hf hs hfs⟩
+
+end
+
+end Shared.Tr

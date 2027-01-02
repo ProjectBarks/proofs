@@ -1,0 +1,280 @@
+/-
+Copyright 2026 Brandon Barker.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+-- Copied from an earlier Lean development on quaternion groups from the same proof search.
+
+public import ThinPart.Quaternion.Defs.Basic
+public import ThinPart.Quaternion.Algebra.Place
+public import ThinPart.Quaternion.Algebra.Integral
+public import ThinPart.Quaternion.Approx.Span
+public import ThinPart.Quaternion.Approx.Reduce
+
+@[expose] public section
+
+set_option linter.all false
+
+/-!
+# The standard order and its local congruence subgroups
+-/
+
+set_option linter.unusedSectionVars false
+
+noncomputable section
+
+namespace GapTheory.QF.Approx
+
+open NumberField IsDedekindDomain
+open GapTheory.QF.Algebra (Q sc coord ofCoord coord_add coord_sub coord_neg coord_smul coord_zero
+  coord_ofCoord ofCoord_coord coord_qmap ext_coord forall_coord Bd bd_iff bd_zero bd_smul_iff
+  exists_bd mulC nadd_le nsub_le nadd_le_of nsub_le_of nmul_le emb qemb pi norm_int_le
+  norm_int_lt_iff norm_int_eq_one finite_norm_gt_one finite_norm_ne_one finite_mem
+  exists_int_of_norm_le exists_int_near norm_pi_lt norm_pi_pos pi_ne_zero
+  norm_int_le_pi_pow_iff qinv Splits)
+
+/-! ### Local bounds -/
+
+section Local
+
+variable {F : Type} [NormedField F] [IsUltrametricDist F] {a b : F}
+
+theorem mulC_eq (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : mulC a b = 1 := by
+  refine le_antisymm (max_le le_rfl (max_le ha (max_le hb ?_))) (le_max_left _ _)
+  simpa using nmul_le ha hb
+
+theorem bd_mul (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) {C D : ℝ} {x y : Q F a b} (hx : Bd C x)
+    (hy : Bd D y) : Bd (C * D) (x * y) := by
+  simpa [mulC_eq ha hb] using hx.mul hy
+
+theorem bd_mul1 (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) {x y : Q F a b} (hx : Bd 1 x) (hy : Bd 1 y) :
+    Bd 1 (x * y) := by simpa using bd_mul ha hb hx hy
+
+theorem bd_nrd (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) {C : ℝ} {x : Q F a b} (hx : Bd C x) :
+    ‖nrd x‖ ≤ C * C := by
+  have := hx.nrd
+  rw [mulC_eq ha hb, one_mul] at this
+  exact this
+
+theorem bd_star {C : ℝ} {x : Q F a b} (hx : Bd C x) : Bd C (star x) := by
+  rw [bd_iff] at *; simpa using hx
+
+theorem bd_one : Bd 1 (1 : Q F a b) := by simp [bd_iff]
+
+theorem bd_pure {C : ℝ} {x : Q F a b} (hx : Bd C x) : Bd C (pure x) := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hx 0)
+  rw [bd_iff] at *; simp [hC, hx]
+
+theorem bd_sc {C : ℝ} {r : F} (h : ‖r‖ ≤ C) : Bd C (sc r : Q F a b) := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans h
+  simp [bd_iff, h, hC]
+
+theorem bd_smul_iff' {C : ℝ} {c : F} {x : Q F a b} (hc : c ≠ 0) :
+    Bd C (c • x) ↔ Bd (C / ‖c‖) x := by
+  have := bd_smul_iff (C := C / ‖c‖) (x := x) hc
+  rwa [mul_div_cancel₀ _ (norm_ne_zero_iff.2 hc)] at this
+
+theorem bd_re {C : ℝ} {x : Q F a b} (hx : Bd C x) : ‖x.re‖ ≤ C := hx 0
+
+theorem val_pow {R : Type} [CommRing R] {a b : R} (g : SL1 a b) (n : ℕ) :
+    (g ^ n).val = g.val ^ n := by
+
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ, pow_succ, SL1.val_mul, ih]
+
+/-- The congruence subgroup `{g | g ∈ O, g - 1 ∈ t O}` for the standard order. -/
+def cong (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (t : ℝ) (ht : 0 ≤ t) : Subgroup (SL1 a b) where
+  carrier := {g | Bd 1 g.val ∧ Bd t (g.val - 1)}
+  one_mem' := ⟨bd_one, by simpa using bd_zero ht⟩
+  mul_mem' {g h} hg hh := by
+    refine ⟨bd_mul1 ha hb hg.1 hh.1, ?_⟩
+    rw [SL1.val_mul, show g.val * h.val - 1 = g.val * (h.val - 1) + (g.val - 1) by
+      rw [mul_sub, mul_one]; abel]
+    exact Bd.add (by simpa using bd_mul ha hb hg.1 hh.2) hg.2
+  inv_mem' {g} hg := by
+    refine ⟨bd_star hg.1, ?_⟩
+    have := bd_star hg.2
+    rwa [star_sub, star_one] at this
+
+variable {ha : ‖a‖ ≤ 1} {hb : ‖b‖ ≤ 1} {t : ℝ} {ht : 0 ≤ t}
+
+theorem mem_cong {g : SL1 a b} : g ∈ cong ha hb t ht ↔ Bd 1 g.val ∧ Bd t (g.val - 1) := Iff.rfl
+
+theorem mem_cong_of_le (ht1 : t ≤ 1) {g : SL1 a b} (h : Bd t (g.val - 1)) :
+    g ∈ cong ha hb t ht :=
+  ⟨by simpa using (h.mono ht1).add bd_one, h⟩
+
+theorem cong_mono {s : ℝ} {hs : 0 ≤ s} (h : s ≤ t) : cong ha hb s hs ≤ cong ha hb t ht :=
+  fun _ hg => ⟨hg.1, hg.2.mono h⟩
+
+theorem inv_mul_mem_cong {g h : SL1 a b} (hg : Bd 1 g.val) (hh : Bd 1 h.val) :
+    g⁻¹ * h ∈ cong ha hb t ht ↔ Bd t (h.val - g.val) := by
+  have e : (g⁻¹ * h).val - 1 = star g.val * (h.val - g.val) := by
+    rw [mul_sub, ← SL1.val_inv, ← SL1.val_mul, ← SL1.val_mul, inv_mul_cancel, SL1.val_one]
+  have e' : h.val - g.val = g.val * ((g⁻¹ * h).val - 1) := by
+    rw [mul_sub, mul_one, ← SL1.val_mul, mul_inv_cancel_left]
+  constructor
+  · intro H; rw [e']; simpa using bd_mul ha hb hg H.2
+  · intro H
+    refine ⟨bd_mul1 ha hb (bd_star hg) hh, ?_⟩
+    rw [e]; simpa using bd_mul ha hb (bd_star hg) H
+
+end Local
+
+/-! ### Number field preliminaries -/
+
+variable {k : Type} [Field k] [NumberField k]
+
+/-- The absolute value at `v` of a global element. -/
+abbrev nv (v : Place k) (x : k) : ℝ := ‖emb v x‖
+
+/-- Integrality in `k`. -/
+def Itg (x : k) : Prop := ∀ v : Place k, nv v x ≤ 1
+
+theorem itg_coe (x : 𝓞 k) : Itg (x : k) := fun v => norm_int_le v x
+
+theorem Itg.exists {x : k} (h : Itg x) : ∃ y : 𝓞 k, (y : k) = x := exists_int_of_norm_le h
+
+theorem nv_nat_le (v : Place k) (n : ℕ) : ‖(n : Kv v)‖ ≤ 1 :=
+  IsUltrametricDist.norm_natCast_le_one _ n
+
+theorem nv_natCast (v : Place k) (n : ℕ) : nv v n = ‖(n : Kv v)‖ := by simp [nv]
+
+theorem itg_nat (n : ℕ) : Itg (n : k) := fun v => by rw [nv_natCast]; exact nv_nat_le v n
+
+theorem nv_mul (v : Place k) (x y : k) : nv v (x * y) = nv v x * nv v y := by simp [nv]
+
+theorem Itg.mul {x y : k} (hx : Itg x) (hy : Itg y) : Itg (x * y) := fun v => by
+  rw [nv_mul]; exact GapTheory.QF.Algebra.mle1 (hx v) (hy v)
+
+theorem nv_pos (v : Place k) {x : k} (hx : x ≠ 0) : 0 < nv v x :=
+  norm_pos_iff.2 ((map_ne_zero _).2 hx)
+
+theorem nv_nat_lt_iff (v : Place k) (n : ℕ) : ‖(n : Kv v)‖ < 1 ↔ (n : 𝓞 k) ∈ v.asIdeal := by
+  rw [← norm_int_lt_iff]; simp
+
+theorem nv_nat_eq_one {v : Place k} {n : ℕ} (h : (n : 𝓞 k) ∉ v.asIdeal) : ‖(n : Kv v)‖ = 1 :=
+  le_antisymm (nv_nat_le v n) (not_lt.1 (mt (nv_nat_lt_iff v n).1 h))
+
+/-- A positive natural multiple of any nonzero algebraic integer. -/
+theorem exists_nat_mult {x : 𝓞 k} (hx : x ≠ 0) :
+    ∃ n : ℕ, 0 < n ∧ ∃ y : 𝓞 k, x * y = n := by
+  obtain ⟨y, h⟩ := Ideal.mem_span_singleton.1 (Ideal.absNorm_mem (Ideal.span {x}))
+  exact ⟨_, Nat.pos_of_ne_zero (mt Ideal.absNorm_eq_zero_iff.1
+    (mt Ideal.span_singleton_eq_bot.1 hx)), y, h.symm⟩
+
+theorem finite_nat {n : ℕ} (hn : n ≠ 0) : {v : Place k | (n : 𝓞 k) ∈ v.asIdeal}.Finite :=
+  finite_mem (Nat.cast_ne_zero.2 hn)
+
+/-- Every element has a natural denominator. -/
+theorem exists_den (x : k) : ∃ n : ℕ, 0 < n ∧ Itg (n * x) := by
+  obtain ⟨m, hm, h⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ k).2
+    (_root_.Algebra.IsAlgebraic.isAlgebraic x)).exists_integral_multiple
+  refine ⟨m.natAbs, Int.natAbs_pos.2 hm, fun v => ?_⟩
+  have := itg_coe (⟨_, h⟩ : 𝓞 k) v
+  change nv v (m • x) ≤ 1 at this
+  rw [zsmul_eq_mul] at this
+  rcases Int.natAbs_eq m with e | e
+  · rwa [e, Int.cast_natCast] at this
+  · rw [e] at this; simpa [nv] using this
+
+/-- A common natural denominator. -/
+theorem exists_den_fin {ι : Type} (s : Finset ι) (f : ι → k) :
+    ∃ n : ℕ, 0 < n ∧ ∀ i ∈ s, Itg (n * f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨1, one_pos, by simp⟩
+  | insert i s _ ih =>
+    obtain ⟨n, hn, h⟩ := ih
+    obtain ⟨m, hm, h'⟩ := exists_den (f i)
+    refine ⟨n * m, Nat.mul_pos hn hm, fun j hj => ?_⟩
+    rw [Nat.cast_mul]
+    rcases Finset.mem_insert.1 hj with rfl | hj
+    · rw [mul_assoc]; exact (itg_nat n).mul h'
+    · rw [mul_comm (n : k), mul_assoc]; exact (itg_nat m).mul (h j hj)
+
+theorem pow_pi_anti (v : Place k) : Antitone fun n : ℕ => ‖pi v‖ ^ n :=
+  pow_right_anti₀ (norm_nonneg _) (norm_pi_lt v).le
+
+theorem exists_pow_pi_le (v : Place k) {ε : ℝ} (hε : 0 < ε) : ∃ n : ℕ, ‖pi v‖ ^ n ≤ ε :=
+  (exists_pow_lt_of_lt_one hε (norm_pi_lt v)).imp fun _ h => h.le
+
+/-- Simultaneous approximation of local integers by a global integer. -/
+theorem crt (V : Finset (Place k)) (x : ∀ v, Kv v) (hx : ∀ v ∈ V, ‖x v‖ ≤ 1) {ε : ℝ}
+    (hε : 0 < ε) : ∃ y : 𝓞 k, ∀ v ∈ V, ‖emb v y - x v‖ ≤ ε := by
+  classical
+  obtain ⟨n, hn⟩ := exists_common V (fun v n => ‖pi v‖ ^ n ≤ ε)
+    (fun v _ _ h h' => (pow_pi_anti v h).trans h') fun v _ => exists_pow_pi_le v hε
+  have : ∀ v : V, ∃ y : 𝓞 k, ‖emb v.1 y - x v‖ ≤ ε := fun v => exists_int_near (hx v v.2) hε
+  choose y hy using this
+  obtain ⟨r, hr⟩ := IsDedekindDomain.exists_forall_sub_mem_ideal (s := V) (fun v => v.asIdeal)
+    (fun _ => n) (fun v _ => v.prime) (fun v _ w _ h e => h (HeightOneSpectrum.ext e)) y
+  refine ⟨r, fun v hv => ?_⟩
+  have h1 := (norm_int_le_pi_pow_iff.2 (hr v hv)).trans (hn v hv)
+  simp only [map_sub] at h1
+  rw [← sub_add_sub_cancel _ (emb v (y ⟨v, hv⟩))]
+  exact nadd_le_of h1 (hy ⟨v, hv⟩)
+
+/-- A natural number clearing the denominators of finitely many local elements. -/
+theorem exists_nat_clear (V : Finset (Place k)) (x : ∀ v, Kv v) :
+    ∃ n : ℕ, 0 < n ∧ ∀ v ∈ V, ‖(n : Kv v) * x v‖ ≤ 1 := by
+  classical
+  induction V using Finset.induction_on with
+  | empty => exact ⟨1, one_pos, by simp⟩
+  | insert v V _ ih =>
+    obtain ⟨n, hn, h⟩ := ih
+    set m := Ideal.absNorm v.asIdeal
+    have hm : 0 < m := Nat.pos_of_ne_zero (by simpa [m, Ideal.absNorm_eq_zero_iff] using v.ne_bot)
+    have hm1 : ‖(m : Kv v)‖ < 1 := (nv_nat_lt_iff v m).2 (Ideal.absNorm_mem _)
+    obtain ⟨e, he⟩ := exists_pow_lt_of_lt_one (show 0 < 1 / (‖x v‖ + 1) by positivity) hm1
+    refine ⟨n * m ^ e, by positivity, fun w hw => ?_⟩
+    push_cast
+    rw [norm_mul, norm_mul]
+    rcases Finset.mem_insert.1 hw with rfl | hw
+    · have h2 : ‖(m : Kv w) ^ e‖ * ‖x w‖ ≤ 1 := by
+        rw [norm_pow]
+        rw [lt_div_iff₀ (by positivity)] at he
+        nlinarith [pow_nonneg (norm_nonneg (m : Kv w)) e]
+      rw [mul_assoc]
+      exact (mul_le_of_le_one_left (by positivity) (nv_nat_le w n)).trans h2
+    · have := h w hw
+      rw [norm_mul] at this
+      have h3 : ‖(m : Kv w) ^ e‖ ≤ 1 := by
+        rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (nv_nat_le w m)
+      calc _ ≤ ‖(n : Kv w)‖ * 1 * ‖x w‖ := by gcongr
+        _ ≤ 1 := by rwa [mul_one]
+
+/-- Weak approximation for `k`. -/
+theorem weak_k (V : Finset (Place k)) (x : ∀ v, Kv v) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y : k, ∀ v ∈ V, ‖emb v y - x v‖ ≤ ε := by
+  obtain ⟨n, hn, h⟩ := exists_nat_clear V x
+  have hpos : ∀ v : Place k, 0 < ‖(n : Kv v)‖ := fun v => by simp [hn.ne']
+  obtain ⟨δ, hδ, hδv⟩ : ∃ δ > 0, ∀ v ∈ V, δ ≤ ‖(n : Kv v)‖ * ε := by
+    rcases V.eq_empty_or_nonempty with rfl | hV
+    · exact ⟨1, one_pos, by simp⟩
+    obtain ⟨w, -, hw⟩ := V.exists_min_image (fun v => ‖(n : Kv v)‖ * ε) hV
+    exact ⟨_, mul_pos (hpos w) hε, hw⟩
+  obtain ⟨y, hy⟩ := crt V (fun v => n * x v) h hδ
+  refine ⟨y / n, fun v hv => ?_⟩
+  have hn0 : (n : Kv v) ≠ 0 := by simp [hn.ne']
+  have : emb v (y / n) - x v = (emb v y - n * x v) / n := by
+    rw [map_div₀, map_natCast]; field_simp
+  rw [this, norm_div, div_le_iff₀' (hpos v)]
+  exact (hy v hv).trans (hδv v hv)
+
+end GapTheory.QF.Approx
+
+end

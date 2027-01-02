@@ -1,0 +1,1077 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A power saving for the thin part of congruence arithmetic locally symmetric spaces
+  description: >-
+    Let G be a connected adjoint semisimple Lie group without compact factors, K a
+    maximal compact subgroup and X = G/K its symmetric space, with Haar measure
+    normalized through the compact dual and with a fixed G-invariant Riemannian metric.
+    For a lattice Γ in G put M = Γ\X and V = vol(M), and let M_{≤ R} be the set of
+    points Γx with d(x, γx) ≤ 2R for some γ ≠ 1 in Γ. We prove that there are α, β, V₀ >
+    0, depending only on G and the metric, such that every irreducible congruence
+    arithmetic lattice Γ in G with V ≥ V₀ satisfies vol(M_{≤ β log V}) ≤ V^(1−α).
+    Torsion is allowed, Γ may be uniform or nonuniform, and the degree of the trace
+    field k is unrestricted. Mikołaj Frączyk, Sebastian Hurtado and Jean Raimbault
+    stated this bound as Conjecture 1.1 in February 2022 (arXiv:2202.13619v1) and again
+    in February 2026 (arXiv:2602.01784v1), where they call it the best possible
+    quantitative refinement of their theorem that vol(M_{≤ R}) = o(V) for each fixed R,
+    and describe their own quantitative results as much weaker than what the conjecture
+    needs. Frączyk had conjectured a power saving at each fixed radius in 2016
+    (arXiv:1612.05354v1). A bound of the same shape was known for congruence subgroups
+    of one fixed cocompact lattice (Abért, Bergeron, Biringer, Gelander, Nikolov,
+    Raimbault and Samet, 2017). Across commensurability classes, savings were known at a
+    fixed radius in some families of type A₁ (Raimbault, 2017) and at a radius linear in
+    [k:ℚ] (Frączyk, 2021; Frączyk, Hurtado and Raimbault). The printed conjecture omits
+    irreducibility, which is needed and which the same authors state in their theorems.
+    The proof has three parts. An effective reduction, driven by a uniform spectral gap
+    obtained from a contracting random walk, bounds the volume of the thin part by the
+    volume of the points at which short elements of Γ span a full matrix algebra, up to
+    an exponentially small error. When [k:ℚ] is large compared with log V, an analogue
+    of the known degree bound applies. Otherwise an arithmetic estimate counts the
+    orbits of short spanning families. The number of orbits inside one class of the
+    normalizer saves a power of the index of Γ in that normalizer, and a lower bound for
+    the covolume, read off from one torus packet or, in dimension three, from integral
+    quaternions, converts this into a power saving in V. The argument uses neither the
+    adelic trace formula nor Prasad's volume formula. Every step is proved in Lean, and
+    the theorem assumes no result from the literature. The development includes the
+    theorem of Borel and Harish-Chandra on finiteness of covolume, taken from a public
+    Lean development, Borel's density theorem, a height gap through almost laws, a form
+    of strong approximation modulo large primes, Frączyk's character bound, and a
+    comparison of residues of Dedekind zeta functions by the derivative determinant
+    method. The constants are not computed. To our knowledge no proof of this statement
+    was public before.
+  authors:
+    - "Brandon Barker"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Barker"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.GR"
+    - "math.GT"
+  msc2020:
+    - "22E40"
+    - "11F06"
+    - "11F75"
+
+sources:
+  - title: >-
+      Proof of a power saving for the thin part of irreducible congruence arithmetic
+      locally symmetric spaces at a radius proportional to the logarithm of the volume
+    type: "original-proof"
+    location: "ThinPart/ in this repository; informal account in PROOF.md"
+    relationship: "other"
+    note: >-
+      This entry covers the power saving at a radius proportional to log V, with one
+      pair of constants for all commensurability classes and all degrees of the trace
+      field in a given group, and the method of its proof: an effective reduction to
+      points at which short elements span a full algebra, obtained from a contracting
+      random walk on Plücker vectors; an arithmetic bound uniform in degree and level,
+      obtained by counting orbits of short spanning families in place of the trace
+      formula; a graded bound for the number of cosets fixed by such a family in deep
+      congruence levels; and a lower bound for the covolume obtained from one torus
+      packet, with class numbers and regulators of Galois lattices compared through a
+      balanced product of residues, or in dimension three from integral quaternions. The
+      known cases and ingredients are credited in the other entries. Two auxiliary
+      modules on classical facts about nilpotent exponentials, sl₂ triples and filtered
+      matrices (ThinPart/LieArith/CvExp.lean and CvFilt.lean) come from an unpublished
+      Lean development written by AI agents in the same proof search. To our knowledge
+      no proof of this result and no account of this method was public before, and this
+      repository is the first public presentation of both. Literature searches on 31
+      December 2026 and 2 January 2027 (UTC), covering arXiv, citing works, Zenodo,
+      Hexagon, the Palomar registry, repositories of AI-produced proofs, GitHub and the
+      web, found no earlier public proof or disproof. Unpublished work cannot be
+      excluded. Coverage and limits are described in README.md. The proof was found by
+      AI agents, as described under automation, so no bibliographic author is listed.
+  - title: "Benjamini–Schramm convergence of arithmetic locally symmetric spaces"
+    authors:
+      - "Mikołaj Frączyk"
+      - "Sebastian Hurtado"
+      - "Jean Raimbault"
+    contributors:
+      - name: "Mikołaj Frączyk"
+        role: "problem-proposer"
+      - name: "Sebastian Hurtado"
+        role: "problem-proposer"
+      - name: "Jean Raimbault"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2602.01784v1"
+    type: "paper"
+    location: >-
+      2026, arXiv:2602.01784v1. Conjecture 1.1, §1.3.1, p. 6; Theorems A and B;
+      §§2.3–2.5; Theorem 5.6
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States Conjecture 1.1 on 2 February 2026 as the best possible quantitative
+      refinement of its Theorem A, which proves qualitative Benjamini–Schramm
+      convergence for congruence arithmetic lattices. The authors describe their own
+      quantitative results as much weaker than what the conjecture needs. The
+      definitions of the measure, the thin part and congruence lattices follow this
+      paper, and Theorem B states the irreducibility hypothesis. Its adelic setup, class
+      count and multiplicity argument informed the unpublished written proof from which
+      this work was formalized.
+  - title: "Topological complexity of arithmetic locally symmetric spaces"
+    authors:
+      - "Mikołaj Frączyk"
+      - "Sebastian Hurtado"
+      - "Jean Raimbault"
+    contributors:
+      - name: "Mikołaj Frączyk"
+        role: "problem-proposer"
+      - name: "Sebastian Hurtado"
+        role: "problem-proposer"
+      - name: "Jean Raimbault"
+        role: "problem-proposer"
+    id: "https://arxiv.org/abs/2202.13619v2"
+    type: "paper"
+    location: >-
+      Invent. Math. 244 (2026), 143–164, arXiv:2202.13619v2,
+      doi:10.1007/s00222-025-01394-1. Conjecture 1.1 in §1.5.1, p. 9 of
+      arXiv:2202.13619v1; Theorem D, §2.1, Theorem 4.1 and Lemma 4.2 of
+      arXiv:2202.13619v2
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The first arXiv version (28 February 2022) states the same conjecture; the second
+      version, split from it, no longer contains it. Theorem D gives the known bound
+      vol(M_{≤ η[k:ℚ]}) ≤ vol(M) e^(−c[k:ℚ]), of which GapTheory.degreeC is an analogue.
+      The growth estimates under a uniform spectral gap in Theorem 4.1 and Lemma 4.2
+      underlie the reduction used here.
+  - title: >-
+      Strong limit multiplicity for arithmetic hyperbolic surfaces and 3-manifolds
+    authors:
+      - "Mikołaj Frączyk"
+    id: "https://arxiv.org/abs/1612.05354v3"
+    type: "paper"
+    location: >-
+      Invent. Math. 224 (2021), 917–985, arXiv:1612.05354v3,
+      doi:10.1007/s00222-020-01021-1. Theorem 3; §§5.1, 5.3; Conjecture 1.5 of
+      arXiv:1612.05354v1 and v2
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves a power saving for torsion-free congruence arithmetic lattices in PGL₂(ℝ)
+      and PGL₂(ℂ) at a radius linear in the degree of the trace field. The Lean proof
+      follows its character method for counting fixed cosets and proves its character
+      bound in abstract form (ThinPart/LevelTheory/Fraczyk.lean). Its adelic trace
+      strategy guided the unpublished written proof. The first two arXiv versions (2016)
+      conjectured a power saving at each fixed radius.
+  - title: "Paysage des variétés hyperboliques"
+    authors:
+      - "Jean Raimbault"
+    id: "https://www.i2m.univ-amu.fr/perso/jean.raimbault/papiers/HDR.pdf"
+    type: "other"
+    location: "Habilitation thesis, Aix-Marseille Université, 2022. p. 18"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lists the same bound as a direction for future work that would need substantial
+      work and new ideas.
+  - title: "On the growth of L²-invariants for sequences of lattices in Lie groups"
+    authors:
+      - "Miklós Abért"
+      - "Nicolas Bergeron"
+      - "Ian Biringer"
+      - "Tsachik Gelander"
+      - "Nikolay Nikolov"
+      - "Jean Raimbault"
+      - "Iddo Samet"
+    id: "https://arxiv.org/abs/1210.2961v4"
+    type: "paper"
+    location: >-
+      Ann. of Math. 185 (2017), 711–790, arXiv:1210.2961v4,
+      doi:10.4007/annals.2017.185.3.1. Theorem 1.12
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the bound e^(cR) V^(1−μ) for congruence subgroups of one fixed cocompact
+      arithmetic lattice, with constants depending on that lattice. This known case is
+      contained in the theorem proved here, which has one pair of constants for all
+      commensurability classes.
+  - title: "An approximation principle for congruence subgroups"
+    authors:
+      - "Tobias Finis"
+      - "Erez Lapid"
+    id: "https://arxiv.org/abs/1308.3604v4"
+    type: "paper"
+    location: >-
+      J. Eur. Math. Soc. 20 (2018), 1075–1138, arXiv:1308.3604v4, doi:10.4171/JEMS/783
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies how open subgroups of p-adic groups compare with congruence subgroups,
+      with applications to limit multiplicity in towers of congruence subgroups. Related
+      to the count of fixed cosets in deep congruence levels.
+  - title: >-
+      Analytic, Reidemeister and homological torsion for congruence three-manifolds
+    authors:
+      - "Jean Raimbault"
+    id: "https://arxiv.org/abs/1307.2845v2"
+    type: "paper"
+    location: "2013, arXiv:1307.2845v2. Theorem 3.1 and §3.1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives the bound vol(M_{≤ ε log V}) ≤ V^(1−δ) for torsion-free congruence covers of
+      one fixed Bianchi orbifold.
+  - title: "On the convergence of arithmetic orbifolds"
+    authors:
+      - "Jean Raimbault"
+    id: "https://arxiv.org/abs/1311.5375v2"
+    type: "paper"
+    location: >-
+      Ann. Inst. Fourier 67 (2017), 2547–2596, arXiv:1311.5375v2, doi:10.5802/aif.3143.
+      §1.1.2; Theorems A, C and D
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves a power saving at each fixed radius for some families of type A₁ with
+      quadratic or cubic trace field, without explicit dependence on the radius. Also
+      explains why irreducibility is needed.
+  - title: "Betti numbers of Shimura curves and arithmetic three-orbifolds"
+    authors:
+      - "Mikołaj Frączyk"
+      - "Jean Raimbault"
+    id: "https://arxiv.org/abs/1810.10515v1"
+    type: "paper"
+    location: >-
+      Algebra Number Theory 13 (2019), 2359–2382, arXiv:1810.10515v1,
+      doi:10.2140/ant.2019.13.2359
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the reduction to regular elements through invariant random subgroups,
+      which gives no effective bound. The reduction used here is an effective
+      replacement.
+  - title: "A strong height gap theorem for PGL₂"
+    authors:
+      - "Mikhail Belolipetsky"
+      - "Sebastian Hurtado"
+    id: "https://arxiv.org/abs/2507.22266v1"
+    type: "paper"
+    location: "2025, arXiv:2507.22266v1. Theorems 1.1 and 6.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A height gap of order log(covolume)/[k:ℚ]² in products of PGL₂, a strong
+      arithmetic Margulis lemma and qualitative Benjamini–Schramm convergence.
+  - title: >-
+      Applications of almost stationarity I: quantitative growth of injectivity radius
+      and Stück–Zimmer theorem
+    authors:
+      - "Ilya Gekhtman"
+      - "Simon Machado"
+      - "Omri Solan"
+      - "Yuval Yifrach"
+    id: "https://arxiv.org/abs/2608.01382v2"
+    type: "paper"
+    location: "2026, arXiv:2608.01382v2. Theorem 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives a rate of order (log* V)^(−1/8) at fixed radius for all lattices in a simple
+      higher rank group, and remarks that under number-theoretic assumptions one could
+      expect a single logarithm of the covolume.
+  - title: "The density hypothesis for horizontal families of lattices"
+    authors:
+      - "Mikołaj Frączyk"
+      - "Gergely Harcos"
+      - "Péter Maga"
+      - "Djordje Milićević"
+    id: "https://arxiv.org/abs/2007.13961v1"
+    type: "paper"
+    location: >-
+      Amer. J. Math. 146 (2024), 107–160, arXiv:2007.13961v1,
+      doi:10.1353/ajm.2024.a917540
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related work: density bounds for multiplicities across families of quaternion
+      lattices of bounded degree.
+  - title: >-
+      Zariski density of discrete subgroups via critical exponents and unitary
+      representations
+    authors:
+      - "Aleksander Skenderi"
+    id: "https://arxiv.org/abs/2608.04966v1"
+    type: "paper"
+    location: "2026, arXiv:2608.04966v1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related work: a uniform gap for the critical exponents of discrete subgroups that
+      are not Zariski dense.
+  - title: "Arithmetic subgroups of algebraic groups"
+    authors:
+      - "Armand Borel"
+      - "Harish-Chandra"
+    id: "https://doi.org/10.2307/1970210"
+    type: "paper"
+    location: "Ann. of Math. 75 (1962), 485–535"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Finiteness of the covolume of arithmetic groups. Proved in
+      ThinPart/BorelHarishChandra/, copied from openai/math.
+  - title: >-
+      Density properties for certain subgroups of semi-simple groups without compact
+      components
+    authors:
+      - "Armand Borel"
+    id: "https://doi.org/10.2307/1970150"
+    type: "paper"
+    location: "Ann. of Math. 72 (1960), 179–188"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Borel's density theorem. The Lean proof derives the form it needs from a
+      contracting random walk (GapTheory.density).
+  - title: "Discontinuous groups II"
+    authors:
+      - "K. G. Ramanathan"
+    type: "paper"
+    location: "Nachr. Akad. Wiss. Göttingen Math.-Phys. Kl. (1964), 145–164"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The argument that a spanning group in which a finite index subgroup preserves a
+      lattice has integral traces. Known here through Borel (1966), who attributes the
+      argument of his Theorem 5 to this paper.
+  - title: "Density and maximality of arithmetic subgroups"
+    authors:
+      - "Armand Borel"
+    id: >-
+      https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0224/LOG_0008.pdf
+    type: "paper"
+    location: >-
+      J. reine angew. Math. 224 (1966), 78–89, doi:10.1515/crll.1966.224.78. Theorem 5
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The argument of Ramanathan and Borel that a spanning group in which a finite index
+      subgroup preserves a lattice has integral traces and preserves a lattice itself.
+      Proved in ThinPart/LieArith/Overgroup.lean.
+  - title: "Self-adjoint groups"
+    authors:
+      - "G. D. Mostow"
+    id: "https://doi.org/10.2307/2007099"
+    type: "paper"
+    location: "Ann. of Math. 62 (1955), 44–55"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Self-adjoint realizations of reductive groups. ThinPart/GapTheory/MinBracket.lean
+      obtains such coordinates by minimizing the norm of the structure constants.
+  - title: "The length of vectors in representation spaces"
+    authors:
+      - "George Kempf"
+      - "Linda Ness"
+    id: "https://doi.org/10.1007/BFb0066647"
+    type: "paper"
+    location: >-
+      Algebraic geometry (Copenhagen 1978), Lecture Notes in Math. 732 (1979), 233–243
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Minimizing the norm of a vector in its orbit, the principle behind the choice of
+      self-adjoint coordinates.
+  - title: "On the moment map for the variety of Lie algebras"
+    authors:
+      - "Jorge Lauret"
+    id: "https://doi.org/10.1016/S0022-1236(02)00108-8"
+    type: "paper"
+    location: "J. Funct. Anal. 202 (2003), 392–423"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Minimal brackets of Lie algebras, after which the self-adjoint coordinates of
+      ThinPart/GapTheory/MinBracket.lean are built.
+  - title: "Noncommuting random products"
+    authors:
+      - "Hillel Furstenberg"
+    id: "https://doi.org/10.1090/S0002-9947-1963-0163345-0"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 108 (1963), 377–428"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Positivity of the top Lyapunov exponent. ThinPart/GapTheory/Drift.lean proves an
+      elementary form, the contraction of a small negative moment of the norm.
+  - title: "Convergent sequences in discrete groups"
+    authors:
+      - "Andreas Thom"
+    id: "https://arxiv.org/abs/1003.4093v3"
+    type: "paper"
+    location: >-
+      Canad. Math. Bull. 56 (2013), 424–433, arXiv:1003.4093v3,
+      doi:10.4153/CMB-2011-155-3
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Almost laws in compact Lie groups. ThinPart/GapTheory/AlmostLaw.lean follows this
+      construction of words that take values close to the identity.
+  - title: "A height gap in GL_d(Q̄) and almost laws"
+    authors:
+      - "Lvzhou Chen"
+      - "Sebastian Hurtado"
+      - "Homin Lee"
+    id: "https://arxiv.org/abs/2110.15404v1"
+    type: "paper"
+    location: >-
+      Groups Geom. Dyn. 19 (2025), 899–912, arXiv:2110.15404v1, doi:10.4171/GGD/800
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Derives a height gap from almost laws. ThinPart/GapTheory/HeightGap.lean follows
+      this argument to bound the degree of the trace field.
+  - title: >-
+      On the minimal degrees of projective representations of the finite Chevalley
+      groups
+    authors:
+      - "Vicente Landazuri"
+      - "Gary M. Seitz"
+    id: "https://doi.org/10.1016/0021-8693(74)90150-1"
+    type: "paper"
+    location: "J. Algebra 32 (1974), 418–443"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lower bounds for the degrees of nontrivial characters.
+      ThinPart/LevelTheory/RootTorus.lean proves a weak form from a single root group.
+  - title: "On Landau–Siegel zeros"
+    authors:
+      - "B. Green"
+    id: "https://hexagonmath.org/2610.00311v2"
+    type: "paper"
+    location: "2026, hexagon:2610.00311v2"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The derivative determinant used to bound the contribution of Frobenius classes to
+      the logarithmic derivative of Dedekind zeta functions. Attribution taken from
+      Murphy's repository.
+  - title: >-
+      An experimental AI-math challenge: using tenth discriminant bounds to explore
+      arguments ruling out Siegel zeroes
+    authors:
+      - "Terence Tao"
+    id: >-
+      https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/
+    type: "web discussion"
+    location: "Blog post and comments on What's new, 20 October 2026"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      The auxiliary inert prime suggested by Pratt and a comment of Silberman in this
+      thread, behind the determinant method. Attributions taken from Murphy's
+      repository.
+  - title: >-
+      A Frobenius determinant proof of the non-existence of Landau–Siegel zeros
+    authors:
+      - "R. van Dijk"
+    id: "https://hexagonmath.org/2610.00409v1"
+    type: "paper"
+    location: "2026, hexagon:2610.00409v1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Finite-field proof of nonvanishing used in the determinant method. Attribution
+      taken from Murphy's repository.
+  - title: "An elementary determinant bound for the tenth discriminant"
+    id: "https://github.com/twinheterodox/tenth-discriminant"
+    type: "other"
+    location: "Note, 2026"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Note on the determinant method followed by the Lean development from which this
+      code is adapted. Attribution taken from Murphy's repository.
+  - title: "Small algebraic integers and Frobenius prime sums"
+    authors:
+      - "Scott Kominers"
+    id: "https://hexagonmath.org/2610.00451"
+    type: "paper"
+    location: "2026, hexagon:2610.00451"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Extended the determinant method to Galois extensions of ℚ. Attribution taken from
+      Banks.
+  - title: "Landau–Siegel zeros over a base field and effective Brauer–Siegel"
+    authors:
+      - "W. D. Banks"
+    id: "https://arxiv.org/abs/2610.31402v2"
+    type: "paper"
+    location: "2026, arXiv:2610.31402v2. Remark 7.1"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Observes that the determinant method also runs over a general base field.
+  - title: "The Boundaries of Class"
+    authors:
+      - "Peter W. Murphy"
+    id: >-
+      https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106
+    type: "other"
+    location: "2026"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lean development from which the code for the derivative determinant in
+      ThinPart/Shared/Res/Dt.lean, DtNum.lean and Det.lean is adapted.
+  - title: "Some effective cases of the Brauer–Siegel theorem"
+    authors:
+      - "H. M. Stark"
+    id: "https://doi.org/10.1007/BF01405166"
+    type: "paper"
+    location: "Invent. Math. 23 (1974), 135–152"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical analysis of exceptional zeros and of residues of Dedekind zeta
+      functions. The unpublished written proof followed it; the Lean proof compares
+      residues through the derivative determinant instead.
+  - title: "Effective Brauer–Siegel theorems for Artin L-functions"
+    authors:
+      - "Peter Jaehyun Cho"
+      - "Robert J. Lemke Oliver"
+      - "Asif Zaman"
+    id: "https://arxiv.org/abs/2510.02309"
+    type: "paper"
+    location: "2025, arXiv:2510.02309. Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related work: effective bounds for Artin L-values with constants depending on the
+      degree of the base field.
+  - title: "On subgroups of GL_n(F_p)"
+    authors:
+      - "Madhav V. Nori"
+    id: "https://doi.org/10.1007/BF01388909"
+    type: "paper"
+    location: "Invent. Math. 88 (1987), 257–275"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Strong approximation modulo large primes. The Lean proof obtains a form of it by
+      its own route: one line of unipotents modulo v and its conjugates generate all
+      unipotent automorphisms (ThinPart/LevelTheory/SpreadFin.lean).
+  - title: >-
+      The problem of strong approximation and the Kneser–Tits conjecture for algebraic
+      groups
+    authors:
+      - "V. P. Platonov"
+    id: "https://doi.org/10.1070/IM1969v003n06ABEH000838"
+    type: "paper"
+    location: "Math. USSR-Izv. 3 (1969), 1139–1147"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Strong approximation. The quaternion modules prove an abstract form of Platonov's
+      argument.
+  - title: "Quaternion algebras"
+    authors:
+      - "John Voight"
+    id: "https://doi.org/10.1007/978-3-030-56694-4"
+    type: "book"
+    location: "Graduate Texts in Mathematics 288, Springer, 2021. Proposition 14.6.7"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reference for facts on quaternion algebras proved in ThinPart/Quaternion/.
+  - title: "Class Field Theory"
+    authors:
+      - "J. S. Milne"
+    id: "https://www.jmilne.org/math/CourseNotes/CFT.pdf"
+    type: "other"
+    location: >-
+      Course notes, version 4.03. Chapter VII, §§4, 6; Chapter VIII, Theorem 3.1
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reference for the inequalities of class field theory and the Hasse norm theorem
+      proved in ThinPart/Quaternion/.
+  - title: "Local Fields"
+    authors:
+      - "Jean-Pierre Serre"
+    id: "https://doi.org/10.1007/978-1-4757-5673-9"
+    type: "book"
+    location: "Graduate Texts in Mathematics 67, Springer, 1979. Chapter VIII, §4"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reference for the computation of local norms proved in ThinPart/Quaternion/.
+  - title: "Volumes of S-arithmetic quotients of semi-simple groups"
+    authors:
+      - "Gopal Prasad"
+    id: "https://www.numdam.org/item/PMIHES_1989__69__91_0/"
+    type: "paper"
+    location: >-
+      Publ. Math. IHÉS 69 (1989), 91–114, doi:10.1007/BF02698841. Theorem 3.7
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The volume formula for arithmetic quotients and the normalization of Haar measure
+      through the compact dual. The unpublished written proof used the formula; the Lean
+      proof bounds covolumes from below by other means.
+  - title: >-
+      Finiteness theorems for discrete subgroups of bounded covolume in semi-simple
+      groups
+    authors:
+      - "Armand Borel"
+      - "Gopal Prasad"
+    id: "https://www.numdam.org/item/PMIHES_1989__69__119_0/"
+    type: "paper"
+    location: >-
+      Publ. Math. IHÉS 69 (1989), 119–171, doi:10.1007/BF02698843. Theorem A; §§2, 5
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Bounds on covolumes and on indices of arithmetic groups in maximal lattices, used
+      in the unpublished written proof.
+  - title: "On the proportionality of covolumes of discrete subgroups"
+    authors:
+      - "G. A. Margulis"
+      - "J. Rohlfs"
+    id: >-
+      https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0275/LOG_0037.pdf
+    type: "paper"
+    location: "Math. Ann. 275 (1986), 197–205, doi:10.1007/BF01458457"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Bounds on the index of an arithmetic group in its normalizer, used in the
+      unpublished written proof.
+  - title: "On volumes of arithmetic quotients of PO(n,1)°, n odd"
+    authors:
+      - "Mikhail Belolipetsky"
+      - "Vincent Emery"
+    id: "https://arxiv.org/abs/1001.4670v2"
+    type: "paper"
+    location: >-
+      Proc. Lond. Math. Soc. 105 (2012), 541–570, arXiv:1001.4670v2,
+      doi:10.1112/plms/pds009. §4
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Index bounds for outer forms, used in the unpublished written proof."
+  - title: >-
+      Nombre de classes des tores de multiplication complexe et bornes inférieures pour
+      les orbites galoisiennes de points spéciaux
+    authors:
+      - "Emmanuel Ullmo"
+      - "Andrei Yafaev"
+    id: "https://arxiv.org/abs/1209.0942v2"
+    type: "paper"
+    location: >-
+      Bull. Soc. Math. France 143 (2015), 197–228, arXiv:1209.0942v2,
+      doi:10.24033/bsmf.2683. §§2.1.3–2.1.4, Proposition 3.1
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Volumes and class numbers of algebraic tori, used in the unpublished written
+      proof. The Lean proof counts classes of tori directly through Galois lattices.
+  - title: "Limit formulas for multiplicities in L²(Γ\\G)"
+    authors:
+      - "David L. DeGeorge"
+      - "Nolan R. Wallach"
+    id: "https://doi.org/10.2307/1971140"
+    type: "paper"
+    location: "Ann. of Math. 107 (1978), 133–150. §3.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The limit multiplicity problem and the method of bounding multiplicities by
+      traces, known here through arXiv:1612.05354v3, §10.2, and arXiv:1210.2961v4,
+      §6.10. Relevant only to consequences that remain outside the Lean proof.
+  - title: "Limit multiplicities of cusp forms"
+    authors:
+      - "Gordan Savin"
+    id: >-
+      https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0095/LOG_0015.pdf
+    type: "paper"
+    location: "Invent. Math. 95 (1989), 149–159, doi:10.1007/BF01394147. Main Theorem"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Extends the limit formula of DeGeorge and Wallach to cusp forms along towers of
+      congruence subgroups. Related to consequences on multiplicities that remain
+      outside the Lean proof.
+  - title: "The tempered spectrum of a real spherical space"
+    authors:
+      - "Friedrich Knop"
+      - "Bernhard Krötz"
+      - "Henrik Schlichtkrull"
+    id: "https://arxiv.org/abs/1509.03429v3"
+    type: "paper"
+    location: >-
+      Acta Math. 218 (2017), 319–383, arXiv:1509.03429v3,
+      doi:10.4310/ACTA.2017.v218.n2.a3. (6.12)–(6.22)
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Asymptotics of matrix coefficients, used only for consequences on multiplicities
+      that remain outside the Lean proof.
+  - title: >-
+      Developments on the congruence subgroup problem after the work of Bass, Milnor and
+      Serre
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "https://arxiv.org/abs/0809.1622v2"
+    type: "paper"
+    location: >-
+      Collected works of John Milnor V (2010), 307–325, arXiv:0809.1622v2. Theorems 2(1)
+      and 3
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Relation between a central congruence kernel and the metaplectic kernel. Relevant
+      only to a consequence for lattices with a small congruence kernel that remains
+      outside the Lean proof.
+  - title: >-
+      The congruence subgroup property for quaternion division algebras over number
+      fields in S-rank at least two
+    authors:
+      - "Brandon Barker"
+    id: >-
+      https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4
+    type: "other"
+    location: "Lean 4 project from the same proof search"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents.
+      The present work takes from it auxiliary arguments for classical facts on
+      quaternion algebras, strong approximation and the Hasse norm theorem for quadratic
+      extensions, and its adaptation of the derivative determinant method. Its theorem
+      on the congruence kernel is not used. The reduction, the count of orbits and the
+      covolume bounds built on these facts are new here.
+  - title: "The super-approximation conjecture over ℚ"
+    authors:
+      - "Brandon Barker"
+    id: >-
+      https://github.com/ProjectBarks/proofs/tree/5c86eff0c78070ea96c291d2182620ced4f6a010
+    type: "other"
+    location: "Lean 4 project from the same proof search"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      An earlier result from the same proof search, found and formalized by AI agents.
+      The present work takes from it auxiliary arguments for classical facts: the
+      Baker–Campbell–Hausdorff formula for truncated power series, transfer through
+      ultraproducts, and a counting strategy for generation over finite fields. Its
+      theorem on super-approximation is not used. The level bound built on these facts
+      is new here.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti library (Apache-2.0). The modules in TauCeti/ are copied from this
+      commit with their module names and copyright headers unchanged, and the proof
+      builds on them. One file,
+      TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean, is modified:
+      the proof of one step in the private theorem exists_relBrInfl_eq_layerInv_eq was
+      replaced on 2027-01-01, following a suggestion in Tau Ceti issue 75050, so that
+      Lean's kernel can check the proof again from an export. That file carries a
+      modification notice. No statement or definition was changed, and every other file
+      is unmodified.
+  - id: >-
+      https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185
+    relationship: "adapts"
+    note: >-
+      Code under Apache-2.0 from lean/OAI/NumberTheory/ArithmeticGroups/Lattices in
+      openai/math. The modules in ThinPart/BorelHarishChandra/ copy its proof of the
+      Borel–Harish-Chandra theorem on finiteness of covolume. Import paths were renamed
+      and proofs adapted to Lean v4.36.0 where needed. Each file names its original and
+      the changes made.
+  - id: >-
+      https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9
+    relationship: "adapts"
+    note: >-
+      The modules in ThinPart/Shared/Zf/, on the continuation of Dedekind zeta
+      functions, are copied from lean/PolynomialFactoring/Zeta in the note
+      notes/000182-polynomial-factoring-under-grh of anthropics/crypto-notes, Factoring
+      polynomials over finite fields deterministically in time n^O(log log n), under
+      GRH, written by Claude, copyright 2026 Anthropic PBC. The original is
+      dual-licensed under the MIT License or CC0 1.0, and each file carries the MIT
+      notice. Module and namespace names were changed and notation was expanded.
+  - id: >-
+      https://github.com/DrMurphyIsIn/boundaries-of-class/tree/d7d82c3656586778391f224a82ab222b1530b106
+    relationship: "adapts"
+    note: >-
+      Peter W. Murphy, The Boundaries of Class (Apache-2.0). The code for the derivative
+      determinant method in ThinPart/Shared/Res/Dt.lean, DtNum.lean and Det.lean is
+      adapted from it, in part through the earlier development on quaternion groups
+      listed below. Each file names its original and the changes made.
+  - id: "https://github.com/constantterm/gln"
+    relationship: "adapts"
+    note: >-
+      Code under Apache-2.0. ThinPart/LevelTheory/Count.lean copies or adapts the lemmas
+      ev_aeval and big_fibre from
+      Functoriality/SmallRank/GroupTheory/LarsenPink/DimensionInequality.lean, through
+      the earlier development on super-approximation listed below.
+      ThinPart/GapTheory/UnitaryLaw.lean adapts norm_lie_le and the opening lines of
+      exists_pow_ulen_le from ArtinConjecture/GaloisFields/GroupTheory/JordanTheorem/.
+      Each file names its original and the changes made.
+  - id: >-
+      https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Lie/CartanExists.lean
+    relationship: "adapts"
+    note: >-
+      Mathlib (Apache-2.0). ThinPart/LieArith/Reg.lean copies Johan Commelin's proof
+      that the Engel subalgebra of a regular element is a Cartan subalgebra.
+  - id: >-
+      https://github.com/ProjectBarks/proofs/tree/54d78f8210d5464d6b79b65cfadf8bf9d4a711d4
+    relationship: "adapts"
+    note: >-
+      An earlier Lean development from the same proof search, written by AI agents: The
+      congruence subgroup property for quaternion division algebras over number fields
+      in S-rank at least two. The modules under ThinPart/Quaternion/ are taken from it,
+      as are parts of ThinPart/LieArith/ClassNumber.lean and ThinPart/LieArith/Geom.lean
+      and the adaptation of the determinant method in ThinPart/Shared/Res/Dt.lean,
+      DtNum.lean and Det.lean. Nothing is imported from it.
+  - id: >-
+      https://github.com/ProjectBarks/proofs/tree/5c86eff0c78070ea96c291d2182620ced4f6a010
+    relationship: "adapts"
+    note: >-
+      An earlier Lean development from the same proof search, written by AI agents: The
+      super-approximation conjecture over ℚ. The modules Series.lean, BCH.lean,
+      Gauge.lean, Bridge.lean and ExpCalc.lean in ThinPart/LevelTheory/EC/ and
+      ThinPart/LieArith/CvSer.lean and CvBch.lean are taken from it, as are parts of
+      ThinPart/LieArith/Hankel.lean and of Ultra.lean, RootGrp.lean, Count.lean and
+      SpreadFin.lean in ThinPart/LevelTheory/. Nothing is imported from it.
+
+status:
+  scope: >-
+    One compared theorem. For every connected adjoint semisimple Lie group G without
+    compact factors, with normalized Haar measure and a fixed invariant Riemannian
+    metric, there are α, β, V₀ > 0 such that every irreducible congruence arithmetic
+    lattice in G of covolume V ≥ V₀ has thin part of radius β log V with volume at most
+    V^(1−α). The theorem concerns one fixed group at a time, and the constants are not
+    computed. The Lean proof follows a different route from Sections 2–7 of the
+    unpublished written proof from which it started: it keeps the same three-part plan
+    and replaces the adelic trace formula and Prasad's volume formula by counts of
+    orbits of short spanning families. Outside the Lean proof remain Corollary 1.2 of
+    the written proof (lattices with a small congruence kernel in real rank at least 2),
+    its Corollary 7.2 (multiplicities and Betti numbers for cocompact lattices), the
+    remark that the finitely many classes of covolume below V₀ can be included after
+    rescaling the measure, and its intermediate results in the form stated there. Lean
+    proves analogues of several of these for congruence lattices. The unselected module
+    ThinPart.Sanity holds checks on the meaning of the definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ThinPart.power_saving_thin_part"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-thin-part-power-saving.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        The proof and the formalization were produced autonomously by AI agents running
+        on Grok, in a multi-agent proof search set up by Brandon Barker. On 30 December
+        2026 one AI agent found the proof and wrote it up. A team of six AI agents then
+        wrote the Lean proof, replacing the arithmetic part of that argument by the
+        route described in PROOF.md. The agents worked in Lean 4 with Mathlib and
+        TauCeti.
+    - method: "autonomous"
+      models:
+        - "Grok"
+      tool_setup: >-
+        Further AI agents packaged this repository on 2 January 2027. They split the
+        proof into modules in a new folder and renamed namespaces, added module headers,
+        made small edits needed for that conversion, assembled the sanity checks and
+        wrote the documentation and metadata.
+  notes: >-
+    The proof and the formalization were produced autonomously by AI agents. Brandon
+    Barker set up the proof search and is the responsible human author and maintainer.
+    No human mathematical contribution is claimed.
+
+fidelity:
+  divergences: |-
+    (1) The printed conjecture omits irreducibility. It is needed, because for products Γ₁ × Γ₂ with Γ₁ fixed a positive proportion of the volume stays thin. arXiv:2602.01784v1 states the hypothesis in Theorem B and Lemmas 5.8 and 5.11, and arXiv:2202.13619v2 in Theorem D. In Lean it is encoded by the absolute simplicity of the Lie algebra over the number field.
+    (2) The inequality is asserted for V ≥ V₀. Some threshold is implicit in the conjecture, since the inequality cannot hold for V ≤ 1.
+    (3) G is a connected adjoint group without compact factors, as in arXiv:2602.01784v1, §3, and arXiv:2202.13619v2, §2.1. It is given as the identity component of the automorphism group of a real Lie algebra described by structure constants.
+    (4) The compact dual used to normalize Haar measure is taken in adjoint form, which changes volumes by a factor depending only on G. Volumes are computed on a fundamental domain in G; with K of mass one they agree with volumes on Γ\X.
+    (5) arXiv:2602.01784v1, §2.4, scales the metric so that its volume agrees with the quotient measure. ThinPart.IsNormalizedMetric asks for the density ν(K) where that normalization asks for 1/ν(K). Since the basis of the Lie algebra of K is free, every invariant metric satisfies it, including every correctly normalized one. The proof does not use the condition, and the constants are chosen after the metric.
+    (6) The radius of the thin part is measured by d(x, γx) ≤ 2R, as in the formula with B(2R) in arXiv:2602.01784v1, §2.4.2. Another formula there has R/2; a fixed factor only rescales β.
+    (7) A congruence lattice contains the image of a principal congruence subgroup of any central cover defined by a faithful representation. This includes the adjoint group of arXiv:2602.01784v1, §2.5, and the simply connected group of its §5. Commensurability follows from discreteness and is proved in Lean.
+    (8) The Lean proof takes another route than Sections 2–7 of the unpublished written proof, without changing the conclusion. A contracting random walk replaces the representation-theoretic spectral gap, counts of orbits of short spanning families replace the adelic trace formula, a lower bound from one torus packet or from integral quaternions replaces Prasad's volume formula, and a comparison of residues by the derivative determinant replaces the analysis of exceptional zeros.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer for fidelity"
+    - "AI reviewer for novelty"
+    - "Five independent AI auditors (fidelity, vacuity, soundness, generality, style)"
+    - "Two AI reviewers of this repository"
+  notes: >-
+    Separate AI reviewers checked fidelity to the sources and novelty. Five independent
+    AI auditors each examined one of fidelity, vacuity, soundness, generality and style,
+    and all accepted the proof on 2 January 2027. They audited the proof in its original
+    form, before packaging. On 2 January 2027 two further AI agents checked this
+    repository's citations, provenance and metadata against the sources. No human expert
+    has reviewed this work.
+
+alignment:
+  namespace: "ThinPart"
+  statements:
+    - source: "arXiv:2602.01784v1, Conjecture 1.1; arXiv:2202.13619v1, Conjecture 1.1"
+      lean: "ThinPart.power_saving_thin_part"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For irreducible lattices of covolume at least V₀ in a connected adjoint
+        semisimple Lie group without compact factors.
+    - source: "arXiv:2602.01784v1, §2.3"
+      lean: "ThinPart.IsNormalizedHaar"
+      module: "ThinPart.Definitions"
+      status: "defined"
+      note: "Haar measure normalized through the compact dual in adjoint form."
+    - source: "arXiv:2602.01784v1, §2.4.2"
+      lean: "ThinPart.thinPart"
+      module: "ThinPart.Definitions"
+      status: "defined"
+      note: "The preimage in G of the R-thin part."
+    - source: "arXiv:2602.01784v1, §§2.5 and 5"
+      lean: "ThinPart.ContainsCongruenceSubgroup"
+      module: "ThinPart.Definitions"
+      status: "defined"
+      note: >-
+        Containment of the image of a principal congruence subgroup of a central cover.
+    - source: "Borel and Harish-Chandra (1962)"
+      lean: "LieArith.packing_ordStab"
+      module: "ThinPart.LieArith.OrderLat"
+      status: "proved"
+      note: >-
+        The stabilizer of an integral order in a real semisimple Lie algebra has finite
+        covolume.
+    - source: "Borel (1960)"
+      lean: "GapTheory.density"
+      module: "ThinPart.GapTheory.AdjDensity"
+      status: "proved"
+      note: "Borel density, derived from a contracting random walk."
+    - source: "Ramanathan (1964); Borel (1966), Theorem 5"
+      lean: "LieArith.exists_lattice_of_finiteIndex"
+      module: "ThinPart.LieArith.Overgroup"
+      status: "proved"
+      note: >-
+        A spanning group in which a finite index subgroup preserves a lattice preserves
+        a lattice itself.
+    - source: "Mostow (1955); Kempf and Ness (1979); Lauret (2003)"
+      lean: "GapTheory.exists_selfAdj_coords"
+      module: "ThinPart.GapTheory.MinBracket"
+      status: "proved"
+      note: >-
+        Self-adjoint coordinates obtained by minimizing the norm of the structure
+        constants.
+    - source: "Furstenberg (1963)"
+      lean: "GapTheory.exists_contraction"
+      module: "ThinPart.GapTheory.Drift"
+      status: "proved"
+      note: >-
+        An elementary form: contraction of a small negative moment of the norm.
+    - source: "arXiv:2202.13619v2, Theorem 4.1 and Lemma 4.2"
+      lean: "GapTheory.CartanFam.exists_gap"
+      module: "ThinPart.GapTheory.UniformGap"
+      status: "proved"
+      note: >-
+        An analogue: one averaging operator that contracts L² norms uniformly on
+        quotients by stabilizers of subspaces.
+    - source: "Theorem 2.8 of the written proof"
+      lean: "Shared.reductionR"
+      module: "ThinPart.Shared.Level"
+      status: "proved"
+      note: >-
+        An analogue for the lattices of the statement, in terms of real envelopes.
+    - source: "arXiv:1003.4093v3; arXiv:2110.15404v1"
+      lean: "GapTheory.CTree.law_small"
+      module: "ThinPart.GapTheory.AlmostLaw"
+      status: "proved"
+      note: "Words built from commutators that take values close to the identity."
+    - source: "arXiv:2110.15404v1"
+      lean: "GapTheory.ArithTrace.degree_le"
+      module: "ThinPart.GapTheory.HeightGap"
+      status: "proved"
+      note: >-
+        The height gap through almost laws, in the form of a bound on the degree of the
+        trace field.
+    - source: "arXiv:2202.13619v2, Theorem D"
+      lean: "GapTheory.degreeC"
+      module: "ThinPart.GapTheory.AdjDegree"
+      status: "proved"
+      note: "An analogue for the lattices of the statement."
+    - source: "arXiv:1612.05354v3, §5.3"
+      lean: "LevelTheory.fraczyk_bound"
+      module: "ThinPart.LevelTheory.Fraczyk"
+      status: "proved"
+      note: "Frączyk's character bound, stated for a finite commutative group."
+    - source: "Landazuri and Seitz (1974)"
+      lean: "LevelTheory.RootTorus.ls"
+      module: "ThinPart.LevelTheory.RootTorus"
+      status: "proved"
+      note: "A weak form obtained from a single root group."
+    - source: "Nori (1987)"
+      lean: "LevelTheory.Loc.large_spreadAt"
+      module: "ThinPart.LevelTheory.SpreadFin"
+      status: "proved"
+      note: >-
+        A related generation statement over finite fields of large characteristic, used
+        for strong approximation.
+    - source: "Platonov (1969)"
+      lean: "GapTheory.QF.Approx.Sys.strong_of"
+      module: "ThinPart.Quaternion.Approx.Reduce"
+      status: "proved"
+      note: "An abstract form of Platonov's argument for strong approximation."
+    - source: "Milne, Class Field Theory, Chapter VIII, Theorem 3.1"
+      lean: "GapTheory.QF.Embed.isNorm_of_forall_lnm"
+      module: "ThinPart.Quaternion.Embed.Hasse"
+      status: "proved"
+      note: "Hasse's norm theorem for quadratic extensions."
+    - source: "hexagon:2610.00311v2; arXiv:2610.31402v2, Remark 7.1"
+      lean: "Shared.Res.exists_dser_fw_le"
+      module: "ThinPart.Shared.Res.Mass"
+      status: "proved"
+      note: >-
+        A bound for the contribution of a nontrivial Frobenius class, obtained by the
+        derivative determinant method.
+    - source: "Lemma 4.1 of the written proof"
+      lean: "Shared.residueC"
+      module: "ThinPart.Shared.Res.Final"
+      status: "proved"
+      note: >-
+        An analogue: a lower bound for balanced products of residues of Dedekind zeta
+        functions.
+    - source: "Proposition 7.1 of the written proof"
+      lean: "Shared.goodR_of_save"
+      module: "ThinPart.Shared.Level"
+      status: "proved"
+      note: "An analogue: the arithmetic bound for the volume of good points."
+
+acknowledgements: >-
+  We thank Mikołaj Frączyk, Sebastian Hurtado and Jean Raimbault for posing the question
+  and for the theorems and methods on which this work builds; the authors of
+  openai/math, anthropics/crypto-notes and constantterm/gln and Peter W. Murphy for the
+  Lean code reused here; and the Lean, Mathlib and TauCeti communities for the proof
+  assistant and libraries.
